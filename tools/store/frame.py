@@ -13,11 +13,17 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 W, H = 1080, 1920  # overridden by the optional WxH argument
 BG = (250, 248, 243); INK = (26, 24, 20); ACCENT = (176, 122, 18); HAIR = (214, 208, 196)
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-FONT_DIRS = ["/System/Library/Fonts", "/System/Library/Fonts/Supplemental", "/Library/Fonts"]
+FONT_DIRS = [
+    "/System/Library/Fonts",
+    "/System/Library/Fonts/Supplemental",
+    "/Library/Fonts",
+    # Linux hosts (CI, a contributor's machine): the Noto faces the app's own scripts need.
+    "/usr/share/fonts/noto",
+]
 PREFERRED = {
-    "ar": ["GeezaPro.ttc", "SFArabic.ttf", "Damascus.ttc"],
-    "ur": ["NotoNastaliq.ttc", "GeezaPro.ttc"],
-    "bn": ["KohinoorBangla.ttc", "Bangla Sangam MN.ttc", "Bangla MN.ttc"],
+    "ar": ["GeezaPro.ttc", "SFArabic.ttf", "Damascus.ttc", "NotoSansArabic-Bold.ttf"],
+    "ur": ["NotoNastaliq.ttc", "GeezaPro.ttc", "NotoNastaliqUrdu-Bold.ttf", "NotoSansArabic-Bold.ttf"],
+    "bn": ["KohinoorBangla.ttc", "Bangla Sangam MN.ttc", "Bangla MN.ttc", "NotoSansBengali-Bold.ttf"],
 }
 RTL = {"ar", "ur"}
 
