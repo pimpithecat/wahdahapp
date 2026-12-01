@@ -760,7 +760,7 @@
     <string name="prayer_pdf_file_prefix">Jadwal-Salat</string>
     <string name="prayer_pdf_month_label">%1$s %2$s H</string>
     <string name="notifications_voluntary_label">IBADAH SUNAH</string>
-    <string name="adhan_voice_taqwa_label">AZAN TAQWA</string>
+    <string name="adhan_voice_taqwa_label">ADHAN BAWAAN</string>
     <string name="adhan_voice_phone_label">DARI PONSEL ANDA</string>
     <string name="adhan_voice_choose">Pilih rekaman</string>
     <string name="adhan_voice_choose_detail">Azan yang tersimpan di ponsel ini. Tetap di sini.</string>

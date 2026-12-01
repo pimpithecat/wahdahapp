@@ -771,7 +771,7 @@
     <string name="prayer_pdf_file_prefix">Namaz-Samay</string>
     <string name="prayer_pdf_month_label">%1$s %2$s হি.</string>
     <string name="notifications_voluntary_label">নফল ইবাদত</string>
-    <string name="adhan_voice_taqwa_label">তাকওয়ার আযান</string>
+    <string name="adhan_voice_taqwa_label">অন্তর্নির্মিত আজান</string>
     <string name="adhan_voice_phone_label">আপনার ফোন থেকে</string>
     <string name="adhan_voice_choose">একটি রেকর্ডিং বেছে নিন</string>
     <string name="adhan_voice_choose_detail">এই ফোনে রাখা একটি আযান। এটি এখানেই থাকে।</string>

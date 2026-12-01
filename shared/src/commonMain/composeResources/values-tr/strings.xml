@@ -785,7 +785,7 @@
     <string name="prayer_pdf_file_prefix">Namaz-Vakitleri</string>
     <string name="prayer_pdf_month_label">%1$s %2$s H</string>
     <string name="notifications_voluntary_label">NAFİLE İBADETLER</string>
-    <string name="adhan_voice_taqwa_label">TAQWA EZANLARI</string>
+    <string name="adhan_voice_taqwa_label">YERLEŞİK EZANLAR</string>
     <string name="adhan_voice_phone_label">TELEFONUNUZDAN</string>
     <string name="adhan_voice_choose">Bir kayıt seçin</string>
     <string name="adhan_voice_choose_detail">Bu telefonda kayıtlı bir ezan. Burada kalır.</string>

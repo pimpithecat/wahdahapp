@@ -794,7 +794,7 @@
     <string name="prayer_pdf_file_prefix">Mawaqit</string>
     <string name="prayer_pdf_month_label">%1$s %2$s هـ</string>
     <string name="notifications_voluntary_label">النوافل والأذكار</string>
-    <string name="adhan_voice_taqwa_label">أذانات تقوى</string>
+    <string name="adhan_voice_taqwa_label">أذانات مدمجة</string>
     <string name="adhan_voice_phone_label">من هاتفك</string>
     <string name="adhan_voice_choose">اختر تسجيلًا</string>
     <string name="adhan_voice_choose_detail">أذان محفوظ على هذا الهاتف، ويبقى عليه.</string>
