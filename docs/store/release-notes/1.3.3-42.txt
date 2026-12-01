@@ -1,0 +1,35 @@
+<en-GB>
+What's new in 1.3.3:
+• Mushaf Madinah: Download now on mobile data now offers the choice, instead of doing nothing
+• The download size is clearer: about 83 MB to download, about 77 MB on the phone
+</en-GB>
+<ar>
+الجديد في 1.3.3:
+• مصحف المدينة: زر التنزيل الآن على بيانات الجوال يعرض خيارًا بدل ألا يفعل شيئًا
+• توضيح حجم التنزيل: نحو 83 ميغابايت للتنزيل، ونحو 77 ميغابايت على الهاتف
+</ar>
+<fr-FR>
+Nouveautés de la 1.3.3 :
+• Moushaf de Médine : « Télécharger » sur données mobiles propose désormais un choix au lieu de ne rien faire
+• Taille plus claire : environ 83 Mo à télécharger, environ 77 Mo sur le téléphone
+</fr-FR>
+<tr-TR>
+1.3.3 sürümündeki yenilikler:
+• Medine Mushafı: mobil veride "İndir" artık bir şey yapmamak yerine seçenek sunuyor
+• İndirme boyutu daha açık: indirmek için yaklaşık 83 MB, telefonda yaklaşık 77 MB
+</tr-TR>
+<id>
+Yang baru di 1.3.3:
+• Mushaf Madinah: tombol Unduh sekarang di data seluler kini memberi pilihan, tidak lagi diam
+• Ukuran unduhan lebih jelas: sekitar 83 MB untuk diunduh, sekitar 77 MB di ponsel
+</id>
+<ur>
+1.3.3 میں نیا کیا ہے:
+• مدینہ مصحف: موبائل ڈیٹا پر "ابھی ڈاؤن لوڈ کریں" اب کچھ نہ کرنے کے بجائے انتخاب پیش کرتا ہے
+• ڈاؤن لوڈ کا حجم واضح: ڈاؤن لوڈ کے لیے تقریباً 83 MB، فون پر تقریباً 77 MB
+</ur>
+<bn-BD>
+1.3.3 সংস্করণে যা নতুন:
+• মদিনা মুসহাফ: মোবাইল ডেটায় "এখনই ডাউনলোড করুন" এখন কিছু না করে চুপ থাকার বদলে বিকল্প দেখায়
+• ডাউনলোডের আকার স্পষ্ট: ডাউনলোডে প্রায় 83 MB, ফোনে প্রায় 77 MB
+</bn-BD>

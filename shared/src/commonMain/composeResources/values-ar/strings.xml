@@ -132,7 +132,7 @@
     <string name="settings_not_set">غير محدد</string>
     <string name="settings_notifications_off">معطّلة</string>
     <string name="settings_notifications_on_count">%1$s مُفعّلة</string>
-    <string name="settings_version_value">1.3.2</string>
+    <string name="settings_version_value">1.3.3</string>
 
     <!-- شاشة «عن WahdahApp». الاسم «WahdahApp» يبقى بالحروف اللاتينية كما على الأيقونة. -->
     <string name="about_tagline">مجاني، للجميع، دائمًا.</string>
