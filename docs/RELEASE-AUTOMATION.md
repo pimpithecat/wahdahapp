@@ -14,9 +14,11 @@ Setelah itu setiap rilis cuma: ubah versi → commit → tag → push.
 |---|---|---|
 | `.github/workflows/tests.yml` | setiap push & pull request | unit test `shared`/`widgetcore`, build APK debug, cek isi APK, cek string 7 bahasa |
 | `.github/workflows/release.yml` | tag `v*` atau manual | cek stamp jadwal salat, test, build AAB + APK ter-sign, verifikasi tanda tangan & versi, **upload ke Play internal track**, simpan artefak 14 hari |
+| `.github/workflows/promote.yml` | manual | promosikan rilis yang sudah ada dari internal ke production/closed (opsional staged rollout), tanpa build ulang |
+| `.github/workflows/play-check.yml` | manual | baca daftar track & release dari Play — memastikan kredensial/izin benar tanpa membangun apa pun |
 
-`release.yml` sengaja berhenti di **internal track**. Promosi ke production tetap
-satu klik di Play Console (atau bisa diotomatiskan nanti, lihat §7).
+`release.yml` sengaja berhenti di **internal track**. Promosi ke production lewat
+`promote.yml` atau satu klik di Play Console (lihat §4).
 
 ---
 
@@ -152,6 +154,8 @@ yang sama dan Play akan menolaknya.
 | `Precondition check failed` | Ada edit/draft lain yang belum selesai di Play Console, atau track production belum pernah dilewati. Tutup draft di Console lalu jalankan ulang. |
 | `Version code ... has already been used` | Naikkan `versionCode` lewat `scripts/bump-version.sh`. |
 | Catatan rilis ditolak | Batas Play 500 karakter per bahasa; `scripts/play-whatsnew.sh` gagal lebih awal dengan nama file yang salah. |
+| `Request had insufficient authentication scopes` | Token Play butuh scope `https://www.googleapis.com/auth/androidpublisher`; token `gcloud` bawaan hanya `cloud-platform`. Workflow sudah memintanya lewat `--scopes=`. |
+| `The caller does not have permission` | Service account belum diundang di Play Console, atau izin app-nya belum tersimpan. Cek lewat workflow **Check Play access**. |
 | Build gagal di "Prayer-time proof stamps are fresh" | Jalankan `./gradlew -p tools/timetables gate` lalu `generateProofStamps` seperti pesan errornya. |
 
 ---
