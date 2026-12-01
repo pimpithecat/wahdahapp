@@ -22,9 +22,19 @@ jobs:
         with:
           credentials_json: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
 
+      - name: Mint an access token
+        id: token
+        # auth@v3 only emits access_token when token_format is set and the service account may
+        # mint tokens for itself. gcloud already has the exported credentials file, so this
+        # needs no extra IAM role.
+        run: |
+          gcloud auth activate-service-account --key-file="$GOOGLE_GHA_CREDS_PATH" \
+            --project="$GOOGLE_CLOUD_PROJECT" --quiet
+          echo "token=$(gcloud auth print-access-token)" >> "$GITHUB_OUTPUT"
+
       - name: Read the app's tracks
         env:
-          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+          ACCESS_TOKEN: ${{ steps.token.outputs.token }}
         run: |
           set -euo pipefail
           package=com.wahdahapp.id
