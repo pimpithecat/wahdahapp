@@ -41,11 +41,29 @@ jobs:
           base="https://androidpublisher.googleapis.com/androidpublisher/v3/applications/$package"
           auth=(-H "Authorization: Bearer $ACCESS_TOKEN")
 
-          edit=$(curl -fsS -X POST "${auth[@]}" "$base/edits" | jq -r .id)
+          # Show Google's message, not just the status: 403 has several very different causes.
+          api() {
+            local method=$1 url=$2 payload=${3:-} out code
+            if [ -n "$payload" ]; then
+              out=$(curl -sS -w $'\n%{http_code}' -X "$method" "${auth[@]}" -d "$payload" "$url")
+            else
+              out=$(curl -sS -w $'\n%{http_code}' -X "$method" "${auth[@]}" "$url")
+            fi
+            code=${out##*$'\n'}
+            out=${out%$'\n'*}
+            if [ "$code" -ge 300 ]; then
+              echo "HTTP $code from $method $url" >&2
+              echo "$out" >&2
+              exit 1
+            fi
+            printf '%s' "$out"
+          }
+
+          edit=$(api POST "$base/edits" | jq -r .id)
           trap 'curl -fsS -X DELETE "${auth[@]}" "$base/edits/$edit" >/dev/null 2>&1 || true' EXIT
 
           echo "## $package" >> "$GITHUB_STEP_SUMMARY"
-          curl -fsS "${auth[@]}" "$base/edits/$edit/tracks" | jq -r '
+          api GET "$base/edits/$edit/tracks" | jq -r '
             .tracks[] |
             "- **" + .track + "**\n" +
             ((.releases // []) |
