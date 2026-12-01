@@ -1,0 +1,44 @@
+name: Check Play access
+
+# Diagnostic: proves PLAY_SERVICE_ACCOUNT_JSON authenticates and shows what Play already holds
+# for the app — every track and its releases. Run it from Actions when an upload or a promotion
+# fails with "caller does not have permission" or "package not found".
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Authenticate to Google Play
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          credentials_json: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+
+      - name: Read the app's tracks
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          set -euo pipefail
+          package=com.wahdahapp.id
+          base="https://androidpublisher.googleapis.com/androidpublisher/v3/applications/$package"
+          auth=(-H "Authorization: Bearer $ACCESS_TOKEN")
+
+          edit=$(curl -fsS -X POST "${auth[@]}" "$base/edits" | jq -r .id)
+          trap 'curl -fsS -X DELETE "${auth[@]}" "$base/edits/$edit" >/dev/null 2>&1 || true' EXIT
+
+          echo "## $package" >> "$GITHUB_STEP_SUMMARY"
+          curl -fsS "${auth[@]}" "$base/edits/$edit/tracks" | jq -r '
+            .tracks[] |
+            "- **" + .track + "**\n" +
+            ((.releases // []) |
+             map("  - " + (.name // "untitled") + " [" + .status + "] versionCode " +
+                 ((.versionCodes // []) | join(", "))) | join("\n"))
+          ' | tee -a "$GITHUB_STEP_SUMMARY"
