@@ -76,8 +76,9 @@ failure in `scripts/release.sh`.
 
 ## Running it on the PC
 
-`scripts/try-on-pc.sh` builds the debug APK, boots the `wahdahapp` emulator (made on first run from
-the SDK's own x86_64 system image), installs it and opens it:
+`scripts/try-on-pc.sh` builds the debug APK, boots an emulator, installs it and opens it. It
+reuses the AVD Android Studio already has (its snapshot makes the boot take seconds); if there is
+none it creates `wahdahapp` from the SDK's own x86_64 system image.
 
 ```bash
 scripts/try-on-pc.sh              # build, boot, install, open
