@@ -38,6 +38,17 @@ jobs:
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
+      - name: Tag matches the version in the build file
+        # scripts/bump-version.sh writes the version; the tag must name it, so a tag can never
+        # point at a build that went out under another version name.
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          VERSION_NAME=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' androidApp/build.gradle.kts | head -1)
+          if [ "$GITHUB_REF_NAME" != "v$VERSION_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match versionName $VERSION_NAME. Run scripts/bump-version.sh $VERSION_NAME <versionCode> and commit before tagging v$VERSION_NAME."
+            exit 1
+          fi
+
       - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
         with:
           distribution: temurin
@@ -113,19 +124,16 @@ jobs:
             ls -la "$AAB" "$APK" | awk '{printf "- %.1f MB  %s\n", $5/1048576, $9}'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Tag matches the version in the build file
-        # scripts/bump-version.sh writes the version; the tag must name it, so a tag can never
-        # point at a build that went out under another version name.
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Release notes for Play
         run: |
           VERSION_NAME=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' androidApp/build.gradle.kts | head -1)
-          if [ "$GITHUB_REF_NAME" != "v$VERSION_NAME" ]; then
-            echo "::error::tag $GITHUB_REF_NAME does not match versionName $VERSION_NAME. Run scripts/bump-version.sh $VERSION_NAME <versionCode> and commit before tagging v$VERSION_NAME."
+          VERSION_CODE=$(sed -n 's/.*versionCode = \([0-9]*\).*/\1/p' androidApp/build.gradle.kts | head -1)
+          notes="docs/store/release-notes/$VERSION_NAME-$VERSION_CODE.txt"
+          if [ ! -f "$notes" ]; then
+            echo "::error::$notes is missing. Write the release notes for $VERSION_NAME ($VERSION_CODE) first."
             exit 1
           fi
-
-      - name: Release notes for Play
-        run: ./scripts/play-whatsnew.sh
+          ./scripts/play-whatsnew.sh "$notes"
 
       - name: Upload to Play (internal track)
         if: github.event_name != 'workflow_dispatch' || inputs.upload
