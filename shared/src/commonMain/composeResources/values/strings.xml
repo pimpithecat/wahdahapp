@@ -612,9 +612,11 @@
     <string name="quran_next_surah">Next: %1$s</string>
     <string name="quran_juz_page">Juz %1$s · Page %2$s</string>
     <string name="mushaf_assets_title">Mushaf Madinah</string>
-    <string name="mushaf_assets_body">The printed Madinah Mushaf pages and ayah coordinates are about 83 MB. Download them once, then the Mushaf opens offline.</string>
+    <string name="mushaf_assets_body">The printed Madinah Mushaf pages and ayah coordinates are about 83 MB to download (about 77 MB on the phone). Download them once, then the Mushaf opens offline.</string>
     <string name="mushaf_assets_download">Download now</string>
     <string name="mushaf_assets_download_mobile">Download using mobile data</string>
+    <string name="mushaf_assets_needs_wifi">You're on mobile data. This download is about 83 MB.</string>
+    <string name="mushaf_assets_no_connection">No internet connection. Connect, then try again.</string>
     <string name="mushaf_assets_failed">The download did not finish. Check your connection, then try again.</string>
     <string name="mushaf_assets_downloading">Downloading the Mushaf…</string>
     <string name="mushaf_assets_preparing">Preparing the pages…</string>

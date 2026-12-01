@@ -543,7 +543,7 @@
     <string name="quran_next_surah">التالية: %1$s</string>
     <string name="quran_juz_page">الجزء %1$s · صفحة %2$s</string>
     <string name="mushaf_assets_title">مصحف المدينة</string>
-    <string name="mushaf_assets_body">تحتاج صفحات مصحف المدينة المطبوعة وإحداثيات الآيات إلى نحو 83 ميغابايت. نزّلها مرة واحدة، ثم يُفتح المصحف دون إنترنت.</string>
+    <string name="mushaf_assets_body">تحتاج صفحات مصحف المدينة المطبوعة وإحداثيات الآيات إلى نحو 83 ميغابايت للتنزيل (نحو 77 ميغابايت على الهاتف). نزّلها مرة واحدة، ثم يُفتح المصحف دون إنترنت.</string>
     <string name="mushaf_assets_download">نزّل الآن</string>
     <string name="mushaf_assets_downloading">جارٍ تنزيل المصحف…</string>
     <string name="mushaf_assets_preparing">جارٍ تجهيز الصفحات…</string>
@@ -779,6 +779,8 @@
     <string name="crash_copy">نسخ التقرير</string>
     <string name="crash_copied">نُسخ التقرير</string>
     <string name="mushaf_assets_download_mobile">التنزيل عبر بيانات الجوال</string>
+    <string name="mushaf_assets_needs_wifi">أنت تستخدم بيانات الجوال. حجم هذا التنزيل نحو 83 ميغابايت.</string>
+    <string name="mushaf_assets_no_connection">لا يوجد اتصال بالإنترنت. اتصل ثم أعد المحاولة.</string>
     <string name="mushaf_assets_failed">لم يكتمل التنزيل. تحقّق من اتصالك، ثم أعد المحاولة.</string>
     <string name="settings_mushaf">صفحات المصحف</string>
     <string name="settings_mushaf_not_downloaded">لم تُنزَّل</string>

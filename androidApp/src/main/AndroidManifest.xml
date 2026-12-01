@@ -17,6 +17,10 @@
     <!-- Slice 3a. The app's first network access: recitation downloads and the daily manifest
          refresh, both to the public Taqwa-data repository (spec 3a §4, §7). -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Reads the current connection so a download can say "you are on mobile data" before it
+         queues, and so Wi-Fi-only downloads are not parked silently. Normal permission, granted
+         at install. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- A 58 MB surah has to keep downloading while the reader is elsewhere, which means
          WorkManager's foreground service and, from API 34, its declared type. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />

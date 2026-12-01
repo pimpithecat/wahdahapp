@@ -531,7 +531,7 @@
     <string name="quran_next_surah">পরবর্তী: %1$s</string>
     <string name="quran_juz_page">পারা %1$s · পৃষ্ঠা %2$s</string>
     <string name="mushaf_assets_title">মদিনা মুসহাফ</string>
-    <string name="mushaf_assets_body">মদিনা মুসহাফের মুদ্রিত পৃষ্ঠা ও আয়াতের স্থানাঙ্ক প্রায় 83 MB। একবার ডাউনলোড করুন, এরপর মুসহাফ ইন্টারনেট ছাড়াই খুলবে।</string>
+    <string name="mushaf_assets_body">মদিনা মুসহাফের মুদ্রিত পৃষ্ঠা ও আয়াতের স্থানাঙ্ক ডাউনলোডে প্রায় 83 MB (ফোনে প্রায় 77 MB)। একবার ডাউনলোড করুন, এরপর মুসহাফ ইন্টারনেট ছাড়াই খুলবে।</string>
     <string name="mushaf_assets_download">এখনই ডাউনলোড করুন</string>
     <string name="mushaf_assets_downloading">মুসহাফ ডাউনলোড হচ্ছে…</string>
     <string name="mushaf_assets_preparing">পৃষ্ঠাগুলো প্রস্তুত হচ্ছে…</string>
@@ -756,6 +756,8 @@
     <string name="crash_copy">রিপোর্ট কপি করুন</string>
     <string name="crash_copied">রিপোর্ট কপি হয়েছে</string>
     <string name="mushaf_assets_download_mobile">মোবাইল ডেটা দিয়ে ডাউনলোড করুন</string>
+    <string name="mushaf_assets_needs_wifi">আপনি মোবাইল ডেটা ব্যবহার করছেন। এই ডাউনলোড প্রায় 83 MB।</string>
+    <string name="mushaf_assets_no_connection">ইন্টারনেট সংযোগ নেই। সংযুক্ত হয়ে আবার চেষ্টা করুন।</string>
     <string name="mushaf_assets_failed">ডাউনলোড শেষ হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।</string>
     <string name="settings_mushaf">মুসহাফের পৃষ্ঠা</string>
     <string name="settings_mushaf_not_downloaded">ডাউনলোড করা হয়নি</string>

@@ -104,4 +104,30 @@ class MushafAssetDownloadManagerTest {
             runCatching { files.deleteRecursively(root) }
         }
     }
+
+    @Test
+    fun aRefusedNetworkIsAnsweredInTheStateInsteadOfSilence() {
+        val root = Files.createTempDirectory("mushaf-state").toString().toPath()
+        val files = FileSystem.SYSTEM
+        try {
+            val manager = MushafAssetDownloadManager(
+                repository = MushafAssetRepository(
+                    files = files,
+                    directory = root,
+                    decodeImage = { null },
+                    openDatabase = { error("not used") },
+                ),
+                files = files,
+                directory = root,
+                downloader = MushafFileDownloader { _, _, _ -> false },
+            )
+            // The scheduler on Android calls these instead of queueing work that cannot run.
+            manager.markNeedsWifi()
+            assertEquals(MushafAssetsState.NeedsWifi, manager.state.value)
+            manager.markNoConnection()
+            assertEquals(MushafAssetsState.NoConnection, manager.state.value)
+        } finally {
+            runCatching { files.deleteRecursively(root) }
+        }
+    }
 }

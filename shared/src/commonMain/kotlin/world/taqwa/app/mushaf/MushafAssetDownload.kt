@@ -21,6 +21,16 @@ enum class MushafAssetPhase { AYAH_INFO, IMAGES }
 sealed interface MushafAssetsState {
     data object NotStarted : MushafAssetsState
 
+    /**
+     * The reader tapped Download on a metered connection and nothing was queued: WorkManager's
+     * UNMETERED constraint would otherwise park the work silently, which reads as a dead button.
+     * The card turns this into a choice — mobile data now, or wait for Wi-Fi.
+     */
+    data object NeedsWifi : MushafAssetsState
+
+    /** There is no usable connection at all. Nothing was queued; say so. */
+    data object NoConnection : MushafAssetsState
+
     data class Downloading(
         val phase: MushafAssetPhase,
         val downloadedBytes: Long,
@@ -70,6 +80,16 @@ class MushafAssetDownloadManager(
     val state: StateFlow<MushafAssetsState> = _state.asStateFlow()
 
     private val downloadLock = Mutex()
+
+    /** The scheduler refused to queue on mobile data. Surface it instead of leaving a dead tap. */
+    fun markNeedsWifi() {
+        _state.value = MushafAssetsState.NeedsWifi
+    }
+
+    /** The scheduler found no connection. Surface it instead of queueing work that cannot run. */
+    fun markNoConnection() {
+        _state.value = MushafAssetsState.NoConnection
+    }
 
     suspend fun refresh() {
         // Never overwrite an active transfer: a screen opened while WorkManager is downloading

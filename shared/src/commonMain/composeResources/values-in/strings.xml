@@ -534,7 +534,7 @@
     <string name="quran_next_surah">Berikutnya: %1$s</string>
     <string name="quran_juz_page">Juz %1$s · Halaman %2$s</string>
     <string name="mushaf_assets_title">Mushaf Madinah</string>
-    <string name="mushaf_assets_body">Halaman Mushaf Madinah dan koordinat ayat berukuran sekitar 83 MB. Unduh sekali, lalu Mushaf bisa dibuka tanpa internet.</string>
+    <string name="mushaf_assets_body">Halaman Mushaf Madinah dan koordinat ayat berukuran sekitar 83 MB untuk diunduh (sekitar 77 MB di ponsel). Unduh sekali, lalu Mushaf bisa dibuka tanpa internet.</string>
     <string name="mushaf_assets_download">Unduh sekarang</string>
     <string name="mushaf_assets_downloading">Mengunduh Mushaf…</string>
     <string name="mushaf_assets_preparing">Menyiapkan halaman…</string>
@@ -745,6 +745,8 @@
     <string name="crash_copy">Salin laporan</string>
     <string name="crash_copied">Laporan tersalin</string>
     <string name="mushaf_assets_download_mobile">Unduh lewat data seluler</string>
+    <string name="mushaf_assets_needs_wifi">Anda sedang memakai data seluler. Unduhan ini sekitar 83 MB.</string>
+    <string name="mushaf_assets_no_connection">Tidak ada koneksi internet. Hubungkan dulu, lalu coba lagi.</string>
     <string name="mushaf_assets_failed">Unduhan tidak selesai. Periksa koneksi Anda, lalu coba lagi.</string>
     <string name="settings_mushaf">Halaman Mushaf</string>
     <string name="settings_mushaf_not_downloaded">Belum diunduh</string>

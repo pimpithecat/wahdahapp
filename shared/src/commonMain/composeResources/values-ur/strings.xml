@@ -527,7 +527,7 @@
     <string name="quran_next_surah">اگلی: %1$s</string>
     <string name="quran_juz_page">پارہ %1$s · صفحہ %2$s</string>
     <string name="mushaf_assets_title">مدینہ مصحف</string>
-    <string name="mushaf_assets_body">مدینہ مصحف کے چھپے ہوئے صفحات اور آیات کے نقاط تقریباً 83 MB ہیں۔ ایک بار ڈاؤن لوڈ کریں، پھر مصحف بغیر انٹرنیٹ کھل جائے گا۔</string>
+    <string name="mushaf_assets_body">مدینہ مصحف کے چھپے ہوئے صفحات اور آیات کے نقاط ڈاؤن لوڈ کے لیے تقریباً 83 MB ہیں (فون پر تقریباً 77 MB)۔ ایک بار ڈاؤن لوڈ کریں، پھر مصحف بغیر انٹرنیٹ کھل جائے گا۔</string>
     <string name="mushaf_assets_download">ابھی ڈاؤن لوڈ کریں</string>
     <string name="mushaf_assets_downloading">مصحف ڈاؤن لوڈ ہو رہا ہے…</string>
     <string name="mushaf_assets_preparing">صفحات تیار کیے جا رہے ہیں…</string>
@@ -751,6 +751,8 @@
     <string name="crash_copy">رپورٹ نقل کریں</string>
     <string name="crash_copied">رپورٹ نقل ہو گئی</string>
     <string name="mushaf_assets_download_mobile">موبائل ڈیٹا سے ڈاؤن لوڈ کریں</string>
+    <string name="mushaf_assets_needs_wifi">آپ موبائل ڈیٹا استعمال کر رہے ہیں۔ یہ ڈاؤن لوڈ تقریباً 83 MB ہے۔</string>
+    <string name="mushaf_assets_no_connection">انٹرنیٹ کنکشن نہیں ہے۔ منسلک ہو کر دوبارہ کوشش کریں۔</string>
     <string name="mushaf_assets_failed">ڈاؤن لوڈ مکمل نہیں ہوا۔ اپنا کنکشن جانچ کر دوبارہ کوشش کریں۔</string>
     <string name="settings_mushaf">مصحف کے صفحات</string>
     <string name="settings_mushaf_not_downloaded">ڈاؤن لوڈ نہیں</string>

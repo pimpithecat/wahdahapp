@@ -544,7 +544,7 @@
     <string name="quran_next_surah">Suivante : %1$s</string>
     <string name="quran_juz_page">Juz %1$s · page %2$s</string>
     <string name="mushaf_assets_title">Moushaf de Médine</string>
-    <string name="mushaf_assets_body">Les pages imprimées du Moushaf de Médine et les coordonnées des versets font environ 83 Mo. Téléchargez-les une fois, puis le Moushaf s’ouvre hors ligne.</string>
+    <string name="mushaf_assets_body">Les pages imprimées du Moushaf de Médine et les coordonnées des versets font environ 83 Mo à télécharger (environ 77 Mo sur le téléphone). Téléchargez-les une fois, puis le Moushaf s’ouvre hors ligne.</string>
     <string name="mushaf_assets_download">Télécharger maintenant</string>
     <string name="mushaf_assets_downloading">Téléchargement du Moushaf…</string>
     <string name="mushaf_assets_preparing">Préparation des pages…</string>
@@ -770,6 +770,8 @@
     <string name="crash_copy">Copier le rapport</string>
     <string name="crash_copied">Rapport copié</string>
     <string name="mushaf_assets_download_mobile">Télécharger via les données mobiles</string>
+    <string name="mushaf_assets_needs_wifi">Vous êtes sur données mobiles. Ce téléchargement fait environ 83 Mo.</string>
+    <string name="mushaf_assets_no_connection">Pas de connexion Internet. Connectez-vous, puis réessayez.</string>
     <string name="mushaf_assets_failed">Le téléchargement ne s’est pas terminé. Vérifiez votre connexion, puis réessayez.</string>
     <string name="settings_mushaf">Pages du Moushaf</string>
     <string name="settings_mushaf_not_downloaded">Non téléchargées</string>

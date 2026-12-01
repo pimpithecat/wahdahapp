@@ -66,6 +66,8 @@ import world.taqwa.app.resources.mushaf_assets_download
 import world.taqwa.app.resources.mushaf_assets_download_mobile
 import world.taqwa.app.resources.mushaf_assets_downloading
 import world.taqwa.app.resources.mushaf_assets_failed
+import world.taqwa.app.resources.mushaf_assets_needs_wifi
+import world.taqwa.app.resources.mushaf_assets_no_connection
 import world.taqwa.app.resources.mushaf_assets_preparing
 import world.taqwa.app.resources.mushaf_assets_title
 import world.taqwa.app.resources.mushaf_assets_verifying
@@ -470,6 +472,28 @@ private fun MushafAssetsDownloadCard(state: MushafAssetsState, onDownload: (Bool
                             Spacer(Modifier.height(12.dp))
                             TaqwaPrimaryButton(stringResource(Res.string.recitation_retry), onClick = { onDownload(false) })
                             TaqwaTextLink(stringResource(Res.string.mushaf_assets_download_mobile), onClick = { onDownload(true) })
+                        }
+                        MushafAssetsState.NeedsWifi -> {
+                            // The first tap on mobile data used to be swallowed by WorkManager's
+                            // UNMETERED constraint. It is answered here with the choice instead.
+                            Text(
+                                stringResource(Res.string.mushaf_assets_needs_wifi),
+                                style = TaqwaText.caption,
+                                color = colors.textSecondary,
+                                textAlign = TextAlign.Center,
+                            )
+                            Spacer(Modifier.height(12.dp))
+                            TaqwaPrimaryButton(stringResource(Res.string.mushaf_assets_download_mobile), onClick = { onDownload(true) })
+                        }
+                        MushafAssetsState.NoConnection -> {
+                            Text(
+                                stringResource(Res.string.mushaf_assets_no_connection),
+                                style = TaqwaText.caption,
+                                color = colors.textSecondary,
+                                textAlign = TextAlign.Center,
+                            )
+                            Spacer(Modifier.height(12.dp))
+                            TaqwaPrimaryButton(stringResource(Res.string.recitation_retry), onClick = { onDownload(false) })
                         }
                         else -> {
                             TaqwaPrimaryButton(stringResource(Res.string.mushaf_assets_download), onClick = { onDownload(false) })

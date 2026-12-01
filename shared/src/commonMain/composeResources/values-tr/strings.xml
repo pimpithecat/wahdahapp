@@ -544,7 +544,7 @@
     <string name="quran_next_surah">Sonraki: %1$s</string>
     <string name="quran_juz_page">%1$s. cüz · %2$s. sayfa</string>
     <string name="mushaf_assets_title">Medine Mushafı</string>
-    <string name="mushaf_assets_body">Basılı Medine Mushafı sayfaları ve ayet koordinatları yaklaşık 83 MB’tır. Bir kez indirin, ardından Mushaf çevrimdışı açılır.</string>
+    <string name="mushaf_assets_body">Basılı Medine Mushafı sayfaları ve ayet koordinatları indirmek için yaklaşık 83 MB’tır (telefonda yaklaşık 77 MB). Bir kez indirin, ardından Mushaf çevrimdışı açılır.</string>
     <string name="mushaf_assets_download">Şimdi indir</string>
     <string name="mushaf_assets_downloading">Mushaf indiriliyor…</string>
     <string name="mushaf_assets_preparing">Sayfalar hazırlanıyor…</string>
@@ -770,6 +770,8 @@
     <string name="crash_copy">Raporu kopyala</string>
     <string name="crash_copied">Rapor kopyalandı</string>
     <string name="mushaf_assets_download_mobile">Mobil veriyle indir</string>
+    <string name="mushaf_assets_needs_wifi">Mobil veri kullanıyorsunuz. Bu indirme yaklaşık 83 MB.</string>
+    <string name="mushaf_assets_no_connection">İnternet bağlantısı yok. Bağlanıp yeniden deneyin.</string>
     <string name="mushaf_assets_failed">İndirme tamamlanmadı. Bağlantınızı denetleyip yeniden deneyin.</string>
     <string name="settings_mushaf">Mushaf sayfaları</string>
     <string name="settings_mushaf_not_downloaded">İndirilmedi</string>
