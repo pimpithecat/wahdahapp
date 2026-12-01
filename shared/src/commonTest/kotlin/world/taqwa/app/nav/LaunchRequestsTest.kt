@@ -174,7 +174,7 @@ class LaunchRequestsTest {
         val handler = ownLinkUriHandler(object : UriHandler {
             override fun openUri(uri: String) = Unit
         })
-        handler.openUri("https://taqwa.world/privacy")
+        handler.openUri("https://salat.markazsunnah.com/privacy")
         assertTrue(LaunchRequests.leavingForOwnLink())
     }
 
@@ -184,7 +184,7 @@ class LaunchRequestsTest {
         val handler = ownLinkUriHandler(object : UriHandler {
             override fun openUri(uri: String) = throw IllegalStateException("nothing opens mailto")
         })
-        assertFailsWith<IllegalStateException> { handler.openUri("mailto:support@taqwa.world") }
+        assertFailsWith<IllegalStateException> { handler.openUri("mailto:support@markazsunnah.com") }
         assertFalse(LaunchRequests.leavingForOwnLink())
     }
 }

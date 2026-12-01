@@ -34,6 +34,7 @@ import world.taqwa.app.domain.GeoLocation
 import world.taqwa.app.domain.LocationSource
 import world.taqwa.app.domain.NotificationSettings
 import world.taqwa.app.domain.PrayerSettings
+import world.taqwa.app.domain.WAHDAH_ISLAMIYAH_TIMETABLE
 import world.taqwa.app.feature.onboarding.OnboardingStep
 import world.taqwa.app.feature.settings.AboutScreen
 import world.taqwa.app.i18n.ClockFormat
@@ -81,7 +82,7 @@ fun App(container: AppContainer) {
     // reads its row from this same state.
     val clockFormatState = settings.clockFormat.collectAsState(initial = ClockFormat.TWENTY_FOUR_HOUR)
     val clockFormat by clockFormatState
-    val prayerSettingsState = settings.prayerSettings.collectAsState(initial = PrayerSettings())
+    val prayerSettingsState = settings.prayerSettings.collectAsState(initial = PrayerSettings(timetable = WAHDAH_ISLAMIYAH_TIMETABLE))
     val notificationSettingsState = settings.notificationSettings.collectAsState(initial = NotificationSettings())
     val widgetBackgroundState = settings.widgetBackground.collectAsState(
         initial = world.taqwa.app.domain.WidgetBackground.FOLLOW_THEME,
@@ -479,6 +480,8 @@ fun App(container: AppContainer) {
                             notificationSettingsState = notificationSettingsState,
                             navigator = navigator,
                             recitationStateState = recitationStateState,
+                            settings = settings,
+                            container = container,
                         )
 
                         Screen.RecitationSettings -> {

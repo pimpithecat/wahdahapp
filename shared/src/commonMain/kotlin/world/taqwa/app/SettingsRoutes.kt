@@ -4,7 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -20,7 +22,9 @@ import kotlinx.datetime.TimeZone
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.audio.SoundPreviewPlayer
 import world.taqwa.app.design.ThemeMode
+import world.taqwa.app.crash.diagnosticLog
 import world.taqwa.app.di.AppContainer
+import world.taqwa.app.mushaf.MushafAssetsState
 import world.taqwa.app.domain.GeoLocation
 import world.taqwa.app.domain.HighLatitudePreference
 import world.taqwa.app.domain.LocationSource
@@ -76,6 +80,8 @@ internal fun SettingsRootRoute(
     notificationSettingsState: State<NotificationSettings>,
     navigator: Navigator,
     recitationStateState: State<RecitationState>,
+    settings: SettingsRepository,
+    container: AppContainer,
 ) {
     val location by locationState
     val cityDisplayName by cityDisplayNameState
@@ -83,6 +89,18 @@ internal fun SettingsRootRoute(
     val themeMode by themeModeState
     val notificationSettings by notificationSettingsState
     val recitationState by recitationStateState
+    val scope = rememberCoroutineScope()
+    // The Quran section also states what the image Mushaf costs on this phone. The walk is off
+    // the main thread; the row stays blank for the first frame rather than showing a zero.
+    var mushafBytesState by remember { mutableStateOf<Long?>(null) }
+    val mushafState by container.mushafAssetDownloader.state.collectAsState()
+    val mushafBytes = mushafBytesState
+    LaunchedEffect(Unit) {
+        mushafBytesState = container.mushafAssetRepository.sizeOnDisk()
+    }
+    val mushafBusy = mushafState is MushafAssetsState.Downloading ||
+        mushafState is MushafAssetsState.Extracting ||
+        mushafState is MushafAssetsState.Verifying
     SettingsRootScreen(
         // Null only when there is no location at all — the row then reads
         // "Not set" rather than naming a city nobody chose.
@@ -102,6 +120,26 @@ internal fun SettingsRootRoute(
         onOpenAttribution = { navigator.push(Screen.Attribution) },
         reciterName = recitationState.reciter?.let { reciterName(it) }.orEmpty(),
         onOpenRecitation = { navigator.push(Screen.RecitationSettings) },
+        mushafBytes = mushafBytes,
+        mushafBusy = mushafBusy,
+        onDeleteMushaf = {
+            scope.launch {
+                container.mushafAssetRepository.deleteAll()
+                container.mushafAssetDownloader.refresh()
+                mushafBytesState = container.mushafAssetRepository.sizeOnDisk()
+            }
+        },
+        onResetSettings = {
+            scope.launch {
+                settings.resetAll()
+                // The diagnostic log is not a setting, but a reset that left a history of the
+                // reader's failures behind would not be the fresh start the sheet promises.
+                diagnosticLog.clear()
+                // The launch check only reads onboardingComplete once; take the reader back
+                // now so the reset is visible instead of waiting for the next launch.
+                navigator.replaceAll(Screen.Onboarding)
+            }
+        },
     )
 }
 

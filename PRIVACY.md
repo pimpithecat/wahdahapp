@@ -1,10 +1,10 @@
 # Taqwa privacy policy
 
-_Last updated 29 September 2026. Applies to Taqwa 1.0.0 and later on Android and iOS._
+_Last updated 7 November 2026. Applies to Taqwa 1.0.0 and later on Android and iOS._
 
 Taqwa is a free Islamic app with no account, no ads and no analytics. It works offline.
-The one thing it uses the internet for is downloading Quran recitations, and only when you
-ask it to.
+It goes online only to download what you ask for — Quran recitations and the Mushaf page
+images — and, once you have used recitation, to check once a day for an updated reciter list.
 
 ## What stays on your phone
 
@@ -43,11 +43,20 @@ such requests: docs.github.com/site-policy/privacy-policies/github-general-priva
 Once you have opened anything to do with recitation, whether the reciter list, the Recitation
 settings or a download, the app also checks once a day for an updated list of reciters, from the
 same repository. That request is the same for everyone and reveals
-nothing but your IP address. Until you first use recitation, the app makes no network
-request at all.
+nothing but your IP address. Until you first use recitation or download the Mushaf pages, the
+app makes no network request at all.
 
 Downloaded recitations can be deleted per reciter in Settings › Quran › Recitation ›
 Downloads.
+
+## Mushaf page images
+
+The image Mushaf — Quran pages shown as they are printed — downloads its page images and ayah
+coordinates from Quran.app's public file host (files.quran.app), and only when you choose to
+download them. The set is about 83 MB and is stored on your phone; uninstalling the app
+removes it. Like any download, the request shows the host your IP address and which file you
+asked for, and carries nothing that identifies you: no account, no device identifier, no
+cookie.
 
 ## Read-aloud
 

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">তাকওয়া</string>
+    <string name="app_name">WahdahApp</string>
     <string name="ui_language">bn</string>
 
     <string name="language_name">বাংলা</string>
@@ -11,7 +11,7 @@
     <string name="sheet_a11y_drag_handle">টেনে আনার হ্যান্ডেল</string>
 
     <!-- Onboarding -->
-    <string name="onboarding_welcome_title">তাকওয়া</string>
+    <string name="onboarding_welcome_title">WahdahApp</string>
     <string name="onboarding_welcome_body">নামাজের সময়, কিবলা ও কুরআন। চিরকাল বিনামূল্যে। বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই, ইন্টারনেট ছাড়াই চলে।</string>
     <string name="onboarding_welcome_cta">শুরু করুন</string>
     <string name="onboarding_location_title">আপনি কোথায় আছেন?</string>
@@ -21,15 +21,15 @@
     <string name="onboarding_notifications_body">প্রতিটি নামাজের জন্য একটি নোটিফিকেশন। প্রতিটি নামাজের শব্দ আলাদা করে বেছে নিতে পারেন, আর যখন খুশি বদলাতেও পারেন।</string>
     <string name="onboarding_notifications_secondary">এখন নয়</string>
     <string name="onboarding_exact_title">অ্যালার্ম ও রিমাইন্ডার</string>
-    <string name="onboarding_exact_body">তাকওয়াকে “অ্যালার্ম ও রিমাইন্ডার” অনুমতি দিলে তবেই অ্যান্ড্রয়েড ঠিক ওয়াক্তে বাজতে পারে। এটি ছাড়া নোটিফিকেশন এক ঘণ্টা পর্যন্ত দেরিতে আসতে পারে।</string>
+    <string name="onboarding_exact_body">WahdahAppকে “অ্যালার্ম ও রিমাইন্ডার” অনুমতি দিলে তবেই অ্যান্ড্রয়েড ঠিক ওয়াক্তে বাজতে পারে। এটি ছাড়া নোটিফিকেশন এক ঘণ্টা পর্যন্ত দেরিতে আসতে পারে।</string>
     <string name="onboarding_widget_title">আপনার হোম স্ক্রিনে</string>
-    <string name="onboarding_widget_body">তাকওয়া উইজেট অ্যাপ না খুলেই পরবর্তী নামাজ ও চলমান কাউন্টডাউন দেখায়।</string>
-    <string name="onboarding_widget_body_ios">তাকওয়া উইজেট অ্যাপ না খুলেই পরবর্তী নামাজ ও চলমান কাউন্টডাউন দেখায়। যোগ করতে হোম স্ক্রিনে তাকওয়া আইকনটি চেপে ধরে রাখুন এবং উইজেটের আকার বেছে নিন।</string>
-    <string name="onboarding_widget_body_ios_legacy">তাকওয়া উইজেট অ্যাপ না খুলেই পরবর্তী নামাজ ও চলমান কাউন্টডাউন দেখায়। যোগ করতে হোম স্ক্রিন চেপে ধরে রাখুন, উপরের কোণের প্লাস চিহ্নে চাপ দিন, তারপর তাকওয়া খুঁজুন।</string>
+    <string name="onboarding_widget_body">WahdahApp উইজেট অ্যাপ না খুলেই পরবর্তী নামাজ ও চলমান কাউন্টডাউন দেখায়।</string>
+    <string name="onboarding_widget_body_ios">WahdahApp উইজেট অ্যাপ না খুলেই পরবর্তী নামাজ ও চলমান কাউন্টডাউন দেখায়। যোগ করতে হোম স্ক্রিনে WahdahApp আইকনটি চেপে ধরে রাখুন এবং উইজেটের আকার বেছে নিন।</string>
+    <string name="onboarding_widget_body_ios_legacy">WahdahApp উইজেট অ্যাপ না খুলেই পরবর্তী নামাজ ও চলমান কাউন্টডাউন দেখায়। যোগ করতে হোম স্ক্রিন চেপে ধরে রাখুন, উপরের কোণের প্লাস চিহ্নে চাপ দিন, তারপর WahdahApp খুঁজুন।</string>
     <string name="onboarding_widget_cta_add">উইজেট যোগ করুন</string>
     <string name="onboarding_widget_cta_done">হয়ে গেছে</string>
     <string name="onboarding_widget_secondary">পরে দেখা যাবে</string>
-    <string name="onboarding_widget_steps_android">আপনার হোম স্ক্রিন অ্যাপকে উইজেট যোগ করতে দেয় না, তাই নিজেই যোগ করুন: হোম স্ক্রিনের ফাঁকা জায়গায় চেপে ধরে রাখুন (অথবা দুই আঙুল দিয়ে চিমটি কাটুন), উইজেট অপশনে চাপ দিন, তাকওয়া খুঁজুন এবং উইজেটটি টেনে জায়গামতো রাখুন।</string>
+    <string name="onboarding_widget_steps_android">আপনার হোম স্ক্রিন অ্যাপকে উইজেট যোগ করতে দেয় না, তাই নিজেই যোগ করুন: হোম স্ক্রিনের ফাঁকা জায়গায় চেপে ধরে রাখুন (অথবা দুই আঙুল দিয়ে চিমটি কাটুন), উইজেট অপশনে চাপ দিন, WahdahApp খুঁজুন এবং উইজেটটি টেনে জায়গামতো রাখুন।</string>
 
     <!-- Prayer names -->
     <string name="prayer_fajr">ফজর</string>
@@ -57,7 +57,7 @@
         <item quantity="other">%1$s মিনিট</item>
     </plurals>
     <string name="prayer_exact_alarms_label">সুনির্দিষ্ট অ্যালার্ম বন্ধ</string>
-    <string name="prayer_exact_alarms_body">তাকওয়াকে “অ্যালার্ম ও রিমাইন্ডার” অনুমতি না দেওয়া পর্যন্ত অ্যান্ড্রয়েড এক ঘণ্টা পর্যন্ত দেরিতে বাজতে পারে।</string>
+    <string name="prayer_exact_alarms_body">WahdahAppকে “অ্যালার্ম ও রিমাইন্ডার” অনুমতি না দেওয়া পর্যন্ত অ্যান্ড্রয়েড এক ঘণ্টা পর্যন্ত দেরিতে বাজতে পারে।</string>
     <string name="prayer_no_location_title">এখনো কোনো অবস্থান নেই</string>
     <string name="prayer_choose_city">শহর বেছে নিন</string>
     <string name="prayer_location_settings">সেটিংসে অবস্থান চালু করুন</string>
@@ -65,11 +65,11 @@
 
     <!-- Prayer engine: the Prayer screen (Task 10) -->
     <string name="prayer_whose_checked_title">%1$s-এর সময়সূচি</string>
-    <string name="prayer_whose_checked_body">%2$s-এর জন্য %1$s-এর সময়, তাকওয়া নিজে হিসাব করে প্রকাশিত সময়সূচির সঙ্গে মিলিয়ে দেখেছে।</string>
+    <string name="prayer_whose_checked_body">%2$s-এর জন্য %1$s-এর সময়, WahdahApp নিজে হিসাব করে প্রকাশিত সময়সূচির সঙ্গে মিলিয়ে দেখেছে।</string>
     <string name="prayer_whose_unchecked_title">%1$s-এর পদ্ধতি, এখনো পুরোপুরি যাচাই হয়নি</string>
-    <string name="prayer_whose_unchecked_body">তাকওয়া %1$s-এর পদ্ধতিতে %2$s-এর সময় হিসাব করে, সঙ্গে নিরাপত্তার জন্য কিছুটা বাড়তি সময় রাখে।</string>
-    <string name="prayer_whose_cautious_body">এখানকার মসজিদগুলো ভিন্ন ভিন্ন সময়সূচি মানে, তাই সবগুলোতে ওয়াক্ত শুরু হওয়ার পরই তাকওয়া প্রতিটি নামাজ দেখায়।</string>
-    <string name="prayer_whose_calculated_body">এখানকার কোনো স্থানীয় সময়সূচি জানা নেই, তাই তাকওয়া সাবধানতার সঙ্গে এই সময়গুলো হিসাব করে।</string>
+    <string name="prayer_whose_unchecked_body">WahdahApp %1$s-এর পদ্ধতিতে %2$s-এর সময় হিসাব করে, সঙ্গে নিরাপত্তার জন্য কিছুটা বাড়তি সময় রাখে।</string>
+    <string name="prayer_whose_cautious_body">এখানকার মসজিদগুলো ভিন্ন ভিন্ন সময়সূচি মানে, তাই সবগুলোতে ওয়াক্ত শুরু হওয়ার পরই WahdahApp প্রতিটি নামাজ দেখায়।</string>
+    <string name="prayer_whose_calculated_body">এখানকার কোনো স্থানীয় সময়সূচি জানা নেই, তাই WahdahApp সাবধানতার সঙ্গে এই সময়গুলো হিসাব করে।</string>
     <string name="prayer_about_these_times">এই সময়গুলো সম্পর্কে</string>
     <string name="prayer_times_by">%1$s-এর সময়</string>
     <string name="prayer_whose_a11y">%1$s, %2$s। এই সময়গুলোর উৎস খোলে</string>
@@ -78,7 +78,7 @@
     <string name="prayer_source_published_method">প্রকাশিত পদ্ধতি</string>
     <string name="prayer_polar_line">আজ এখানে সূর্য ওঠেও না, অস্তও যায় না, তাই কিছু সময় সেই নিকটতম অক্ষাংশ ধরে দেওয়া, যেখানে সূর্য ওঠে ও অস্ত যায়।</string>
     <string name="prayer_card_cautious_title">এখানকার মসজিদগুলো ভিন্ন ভিন্ন সময়সূচি মানে</string>
-    <string name="prayer_card_cautious_body">সবগুলোতে ওয়াক্ত শুরু হওয়ার পরই তাকওয়া প্রতিটি নামাজ দেখায়।</string>
+    <string name="prayer_card_cautious_body">সবগুলোতে ওয়াক্ত শুরু হওয়ার পরই WahdahApp প্রতিটি নামাজ দেখায়।</string>
     <string name="prayer_card_sunni_title">এগুলো সুন্নি নামাজের সময়</string>
     <string name="prayer_card_sunni_body">শিয়া (জাফরি) মতে মাগরিব ও ইফতার আরও পরে হয়।</string>
     <string name="prayer_match_my_mosque">আমার মসজিদের সঙ্গে মেলান</string>
@@ -103,7 +103,7 @@
     <string name="prayer_clock_region_chihuahua">চিহুয়াহুয়া</string>
     <string name="prayer_clock_region_paraguay">প্যারাগুয়ে</string>
     <string name="prayer_differ_before">%1$s অনুযায়ী %2$s শুরু হয় %3$s-এ</string>
-    <string name="prayer_differ_after">%1$s অনুযায়ী %2$s শুরু হয়ে গেছে · তাকওয়া দেখায় %3$s থেকে</string>
+    <string name="prayer_differ_after">%1$s অনুযায়ী %2$s শুরু হয়ে গেছে · WahdahApp দেখায় %3$s থেকে</string>
     <string name="prayer_other_asr">%1$s আসর %2$s</string>
 
     <!-- Settings root -->
@@ -116,23 +116,23 @@
     <string name="settings_notifications">নোটিফিকেশন</string>
     <string name="settings_appearance">চেহারা</string>
     <string name="settings_language">ভাষা</string>
-    <string name="settings_about">তাকওয়া সম্পর্কে</string>
+    <string name="settings_about">WahdahApp সম্পর্কে</string>
     <string name="settings_attribution">কৃতজ্ঞতা ও লাইসেন্স</string>
-    <string name="settings_rate">তাকওয়াকে রেটিং দিন</string>
-    <string name="settings_share">তাকওয়া শেয়ার করুন</string>
-    <string name="settings_share_message">তাকওয়া: নামাজের সময়, কুরআন ও কিবলা। বিনামূল্যে, বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই।</string>
+    <string name="settings_rate">WahdahAppকে রেটিং দিন</string>
+    <string name="settings_share">WahdahApp শেয়ার করুন</string>
+    <string name="settings_share_message">WahdahApp: নামাজের সময়, কুরআন ও কিবলা। বিনামূল্যে, বিজ্ঞাপন নেই, অ্যাকাউন্ট নেই।</string>
     <string name="settings_not_set">নির্ধারিত নয়</string>
     <string name="settings_notifications_off">বন্ধ</string>
     <string name="settings_notifications_on_count">%1$sটি চালু</string>
-    <string name="settings_version_value">1.3.0</string>
+    <string name="settings_version_value">1.3.2</string>
 
-    <!-- About screen. The product name is written তাকওয়া here, as on the icon. -->
+    <!-- About screen. The product name is written WahdahApp here, as on the icon. -->
     <string name="about_tagline">বিনামূল্যে, সবার জন্য, চিরকালের জন্য।</string>
     <string name="about_privacy_label">গোপনীয়তা</string>
     <string name="about_stays_title">আপনার ফোনেই থাকে</string>
     <string name="about_stays_body">অবস্থান, সেটিংস, বুকমার্ক ও গণনা কখনো ফোন ছেড়ে যায় না।</string>
     <string name="about_online_title">শুধু আপনি চাইলেই অনলাইন</string>
-    <string name="about_online_body">ইন্টারনেট একটিমাত্র কাজে লাগে: আপনি যে তিলাওয়াতগুলো ডাউনলোড করতে চান, GitHub-এ তাকওয়ার উন্মুক্ত রিপোজিটরি থেকে সেগুলো আনা।</string>
+    <string name="about_online_body">আপনার সম্পর্কে কিছুই আপলোড হয় না। অ্যাপটি কেবল আপনার অনুরোধ করা জিনিস ডাউনলোড করতে — তিলাওয়াত ও মুসহাফের পৃষ্ঠার ছবি, উন্মুক্ত উৎস থেকে — এবং তিলাওয়াত ব্যবহারের পর দিনে একবার হালনাগাদ ক়ারি তালিকা যাচাই করতে অনলাইনে যায়।</string>
     <string name="about_nothing_title">অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই, অ্যানালিটিক্স নেই</string>
     <string name="about_nothing_body">সাইন ইন করার কিছু নেই, বিক্রি করার মতোও কিছু নেই।</string>
     <string name="about_links_label">আরও</string>
@@ -142,13 +142,13 @@
     <string name="about_licence">লাইসেন্স</string>
     <string name="about_licence_value">GPL-3.0</string>
     <string name="about_website">ওয়েবসাইট</string>
-    <string name="about_website_value">taqwa.world</string>
-    <string name="about_icon_open_website">taqwa.world খুলুন</string>
+    <string name="about_website_value">salat.markazsunnah.com</string>
+    <string name="about_icon_open_website">salat.markazsunnah.com খুলুন</string>
     <string name="about_report_problem">সমস্যা জানান</string>
 
     <!-- ক্র্যাশ রিপোর্ট: ক্র্যাশের পরের বার চালু হলে দেখানো শিট, আর পাঠানোর মতো রিপোর্ট না থাকলে ইমেইলের লাইন। -->
-    <string name="crash_sheet_title">তাকওয়া হঠাৎ বন্ধ হয়ে গেছে</string>
-    <string name="crash_sheet_body">আপনার ফোনে একটি প্রযুক্তিগত রিপোর্ট সংরক্ষণ করা হয়েছে। এটি support@taqwa.world-এ পাঠালে সমস্যাটি সমাধানে সাহায্য হয়। এতে শুধু অ্যাপের সংস্করণ, আপনার ফোনের মডেল ও ত্রুটির বিবরণ থাকে, আর কিছু নয়।</string>
+    <string name="crash_sheet_title">WahdahApp হঠাৎ বন্ধ হয়ে গেছে</string>
+    <string name="crash_sheet_body">আপনার ফোনে একটি প্রযুক্তিগত রিপোর্ট সংরক্ষণ করা হয়েছে। এটি support@markazsunnah.com-এ পাঠালে সমস্যাটি সমাধানে সাহায্য হয়। এতে শুধু অ্যাপের সংস্করণ, আপনার ফোনের মডেল ও ত্রুটির বিবরণ থাকে, আর কিছু নয়।</string>
     <string name="crash_send">রিপোর্ট পাঠান</string>
     <string name="crash_not_now">এখন নয়</string>
     <string name="crash_mail_no_report">এই ফোনে কোনো ক্র্যাশ রিপোর্ট সংরক্ষিত নেই।</string>
@@ -241,7 +241,7 @@
     <string name="timetable_auto_authority">এই স্থানের জন্য %1$s যে সময়সূচি প্রকাশ করে</string>
     <string name="timetable_auto_majority">%1$s, এখানকার বেশিরভাগ মসজিদ যা মেনে চলে</string>
     <string name="timetable_auto_cautious">সতর্কতামূলক সময়: প্রতিটি নামাজ তখন, যখন এখানকার সব সময়সূচিতে তা শুরু হয়ে গেছে</string>
-    <string name="timetable_auto_calculated">তাকওয়ার হিসাব: এই স্থানের কোনো সময়সূচি জানা নেই</string>
+    <string name="timetable_auto_calculated">WahdahAppর হিসাব: এই স্থানের কোনো সময়সূচি জানা নেই</string>
     <string name="timetable_times_today">আজ ফজর %1$s, মাগরিব %2$s, এশা %3$s</string>
     <string name="timetable_nearby_label">আশেপাশেও ব্যবহৃত</string>
     <string name="timetable_other_methods">অন্যান্য পদ্ধতি</string>
@@ -255,7 +255,7 @@
     <string name="timetable_later_fast">কিছু দিনে এর সেহরির শেষ সময় %2$s চেয়ে %1$s পরে। আপনার মসজিদ এটি মেনে চললে তবেই এটি অনুসরণ করুন।</string>
     <string name="timetable_of_authority">%1$s-এর সময়ের</string>
     <string name="timetable_of_cautious">সতর্কতামূলক সময়ের</string>
-    <string name="timetable_of_taqwa">তাকওয়ার সময়ের</string>
+    <string name="timetable_of_taqwa">WahdahAppর সময়ের</string>
     <plurals name="timetable_minutes">
         <item quantity="one">%1$s মিনিট</item>
         <item quantity="other">%1$s মিনিট</item>
@@ -270,21 +270,21 @@
     <string name="match_hour_apart">দুটি সময়েই ঠিক এক ঘণ্টার পার্থক্য: আপনার বোর্ড হয়তো গ্রীষ্মকালীন বা শীতকালীন সময় মেনে চলছে। এর ফজর শুরু %1$s-এ এবং এশা %2$s-এ।</string>
     <string name="match_one_fajr">এর ফজর মেলে, কিন্তু এশা শুরু হয় %1$s-এ।</string>
     <string name="match_one_isha">এর এশা মেলে, কিন্তু ফজর শুরু হয় %1$s-এ।</string>
-    <string name="match_none">তাকওয়ার জানা কোনো সময়সূচি দুটি সময়ের সঙ্গেই মেলে না।</string>
+    <string name="match_none">WahdahAppর জানা কোনো সময়সূচি দুটি সময়ের সঙ্গেই মেলে না।</string>
     <string name="match_fajr_isha">ফজর %1$s, এশা %2$s</string>
     <string name="match_use">এই সময়সূচি ব্যবহার করুন</string>
-    <string name="match_in_use">তাকওয়া ইতিমধ্যে এই সময়সূচি অনুসরণ করছে।</string>
+    <string name="match_in_use">WahdahApp ইতিমধ্যে এই সময়সূচি অনুসরণ করছে।</string>
     <string name="timetable_source_authority">%1$s-এর সময়</string>
     <string name="timetable_source_cautious">সতর্কতামূলক সময়</string>
-    <string name="timetable_source_taqwa">তাকওয়ার সময়</string>
+    <string name="timetable_source_taqwa">WahdahAppর সময়</string>
     <string name="timetable_source_latest">স্থানীয় সবচেয়ে দেরির সময়সূচি</string>
     <string name="adjust_paused_for">%1$s · স্থগিত (%2$s-এর জন্য ঠিক করা)</string>
     <string name="adjust_timetable_paused_note">সময় এগিয়ে আনা সমন্বয়গুলো অপেক্ষা করবে, যতক্ষণ না সময়সূচিতে %1$s নিশ্চিত করা হয়।</string>
     <string name="adjust_confirm_title">%2$s-এর আগে %1$s দেখাবেন?</string>
     <string name="adjust_confirm_body">সময়ের আগে পড়া নামাজ আবার পড়তে হয়। আপনার মসজিদের সময়সূচি আগে হলে তবেই এটি করুন।</string>
     <string name="adjust_confirm_body_maghrib">সময়ের আগে পড়া নামাজ আবার পড়তে হয়, আর সময়ের আগে ভাঙা রোজা কাজা করতে হয়। আপনার মসজিদের সময়সূচি আগে হলে তবেই এটি করুন।</string>
-    <string name="adjust_strong_body">তাকওয়ায় %1$s %3$s থেকে সর্বোচ্চ %2$s পরে হয়, তাই %4$s এটিকে ওই সময়ের আগে নিয়ে যায়। সময়ের আগে পড়া নামাজ আবার পড়তে হয়। আপনার মসজিদের সময়সূচি এতটাই আগে হলে তবেই এটি করুন।</string>
-    <string name="adjust_strong_body_maghrib">তাকওয়ায় %1$s %3$s থেকে সর্বোচ্চ %2$s পরে হয়, তাই %4$s এটিকে ওই সময়ের আগে নিয়ে যায়। সময়ের আগে পড়া নামাজ আবার পড়তে হয়, আর সময়ের আগে ভাঙা রোজা কাজা করতে হয়। আপনার মসজিদের সময়সূচি এতটাই আগে হলে তবেই এটি করুন।</string>
+    <string name="adjust_strong_body">WahdahAppয় %1$s %3$s থেকে সর্বোচ্চ %2$s পরে হয়, তাই %4$s এটিকে ওই সময়ের আগে নিয়ে যায়। সময়ের আগে পড়া নামাজ আবার পড়তে হয়। আপনার মসজিদের সময়সূচি এতটাই আগে হলে তবেই এটি করুন।</string>
+    <string name="adjust_strong_body_maghrib">WahdahAppয় %1$s %3$s থেকে সর্বোচ্চ %2$s পরে হয়, তাই %4$s এটিকে ওই সময়ের আগে নিয়ে যায়। সময়ের আগে পড়া নামাজ আবার পড়তে হয়, আর সময়ের আগে ভাঙা রোজা কাজা করতে হয়। আপনার মসজিদের সময়সূচি এতটাই আগে হলে তবেই এটি করুন।</string>
     <string name="adjust_keep">%1$s রাখুন</string>
     <string name="adjust_use">%1$s ব্যবহার করুন</string>
     <string name="adjust_note">সময়সূচির সময় থেকে কোনো সময়কে এক ঘণ্টা পর্যন্ত সরায়। আপনার মসজিদের বোর্ড আলাদা হলে তবেই ব্যবহার করুন।</string>
@@ -313,6 +313,7 @@
     <string name="method_singapore">সিঙ্গাপুর</string>
     <string name="method_turkey">দিয়ানাত (তুরস্ক)</string>
     <string name="method_moonsighting">চাঁদ দেখা কমিটি</string>
+    <string name="method_wahdah_islamiyah">ওয়াহদাহ ইসলামিয়া</string>
     <string name="method_picker_note">ফজর ও এশার জন্য সূর্য দিগন্তের কতটা নিচে থাকবে, তা নিয়ে কর্তৃপক্ষগুলোর মত আলাদা। আপনার এলাকার মসজিদ যেটি অনুসরণ করে সেটিই বেছে নিন।</string>
 
     <string name="high_lat_automatic">স্বয়ংক্রিয়</string>
@@ -325,11 +326,11 @@
     <string name="about_times_title">এই সময়গুলো সম্পর্কে</string>
     <string name="about_prayer_times_settings">নামাজের সময়ের সেটিংস</string>
     <string name="timetable_cautious">সতর্কতামূলক সময়</string>
-    <string name="timetable_calculated">তাকওয়ার হিসাব</string>
+    <string name="timetable_calculated">WahdahAppর হিসাব</string>
     <string name="about_who_publishes">কে এগুলো প্রকাশ করে</string>
     <string name="about_who_publishes_body">%2$s-এ ব্যবহৃত নামাজের সময় %1$s প্রকাশ করে।</string>
-    <string name="about_not_affiliated">%1$s-এর সঙ্গে তাকওয়ার কোনো সম্পর্ক নেই।</string>
-    <string name="about_how_reproduces">তাকওয়া কীভাবে এগুলো আবার হিসাব করে</string>
+    <string name="about_not_affiliated">%1$s-এর সঙ্গে WahdahAppর কোনো সম্পর্ক নেই।</string>
+    <string name="about_how_reproduces">WahdahApp কীভাবে এগুলো আবার হিসাব করে</string>
     <string name="about_method_intro">%1$s যেভাবে হিসাব করে: %2$s।</string>
     <string name="about_method_fajr_angle">দিগন্তের %1$s° নিচে ফজর</string>
     <string name="about_method_isha_angle">দিগন্তের %1$s° নিচে এশা</string>
@@ -348,19 +349,19 @@
     <string name="about_checked_through">%1$s-এর প্রকাশিত সময়সূচির সঙ্গে %2$s পর্যন্ত মিলিয়ে দেখা হয়েছে।</string>
     <string name="about_not_measured_unit">%1$s-এর জন্য এখনো মাপা হয়নি।</string>
     <string name="about_checked_so_far_with_data">এ পর্যন্ত %1$s দিন যাচাই করা হয়েছে: কখনো %2$s-এর আগে নয়, সর্বোচ্চ %3$s মিনিট পরে।</string>
-    <string name="about_checked_so_far_without_data">তাকওয়া এখনো এগুলো %1$s-এর নিজস্ব সময়সূচির সঙ্গে মিলিয়ে দেখেনি।</string>
+    <string name="about_checked_so_far_without_data">WahdahApp এখনো এগুলো %1$s-এর নিজস্ব সময়সূচির সঙ্গে মিলিয়ে দেখেনি।</string>
     <string name="about_not_followed_irn_tromso">এপ্রিলের শেষ থেকে মে মাসের মাঝামাঝি পর্যন্ত এবং জুলাইয়ের শেষ থেকে আগস্টের মাঝামাঝি পর্যন্ত %1$s-এর মক্কার সময়ের ফজর অনুসরণ করা হয় না, কারণ তখন তা সূর্যোদয়ের পরে পড়ে; মধ্যরাতের সূর্যের দিনগুলোতে এর সূর্যোদয়ও নয়, আর মাগরিব কখনো প্রকৃত সূর্যাস্তের আগে আসে না।</string>
     <string name="about_authority_method_title">%1$s-এর পদ্ধতি</string>
-    <string name="about_authority_unchecked_body">%1$s %2$s-এর জন্য নামাজের সময় প্রকাশ করে। তাকওয়া %1$s-এর পদ্ধতিতেই এগুলো হিসাব করে, সঙ্গে নিরাপত্তার জন্য কিছুটা বাড়তি সময় রাখে।</string>
-    <string name="about_majority_unchecked_body">%2$s-এর বেশিরভাগ মসজিদ %1$s পদ্ধতি মেনে চলে। তাকওয়া সেই পদ্ধতিতেই সময় হিসাব করে, সঙ্গে নিরাপত্তার জন্য কিছুটা বাড়তি সময় রাখে।</string>
+    <string name="about_authority_unchecked_body">%1$s %2$s-এর জন্য নামাজের সময় প্রকাশ করে। WahdahApp %1$s-এর পদ্ধতিতেই এগুলো হিসাব করে, সঙ্গে নিরাপত্তার জন্য কিছুটা বাড়তি সময় রাখে।</string>
+    <string name="about_majority_unchecked_body">%2$s-এর বেশিরভাগ মসজিদ %1$s পদ্ধতি মেনে চলে। WahdahApp সেই পদ্ধতিতেই সময় হিসাব করে, সঙ্গে নিরাপত্তার জন্য কিছুটা বাড়তি সময় রাখে।</string>
     <string name="about_nearby_heading">কিছু স্থানীয় মসজিদ এর বদলে যেসব সময়সূচি মানে</string>
-    <string name="about_cautious_body">%1$s-এর মসজিদগুলো সরল বিশ্বাসে ভিন্ন ভিন্ন সময়সূচি মানে, আর কোনোটিই বেশিরভাগ মসজিদ মানে না। তাকওয়া %2$s একত্র করে: প্রতিটি নামাজ দেখানো হয় সবগুলোতে ওয়াক্ত শুরু হওয়ার পর।</string>
+    <string name="about_cautious_body">%1$s-এর মসজিদগুলো সরল বিশ্বাসে ভিন্ন ভিন্ন সময়সূচি মানে, আর কোনোটিই বেশিরভাগ মসজিদ মানে না। WahdahApp %2$s একত্র করে: প্রতিটি নামাজ দেখানো হয় সবগুলোতে ওয়াক্ত শুরু হওয়ার পর।</string>
     <string name="about_cautious_maghrib_guard">আজ মাগরিব ব্যতিক্রম: এটি %1$s-এর হিসাবমতো সূর্যাস্ত অনুযায়ী হয়, %2$s-এর আরও পরের মাগরিব অনুযায়ী নয়, যা উচ্চ অক্ষাংশের নিয়মে নির্ধারিত।</string>
     <string name="about_cautious_maghrib_no_sunset">আজ মাগরিব ব্যতিক্রম, কারণ এখানে সূর্যাস্ত নেই: এটি %1$s অনুসরণ করে, যে সময়সূচি সবচেয়ে বেশি মানা হয়, %2$s-এর আরও পরের মাগরিব নয়।</string>
     <string name="about_which_decides">আজ কোন সময়সূচি কোন সময় ঠিক করছে</string>
     <string name="about_stat_never_before_decider">যে সময়সূচি তা ঠিক করে, তার আগে শুরু</string>
     <string name="about_cautious_checked">এখানে অনুসৃত সময়সূচিগুলোর সঙ্গে মিলিয়ে দেখা হয়েছে।</string>
-    <string name="about_calculated_body">তাকওয়া %1$s-এর জন্য কোনো সরকারি সুন্নি সময়সূচি খুঁজে পায়নি, তাই সাবধানতার সঙ্গে নিজেই হিসাব করে: %2$s।</string>
+    <string name="about_calculated_body">WahdahApp %1$s-এর জন্য কোনো সরকারি সুন্নি সময়সূচি খুঁজে পায়নি, তাই সাবধানতার সঙ্গে নিজেই হিসাব করে: %2$s।</string>
     <string name="about_asr_heading">আসর</string>
     <string name="about_asr_known">%1$s: %3$s, কারণ %2$s-এর বেশিরভাগ মসজিদ এটি মানে।</string>
     <string name="about_asr_unknown">%1$s: %3$s, অর্থাৎ পরের সময়, কারণ %2$s-এ বেশিরভাগ মানুষের মাযহাব জানা নেই। সেটিংসে এটি বদলাতে পারেন।</string>
@@ -372,9 +373,9 @@
     <string name="about_stop_eating">আজ %1$s-এর মধ্যে খাওয়া বন্ধ করুন।</string>
 
     <!-- Attribution -->
-    <string name="attribution_intro">তাকওয়া গড়ে উঠেছে অন্যদের বিনামূল্যে দিয়ে দেওয়া কাজের উপর। তাঁদের লাইসেন্স স্বীকৃতি দাবি করে, আর তা এমনিতেও তাঁদের প্রাপ্য।</string>
+    <string name="attribution_intro">WahdahApp গড়ে উঠেছে অন্যদের বিনামূল্যে দিয়ে দেওয়া কাজের উপর। তাঁদের লাইসেন্স স্বীকৃতি দাবি করে, আর তা এমনিতেও তাঁদের প্রাপ্য।</string>
     <string name="credit_calculation">নামাজের সময়ের হিসাব</string>
-    <string name="credit_calculation_detail">তাকওয়ার নিজস্ব ইঞ্জিন। কিবলার দিক হিসাব করা হয় Batoul Apps-এর Adhan লাইব্রেরি দিয়ে, MIT লাইসেন্স।</string>
+    <string name="credit_calculation_detail">WahdahAppর নিজস্ব ইঞ্জিন। কিবলার দিক হিসাব করা হয় Batoul Apps-এর Adhan লাইব্রেরি দিয়ে, MIT লাইসেন্স।</string>
     <string name="credit_cities">শহরের ডেটাবেস</string>
     <string name="credit_cities_detail">GeoNames cities15000, CC BY 4.0 লাইসেন্স।</string>
     <string name="credit_typeface">Manrope টাইপফেস</string>
@@ -472,8 +473,8 @@
 
     <!-- Offering a widget that is not on the home screen (Appearance previews) -->
     <string name="appearance_widget_add">হোম স্ক্রিনে যোগ করুন</string>
-    <string name="appearance_widget_add_ios_hold">তাকওয়া আইকনটি চেপে ধরে রাখুন, তারপর একটি উইজেট বেছে নিন।</string>
-    <string name="appearance_widget_add_ios_plus">হোম স্ক্রিন চেপে ধরে রাখুন, প্লাস চিহ্নে চাপ দিন, তারপর তাকওয়া খুঁজুন।</string>
+    <string name="appearance_widget_add_ios_hold">WahdahApp আইকনটি চেপে ধরে রাখুন, তারপর একটি উইজেট বেছে নিন।</string>
+    <string name="appearance_widget_add_ios_plus">হোম স্ক্রিন চেপে ধরে রাখুন, প্লাস চিহ্নে চাপ দিন, তারপর WahdahApp খুঁজুন।</string>
     <string name="appearance_widget_add_android">হোম স্ক্রিন চেপে ধরে রাখুন, তারপর উইজেট বেছে নিন।</string>
     <string name="widget_background_follow_theme">সিস্টেম অনুযায়ী</string>
     <string name="widget_background_light">হালকা</string>
@@ -502,9 +503,9 @@
     <string name="qibla_cardinal_east">পূ</string>
     <string name="qibla_cardinal_south">দ</string>
     <string name="qibla_cardinal_west">প</string>
-    <string name="notifications_exact_alarms_off">তাকওয়ার জন্য সুনির্দিষ্ট অ্যালার্ম বন্ধ আছে, তাই নোটিফিকেশন এক ঘণ্টা পর্যন্ত দেরিতে আসতে পারে। নোটিফিকেশন যাতে কাঁটায় কাঁটায় বাজতে পারে, সেজন্য “অ্যালার্ম ও রিমাইন্ডার” অনুমতি দিন।</string>
+    <string name="notifications_exact_alarms_off">WahdahAppর জন্য সুনির্দিষ্ট অ্যালার্ম বন্ধ আছে, তাই নোটিফিকেশন এক ঘণ্টা পর্যন্ত দেরিতে আসতে পারে। নোটিফিকেশন যাতে কাঁটায় কাঁটায় বাজতে পারে, সেজন্য “অ্যালার্ম ও রিমাইন্ডার” অনুমতি দিন।</string>
     <string name="notifications_allow_exact_alarms">সুনির্দিষ্ট অ্যালার্মের অনুমতি দিন</string>
-    <string name="notifications_blocked">সিস্টেম সেটিংসে তাকওয়ার নোটিফিকেশন বন্ধ আছে, তাই আবার অনুমতি না দেওয়া পর্যন্ত নামাজের কোনো নোটিফিকেশন দেখানো যাবে না।</string>
+    <string name="notifications_blocked">সিস্টেম সেটিংসে WahdahAppর নোটিফিকেশন বন্ধ আছে, তাই আবার অনুমতি না দেওয়া পর্যন্ত নামাজের কোনো নোটিফিকেশন দেখানো যাবে না।</string>
     <string name="notifications_open_settings">নোটিফিকেশন সেটিংস খুলুন</string>
     <string name="hijri_tabular">গাণিতিক</string>
     <!-- Bottom tab bar -->
@@ -529,6 +530,12 @@
     <string name="quran_juz_range">%1$s %2$s থেকে %3$s %4$s</string>
     <string name="quran_next_surah">পরবর্তী: %1$s</string>
     <string name="quran_juz_page">পারা %1$s · পৃষ্ঠা %2$s</string>
+    <string name="mushaf_assets_title">মদিনা মুসহাফ</string>
+    <string name="mushaf_assets_body">মদিনা মুসহাফের মুদ্রিত পৃষ্ঠা ও আয়াতের স্থানাঙ্ক প্রায় 83 MB। একবার ডাউনলোড করুন, এরপর মুসহাফ ইন্টারনেট ছাড়াই খুলবে।</string>
+    <string name="mushaf_assets_download">এখনই ডাউনলোড করুন</string>
+    <string name="mushaf_assets_downloading">মুসহাফ ডাউনলোড হচ্ছে…</string>
+    <string name="mushaf_assets_preparing">পৃষ্ঠাগুলো প্রস্তুত হচ্ছে…</string>
+    <string name="mushaf_assets_verifying">ডাউনলোড যাচাই হচ্ছে…</string>
     <string name="quran_reader_aa">পড়ার সেটিংস</string>
     <string name="quran_reader_mushaf">মুসহাফ</string>
     <string name="quran_sheet_size">আরবি লেখার আকার</string>
@@ -724,4 +731,41 @@
     <string name="notifications_section_sound">শব্দ</string>
     <string name="notifications_section_iqama">ইকামতের রিমাইন্ডার</string>
     <string name="notifications_iqama_not_friday">শুক্রবার ইকামতের রিমাইন্ডার নেই: আগে খুতবা হয়।</string>
+    <string name="prayer_download_pdf">PDF সময়সূচি ডাউনলোড করুন</string>
+    <string name="prayer_pdf_title">নামাজের সময়সূচি PDF</string>
+    <string name="prayer_pdf_previous">আগের মাস</string>
+    <string name="prayer_pdf_next">পরের মাস</string>
+    <string name="prayer_pdf_download">PDF ডাউনলোড করুন</string>
+    <string name="prayer_pdf_cancel">বাতিল</string>
+    <string name="prayer_pdf_saved">PDF ডাউনলোডে সংরক্ষিত হয়েছে: %1$s</string>
+    <string name="prayer_pdf_failed">PDF সংরক্ষণ করা যায়নি। জায়গা আছে কিনা দেখে আবার চেষ্টা করুন।</string>
+    <string name="prayer_pdf_unsupported">PDF রপ্তানি করতে Android 10 বা তার পরের সংস্করণ লাগে।</string>
+    <string name="prayer_pdf_no_viewer">সংরক্ষিত হয়েছে, কিন্তু PDF পড়ার কোনো অ্যাপ নেই।</string>
+    <string name="attribution_origin_title">WahdahApp</string>
+    <string name="attribution_origin_body">WahdahApp উন্মুক্ত উৎসের তাকওয়া প্রকল্প (Mohamed Abulgasem) থেকে তৈরি, যেখানে নামাজের সময় গণনা, দৃশ্য থিম ও স্থানীয় বৈশিষ্ট্য সংযোজনে পরিবর্তন করা হয়েছে।</string>
+    <string name="attribution_taqwa_title">তাকওয়া (মূল প্রকল্প)</string>
+    <string name="attribution_taqwa_body">Mohamed Abulgasem-এর মূল উন্মুক্ত উৎস প্রকল্প।</string>
+    <string name="settings_help">সহায়তা</string>
+    <string name="settings_send_feedback">মতামত পাঠান</string>
+    <string name="settings_crash_copy">সর্বশেষ ক্র্যাশ রিপোর্ট কপি করুন</string>
+    <string name="settings_crash_copy_done">কপি হয়েছে</string>
+    <string name="settings_crash_delete">সর্বশেষ ক্র্যাশ রিপোর্ট মুছুন</string>
+    <string name="settings_crash_delete_body">সর্বশেষ ক্র্যাশের প্রযুক্তিগত রিপোর্ট এই ফোন থেকে মুছে যাবে। এটি ফেরানো যাবে না।</string>
+    <string name="settings_reset">সব সেটিংস রিসেট করুন</string>
+    <string name="settings_reset_body">আপনার অবস্থান, সেটিংস, বুকমার্ক ও তাসবিহর গণনা মুছে যাবে, এবং অ্যাপ আবার শুরু থেকে চলবে। ডাউনলোড করা তিলাওয়াত ও মুসহাফের পৃষ্ঠা থাকে।</string>
+    <string name="crash_copy">রিপোর্ট কপি করুন</string>
+    <string name="crash_copied">রিপোর্ট কপি হয়েছে</string>
+    <string name="mushaf_assets_download_mobile">মোবাইল ডেটা দিয়ে ডাউনলোড করুন</string>
+    <string name="mushaf_assets_failed">ডাউনলোড শেষ হয়নি। সংযোগ দেখে আবার চেষ্টা করুন।</string>
+    <string name="settings_mushaf">মুসহাফের পৃষ্ঠা</string>
+    <string name="settings_mushaf_not_downloaded">ডাউনলোড করা হয়নি</string>
+    <string name="settings_mushaf_delete_title">মুসহাফের পৃষ্ঠা মুছবেন?</string>
+    <string name="settings_mushaf_delete_body">ডাউনলোড করা %1$s পৃষ্ঠার ছবি এই ফোন থেকে মুছে যাবে। কুরআনের লেখা ও আপনার বুকমার্ক থাকে, আর মুসহাফ খুললে আবার ডাউনলোড হবে।</string>
+    <string name="settings_diagnostics_copy">ডায়াগনস্টিক লগ কপি করুন</string>
+    <string name="prayer_pdf_doc_title">নামাজের সময়সূচি</string>
+    <string name="prayer_pdf_col_date">তারিখ</string>
+    <string name="prayer_pdf_col_day">দিন</string>
+    <string name="prayer_pdf_col_gregorian">গ্রেগরিয়ান</string>
+    <string name="prayer_pdf_file_prefix">Namaz-Samay</string>
+    <string name="prayer_pdf_month_label">%1$s %2$s হি.</string>
 </resources>

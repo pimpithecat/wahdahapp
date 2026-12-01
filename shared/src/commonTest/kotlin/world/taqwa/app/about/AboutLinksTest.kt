@@ -18,9 +18,9 @@ class AboutLinksTest {
     }
 
     @Test
-    fun theWebsiteOpensInTheLanguageTheAppIsShowing() {
-        assertEquals("https://taqwa.world/", AboutLinks.website("en"))
-        assertEquals("https://taqwa.world/ar/", AboutLinks.website("ar"))
+    fun theWebsiteIsTheOfficialWahdahAppSite() {
+        assertEquals("https://salat.markazsunnah.com/", AboutLinks.website("en"))
+        assertEquals("https://salat.markazsunnah.com/", AboutLinks.website("ar"))
     }
 
     @Test
@@ -34,18 +34,18 @@ class AboutLinksTest {
     }
 
     @Test
-    fun everyOtherLanguageHasItsOwnHalfOfTheSite() {
-        assertEquals("https://taqwa.world/fr/", AboutLinks.website("fr"))
-        assertEquals("https://taqwa.world/ur/", AboutLinks.website("ur"))
-        assertEquals("https://taqwa.world/", AboutLinks.website("en"))
+    fun everyLanguageUsesTheSameOfficialSite() {
+        assertEquals("https://salat.markazsunnah.com/", AboutLinks.website("fr"))
+        assertEquals("https://salat.markazsunnah.com/", AboutLinks.website("ur"))
+        assertEquals("https://salat.markazsunnah.com/", AboutLinks.website("en"))
     }
 
 
     @Test
-    fun thePolicyOpensInTheInterfaceLanguage() {
-        assertEquals("https://taqwa.world/privacy/", AboutLinks.privacyPolicy("en"))
-        assertEquals("https://taqwa.world/ur/privacy/", AboutLinks.privacyPolicy("ur"))
-        assertEquals("https://taqwa.world/tr/privacy/", AboutLinks.privacyPolicy("tr"))
+    fun thePolicyOpensOnTheOfficialSite() {
+        assertEquals("https://salat.markazsunnah.com/privacy/", AboutLinks.privacyPolicy("en"))
+        assertEquals("https://salat.markazsunnah.com/privacy/", AboutLinks.privacyPolicy("ur"))
+        assertEquals("https://salat.markazsunnah.com/privacy/", AboutLinks.privacyPolicy("tr"))
     }
 
     @Test
@@ -60,8 +60,8 @@ class AboutLinksTest {
     fun rateOnAndroidTriesThePlayStoreAppBeforeTheWebListing() {
         assertEquals(
             listOf(
-                "market://details?id=world.taqwa.app",
-                "https://play.google.com/store/apps/details?id=world.taqwa.app",
+                "market://details?id=com.wahdahapp.id",
+                "https://play.google.com/store/apps/details?id=com.wahdahapp.id",
             ),
             AboutLinks.rateLinks(isIos = false),
         )
@@ -74,10 +74,10 @@ class AboutLinksTest {
     }
 
     @Test
-    fun theShareMessageIsTheLineThenTheSiteInTheAppsLanguage() {
-        val line = "Taqwa: prayer times, the Quran and the Qibla."
-        assertEquals("$line\nhttps://taqwa.world/", AboutLinks.shareMessage(line, "en"))
-        assertEquals("$line\nhttps://taqwa.world/ar/", AboutLinks.shareMessage(line, "ar"))
+    fun theShareMessageIsTheLineThenTheOfficialSite() {
+        val line = "WahdahApp: prayer times, the Quran and the Qibla."
+        assertEquals("$line\nhttps://salat.markazsunnah.com/", AboutLinks.shareMessage(line, "en"))
+        assertEquals("$line\nhttps://salat.markazsunnah.com/", AboutLinks.shareMessage(line, "ar"))
         assertEquals(2, AboutLinks.shareMessage(line, "bn").lines().size)
     }
 }

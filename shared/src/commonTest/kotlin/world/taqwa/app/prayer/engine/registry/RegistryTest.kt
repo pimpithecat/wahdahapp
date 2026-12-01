@@ -1073,7 +1073,7 @@ class RegistryTest {
         val ids = Registry.otherMethods.map { it.id }
         val old = listOf(
             "other.mwl", "other.isna", "other.egyptian", "other.ummalqura", "other.karachi", "other.moonsighting",
-            "other.turkey", "other.kuwait", "other.qatar", "other.dubai", "other.singapore",
+            "other.turkey", "other.kuwait", "other.qatar", "other.dubai", "other.singapore", "other.wahdah",
         )
         // Ruling R50: the named timetables are offered where Automatic lists them, not everywhere.
         assertEquals(old, ids)
@@ -1090,6 +1090,7 @@ class RegistryTest {
         }
         assertEquals("method_muslim_world_league", Registry.byId("other.mwl")!!.shortNameKey)
         assertEquals("method_moonsighting", Registry.byId("other.moonsighting")!!.shortNameKey)
+        assertEquals("method_wahdah_islamiyah", Registry.byId("other.wahdah")!!.shortNameKey)
         // A named cautious member applies where its cautious entry is Automatic.
         val toronto = Place(43.70643, -79.39864, "America/Toronto", "CA")
         val manchester = Place(53.48095, -2.23743, "Europe/London", "GB")
@@ -1121,7 +1122,7 @@ class RegistryTest {
     fun `the old picker's methods take the plain safe rounding and never an authority's fitted margins`() {
         val safe = margins(start = SAFE_START, sunrise = SAFE_SUNRISE)
         val old = Registry.otherMethods.filter { it.id.startsWith("other.") }
-        assertEquals(11, old.size)
+        assertEquals(12, old.size)
         for (entry in old) {
             val method = assertNotNull(entry.method, entry.id)
             // Task 7h's OtherMethodsProofTest measured adhan2 0.0.7's own Asr up to ~34 s later than

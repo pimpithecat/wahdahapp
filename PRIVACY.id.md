@@ -1,10 +1,11 @@
 # Kebijakan privasi Taqwa
 
-_Terakhir diperbarui 29 September 2026. Berlaku untuk Taqwa 1.0.0 dan versi setelahnya di Android dan iOS._
+_Terakhir diperbarui 7 November 2026. Berlaku untuk Taqwa 1.0.0 dan versi setelahnya di Android dan iOS._
 
 Taqwa adalah aplikasi Islami gratis tanpa akun, tanpa iklan, dan tanpa analitik. Aplikasi ini
-berfungsi offline. Satu-satunya hal yang membuatnya memakai internet adalah mengunduh tilawah
-Al-Qur'an, dan hanya ketika Anda memintanya.
+berfungsi offline. Aplikasi hanya online untuk mengunduh apa yang Anda minta — tilawah Al-Qur'an
+dan gambar halaman Mushaf — dan, setelah Anda memakai tilawah, untuk memeriksa sekali sehari
+daftar qari terbaru.
 
 ## Apa yang tetap di ponsel Anda
 
@@ -46,10 +47,19 @@ docs.github.com/site-policy/privacy-policies/github-general-privacy-statement.
 Setelah Anda membuka apa pun yang berkaitan dengan tilawah, baik daftar qari, pengaturan Tilawah,
 maupun sebuah unduhan, aplikasi juga memeriksa sekali sehari apakah ada daftar qari yang
 diperbarui, dari repositori yang sama. Permintaan itu sama untuk semua orang dan tidak
-mengungkapkan apa pun selain alamat IP Anda. Sampai Anda pertama kali memakai tilawah, aplikasi
-ini tidak melakukan permintaan jaringan sama sekali.
+mengungkapkan apa pun selain alamat IP Anda. Sampai Anda pertama kali memakai tilawah atau
+mengunduh halaman Mushaf, aplikasi ini tidak melakukan permintaan jaringan sama sekali.
 
 Tilawah yang sudah diunduh bisa dihapus per qari di Pengaturan › Al-Qur'an › Tilawah › Unduhan.
+
+## Gambar halaman Mushaf
+
+Mushaf bergambar — halaman Al-Qur'an sebagaimana tercetak — mengunduh gambar halamannya dan
+koordinat ayatnya dari layanan berkas publik Quran.app (files.quran.app), dan hanya ketika Anda
+memilih mengunduhnya. Ukurannya sekitar 83 MB dan tersimpan di ponsel Anda; menghapus aplikasi
+menghapusnya juga. Seperti unduhan mana pun, permintaan itu memperlihatkan alamat IP Anda dan
+berkas yang Anda minta kepada layanan tersebut, dan tidak membawa apa pun yang mengidentifikasi
+Anda: tanpa akun, tanpa pengenal perangkat, tanpa cookie.
 
 ## Terjemahan dan tafsir yang dibacakan
 

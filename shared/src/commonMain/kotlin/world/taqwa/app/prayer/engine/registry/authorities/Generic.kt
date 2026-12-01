@@ -257,7 +257,24 @@ object Generic {
     val tajikistan = calculated(centralAsia, id = "tj.default", school = AsrSchool.HANAFI, schoolKnown = true, countries = setOf("TJ"))
     val turkmenistan = calculated(centralAsia, id = "tm.default", school = AsrSchool.HANAFI, schoolKnown = true, countries = setOf("TM"))
 
-    val others = listOf(mwl, isna, karachi, moonsighting)
+    val wahdah = single(
+        id = "other.wahdah",
+        nameKey = "method_wahdah_islamiyah",
+        entryClass = EntryClass.D_NONE,
+        method = TimetableMethod(
+            id = "other.wahdah",
+            fajrAngle = 17.5,
+            isha = IshaRule.Angle(18.0),
+            authorityMinutes = EventOffsets(dhuhr = 4, maghrib = 2),
+            margins = margins(start = SAFE_START, sunrise = SAFE_SUNRISE),
+            endOfEatingMarginSeconds = SAFE_END,
+        ),
+        school = AsrSchool.STANDARD,
+        scope = Scope.GLOBAL,
+        nearby = listOf("id.kemenag", "id.muhammadiyah"),
+    )
+
+    val others = listOf(mwl, isna, karachi, moonsighting, wahdah)
     val entries = safeDefaults + listOf(iran, iranHanafi, iranShafii, afghanistan, tajikistan, turkmenistan)
 
     /** See the KDoc on [SafeRegion]: the extra safety the gate showed the safe default needs. */

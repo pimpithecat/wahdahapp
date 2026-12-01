@@ -5,22 +5,26 @@ package world.taqwa.app.about
  * repository moves or taqwa.world hosts the policy. The repository has been public since
  * 13 September 2026, so all of them resolve; the store forms carry the policy one.
  *
- * Also where the Settings root's "Rate Taqwa" and "Share Taqwa" rows go (privacy spec §6.5):
- * the store pages and the line the share sheet carries.
+ * Also where the Settings root's "Rate WahdahApp" and "Share WahdahApp" rows go (privacy spec
+ * §6.5): the store pages and the line the share sheet carries.
  */
 object AboutLinks {
     /** Where "Report a problem" and the crash sheet address their email; the site and the policy say the same. */
-    const val SUPPORT_EMAIL = "support@taqwa.world"
-    const val WEBSITE = "https://taqwa.world/"
+    const val SUPPORT_EMAIL = "support@markazsunnah.com"
+    const val WEBSITE = "https://salat.markazsunnah.com/"
     const val PRIVACY_POLICY = "https://github.com/MohamedAbulgasem/Taqwa/blob/main/PRIVACY.md"
     const val SOURCE = "https://github.com/MohamedAbulgasem/Taqwa"
     const val LICENCE = "https://github.com/MohamedAbulgasem/Taqwa/blob/main/LICENSE"
 
-    /** Taqwa's Apple ID in App Store Connect; the README, the site's badge and `site/stores.json` link the same page. */
+    /** WahdahApp's Apple ID in App Store Connect; the README, the site's badge and `site/stores.json` link the same page. */
     const val APP_STORE_ID = "6814975544"
 
-    /** The Android application id, which is also what Google Play files the listing under. */
-    const val PLAY_PACKAGE = "world.taqwa.app"
+    /**
+     * The Android application id, which is also what Google Play files the listing under.
+     * It must match `applicationId` in `androidApp/build.gradle.kts` exactly: a store link that
+     * names another id opens someone else's listing, or none.
+     */
+    const val PLAY_PACKAGE = "com.wahdahapp.id"
 
     /**
      * The stores' own names, shown as the Rate row's value. Proper names, the same in every
@@ -34,7 +38,7 @@ object AboutLinks {
     fun storeName(isIos: Boolean): String = if (isIos) APP_STORE_NAME else GOOGLE_PLAY_NAME
 
     /**
-     * Where "Rate Taqwa" goes, in the order to try; the caller opens the first that opens.
+     * Where "Rate WahdahApp" goes, in the order to try; the caller opens the first that opens.
      *
      * On iOS one link: the listing with `action=write-review`, Apple's documented way in, which the
      * App Store app opens on its write-a-review page rather than at the top of the listing. On
@@ -42,7 +46,7 @@ object AboutLinks {
      * with no store app at all (an emulator image without Play) has nothing that answers that
      * scheme, so the listing's web address follows, which any browser opens. Other stores
      * (F-Droid, Aurora, AppGallery) also answer `market://`, so on a phone with one of those
-     * instead of Play the row opens that store's page for Taqwa.
+     * instead of Play the row opens that store's page for WahdahApp.
      */
     fun rateLinks(isIos: Boolean): List<String> = if (isIos) {
         listOf("https://apps.apple.com/app/id$APP_STORE_ID?action=write-review")
@@ -61,8 +65,8 @@ object AboutLinks {
      */
     fun shareMessage(line: String, languageCode: String): String = line + "\n" + website(languageCode)
 
-    /** The site speaks the app's seven languages, English at the root; open the one the app is in. */
-    fun website(languageCode: String): String = if (languageCode == "en") WEBSITE else "$WEBSITE$languageCode/"
+    /** The one official site, the same target in every interface language. */
+    fun website(languageCode: String): String = WEBSITE
 
     /** The same policy as [PRIVACY_POLICY], rendered by the site in the app's language. */
     fun privacyPolicy(languageCode: String): String = website(languageCode) + "privacy/"

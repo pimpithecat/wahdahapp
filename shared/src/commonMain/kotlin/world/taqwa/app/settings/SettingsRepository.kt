@@ -19,6 +19,7 @@ import world.taqwa.app.domain.ObligatoryPrayers
 import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.PrayerSettings
 import world.taqwa.app.domain.PrayerSound
+import world.taqwa.app.domain.WAHDAH_ISLAMIYAH_TIMETABLE
 import world.taqwa.app.domain.WidgetBackground
 import world.taqwa.app.i18n.ClockFormat
 import world.taqwa.app.quran.ReadingMode
@@ -125,9 +126,19 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     val onboardingComplete: Flow<Boolean> =
         store.data.map { it[SettingsKeys.ONBOARDED] ?: false }
 
+    /**
+     * Takes every stored preference back to its default, for a tester starting again without
+     * clearing app storage. This file also holds the location, bookmarks and tasbeeh counts, so
+     * they go too; the files those settings describe (recitation audio, Mushaf pages) live
+     * outside it and stay.
+     */
+    suspend fun resetAll() {
+        store.edit { it.clear() }
+    }
+
     val prayerSettings: Flow<PrayerSettings> = store.data.map { p ->
         val migrated = migrateIfNeeded(p)
-        val timetable = migrated[SettingsKeys.PRAYER_TIMETABLE] ?: "automatic"
+        val timetable = migrated[SettingsKeys.PRAYER_TIMETABLE] ?: WAHDAH_ISLAMIYAH_TIMETABLE
         // Ruling R70: a confirmation holds with the Automatic entry it was given under; one stored
         // without it (before R70) counts as not given, so the choice waits to be confirmed again.
         val confirmedUnder = migrated[SettingsKeys.PRAYER_TIMETABLE_CONFIRMED_UNDER]
@@ -411,7 +422,9 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val method = this[SettingsKeys.METHOD].toEnumOr(CalculationMethodId.MUSLIM_WORLD_LEAGUE)
         val userChosen = this[SettingsKeys.METHOD_USER_CHOSEN] ?: false
         val country = this[SettingsKeys.LOCATION_COUNTRY]
-        this[SettingsKeys.PRAYER_TIMETABLE] = migratedTimetable(method, userChosen, country)
+        this[SettingsKeys.PRAYER_TIMETABLE] =
+            if (this[SettingsKeys.METHOD] == null && !userChosen) WAHDAH_ISLAMIYAH_TIMETABLE
+            else migratedTimetable(method, userChosen, country)
         val madhab = this[SettingsKeys.MADHAB].toEnumOr(AsrMadhab.STANDARD)
         this[SettingsKeys.PRAYER_SCHOOL] = if (madhab == AsrMadhab.HANAFI) "hanafi" else "automatic"
         // Negative adjustments (spec §8's "kept overrides that begin earlier") are left exactly

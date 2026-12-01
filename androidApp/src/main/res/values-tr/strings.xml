@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Taqwa</string>
+    <string name="app_name">WahdahApp</string>
     <string name="widget_small_label">Sonraki vakit</string>
     <string name="widget_medium_label">Namaz vakitleri</string>
     <string name="widget_ayah_label">Günün ayeti</string>

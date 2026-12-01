@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import world.taqwa.app.qibla.Haptics
+import world.taqwa.app.crash.diagnosticLog
 import world.taqwa.app.settings.TasbeehStore
 import world.taqwa.app.tasbeeh.TapEvent
 import world.taqwa.app.tasbeeh.TasbeehEngine
@@ -108,7 +109,9 @@ class TasbeehViewModel(
     // The handler is what keeps a failed save (a full disk, a corrupt store) from taking the
     // process down: SupervisorJob alone only stops it cancelling its siblings.
     private val scope: CoroutineScope = CoroutineScope(
-        SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, _ -> },
+        SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, failure ->
+            diagnosticLog.record(failure, source = "TasbeehViewModel")
+        },
     ),
 ) {
     private val _state = MutableStateFlow(TasbeehUiState())

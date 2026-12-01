@@ -17,3 +17,9 @@ expect fun deviceInfo(): DeviceInfo
 
 /** What a report says when even reading the version fails; the trace is still worth having. */
 fun unknownDevice(): DeviceInfo = DeviceInfo("?", "?", "?", "?", "?")
+
+/**
+ * The version a tester should quote: "1.3.1 (40)". The marketing name alone cannot tell two
+ * builds of the same release apart, and the build number is what Play stores the AAB under.
+ */
+fun versionLabel(info: DeviceInfo = deviceInfoOrUnknown()): String = "${info.appVersion} (${info.build})"

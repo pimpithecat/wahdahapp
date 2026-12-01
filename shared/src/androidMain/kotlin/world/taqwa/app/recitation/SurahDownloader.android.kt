@@ -24,6 +24,7 @@ import kotlinx.coroutines.launch
 import world.taqwa.app.i18n.UiLanguage
 import world.taqwa.app.i18n.createPlatformFormat
 import world.taqwa.app.quran.QuranSource
+import world.taqwa.app.crash.diagnosticLog
 import world.taqwa.app.settings.SettingsRepository
 import world.taqwa.app.settings.appContext
 import java.util.concurrent.TimeUnit
@@ -52,7 +53,9 @@ actual class SurahDownloader actual constructor(
     // uncaught throw, which still reaches the thread's default handler and takes the process down.
     // A download surface that failed is a chip with a Retry button, never a crash.
     private val scope =
-        CoroutineScope(SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, _ -> })
+        CoroutineScope(SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, failure ->
+            diagnosticLog.record(failure, source = "SurahDownloader")
+        })
     private val conditions = AndroidDownloadConditions(context)
 
     init {

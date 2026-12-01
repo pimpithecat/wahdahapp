@@ -115,6 +115,13 @@ sqldelight {
             // The database ships prebuilt; the schema below exists for code generation only.
             deriveSchemaFromMigrations.set(false)
         }
+        create("AyahInfoDatabase") {
+            srcDirs("src/commonMain/sqldelight-ayahinfo")
+            packageName.set("world.taqwa.app.mushaf.db")
+            dialect("app.cash.sqldelight:sqlite-3-38-dialect:2.2.1")
+            // The file is downloaded from the page CDN, not bundled; the schema is for typing only.
+            deriveSchemaFromMigrations.set(false)
+        }
     }
 }
 
@@ -135,4 +142,10 @@ tasks.withType<Test>().configureEach {
     inputs.dir("src/commonMain/composeResources/files")
         .withPropertyName("bundledFiles")
         .withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
+tasks.register("testDebugUnitTest") {
+    group = "verification"
+    description = "Runs the shared module's Android/JVM unit tests."
+    dependsOn("testAndroidHostTest")
 }

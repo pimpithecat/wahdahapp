@@ -121,7 +121,17 @@ fun PrayerTimeline(
                 val lines = subLines[row.prayer].orEmpty()
                 val last = index == rows.lastIndex
                 Column(
-                    Modifier.fillMaxWidth().padding(vertical = 10.dp)
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .then(
+                            if (row.status == PrayerStatus.CURRENT) {
+                                Modifier.background(colors.primaryContainer)
+                            } else {
+                                Modifier
+                            },
+                        )
+                        .padding(vertical = 10.dp)
                         .alpha(if (row.status == PrayerStatus.PASSED) 0.44f else 1f),
                 ) {
                     PrayerRow(
@@ -240,7 +250,7 @@ private fun PrayerRow(
                         fontFamily = FontFamily.Default,
                         style = TaqwaText.rowLabel,
                         color = if (row.status == PrayerStatus.CURRENT) {
-                            colors.accent
+                            colors.onPrimaryContainer
                         } else {
                             colors.textPrimary
                         },
@@ -255,7 +265,7 @@ private fun PrayerRow(
                         localizedPrayerName(row.prayer),
                         style = TaqwaText.rowLabel,
                         color = if (row.status == PrayerStatus.CURRENT) {
-                            colors.accent
+                            colors.onPrimaryContainer
                         } else {
                             colors.textPrimary
                         },
@@ -271,7 +281,11 @@ private fun PrayerRow(
                         // ships no Arabic glyphs, so forcing it produces tofu.
                         fontFamily = FontFamily.Default,
                         fontSize = 14.sp,
-                        color = colors.textTertiary,
+                        color = if (row.status == PrayerStatus.CURRENT) {
+                            colors.onPrimaryContainer.copy(alpha = 0.72f)
+                        } else {
+                            colors.textTertiary
+                        },
                     )
                 }
                 if (row.isJumuah) OutlinedPill(stringResource(Res.string.prayer_jumuah))
@@ -281,7 +295,7 @@ private fun PrayerRow(
                 formatTime(row),
                 style = TaqwaText.rowTime,
                 color = if (row.status == PrayerStatus.CURRENT) {
-                    colors.accent
+                    colors.onPrimaryContainer
                 } else {
                     colors.textSecondary
                 },
@@ -297,9 +311,8 @@ private fun PrayerRow(
 
 /**
  * The pill after a prayer's name: Friday's Dhuhr is Jumuʿah, and a time a high-latitude rule set
- * is "Set by rule" (spec §2.1), both in this one style. An outline, not a fill: the current prayer
- * is lit by its text colour and the pip's halo, never by a background, so the pill sits on the
- * card either way and reads the same beside an amber name as beside a plain one.
+ * is "Set by rule" (spec §2.1), both in this one style. An outline, not a fill: the pill sits on
+ * the card either way and reads the same beside a highlighted name as beside a plain one.
  */
 @Composable
 private fun OutlinedPill(text: String, modifier: Modifier = Modifier) {
@@ -308,9 +321,9 @@ private fun OutlinedPill(text: String, modifier: Modifier = Modifier) {
     Text(
         text,
         modifier = modifier
-            .border(1.dp, colors.accent.copy(alpha = 0.4f), shape)
+            .border(1.dp, colors.secondary.copy(alpha = 0.55f), shape)
             .padding(horizontal = 8.dp, vertical = 1.dp),
-        color = colors.accent,
+        color = colors.secondary,
         fontWeight = FontWeight.Bold,
         maxLines = 1,
         // The type scale's 11 sp label, as the name and time beside it take theirs, so the three

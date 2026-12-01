@@ -20,6 +20,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -27,18 +31,24 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.about.AboutLinks
+import world.taqwa.app.crash.ReportMail
+import world.taqwa.app.crash.crashLogStore
+import world.taqwa.app.crash.deviceInfoOrUnknown
+import world.taqwa.app.crash.diagnosticLog
+import world.taqwa.app.crash.versionLabel
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.notifications.canOpenAppLanguageSettings
 import world.taqwa.app.notifications.openAppLanguageSettings
@@ -52,17 +62,35 @@ import world.taqwa.app.design.components.drawShare
 import world.taqwa.app.domain.NotificationSettings
 import world.taqwa.app.domain.ObligatoryPrayers
 import world.taqwa.app.domain.PrayerSound
+import world.taqwa.app.feature.recitation.dataSize
 import world.taqwa.app.i18n.LocalPlatformFormat
 import world.taqwa.app.i18n.uiLanguage
 import world.taqwa.app.resources.Res
+import world.taqwa.app.resources.crash_mail_no_report
+import world.taqwa.app.resources.mushaf_assets_downloading
+import world.taqwa.app.resources.recitation_cancel
+import world.taqwa.app.resources.recitation_downloads_delete
 import world.taqwa.app.resources.settings_about
 import world.taqwa.app.resources.settings_appearance
 import world.taqwa.app.resources.settings_attribution
+import world.taqwa.app.resources.settings_crash_copy
+import world.taqwa.app.resources.settings_crash_copy_done
+import world.taqwa.app.resources.settings_crash_delete
+import world.taqwa.app.resources.settings_crash_delete_body
+import world.taqwa.app.resources.settings_diagnostics_copy
 import world.taqwa.app.resources.settings_group_about
 import world.taqwa.app.resources.settings_group_app
 import world.taqwa.app.resources.settings_group_prayer
 import world.taqwa.app.resources.settings_group_quran
+import world.taqwa.app.resources.settings_help
+import world.taqwa.app.resources.settings_mushaf
+import world.taqwa.app.resources.settings_mushaf_delete_body
+import world.taqwa.app.resources.settings_mushaf_delete_title
+import world.taqwa.app.resources.settings_mushaf_not_downloaded
 import world.taqwa.app.resources.settings_recitation
+import world.taqwa.app.resources.settings_reset
+import world.taqwa.app.resources.settings_reset_body
+import world.taqwa.app.resources.settings_send_feedback
 import world.taqwa.app.resources.settings_language
 import world.taqwa.app.resources.settings_location
 import world.taqwa.app.resources.settings_not_set
@@ -70,14 +98,11 @@ import world.taqwa.app.resources.settings_notifications
 import world.taqwa.app.resources.settings_notifications_off
 import world.taqwa.app.resources.settings_notifications_on_count
 import world.taqwa.app.resources.settings_prayer_times
-import world.taqwa.app.resources.settings_rate
 import world.taqwa.app.resources.settings_share
 import world.taqwa.app.resources.settings_share_message
 import world.taqwa.app.resources.settings_title
-import world.taqwa.app.resources.settings_version_value
 import world.taqwa.app.resources.language_name
 import world.taqwa.app.share.shareText
-import world.taqwa.app.widget.isIosPlatform
 import world.taqwa.app.resources.nav_a11y_back
 
 /** The horizontal inset every settings screen shares with the Prayer screen's cards. */
@@ -219,16 +244,6 @@ internal fun LinkRow(label: String, value: String?, forward: Boolean, onClick: (
     )
 }
 
-/**
- * Opens the first of [links] that something on the phone answers. Compose's Android handler
- * throws when no app takes a link, which is how a phone without the Play Store falls through to
- * the web listing; a phone with nothing for any of them stays where it is, as About's links do
- * (privacy spec §6.3).
- */
-private fun UriHandler.openFirst(links: List<String>) {
-    for (link in links) if (runCatching { openUri(link) }.isSuccess) return
-}
-
 @Composable
 private fun GroupGap() = Spacer(Modifier.fillMaxWidth().height(28.dp))
 
@@ -248,6 +263,12 @@ fun SettingsRootScreen(
      * catalogue has loaded, which is a frame. */
     reciterName: String,
     onOpenRecitation: () -> Unit,
+    /** Bytes the image Mushaf takes on this phone; null until the directory walk finishes. */
+    mushafBytes: Long? = null,
+    /** A Mushaf download, extraction or verification is in flight: it must not be deleted. */
+    mushafBusy: Boolean = false,
+    onDeleteMushaf: () -> Unit = {},
+    onResetSettings: () -> Unit,
 ) {
     // "Off" once the master toggle is off; otherwise how many of the five obligatory prayers
     // still carry a sound, so the row means something before the screen behind it is even open.
@@ -261,10 +282,9 @@ fun SettingsRootScreen(
     // The Rate and Share rows read what they need from the composition and the platform: nothing
     // about them is state the caller holds, so nothing is passed in for them.
     val colors = LocalTaqwaColors.current
-    val uriHandler = LocalUriHandler.current
-    val forward = LocalLayoutDirection.current == LayoutDirection.Ltr
     val shareLine = stringResource(Res.string.settings_share_message)
     val languageCode = uiLanguage().code
+    var confirmDeleteMushaf by remember { mutableStateOf(false) }
 
     SettingsScaffold(stringResource(Res.string.settings_title), onBack = null) {
         SectionLabel(stringResource(Res.string.settings_group_prayer))
@@ -299,6 +319,24 @@ fun SettingsRootScreen(
                 value = reciterName,
                 onClick = onOpenRecitation,
             )
+            CardDivider()
+            // The image Mushaf is the one download with no other way out: it sat in app-private
+            // storage with an uninstall as the only deletion. The row states its size, so a tester
+            // short of room can see what it costs before removing it.
+            TaqwaRow(
+                stringResource(Res.string.settings_mushaf),
+                value = when {
+                    mushafBusy -> stringResource(Res.string.mushaf_assets_downloading)
+                    mushafBytes == null -> null
+                    mushafBytes == 0L -> stringResource(Res.string.settings_mushaf_not_downloaded)
+                    else -> dataSize(mushafBytes)
+                },
+                onClick = if (!mushafBusy && (mushafBytes ?: 0L) > 0L) {
+                    { confirmDeleteMushaf = true }
+                } else {
+                    null
+                },
+            )
         }
 
         GroupGap()
@@ -322,25 +360,19 @@ fun SettingsRootScreen(
         }
 
         GroupGap()
+        SettingsHelpSection(onResetSettings = onResetSettings)
+
+        GroupGap()
         SectionLabel(stringResource(Res.string.settings_group_about))
         SettingsCard {
             TaqwaRow(
                 stringResource(Res.string.settings_about),
-                value = stringResource(Res.string.settings_version_value),
+                value = remember { versionLabel() },
                 onClick = onOpenAbout,
             )
             CardDivider()
             TaqwaRow(stringResource(Res.string.settings_attribution), onClick = onOpenAttribution)
-            // Rating and sharing are rows the reader comes to, never a prompt that comes to the
-            // reader: an in-app review prompt breaks the premise of a quiet app. So there is no
-            // review API, no launch counter deciding when to ask, and nothing stored; until one
-            // of these two rows is tapped, nothing happens (privacy spec §6.5).
-            CardDivider()
-            // The value names the store the row opens. Its glyph is the external link's, because
-            // the tap leaves the app for the store's own page.
-            LinkRow(stringResource(Res.string.settings_rate), AboutLinks.storeName(isIosPlatform), forward) {
-                uriHandler.openFirst(AboutLinks.rateLinks(isIosPlatform))
-            }
+            // Sharing is a row the reader comes to, never a prompt that comes to the reader.
             CardDivider()
             // The share glyph is a tray with an arrow rising out of it, the same in both reading
             // directions, so unlike the link glyph it is not mirrored.
@@ -350,5 +382,126 @@ fun SettingsRootScreen(
                 trailing = { Canvas(Modifier.size(16.dp)) { drawShare(colors.textTertiary) } },
             )
         }
+    }
+
+    if (confirmDeleteMushaf) {
+        val size = dataSize(mushafBytes ?: 0L)
+        ConfirmSheet(
+            title = stringResource(Res.string.settings_mushaf_delete_title),
+            body = stringResource(Res.string.settings_mushaf_delete_body, size),
+            safe = stringResource(Res.string.recitation_downloads_delete),
+            other = stringResource(Res.string.recitation_cancel),
+            onSafe = {
+                confirmDeleteMushaf = false
+                onDeleteMushaf()
+            },
+            onOther = { confirmDeleteMushaf = false },
+            onDismiss = { confirmDeleteMushaf = false },
+        )
+    }
+}
+
+/**
+ * The rows a tester needs while the app is in closed testing: write to support, copy the report a
+ * crash saved (the fallback when the phone has no mail app), delete that report, and start again
+ * from the beginning. The report is read once, because the two crash rows only exist while there
+ * is one; [onResetSettings] clears the preferences file itself.
+ */
+@Composable
+private fun SettingsHelpSection(onResetSettings: () -> Unit) {
+    val noReportLine = stringResource(Res.string.crash_mail_no_report)
+    val uriHandler = LocalUriHandler.current
+    @Suppress("DEPRECATION")
+    val clipboard = LocalClipboardManager.current
+    var report by remember { mutableStateOf(crashLogStore.read()) }
+    var diagnostics by remember { mutableStateOf(diagnosticLog.read()) }
+    var copied by remember { mutableStateOf(false) }
+    var diagnosticsCopied by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
+    var confirmReset by remember { mutableStateOf(false) }
+
+    SectionLabel(stringResource(Res.string.settings_help))
+    SettingsCard {
+        TaqwaRow(
+            stringResource(Res.string.settings_send_feedback),
+            onClick = {
+                val info = deviceInfoOrUnknown()
+                val body = ReportMail.body(info, report, noReportLine) +
+                    // The failures the app survived are the half a tester cannot describe; a
+                    // short tail keeps the mailto body inside what mail apps accept.
+                    (diagnostics?.let { "\n\n--- diagnostics ---\n" + it.takeLast(900) } ?: "")
+                runCatching {
+                    uriHandler.openUri(
+                        ReportMail.mailto(
+                            AboutLinks.SUPPORT_EMAIL,
+                            ReportMail.subject(info),
+                            body,
+                        ),
+                    )
+                }
+            },
+        )
+        val saved = report
+        if (saved != null) {
+            CardDivider()
+            TaqwaRow(
+                stringResource(Res.string.settings_crash_copy),
+                value = if (copied) stringResource(Res.string.settings_crash_copy_done) else null,
+                onClick = {
+                    clipboard.setText(AnnotatedString(saved.text))
+                    copied = true
+                },
+            )
+            CardDivider()
+            TaqwaRow(
+                stringResource(Res.string.settings_crash_delete),
+                onClick = { confirmDelete = true },
+            )
+        }
+        val savedDiagnostics = diagnostics
+        if (savedDiagnostics != null) {
+            CardDivider()
+            TaqwaRow(
+                stringResource(Res.string.settings_diagnostics_copy),
+                value = if (diagnosticsCopied) stringResource(Res.string.settings_crash_copy_done) else null,
+                onClick = {
+                    clipboard.setText(AnnotatedString(savedDiagnostics))
+                    diagnosticsCopied = true
+                },
+            )
+        }
+        CardDivider()
+        TaqwaRow(stringResource(Res.string.settings_reset), onClick = { confirmReset = true })
+    }
+
+    if (confirmDelete) {
+        ConfirmSheet(
+            title = stringResource(Res.string.settings_crash_delete),
+            body = stringResource(Res.string.settings_crash_delete_body),
+            safe = stringResource(Res.string.settings_crash_delete),
+            other = stringResource(Res.string.recitation_cancel),
+            onSafe = {
+                crashLogStore.clear()
+                report = null
+                copied = false
+                confirmDelete = false
+            },
+            onOther = { confirmDelete = false },
+            onDismiss = { confirmDelete = false },
+        )
+    }
+    if (confirmReset) {
+        ConfirmSheet(
+            title = stringResource(Res.string.settings_reset),
+            body = stringResource(Res.string.settings_reset_body),
+            safe = stringResource(Res.string.settings_reset),
+            other = stringResource(Res.string.recitation_cancel),
+            onSafe = {
+                confirmReset = false
+                onResetSettings()
+            },
+            onOther = { confirmReset = false },
+            onDismiss = { confirmReset = false },
+        )
     }
 }

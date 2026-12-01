@@ -18,6 +18,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.adhkar.AdhkarCatalogue
 import world.taqwa.app.adhkar.AdhkarSet
@@ -25,6 +27,7 @@ import world.taqwa.app.design.KeepScreenOn
 import world.taqwa.app.di.AppContainer
 import world.taqwa.app.domain.GeoLocation
 import world.taqwa.app.domain.NotificationSettings
+import world.taqwa.app.domain.PrayerSettings
 import world.taqwa.app.feature.adhkar.AdhkarReadingSheet
 import world.taqwa.app.feature.adhkar.AdhkarScreen
 import world.taqwa.app.feature.adhkar.AdhkarViewModel
@@ -49,12 +52,19 @@ import world.taqwa.app.nav.Screen
 import world.taqwa.app.notifications.adhkarNotificationId
 import world.taqwa.app.notifications.openAppSettings
 import world.taqwa.app.notifications.requestExactAlarmAccess
+import world.taqwa.app.schedule.SchedulePdfExporter
+import world.taqwa.app.schedule.SchedulePdfRequest
 import world.taqwa.app.qibla.createCompassSource
 import world.taqwa.app.qibla.createHaptics
+import world.taqwa.app.schedule.HijriMonth
+import world.taqwa.app.hijri.HijriMonthNames
+import world.taqwa.app.i18n.UiLanguage
 import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.adhkar_evening
 import world.taqwa.app.resources.adhkar_morning
+import world.taqwa.app.resources.prayer_pdf_month_label
 import world.taqwa.app.settings.SettingsRepository
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Clock
 
 @Composable
@@ -114,6 +124,7 @@ internal fun PrayerRoute(
         }
     }
     val state by viewModel.state.collectAsState()
+    val prayerSettings by settings.prayerSettings.collectAsState(initial = PrayerSettings())
     SideEffect { lastState.value = state }
     val scope = rememberCoroutineScope()
 
@@ -142,6 +153,45 @@ internal fun PrayerRoute(
         onOpenAboutTimes = { navigator.push(Screen.AboutTimes) },
         onMatchMyMosque = { navigator.push(Screen.MatchMyMosque) },
         onAnswerCard = { card -> scope.launch { viewModel.answerOneTimeCard(card) } },
+        pdfSupported = SchedulePdfExporter.isSupported,
+        pdfMonthLabel = { offset ->
+            val ready = state as? PrayerUiState.Ready
+            if (ready == null) {
+                ""
+            } else {
+                val today = Clock.System.now()
+                    .toLocalDateTime(TimeZone.of(ready.location.timeZoneId)).date
+                val span = HijriMonth.spanFor(today, prayerSettings.hijriOffsetDays, offset)
+                stringResource(
+                    Res.string.prayer_pdf_month_label,
+                    HijriMonthNames.of(span.month, UiLanguage.of(languageTag)),
+                    span.year.toString(),
+                )
+            }
+        },
+        onExportPdf = { monthOffset ->
+            (state as? PrayerUiState.Ready)?.let { ready ->
+                scope.launch {
+                    try {
+                        SchedulePdfExporter.export(
+                            SchedulePdfRequest(
+                                location = ready.location,
+                                cityName = ready.cityDisplayName ?: ready.location.cityName ?: "Lokasi",
+                                referenceDate = Clock.System.now()
+                                    .toLocalDateTime(TimeZone.of(ready.location.timeZoneId)).date,
+                                settings = prayerSettings,
+                                monthOffset = monthOffset,
+                            ),
+                        )
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        // The exporter reports its own failures to the reader; this is the last
+                        // line of defence so a failed write cannot take the coroutine down.
+                    }
+                }
+            }
+        },
     )
 }
 

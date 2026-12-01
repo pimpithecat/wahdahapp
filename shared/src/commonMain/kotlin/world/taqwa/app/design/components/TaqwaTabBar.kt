@@ -201,7 +201,7 @@ private fun RowScope.TabItem(tab: Tab, selected: Boolean, onSelect: () -> Unit) 
 /**
  * The app's own mark, the one onboarding draws at 116 dp: a prayer niche open at the foot, with
  * the dot near its crown. The same 1024-unit geometry as `MihrabMark`, scaled to 16. The dot
- * takes the tint too — an amber dot on a grey arch would keep the inactive tab lit.
+ * takes the tint too — a tinted dot on a grey arch would keep the inactive tab lit.
  */
 private fun DrawScope.drawMihrab(tint: Color) {
     val u = size.width / 16f

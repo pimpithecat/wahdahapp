@@ -1,0 +1,25 @@
+-- The downloaded KFGQPC page-coordinate database. The file already carries this table and its
+-- two indexes; the CREATE here is for SQLDelight's generated types and queries only.
+CREATE TABLE glyphs(
+  glyph_id INTEGER NOT NULL PRIMARY KEY,
+  page_number INTEGER NOT NULL,
+  line_number INTEGER NOT NULL,
+  sura_number INTEGER NOT NULL,
+  ayah_number INTEGER NOT NULL,
+  position INTEGER NOT NULL,
+  min_x INTEGER NOT NULL,
+  max_x INTEGER NOT NULL,
+  min_y INTEGER NOT NULL,
+  max_y INTEGER NOT NULL
+);
+
+pageGlyphs:
+SELECT line_number, sura_number, ayah_number, min_x, min_y, max_x, max_y
+FROM glyphs
+WHERE page_number = ?
+ORDER BY line_number, position;
+
+pageBounds:
+SELECT MIN(min_x) AS min_x, MIN(min_y) AS min_y, MAX(max_x) AS max_x, MAX(max_y) AS max_y
+FROM glyphs
+WHERE page_number = ?;

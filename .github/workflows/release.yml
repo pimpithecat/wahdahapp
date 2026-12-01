@@ -1,0 +1,145 @@
+name: Release artefacts
+
+# The one place a store build is made: the prayer-time stamps are checked, the upload key is
+# applied, and the AAB is verified before it can reach a human. Manual runs are for a release
+# candidate; a `v*` tag also runs it, so the tag cannot point at a build nobody verified.
+#
+# Required repository secrets (Settings › Secrets and variables › Actions):
+#   UPLOAD_KEYSTORE_BASE64   base64 of the .jks upload key (`base64 -w0 upload.jks`)
+#   UPLOAD_STORE_PASSWORD
+#   UPLOAD_KEY_ALIAS
+#   UPLOAD_KEY_PASSWORD
+#   PLAY_SERVICE_ACCOUNT_JSON  the Play Console service-account key (see docs/RELEASE-AUTOMATION.md)
+#
+# Every run uploads to the internal testing track. Promote to production from Play Console
+# when the internal build has been checked; see docs/RELEASE-AUTOMATION.md.
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Upload the AAB to the Play internal track"
+        type: boolean
+        default: true
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  android-release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Android SDK platform 37
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" > /dev/null
+
+      - name: Prayer-time proof stamps are fresh
+        # Ruling R86. Run `./gradlew -p tools/timetables gate` and `generateProofStamps` locally
+        # when this fails; a release that skips it is a release nobody proved.
+        run: ./gradlew --no-daemon -p tools/timetables checkStamps
+
+      - name: Shared and widget tests
+        run: ./gradlew --no-daemon :shared:testAndroidHostTest :widgetcore:testAndroidHostTest
+
+      - name: Upload key is configured
+        env:
+          KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::error::UPLOAD_KEYSTORE_BASE64 is not set. Add the four upload-key secrets listed at the top of this workflow."
+            exit 1
+          fi
+
+      - name: Play service account is configured
+        if: github.event_name != 'workflow_dispatch' || inputs.upload
+        env:
+          PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$PLAY_JSON" ]; then
+            echo "::error::PLAY_SERVICE_ACCOUNT_JSON is not set. See docs/RELEASE-AUTOMATION.md for the Play Console API access steps."
+            exit 1
+          fi
+
+      - name: Write the upload key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.UPLOAD_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: |
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > upload.jks
+          {
+            echo "storeFile=upload.jks"
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > keystore.properties
+          chmod 600 keystore.properties upload.jks
+
+      - name: Build the signed AAB and APK
+        run: ./gradlew --no-daemon :androidApp:bundleRelease :androidApp:assembleRelease
+
+      - name: Verify signing, package and version
+        run: |
+          BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          AAB=androidApp/build/outputs/bundle/release/androidApp-release.aab
+          APK=androidApp/build/outputs/apk/release/androidApp-release.apk
+          "$BUILD_TOOLS/apksigner" verify --print-certs "$APK"
+          "$BUILD_TOOLS/aapt2" dump badging "$APK" | grep -E "^package:|^targetSdkVersion"
+          jarsigner -verify "$AAB"
+          {
+            echo "### Release artefacts"
+            echo
+            "$BUILD_TOOLS/aapt2" dump badging "$APK" | grep -E "^package:|^targetSdkVersion"
+            echo
+            ls -la "$AAB" "$APK" | awk '{printf "- %.1f MB  %s\n", $5/1048576, $9}'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Tag matches the version in the build file
+        # scripts/bump-version.sh writes the version; the tag must name it, so a tag can never
+        # point at a build that went out under another version name.
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          VERSION_NAME=$(sed -n 's/.*versionName = "\([^"]*\)".*/\1/p' androidApp/build.gradle.kts | head -1)
+          if [ "$GITHUB_REF_NAME" != "v$VERSION_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match versionName $VERSION_NAME. Run scripts/bump-version.sh $VERSION_NAME <versionCode> and commit before tagging v$VERSION_NAME."
+            exit 1
+          fi
+
+      - name: Release notes for Play
+        run: ./scripts/play-whatsnew.sh
+
+      - name: Upload to Play (internal track)
+        if: github.event_name != 'workflow_dispatch' || inputs.upload
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.wahdahapp.id
+          releaseFiles: androidApp/build/outputs/bundle/release/androidApp-release.aab
+          tracks: internal
+          status: completed
+          whatsNewDirectory: distribution/whatsnew
+
+      - name: Keep the AAB and APK
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: release-${{ github.ref_name }}
+          path: |
+            androidApp/build/outputs/bundle/release/*.aab
+            androidApp/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 14

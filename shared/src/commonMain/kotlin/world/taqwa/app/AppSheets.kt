@@ -6,7 +6,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.AnnotatedString
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.about.AboutLinks
 import world.taqwa.app.crash.ReportMail
@@ -30,6 +32,8 @@ internal fun CrashReportSheetHost() {
     // same crash; the report itself stays for the About screen's row.
     var crashOffer by remember { mutableStateOf(crashLogStore.pendingOffer()) }
     val uriHandler = LocalUriHandler.current
+    @Suppress("DEPRECATION")
+    val clipboard = LocalClipboardManager.current
     val noReportLine = stringResource(Res.string.crash_mail_no_report)
     crashOffer?.let { report ->
         CrashReportSheet(
@@ -44,6 +48,11 @@ internal fun CrashReportSheetHost() {
                 )
                 // A phone with no mail app fails silently rather than crashing again.
                 runCatching { uriHandler.openUri(mail) }
+            },
+            onCopy = {
+                // The fallback for a phone with no mail app: the report text goes to the
+                // clipboard, and the sheet stays open so it can still be sent or dismissed.
+                runCatching { clipboard.setText(AnnotatedString(report.text)) }
             },
             onDismiss = {
                 crashLogStore.markOffered(report)

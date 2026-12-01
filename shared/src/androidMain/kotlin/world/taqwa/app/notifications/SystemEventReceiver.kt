@@ -11,6 +11,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
+import world.taqwa.app.crash.diagnosticLog
 import world.taqwa.app.di.appContainer
 import world.taqwa.app.widget.WidgetMirrorRefresher
 import world.taqwa.app.widget.androidAyahWidgetUpdateHook
@@ -31,7 +32,9 @@ class SystemEventReceiver : BroadcastReceiver() {
         val pendingResult = goAsync()
         // SupervisorJob and a handler that swallows: this runs at boot, where an uncaught throw
         // reaching the thread's default handler is an invisible crash at the worst moment.
-        CoroutineScope(SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, _ -> }).launch {
+        CoroutineScope(SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, failure ->
+            diagnosticLog.record(failure, source = "SystemEventReceiver")
+        }).launch {
             // goAsync() buys roughly ten seconds before the system may kill the process, and a
             // reschedule that overruns it can be cut off mid-DataStore-write. Giving up a little
             // early leaves the store consistent; the next foreground reschedule will catch up.

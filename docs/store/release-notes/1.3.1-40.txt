@@ -1,0 +1,77 @@
+<en-GB>
+What's new in 1.3.1:
+• Rate and Share now open WahdahApp's own Google Play page
+• Settings › About shows the exact version and build number
+• New Help section: send feedback, copy or delete the last crash report, and reset all settings
+• The crash sheet can copy the report when there is no mail app
+• Fixed a crash when saving the prayer schedule as a PDF
+• Mushaf pages download over Wi-Fi by default, with a "use mobile data" option and a clearer failure message
+• The app now follows your phone's language instead of always starting in Indonesian
+• Added the missing translations in Arabic, Bengali, French, Turkish and Urdu
+</en-GB>
+<ar>
+الجديد في الإصدار 1.3.1:
+• «تقييم» و«مشاركة» يفتحان الآن صفحة WahdahApp على Google Play
+• الإعدادات › حول تعرض الإصدار ورقم البناء بالضبط
+• قسم مساعدة جديد: إرسال ملاحظات، ونسخ تقرير العطل الأخير أو حذفه، وإعادة ضبط كل الإعدادات
+• يمكن نسخ تقرير العطل من نافذته حين لا يوجد تطبيق بريد
+• إصلاح عطل عند حفظ جدول المواقيت بصيغة PDF
+• تنزيل صفحات المصحف عبر Wi-Fi افتراضيًا، مع خيار «استخدام بيانات الجوال» ورسالة أوضح عند الفشل
+• التطبيق يتبع الآن لغة هاتفك بدل أن يبدأ دائمًا بالإندونيسية
+• إضافة الترجمات الناقصة في العربية والبنغالية والفرنسية والتركية والأردية
+</ar>
+<fr-FR>
+Nouveautés de la 1.3.1 :
+• « Noter » et « Partager » ouvrent désormais la page Google Play de WahdahApp
+• Paramètres › À propos affiche la version et le numéro de build exacts
+• Nouvelle section Aide : envoyer un avis, copier ou supprimer le dernier rapport de plantage, et réinitialiser tous les réglages
+• La fiche de plantage permet de copier le rapport quand aucune application de messagerie n'est installée
+• Correction d'un plantage lors de l'enregistrement du calendrier des horaires en PDF
+• Les pages du Moushaf se téléchargent en Wi-Fi par défaut, avec l'option « données mobiles » et un message d'échec plus clair
+• L'application suit maintenant la langue de votre téléphone au lieu de démarrer toujours en indonésien
+• Ajout des traductions manquantes en arabe, bengali, français, turc et ourdou
+</fr-FR>
+<tr-TR>
+1.3.1 sürümündeki yenilikler:
+• "Değerlendir" ve "Paylaş" artık WahdahApp'in kendi Google Play sayfasını açıyor
+• Ayarlar › Hakkında tam sürümü ve yapı numarasını gösteriyor
+• Yeni Yardım bölümü: geri bildirim gönder, son çökme raporunu kopyala veya sil, tüm ayarları sıfırla
+• E-posta uygulaması yoksa çökme penceresi raporu kopyalayabiliyor
+• Namaz vakti çizelgesi PDF olarak kaydedilirken oluşan çökme giderildi
+• Mushaf sayfaları varsayılan olarak Wi-Fi ile iniyor; "mobil veri kullan" seçeneği ve daha açık bir hata iletisi var
+• Uygulama artık her zaman Endonezce açılmak yerine telefonunuzun dilini izliyor
+• Arapça, Bengalce, Fransızca, Türkçe ve Urduca eksik çeviriler eklendi
+</tr-TR>
+<id>
+Yang baru di versi 1.3.1:
+• "Beri nilai" dan "Bagikan" kini membuka halaman Google Play WahdahApp sendiri
+• Pengaturan › Tentang menampilkan versi dan nomor build yang tepat
+• Bagian Bantuan baru: kirim masukan, salin atau hapus laporan kerusakan terakhir, dan setel ulang semua pengaturan
+• Lembar laporan kerusakan dapat menyalin laporan bila ponsel tidak punya aplikasi email
+• Memperbaiki crash saat menyimpan jadwal salat sebagai PDF
+• Halaman Mushaf diunduh lewat Wi-Fi secara bawaan, dengan pilihan "pakai data seluler" dan pesan kegagalan yang lebih jelas
+• Aplikasi kini mengikuti bahasa ponsel Anda, tidak lagi selalu mulai dalam bahasa Indonesia
+• Menambahkan terjemahan yang hilang dalam bahasa Arab, Bengali, Prancis, Turki, dan Urdu
+</id>
+<ur>
+1.3.1 میں نیا کیا ہے:
+• ”ریٹ“ اور ”شیئر“ اب WahdahApp کے اپنے Google Play صفحے کھولتے ہیں
+• ترتیبات › تعارف اب درست ورژن اور بلڈ نمبر دکھاتا ہے
+• نیا مدد کا حصہ: رائے بھیجیں، آخری کریش رپورٹ نقل یا حذف کریں، اور تمام ترتیبات ری سیٹ کریں
+• ای میل ایپ نہ ہونے پر کریش شیٹ رپورٹ نقل کر سکتی ہے
+• نماز کے اوقات PDF میں محفوظ کرتے وقت ہونے والا کریش درست کیا گیا
+• مصحف کے صفحات اب بطور طے شدہ وائی فائی سے ڈاؤن لوڈ ہوتے ہیں، ”موبائل ڈیٹا استعمال کریں“ کے اختیار اور واضح ناکامی پیغام کے ساتھ
+• ایپ اب ہمیشہ انڈونیشین میں شروع ہونے کے بجائے آپ کے فون کی زبان کی پیروی کرتی ہے
+• عربی، بنگالی، فرانسیسی، ترکی اور اردو میں غائب تراجم شامل کیے گئے
+</ur>
+<bn-BD>
+1.3.1 সংস্করণে যা নতুন:
+• ”রেট“ ও ”শেয়ার“ এখন WahdahApp-এর নিজের Google Play পৃষ্ঠা খোলে
+• সেটিংস › পরিচিতি এখন সঠিক সংস্করণ ও বিল্ড নম্বর দেখায়
+• নতুন সহায়তা অংশ: মতামত পাঠান, সর্বশেষ ক্র্যাশ রিপোর্ট কপি বা মুছুন, এবং সব সেটিংস রিসেট করুন
+• ইমেইল অ্যাপ না থাকলে ক্র্যাশ শিট রিপোর্ট কপি করতে পারে
+• নামাজের সময়সূচি PDF হিসেবে সংরক্ষণ করার সময়ের ক্র্যাশ ঠিক করা হয়েছে
+• মুসহাফের পৃষ্ঠা এখন ডিফল্টভাবে ওয়াই-ফাইতে নামে, ”মোবাইল ডেটা ব্যবহার করুন“ বিকল্প ও আরও স্পষ্ট ব্যর্থতার বার্তা সহ
+• অ্যাপটি এখন সবসময় ইন্দোনেশীয় ভাষায় শুরু না হয়ে আপনার ফোনের ভাষা অনুসরণ করে
+• আরবি, বাংলা, ফরাসি, তুর্কি ও উর্দুতে অনুপস্থিত অনুবাদ যোগ করা হয়েছে
+</bn-BD>

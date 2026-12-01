@@ -1,6 +1,7 @@
 package world.taqwa.app.qibla
 
 import world.taqwa.app.domain.GeoLocation
+import kotlin.math.roundToInt
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -14,6 +15,7 @@ class QiblaMathTest {
     private val quito = GeoLocation(-0.1807, -78.4678, "America/Guayaquil", "Quito", "EC")
     private val capeTown = GeoLocation(-33.9249, 18.4241, "Africa/Johannesburg", "Cape Town", "ZA")
     private val tripoli = GeoLocation(32.8872, 13.1913, "Africa/Tripoli", "Tripoli", "LY")
+    private val makassar = GeoLocation(-5.1477, 119.4327, "Asia/Makassar", "Makassar", "ID")
 
     @Test
     fun londonBearingMatchesTheKnownValueOfAboutOneHundredAndNineteenDegrees() {
@@ -32,6 +34,13 @@ class QiblaMathTest {
     // Southern hemisphere: a sign error in the bearing maths survives every northern case above
     // and shows up here, where the qibla is north of east rather than south of it. Checked
     // against an independent great-circle computation: 23.370 degrees, 6 557.3 km haversine.
+    @Test
+    fun makassarBearingIsAboutTwoHundredNinetyTwoDegrees() {
+        val bearing = QiblaMath.bearing(makassar)
+        assertEquals(292.3, bearing, absoluteTolerance = 0.5)
+        assertEquals(292, bearing.roundToInt())
+    }
+
     @Test
     fun capeTownBearingIsNorthNorthEastAndNotItsMirror() {
         assertEquals(23.37, QiblaMath.bearing(capeTown), absoluteTolerance = 0.05)

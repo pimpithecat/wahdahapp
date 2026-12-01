@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">تقوى</string>
+    <string name="app_name">WahdahApp</string>
     <string name="widget_small_label">الصلاة القادمة</string>
     <string name="widget_medium_label">مواقيت الصلاة</string>
     <string name="widget_ayah_label">آية اليوم</string>

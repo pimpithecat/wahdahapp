@@ -1,20 +1,26 @@
 package world.taqwa.app.prayer
 
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
 import world.taqwa.app.domain.DayPrayerTimes
 import world.taqwa.app.domain.GeoLocation
 import world.taqwa.app.domain.HighLatitudePreference
 import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.PrayerSettings
 import world.taqwa.app.domain.PrayerTime
+import world.taqwa.app.domain.WAHDAH_ISLAMIYAH_TIMETABLE
+import world.taqwa.app.prayer.engine.Adjustments
 import world.taqwa.app.prayer.engine.EngineDay
 import world.taqwa.app.prayer.engine.EngineSettings
 import world.taqwa.app.prayer.engine.PrayerEngine
 import world.taqwa.app.prayer.engine.SchoolChoice
 import world.taqwa.app.prayer.engine.TimetableChoice
 import world.taqwa.app.prayer.engine.day.PrayerDay
+import world.taqwa.app.prayer.engine.method.AsrSchool
 import world.taqwa.app.prayer.engine.method.HighLatRule
 import world.taqwa.app.prayer.engine.registry.Place
+import world.taqwa.app.prayer.engine.registry.Registry
+import world.taqwa.app.prayer.engine.registry.RegistryEntry
 
 /**
  * The app's door to the never-early engine ([PrayerEngine], spec §3): the Prayer screen, the
@@ -31,8 +37,43 @@ class PrayerTimesEngine {
         dayFor(location, date, settings).toDayPrayerTimes()
 
     /** The engine's whole answer, with the resolution behind it, for the screens that explain it. */
-    fun dayFor(location: GeoLocation, date: LocalDate, settings: PrayerSettings): EngineDay =
-        PrayerEngine.dayTimes(placeOf(location), date, engineSettingsOf(settings))
+    fun dayFor(location: GeoLocation, date: LocalDate, settings: PrayerSettings): EngineDay {
+        val place = placeOf(location)
+        if (usesWebCalculator(place, settings.timetable)) return webDayFor(place, location, date, settings)
+        val engineDay = PrayerEngine.dayTimes(place, date, engineSettingsOf(settings))
+        return if (isWebPlace(place)) engineDay.copy(resolution = Registry.resolveEntry(wahdahEntry(), place)) else engineDay
+    }
+
+    private fun webDayFor(place: Place, location: GeoLocation, date: LocalDate, settings: PrayerSettings): EngineDay {
+        val resolution = Registry.resolveEntry(wahdahEntry(), place)
+        val school = if (settings.school == "hanafi") AsrSchool.HANAFI else AsrSchool.STANDARD
+        val webDay = WebPrayerCalculator.prayerDay(
+            latitude = location.latitude,
+            longitude = location.longitude,
+            date = date,
+            zone = TimeZone.of(location.timeZoneId),
+            settings = WebPrayerCalculator.Default.copy(mazhab = if (school == AsrSchool.HANAFI) "hanafi" else "syafii"),
+            school = school,
+            methodId = WAHDAH_ISLAMIYAH_TIMETABLE,
+        )
+        val applied = Adjustments.apply(
+            day = webDay,
+            minutes = settings.minuteAdjustments.filterValues { it != 0 },
+            confirmed = settings.confirmedAdjustments,
+            entryId = WAHDAH_ISLAMIYAH_TIMETABLE,
+            dhuhrFloor = { webDay.dhuhr },
+            asrFloor = { webDay.asrOther },
+            maghribFloor = { webDay.maghrib },
+        )
+        return EngineDay(
+            day = applied.day,
+            resolution = resolution,
+            effective = resolution,
+            school = school,
+            pausedAdjustments = applied.paused,
+            timetablePaused = false,
+        )
+    }
 
     /** The id of the entry Automatic follows at [location]: a timetable confirmation is given under it (ruling R70). */
     fun automaticEntryId(location: GeoLocation): String = PrayerEngine.automaticEntryId(placeOf(location))
@@ -42,11 +83,35 @@ class PrayerTimesEngine {
      * user's adjustments, for Settings › Timetable and Match my mosque (spec §2.2); null when the
      * entry does not apply at [location] (see [PrayerEngine.ownDay]).
      */
-    fun ownDay(location: GeoLocation, date: LocalDate, settings: PrayerSettings, timetable: String): PrayerDay? =
-        PrayerEngine.ownDay(placeOf(location), date, choiceOf(timetable), engineSettingsOf(settings))
+    fun ownDay(location: GeoLocation, date: LocalDate, settings: PrayerSettings, timetable: String): PrayerDay? {
+        val place = placeOf(location)
+        if (usesWebCalculator(place, timetable)) {
+            val hanafi = settings.school == "hanafi"
+            return WebPrayerCalculator.prayerDay(
+                latitude = location.latitude,
+                longitude = location.longitude,
+                date = date,
+                zone = TimeZone.of(location.timeZoneId),
+                settings = WebPrayerCalculator.Default.copy(mazhab = if (hanafi) "hanafi" else "syafii"),
+                school = if (hanafi) AsrSchool.HANAFI else AsrSchool.STANDARD,
+                methodId = WAHDAH_ISLAMIYAH_TIMETABLE,
+            )
+        }
+        return PrayerEngine.ownDay(place, date, choiceOf(timetable), engineSettingsOf(settings))
+    }
 
     companion object {
         private const val AUTOMATIC = "automatic"
+        private val INDONESIA_ZONES = setOf("Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura")
+
+        private fun usesWebCalculator(place: Place, timetable: String): Boolean =
+            timetable == WAHDAH_ISLAMIYAH_TIMETABLE || (timetable == AUTOMATIC && isWebPlace(place))
+
+        private fun isWebPlace(place: Place): Boolean =
+            place.countryCode.equals("ID", ignoreCase = true) || place.zoneId in INDONESIA_ZONES
+
+        private fun wahdahEntry(): RegistryEntry =
+            requireNotNull(Registry.byId(WAHDAH_ISLAMIYAH_TIMETABLE)) { "missing $WAHDAH_ISLAMIYAH_TIMETABLE" }
 
         /** A stored timetable as the engine takes it. */
         fun choiceOf(timetable: String): TimetableChoice =

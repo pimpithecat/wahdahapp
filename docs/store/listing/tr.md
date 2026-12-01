@@ -1,34 +1,36 @@
 # Mağaza metni — Türkçe
 
 Alanlar mağazaların kendi alanlarıdır; sınırlar parantez içindedir ve `tools/store-listing-check.py`
-bunları denetler. Her bloğu konsola olduğu gibi kopyalayın.
+bunları denetler. Her bloğu konsola olduğu gibi kopyalayın. 1.3.2 (41) için güncellendi.
 
 ## Google Play
 
 ### Title (30)
-Taqwa: Namaz, Kur’an ve Kıble
+WahdahApp: Namaz & Kur’an
 
 ### Short description (80)
-Namaz vakitleri, ezan, tilavetli Kur’an, zikirler, Kıble. Çevrimdışı çalışır.
+Namaz vakti, ezan, Kur’an ve kıble. Çevrimdışı, reklamsız.
 
 ### Full description (4000)
-Taqwa, günün temel ihtiyaçlarını tek bir sakin yerde toplar: bulunduğunuz yerin namaz vakitleri, her vakitte bir tekbir ya da ezanın ilk saniyeleri, okumak ve dinlemek için Kur’an’ın tamamı, sabah ve akşam zikirleri ve Kıble. Çevrimdışı çalışır, hiçbir ücret istemez, reklam göstermez ve hesap açtırmaz.
+WahdahApp, günün temel ihtiyaçlarını tek bir sakin yerde toplar: bulunduğunuz yerin namaz vakitleri, her vakitte bir tekbir ya da ezanın ilk saniyeleri, okumak ve dinlemek için Kur’an’ın tamamı, sabah ve akşam zikirleri ve Kıble. Çevrimdışı çalışır, hiçbir ücret istemez, reklam göstermez ve hesap açtırmaz.
 
 NAMAZ VAKİTLERİ
 • Telefonunuzun konumundan ya da 34.000’den fazla şehir arasından seçeceğiniz bir şehirden, bulunduğunuz yere göre vakitler.
-• Yakınınızdaki camilerin uyduğu takvime göre vakitler. Taqwa bu takvime sahipse onu yeniden hesaplar ve yayımlanan tablolarla gün gün karşılaştırır: karşılaştırılan her günde hiçbir namaz yayımlanan vakitten önce başlamaz. Takvim henüz tam doğrulanmadıysa Taqwa bir güvenlik payı ekler; camiler farklı takvimlere uyuyorsa ihtiyatlı vakitler gösterir, yani her namaz hepsinde vakit girdikten sonra görünür; hiçbir takvim bilinmiyorsa vakitleri ihtiyatlı biçimde hesaplar.
-• Vakitlerin kime ait olduğunu görmek için Namaz ekranındaki (i) simgesine dokunun; nasıl hesaplanıp doğrulandıkları “Bu vakitler hakkında” ekranında anlatılır. “Camimle eşleştir”, caminizin panosundaki iki vakitten takvimini bulmaya çalışır; alışılmış hesaplama yöntemleri (Dünya İslam Birliği, Mısır, Karaçi, ISNA ve daha fazlası) ve her namaz için ayrı düzeltme de mevcuttur.
+• Yakınınızdaki camilerin uyduğu takvime göre vakitler. WahdahApp bu takvime sahipse onu yeniden hesaplar ve yayımlanan tablolarla gün gün karşılaştırır: hiçbir namaz yayımlanan vakitten önce başlamaz. Takvim tam doğrulanmadıysa güvenlik payı ekler; camiler farklı takvimlere uyuyorsa ihtiyatlı vakitler gösterir; hiçbiri bilinmiyorsa ihtiyatlı hesaplar.
+• Vakitlerin kime ait olduğunu görmek için Namaz ekranındaki (i) simgesine dokunun; “Bu vakitler hakkında” nasıl doğrulandıklarını anlatır. “Camimle eşleştir”, caminizin panosundaki iki vakitten takvimini bulur; alışılmış yöntemler ve namaz başına düzeltme de vardır.
 • Gecenin alışılmış açılar için fazla kısa kaldığı yüksek enlemler için kurallar.
-• Her namaz için bir bildirim: net bir uyarı tonu, bir tekbir ya da farklı seslerden birinin okuduğu ezanın ilk saniyeleri; dilerseniz öncesinde bir hatırlatma, ezandan belirlediğiniz dakika sonra bir kamet hatırlatması ve en faziletli vaktinde bir kuşluk namazı hatırlatmasıyla.
+• Her namaz için bildirim: net bir ton, tekbir ya da ezanın ilk saniyeleri; dilerseniz öncesinde, kamette ve kuşlukta hatırlatma.
 • Cuma günleri öğle vaktinde Cuma etiketi, günün vakitlerini ve sonraki vakte geri sayımı gösteren ana ekran widget’ları, miladi tarihin yanında hicri tarih.
 • Tercihinize göre 24 saat ya da 12 saat biçimi.
+• Ayın namaz vakitlerini PDF olarak, kendi dilinizde indirin; önceki veya sonraki hicri aya geçin.
 
 KUR’AN
 • Medine Mushafı ile aynı hatta eksiksiz Osmanî metin; basılı Mushaf’tan okur gibi okumak istediğinizde geleneksel sayfa düzeni.
+• Mushaf sayfa görüntüleri yaklaşık 83 MB’tır. Ayarlar › Kur’an kapladığı yeri gösterir, siler ve istediğinizde yeniden indirir; indirme, mobil veriye izin vermediğiniz sürece Wi-Fi bekler.
 • Her ayetin altında gösterilen Türkçe, İngilizce, Fransızca, Endonezce, Urduca ve Bengalce mealler ile Arapça tefsir.
 • Arapça metinde ve meallerde arama.
 • Yer imleri, kopyalama ve paylaşma, bir de sizi kaldığınız yere geri götüren bir kart.
-• On karinin tilaveti; her sure için bir kez indirilir, çevrimdışı çalar, kilit ekranı denetimleriyle; bir sure bitince sonraki başlar.
+• On karinin tilaveti; her sure için bir kez, varsayılan olarak Wi-Fi ile (izin verirseniz mobil veriyle) indirilir, çevrimdışı çalar, kilit ekranı denetimleriyle; bir sure bitince sonraki başlar.
 • Tilavet sırasında telefonunuzun kendi sesi, o dil için telefonda bir ses varsa, her ayetten sonra meali ya da tefsiri sesli okuyabilir.
 • Günün ayeti widget’ı.
 
@@ -45,58 +47,57 @@ TESBİH
 GÜVENİLMEK İÇİN YAPILDI
 • Hesap yok, reklam yok, analiz yok, hiçbir türden takip yok.
 • Konumunuz vakitleri hesaplamak için telefonunuzda kullanılır ve hiçbir yere gönderilmez.
-• İnternet yalnızca tilavet için kullanılır: istediğiniz ses kayıtları ve, tilaveti kullandıktan sonra, kari listesinin günde bir kez denetlenmesi.
+• İnternet yalnızca istediğiniz şeyler için kullanılır: tilavet sesleri ve Mushaf sayfa görüntüleri, bir de tilaveti kullandıktan sonra kari listesinin günde bir kez denetlenmesi. Sizinle ilgili hiçbir şey yüklenmez.
+• WahdahApp’i Ayarlar’dan değerlendirin veya paylaşın.
 • GPL ile ücretsiz ve açık kaynak; her kaynak ve lisans uygulama içinde anılır.
 
-Türkçe, Arapça, İngilizce, Fransızca, Endonezce, Urduca ve Bengalce olarak sunulur.
+Yedi dilde sunulur, Türkçe dahil.
 
-Namaz vakitleri Taqwa’nın kendi motoruyla hesaplanır; Kıble yönü Adhan kütüphanesiyle. Kur’an metni Tanzil Projesi’nden. Zikir metinleri OpenDua’dan. Tilavetler, karilerin ücretsiz dağıtım için lisansladığı Islamic Network kayıtlarından. Taqwa’nın, takvimlerini izlediği dinî kurumlarla bir bağı yoktur.
+Namaz vakitleri WahdahApp’in kendi motoruyla hesaplanır; Kıble yönü Adhan kütüphanesiyle. Kur’an metni Tanzil Projesi’nden. Zikir metinleri OpenDua’dan. Tilavetler Islamic Network kayıtlarından. WahdahApp, Mohamed Abulgasem’in açık kaynaklı Taqwa projesinden geliştirilmiştir ve takvimlerini izlediği dinî kurumlarla bir bağı yoktur.
 
-Web sitesi: https://taqwa.world/tr/
-Destek: support@taqwa.world
+Web sitesi: https://salat.markazsunnah.com/
+Destek: support@markazsunnah.com
 
 ### Release notes (500)
-Taqwa’ya hoş geldiniz; her gün yanınızda sakin bir yol arkadaşı:
-• Taqwa’nın yerel takvimini bildiği yerlerde o takvime göre namaz vakitleri; her vakitte bir tekbir ya da ezanın ilk saniyeleri
-• Kur’an’ın tamamı çevrimdışı, mealleriyle; on karinin tilaveti indirilebilir
-• Kıble, tesbih sayacı, hicri tarih ve widget’lar
-• Yedi dil: Türkçe, İngilizce, Arapça, Fransızca, Endonezce, Urduca ve Bengalce
-Ücretsiz; reklam yok, hesap yok, takip yok.
+1.3.2 sürümündeki yenilikler:
+• Değerlendir mağaza sayfasını açar; Paylaş sitesini gönderir
+• Android 15/16 edge-to-edge düzeltildi, öngörülü geri
+• Klavye Tesbih ve aramada alanları kapatmıyor
+• Yardım: tanılama kaydını kopyala, geri bildirim e-postasına eklenir
+• Ayarlar › Kur'an: Mushaf sayfa boyutu, silme ve yeniden indirme
+• PDF çizelgesi uygulama dilini izliyor, ay seçimi var
+• PDF kaydederken oluşan çökme giderildi
+• App telefonun dilini izliyor
+• ar/bn/fr/tr/ur çevirileri tamamlandı
 
 ## App Store
 
 ### Name (30)
-Taqwa: Namaz, Kur’an ve Kıble
-
-(From the next version. 1.0.0 went out under the name App Store Connect accepted on 22 September 2026; the listing said "Taqwa", but plain "Taqwa" is taken on the store, so it is probably the English title. If this name is refused as taken, keep that one and the 1.0.0 subtitle, which then adds the local words the name lacks.)
+WahdahApp: Namaz & Kur’an
 
 ### Subtitle (30)
-Ezan ve zikirmatik, reklamsız
-
-(From the next version. In 1.0.0: "Namaz vakitleri, Kur’an, Kıble". Names and subtitles change only with a new version.)
+Namaz, Kur’an & kıble
 
 ### Promotional text (170)
-Camilerinizin takvimine göre namaz vakitleri; Taqwa takvime sahipse gün gün karşılaştırılır. Ezan, tilavetli Kur’an, sabah ve akşam zikirleri ve Kıble.
-
-(Proposal of 29 September, the owner's to take or leave; editable at any time. Until then: "Bulunduğunuz yerin namaz vakitleri, vakti gelince ezan, okumak ve dinlemek için Kur’an’ın tamamı ve Kıble. Ücretsiz, çevrimdışı, hesapsız ve reklamsız.")
+Camilerinizin takvimine göre namaz vakitleri, gün gün doğrulanır. Ezan, tilavetli Kur’an, sabah akşam zikirleri, kıble ve ayın PDF çizelgesi.
 
 ### Keywords (100)
-kuran,vakitleri,vakti,tilavet,meal,mushaf,tesbih,zikir,ramazan,imsakiye,islam,müslüman,pusula,cami
-
-(From the next version, trimmed of words the new name and subtitle already carry. In 1.0.0: ezan,kuran,vakti,tilavet,meal,mushaf,tesbih,zikir,ramazan,imsakiye,iftar,sahur,islam,müslüman,pusula)
-
-(Apple states the limit as 100 bytes, and ü and ı take two, so the list with "hicri" was 101. "cami" in hicri's place, for Camimle eşleştir, is a proposal of 29 September; without it drop hicri alone: kuran,vakitleri,vakti,tilavet,meal,mushaf,tesbih,zikir,ramazan,imsakiye,islam,müslüman,pusula)
+kuran,vakitleri,vakti,tilavet,meal,mushaf,pdf,tesbih,zikir,ramazan,imsakiye,islam,pusula,cami
 
 ### Description (4000)
 (Yukarıdaki Play tam açıklamasıyla aynı metin.)
 
 ### What's new (4000)
-1.1.0 sürümündeki yenilikler:
-• Sabah ve akşam zikirleri: ekranda sayın, Kur’an’dan olanları seçtiğiniz karinin sesinden dinleyin, dilerseniz hatırlatma kurun
-• Ayarlar’da 12 saat biçimi
-• Namaz vakitleri Suudi Arabistan, Kazakistan, Filistin, Suriye, Kuzey Amerika ve daha birçok yerde şehrinizin kendi takvimini daha yakından izliyor
-• Taqwa’yı Ayarlar’dan değerlendirin ve paylaşın
-• Daha anlaşılır ifadeler; mesafeler de dilinizdeki sayı yazımıyla gösteriliyor
+1.3.2 sürümündeki yenilikler:
+• Değerlendir mağaza sayfasını açar; Paylaş sitesini gönderir
+• Android 15/16’da edge-to-edge ve öngörülü geri
+• Klavye artık Tesbih ve aramada alanları kapatmıyor
+• Yardım: tanılama kaydını kopyala; geri bildirim e-postasına eklenir
+• Ayarlar › Kur’an: Mushaf sayfa boyutu, silme ve yeniden indirme
+• PDF çizelgesi uygulama dilini izliyor, ay seçimi var
+• PDF kaydederken oluşan çökme giderildi
+• Uygulama telefonun dilini izliyor
+• Arapça, Bengalce, Fransızca, Türkçe ve Urduca çeviriler tamamlandı
 
 ## Screenshot captions (her biri tek kısa satır, çerçeveli ekran görüntüsünün üstünde)
 1. Bulunduğunuz yerin namaz vakti
@@ -110,4 +111,10 @@ kuran,vakitleri,vakti,tilavet,meal,mushaf,tesbih,zikir,ramazan,imsakiye,islam,m�
 9. Sabah ve akşam zikirleri
 
 ## Review notes (App Store and Play, English only)
-No account or sign-in. Location is optional: Settings › Location lets a reviewer choose any city instead. Everything works offline except recitation downloads, which fetch audio from a public GitHub release on request. To see the lock-screen player, play a surah and lock the phone. Widgets are added from the home screen's widget gallery. Nothing is collected or sent anywhere; the privacy policy is at https://taqwa.world/privacy/.
+No account or sign-in. Location is optional: Settings › Location lets a reviewer choose any city instead. Everything works offline except downloads you ask for: recitation audio from a public repository, and the optional Mushaf page images (about 83 MB, from files.quran.app). To see the lock-screen player, play a surah and lock the phone. Widgets are added from the home screen's widget gallery. Nothing is collected or sent anywhere; the privacy policy is at https://salat.markazsunnah.com/privacy/.
+
+## ASO notes (not pasted)
+- Başlık önce markayı, sonra en güçlü iki sorguyu taşır: "Namaz" ve "Kur’an". "vakit", "ezan", "kıble" ve "reklamsız" kısa açıklamada; Play başlıktan sonra en çok o satırı dizinler.
+- İlk paragraf aynı terimleri doğal biçimde yineler (namaz vakitleri, ezan, Kur’an, kıble, çevrimdışı) ve özellik listesinden önce gelir.
+- Anahtar sözcüklere "mushaf" ve "pdf" eklendi (1.3.2 yüzeyleri); "cami" korundu. Apple’ın 100 bayt sınırı için UTF-8 bayt olarak sayıldı.
+- "WahdahApp’i değerlendirin" yalnızca Play açıklamasında; App Store metninde tekrarlanmadı.

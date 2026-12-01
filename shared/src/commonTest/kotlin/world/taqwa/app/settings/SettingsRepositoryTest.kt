@@ -17,6 +17,7 @@ import world.taqwa.app.domain.DuhaTiming
 import world.taqwa.app.domain.NotificationSettings
 import world.taqwa.app.domain.ObligatoryPrayers
 import world.taqwa.app.domain.Prayer
+import world.taqwa.app.domain.WAHDAH_ISLAMIYAH_TIMETABLE
 import world.taqwa.app.domain.PrayerSound
 import world.taqwa.app.i18n.ClockFormat
 import world.taqwa.app.quran.ReadingMode
@@ -77,11 +78,11 @@ class SettingsRepositoryTest {
     // -- a location save never writes a method or a timetable (spec §8) -------------------------
 
     @Test
-    fun aLocationSaveInSaudiArabiaWritesNoMethodAndLeavesTheTimetableAutomatic() = runTest {
+    fun aLocationSaveInSaudiArabiaWritesNoMethodAndLeavesTheDefaultTimetable() = runTest {
         val store = freshStore("t9-method-country-sa")
         val repo = SettingsRepository(store)
         repo.setLocation(GeoLocation(24.7136, 46.6753, "Asia/Riyadh", countryCode = "SA"))
-        assertEquals("automatic", repo.prayerSettings.first().timetable)
+        assertEquals(WAHDAH_ISLAMIYAH_TIMETABLE, repo.prayerSettings.first().timetable)
         assertEquals(null, store.data.first()[SettingsKeys.METHOD])
     }
 
@@ -461,15 +462,15 @@ class SettingsRepositoryTest {
     // -- the never-early engine's own settings (Task 9, spec §2.2) -------------------------------
 
     @Test
-    fun theNewPrayerSettingsFieldsDefaultToAutomaticAndOff() = runTest {
+    fun theNewPrayerSettingsFieldsDefaultToWahdahAndOff() = runTest {
         val s = repo("t9-prayer-fields-default").prayerSettings.first()
-        assertEquals("automatic", s.timetable)
+        assertEquals(WAHDAH_ISLAMIYAH_TIMETABLE, s.timetable)
         assertEquals("automatic", s.school)
         assertEquals(false, s.showBothAsr)
         assertEquals(false, s.showWhereDiffer)
         assertEquals(false, s.saudiFajrLater)
         assertEquals(emptyMap(), s.confirmedAdjustments)
-        assertEquals(null, s.legacyHighLatitude)
+        assertEquals(HighLatitudePreference.AUTOMATIC, s.legacyHighLatitude)
     }
 
     @Test
@@ -502,6 +503,7 @@ class SettingsRepositoryTest {
     fun legacyHighLatitudeIsKeptOnlyWhileTheTimetableNamesAnOtherMethod() = runTest {
         val r = repo("t9-legacy-high-lat")
         r.setLegacyHighLatitude(HighLatitudePreference.MIDDLE_OF_NIGHT)
+        r.setTimetable("automatic")
         assertEquals(null, r.prayerSettings.first().legacyHighLatitude, "Automatic ignores it")
         r.setTimetable("other.karachi")
         assertEquals(

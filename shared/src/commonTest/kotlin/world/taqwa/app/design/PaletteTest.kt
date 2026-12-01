@@ -7,24 +7,30 @@ import kotlin.test.assertNotEquals
 
 class PaletteTest {
     @Test
-    fun lightAccentIsDeepenedForContrastOnPaper() {
-        assertEquals(Color(0xFFB5820B), LightColors.accent)
+    fun lightThemeUsesTheToskaIdentity() {
+        assertEquals(Color(0xFF53B5BE), LightColors.primary)
+        assertEquals(Color(0xFFD8EFF5), LightColors.primaryContainer)
+        assertEquals(Color(0xFFFFFFFF), LightColors.onPrimary)
+        assertEquals(Color(0xFF111111), LightColors.textPrimary)
     }
 
     @Test
-    fun darkAccentIsFullStrength() {
-        assertEquals(Color(0xFFF0B429), DarkColors.accent)
+    fun darkThemeSoftensTheToskaAndUsesADarkNeutral() {
+        assertEquals(Color(0xFF7CCBD2), DarkColors.primary)
+        assertEquals(Color(0xFF121212), DarkColors.background)
+        assertEquals(Color(0xFFEDEDED), DarkColors.textPrimary)
     }
 
     @Test
-    fun accentDiffersBetweenModes() {
-        assertNotEquals(LightColors.accent, DarkColors.accent)
+    fun accentAndPrimaryStayTheSameRole() {
+        assertEquals(LightColors.primary, LightColors.accent)
+        assertEquals(DarkColors.primary, DarkColors.accent)
     }
 
     @Test
     fun darkIsNotAnInvertedLightMode() {
-        assertEquals(Color(0xFF0B0D0C), DarkColors.background)
-        assertEquals(Color(0xFF131614), DarkColors.surface)
+        assertEquals(Color(0xFF121212), DarkColors.background)
+        assertEquals(Color(0xFF1B1F1F), DarkColors.surface)
         assertNotEquals(DarkColors.background, DarkColors.surface)
     }
 }

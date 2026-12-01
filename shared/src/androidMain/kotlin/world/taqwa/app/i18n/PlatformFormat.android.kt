@@ -90,4 +90,5 @@ internal class AndroidPlatformFormat(
     }
 }
 
-actual fun createPlatformFormat(clockFormat: ClockFormat): PlatformFormat = AndroidPlatformFormat(clockFormat = clockFormat)
+actual fun createPlatformFormat(clockFormat: ClockFormat): PlatformFormat =
+    AndroidPlatformFormat(locale = AppLocale.currentLocale(), clockFormat = clockFormat)

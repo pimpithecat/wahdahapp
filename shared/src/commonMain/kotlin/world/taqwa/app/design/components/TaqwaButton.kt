@@ -40,12 +40,12 @@ fun TaqwaPrimaryButton(
             .defaultMinSize(minHeight = 48.dp)
             .alpha(if (enabled) 1f else DisabledAlpha)
             .clip(RoundedCornerShape(percent = 50))
-            .background(colors.textPrimary)
+            .background(colors.primary)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(vertical = 14.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, color = colors.background, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
+        Text(text, color = colors.onPrimary, fontWeight = FontWeight.ExtraBold, fontSize = 16.sp)
     }
 }
 

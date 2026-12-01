@@ -6,6 +6,7 @@ import world.taqwa.app.crash.installCrashHandler
 import world.taqwa.app.notifications.NotificationTopUpWorker
 import world.taqwa.app.notifications.notificationSmallIconResId
 import world.taqwa.app.settings.appContext
+import world.taqwa.app.i18n.AppLocale
 import world.taqwa.app.widget.TaqwaWidgets
 import world.taqwa.app.widget.WidgetPlacement
 import world.taqwa.app.widget.androidAyahWidgetUpdateHook
@@ -20,6 +21,7 @@ class TaqwaApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         appContext = applicationContext
+        AppLocale.configure(this)
         // First, so that a crash anywhere below is already recorded (crash spec §2).
         installCrashHandler(crashLogStore)
         notificationSmallIconResId = R.drawable.ic_stat_taqwa

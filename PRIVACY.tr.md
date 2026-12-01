@@ -1,10 +1,10 @@
 # Taqwa gizlilik politikası
 
-_Son güncelleme 29 Eylül 2026. Android ve iOS'ta Taqwa 1.0.0 ve sonrası için geçerlidir._
+_Son güncelleme 7 Kasım 2026. Android ve iOS'ta Taqwa 1.0.0 ve sonrası için geçerlidir._
 
 Taqwa; hesabı, reklamı ve analizi olmayan ücretsiz bir İslami uygulamadır. Çevrimdışı çalışır.
-İnterneti tek bir şey için kullanır: Kur'an tilavetlerini indirmek, o da yalnızca siz
-istediğinizde.
+Yalnızca istediğiniz şeyleri indirmek için — Kur'an tilavetlerini ve Mushaf sayfa görüntülerini —
+ve tilaveti kullandıktan sonra günde bir kez güncel kâri listesini denetlemek için çevrimiçi olur.
 
 ## Telefonunuzda kalanlar
 
@@ -44,10 +44,18 @@ bildirimi anlatır: docs.github.com/site-policy/privacy-policies/github-general-
 Tilavetle ilgili herhangi bir şeyi bir kez açtıktan sonra — kari listesi, Tilavet ayarları ya da
 bir indirme — uygulama ayrıca günde bir kez, aynı depodan güncellenmiş bir kari listesi olup olmadığını kontrol eder. Bu
 istek herkes için aynıdır ve IP adresinizden başka hiçbir şeyi ele vermez. Tilaveti ilk kez
-kullanana kadar uygulama hiçbir ağ isteği yapmaz.
+kullanana ya da Mushaf sayfalarını indirene kadar uygulama hiçbir ağ isteği yapmaz.
 
 İndirilen tilavetler, Ayarlar › Kur'an › Tilavet › İndirilenler altından her kari için ayrı
 ayrı silinebilir.
+
+## Mushaf sayfa görüntüleri
+
+Görüntülü Mushaf — Kur'an sayfalarının basılı hâli — sayfa görüntülerini ve ayet koordinatlarını
+Quran.app'in herkese açık dosya servisinden (files.quran.app) indirir; bu da yalnızca siz indirmeyi
+seçtiğinizde olur. Takım yaklaşık 83 MB'tır ve telefonunuzda saklanır; uygulamayı silmek onu da
+siler. Her indirme gibi bu istek de servise IP adresinizi ve hangi dosyayı istediğinizi gösterir;
+sizi tanımlayan hiçbir şey taşımaz: ne hesap, ne cihaz tanımlayıcısı, ne de çerez.
 
 ## Sesli okuma
 

@@ -1,23 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Debug-only additions: the cleartext exception for the local test server, and the two broadcast
-  receivers a device round drives recitation with. Neither is in the release manifest, and nothing
-  in a main source set references either.
-
-  `src/androidDebug`, not `src/debug`: `androidApp/build.gradle.kts` points AGP's build-type
-  manifest overlay here, at the KMP layout's own debug source set, so a receiver declared in
-  `src/debug` is never merged and cannot be reached by `am broadcast`.
+  Debug-only manifest. Without it the harness receivers in this source set are never registered,
+  and `tools/store/capture-android.sh` (which drives the store screenshots over adb) cannot reach
+  them. Nothing here reaches a release build: Gradle merges src/debug only into debug variants.
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:networkSecurityConfig="@xml/network_security_config">
-        <receiver
-            android:name="world.taqwa.app.debug.RecitationDebugReceiver"
-            android:exported="true" />
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:networkSecurityConfig="@xml/network_security_config"
+        tools:node="merge">
+
+        <!-- Screenshot harness: screens, themes, reading modes, translations. -->
         <receiver
             android:name="world.taqwa.app.debug.RecitationHarnessReceiver"
-            android:exported="true">
+            android:exported="true"
+            tools:ignore="ExportedReceiver"
+            tools:node="merge">
             <intent-filter>
                 <action android:name="world.taqwa.app.debug.RECITATION" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Downloader hand for reproducing download bugs on a device. -->
+        <receiver
+            android:name="world.taqwa.app.debug.RecitationDebugReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver"
+            tools:node="merge">
+            <intent-filter>
+                <action android:name="world.taqwa.app.DEBUG_RECITATION" />
             </intent-filter>
         </receiver>
     </application>

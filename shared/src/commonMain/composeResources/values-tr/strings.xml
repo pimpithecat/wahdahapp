@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Taqwa</string>
+    <string name="app_name">WahdahApp</string>
     <!-- Bu dosyadaki metinlerin dili; “arayüz Arapça mı?” kararlarının okuduğu tek bilgi. -->
     <string name="ui_language">tr</string>
 
@@ -13,7 +13,7 @@
     <string name="sheet_a11y_drag_handle">Sürükleme tutamacı</string>
 
     <!-- Tanıtım -->
-    <string name="onboarding_welcome_title">Taqwa</string>
+    <string name="onboarding_welcome_title">WahdahApp</string>
     <string name="onboarding_welcome_body">Namaz vakitleri, kıble ve Kur’an. Sonsuza dek ücretsiz. Reklam yok, hesap yok, çevrimdışı çalışır.</string>
     <string name="onboarding_welcome_cta">Başlayalım</string>
     <string name="onboarding_location_title">Neredesiniz?</string>
@@ -23,15 +23,15 @@
     <string name="onboarding_notifications_body">Her namaz için bir bildirim. Sesi her vakit için ayrı seçersiniz, dilediğiniz zaman da değiştirebilirsiniz.</string>
     <string name="onboarding_notifications_secondary">Şimdi değil</string>
     <string name="onboarding_exact_title">Alarmlar ve hatırlatıcılar</string>
-    <string name="onboarding_exact_body">Android, tam namaz vaktinde ancak Taqwa için “Alarmlar ve hatırlatıcılar” izni verilmişse çalabilir. İzin olmadan bildirim bir saate kadar gecikebilir.</string>
+    <string name="onboarding_exact_body">Android, tam namaz vaktinde ancak WahdahApp için “Alarmlar ve hatırlatıcılar” izni verilmişse çalabilir. İzin olmadan bildirim bir saate kadar gecikebilir.</string>
     <string name="onboarding_widget_title">Ana ekranınızda</string>
-    <string name="onboarding_widget_body">Taqwa widget’ı, uygulamayı açmadan sonraki vakti ve canlı geri sayımı gösterir.</string>
-    <string name="onboarding_widget_body_ios">Taqwa widget’ı, uygulamayı açmadan sonraki vakti ve canlı geri sayımı gösterir. Eklemek için ana ekrandaki Taqwa simgesine basılı tutun ve bir widget boyutu seçin.</string>
-    <string name="onboarding_widget_body_ios_legacy">Taqwa widget’ı, uygulamayı açmadan sonraki vakti ve canlı geri sayımı gösterir. Eklemek için ana ekrana basılı tutun, üst köşedeki artı işaretine dokunun, sonra Taqwa’yı aratın.</string>
+    <string name="onboarding_widget_body">WahdahApp widget’ı, uygulamayı açmadan sonraki vakti ve canlı geri sayımı gösterir.</string>
+    <string name="onboarding_widget_body_ios">WahdahApp widget’ı, uygulamayı açmadan sonraki vakti ve canlı geri sayımı gösterir. Eklemek için ana ekrandaki WahdahApp simgesine basılı tutun ve bir widget boyutu seçin.</string>
+    <string name="onboarding_widget_body_ios_legacy">WahdahApp widget’ı, uygulamayı açmadan sonraki vakti ve canlı geri sayımı gösterir. Eklemek için ana ekrana basılı tutun, üst köşedeki artı işaretine dokunun, sonra WahdahApp’yı aratın.</string>
     <string name="onboarding_widget_cta_add">Widget ekle</string>
     <string name="onboarding_widget_cta_done">Tamam</string>
     <string name="onboarding_widget_secondary">Belki sonra</string>
-    <string name="onboarding_widget_steps_android">Ana ekranınız uygulamaların widget eklemesine izin vermiyor, bu yüzden kendiniz ekleyin: ana ekranda boş bir yere basılı tutun (veya iki parmağınızla sıkıştırın), Widget’lar bölümüne dokunun, Taqwa’yı bulun ve widget’ı yerine sürükleyin.</string>
+    <string name="onboarding_widget_steps_android">Ana ekranınız uygulamaların widget eklemesine izin vermiyor, bu yüzden kendiniz ekleyin: ana ekranda boş bir yere basılı tutun (veya iki parmağınızla sıkıştırın), Widget’lar bölümüne dokunun, WahdahApp’yı bulun ve widget’ı yerine sürükleyin.</string>
 
     <!-- Vakit adları. Yanlarında duran Arapça ad hiçbir zaman bir kaynak dizesi değildir: her
          dilde aynı olduğu için PrayerNaming içinde yaşar. -->
@@ -62,7 +62,7 @@
         <item quantity="other">%1$s dakika</item>
     </plurals>
     <string name="prayer_exact_alarms_label">TAM ALARMLAR KAPALI</string>
-    <string name="prayer_exact_alarms_body">Taqwa için “Alarmlar ve hatırlatıcılar” izni verilmediği sürece Android bir saate kadar geç çalabilir.</string>
+    <string name="prayer_exact_alarms_body">WahdahApp için “Alarmlar ve hatırlatıcılar” izni verilmediği sürece Android bir saate kadar geç çalabilir.</string>
     <string name="prayer_no_location_title">Henüz konum yok</string>
     <string name="prayer_choose_city">Şehir seç</string>
     <string name="prayer_location_settings">Konumu Ayarlar’dan aç</string>
@@ -70,11 +70,11 @@
 
     <!-- Prayer engine: the Prayer screen (Task 10) -->
     <string name="prayer_whose_checked_title">%1$s takvimi</string>
-    <string name="prayer_whose_checked_body">%2$s için %1$s vakitleri; Taqwa bunları yeniden hesaplayıp yayımlanan takvimle karşılaştırdı.</string>
+    <string name="prayer_whose_checked_body">%2$s için %1$s vakitleri; WahdahApp bunları yeniden hesaplayıp yayımlanan takvimle karşılaştırdı.</string>
     <string name="prayer_whose_unchecked_title">%1$s yöntemi, henüz tam doğrulanmadı</string>
-    <string name="prayer_whose_unchecked_body">Taqwa, %2$s vakitlerini %1$s yöntemiyle, bir güvenlik payı ekleyerek hesaplar.</string>
-    <string name="prayer_whose_cautious_body">Buradaki camiler farklı takvimlere uyuyor; Taqwa her namazı, hepsinde vakit girdikten sonra gösterir.</string>
-    <string name="prayer_whose_calculated_body">Burada bilinen yerel bir takvim yok; Taqwa bu vakitleri ihtiyatlı biçimde hesaplar.</string>
+    <string name="prayer_whose_unchecked_body">WahdahApp, %2$s vakitlerini %1$s yöntemiyle, bir güvenlik payı ekleyerek hesaplar.</string>
+    <string name="prayer_whose_cautious_body">Buradaki camiler farklı takvimlere uyuyor; WahdahApp her namazı, hepsinde vakit girdikten sonra gösterir.</string>
+    <string name="prayer_whose_calculated_body">Burada bilinen yerel bir takvim yok; WahdahApp bu vakitleri ihtiyatlı biçimde hesaplar.</string>
     <string name="prayer_about_these_times">Bu vakitler hakkında</string>
     <string name="prayer_times_by">%1$s vakitleri</string>
     <string name="prayer_whose_a11y">%1$s, %2$s. Vakitlerin kaynağını açar</string>
@@ -83,7 +83,7 @@
     <string name="prayer_source_published_method">Yayımlanan yöntem</string>
     <string name="prayer_polar_line">Güneş bugün burada ne doğuyor ne batıyor; bu yüzden bazı vakitler, güneşin doğup battığı en yakın enleme göre belirlenir.</string>
     <string name="prayer_card_cautious_title">Buradaki camiler farklı takvimlere uyuyor</string>
-    <string name="prayer_card_cautious_body">Taqwa her namazı, hepsinde vakit girdikten sonra gösterir.</string>
+    <string name="prayer_card_cautious_body">WahdahApp her namazı, hepsinde vakit girdikten sonra gösterir.</string>
     <string name="prayer_card_sunni_title">Bunlar Sünni namaz vakitleridir</string>
     <string name="prayer_card_sunni_body">Şii (Caferî) uygulamasında akşam namazı ve iftar daha geçtir.</string>
     <string name="prayer_match_my_mosque">Camimle eşleştir</string>
@@ -108,7 +108,7 @@
     <string name="prayer_clock_region_chihuahua">Chihuahua</string>
     <string name="prayer_clock_region_paraguay">Paraguay</string>
     <string name="prayer_differ_before">%1$s takviminde %2$s %3$s itibarıyla başlıyor</string>
-    <string name="prayer_differ_after">%1$s takviminde %2$s başladı · Taqwa %3$s itibarıyla gösteriyor</string>
+    <string name="prayer_differ_after">%1$s takviminde %2$s başladı · WahdahApp %3$s itibarıyla gösteriyor</string>
     <string name="prayer_other_asr">%1$s %2$s</string>
 
     <!-- Ayarlar kökü -->
@@ -121,23 +121,23 @@
     <string name="settings_notifications">Bildirimler</string>
     <string name="settings_appearance">Görünüm</string>
     <string name="settings_language">Dil</string>
-    <string name="settings_about">Taqwa hakkında</string>
+    <string name="settings_about">WahdahApp hakkında</string>
     <string name="settings_attribution">Kaynaklar ve lisanslar</string>
-    <string name="settings_rate">Taqwa’yı değerlendir</string>
-    <string name="settings_share">Taqwa’yı paylaş</string>
-    <string name="settings_share_message">Taqwa: namaz vakitleri, Kur’an ve kıble. Ücretsiz, reklamsız, hesapsız.</string>
+    <string name="settings_rate">WahdahApp’yı değerlendir</string>
+    <string name="settings_share">WahdahApp’yı paylaş</string>
+    <string name="settings_share_message">WahdahApp: namaz vakitleri, Kur’an ve kıble. Ücretsiz, reklamsız, hesapsız.</string>
     <string name="settings_not_set">Belirlenmedi</string>
     <string name="settings_notifications_off">Kapalı</string>
     <string name="settings_notifications_on_count">%1$s açık</string>
-    <string name="settings_version_value">1.3.0</string>
+    <string name="settings_version_value">1.3.2</string>
 
-    <!-- “Taqwa hakkında” ekranı. Ürün adı, simgede olduğu gibi Latin harfleriyle kalır. -->
+    <!-- “WahdahApp hakkında” ekranı. Ürün adı, simgede olduğu gibi Latin harfleriyle kalır. -->
     <string name="about_tagline">Ücretsiz, herkes için, kalıcı olarak.</string>
     <string name="about_privacy_label">GİZLİLİK</string>
     <string name="about_stays_title">Telefonunuzda kalır</string>
     <string name="about_stays_body">Konum, ayarlar, yer imleri ve sayaçlar telefonunuzdan çıkmaz.</string>
     <string name="about_online_title">Yalnızca siz isteyince çevrimiçi</string>
-    <string name="about_online_body">İnternet tek bir şey için kullanılır: Taqwa’nın GitHub’daki herkese açık deposundan indirmeyi seçtiğiniz tilavetler.</string>
+    <string name="about_online_body">Sizinle ilgili hiçbir şey yüklenmez. Uygulama yalnızca istediğiniz şeyleri indirmek için — tilavetler ve Mushaf sayfa görüntüleri, herkese açık kaynaklardan — ve tilaveti kullandıktan sonra günde bir kez güncel kâri listesini denetlemek için çevrimiçi olur.</string>
     <string name="about_nothing_title">Hesap yok, reklam yok, analiz yok</string>
     <string name="about_nothing_body">Giriş yapılacak bir şey yok, satılacak bir şey yok.</string>
     <string name="about_links_label">DAHA FAZLASI</string>
@@ -147,13 +147,13 @@
     <string name="about_licence">Lisans</string>
     <string name="about_licence_value">GPL-3.0</string>
     <string name="about_website">Web sitesi</string>
-    <string name="about_website_value">taqwa.world</string>
-    <string name="about_icon_open_website">taqwa.world adresini aç</string>
+    <string name="about_website_value">salat.markazsunnah.com</string>
+    <string name="about_icon_open_website">salat.markazsunnah.com adresini aç</string>
     <string name="about_report_problem">Sorun bildir</string>
 
     <!-- Çökme raporu: çökmeden sonraki açılışta gösterilen sayfa ve gönderilecek rapor olmadığında e-postadaki satır. -->
-    <string name="crash_sheet_title">Taqwa beklenmedik şekilde kapandı</string>
-    <string name="crash_sheet_body">Telefonunuza teknik bir rapor kaydedildi. Bunu support@taqwa.world adresine göndermeniz sorunun düzeltilmesine yardımcı olur. Raporda yalnızca uygulama sürümü, telefonunuzun modeli ve hata bilgisi bulunur.</string>
+    <string name="crash_sheet_title">WahdahApp beklenmedik şekilde kapandı</string>
+    <string name="crash_sheet_body">Telefonunuza teknik bir rapor kaydedildi. Bunu support@markazsunnah.com adresine göndermeniz sorunun düzeltilmesine yardımcı olur. Raporda yalnızca uygulama sürümü, telefonunuzun modeli ve hata bilgisi bulunur.</string>
     <string name="crash_send">Raporu gönder</string>
     <string name="crash_not_now">Şimdi değil</string>
     <string name="crash_mail_no_report">Bu telefonda kayıtlı bir çökme raporu yok.</string>
@@ -250,7 +250,7 @@
     <string name="timetable_auto_authority">%1$s tarafından bu yer için yayımlanan takvim</string>
     <string name="timetable_auto_majority">%1$s; buradaki camilerin çoğu buna uyuyor</string>
     <string name="timetable_auto_cautious">İhtiyatlı vakitler: her namaz, buradaki takvimlerin hepsinde başladıktan sonra</string>
-    <string name="timetable_auto_calculated">Taqwa hesabı: bu yer için bilinen bir takvim yok</string>
+    <string name="timetable_auto_calculated">WahdahApp hesabı: bu yer için bilinen bir takvim yok</string>
     <string name="timetable_times_today">Bugün Sabah %1$s, Akşam %2$s, Yatsı %3$s</string>
     <string name="timetable_nearby_label">ÇEVREDE DE KULLANILANLAR</string>
     <string name="timetable_other_methods">Diğer yöntemler</string>
@@ -264,7 +264,7 @@
     <string name="timetable_later_fast">Bazı günlerde imsak %2$s %1$s sonra başlıyor. Yalnızca camiiniz bu takvime uyuyorsa izleyin.</string>
     <string name="timetable_of_authority">%1$s vaktinden</string>
     <string name="timetable_of_cautious">ihtiyatlı vakitlerden</string>
-    <string name="timetable_of_taqwa">Taqwa vaktinden</string>
+    <string name="timetable_of_taqwa">WahdahApp vaktinden</string>
     <plurals name="timetable_minutes">
         <item quantity="one">%1$s dakika</item>
         <item quantity="other">%1$s dakika</item>
@@ -279,21 +279,21 @@
     <string name="match_hour_apart">İki vakit de tam bir saat farklı: panonuz yaz ya da kış saatine göre olabilir. Bu takvimde Sabah %1$s, Yatsı %2$s.</string>
     <string name="match_one_fajr">Sabah vakti tutuyor, ama Yatsı %1$s.</string>
     <string name="match_one_isha">Yatsı vakti tutuyor, ama Sabah %1$s.</string>
-    <string name="match_none">Taqwa’nın bildiği hiçbir takvim iki vakte de uymuyor.</string>
+    <string name="match_none">WahdahApp’nın bildiği hiçbir takvim iki vakte de uymuyor.</string>
     <string name="match_fajr_isha">Sabah %1$s, Yatsı %2$s</string>
     <string name="match_use">Bu takvimi kullan</string>
-    <string name="match_in_use">Taqwa zaten bu takvime uyuyor.</string>
+    <string name="match_in_use">WahdahApp zaten bu takvime uyuyor.</string>
     <string name="timetable_source_authority">%1$s vakti</string>
     <string name="timetable_source_cautious">ihtiyatlı vakit</string>
-    <string name="timetable_source_taqwa">Taqwa vakti</string>
+    <string name="timetable_source_taqwa">WahdahApp vakti</string>
     <string name="timetable_source_latest">buradaki en geç takvim</string>
     <string name="adjust_paused_for">%1$s · beklemede (%2$s için ayarlandı)</string>
     <string name="adjust_timetable_paused_note">Vakti öne alan düzeltmeler, %1$s Vakit takvimi’nde onaylanana kadar bekler.</string>
     <string name="adjust_confirm_title">%1$s, %2$s öncesinde gösterilsin mi?</string>
     <string name="adjust_confirm_body">Vaktinden önce kılınan namaz yeniden kılınmalıdır. Bunu yalnızca camiinizin takvimi daha erkense yapın.</string>
     <string name="adjust_confirm_body_maghrib">Vaktinden önce kılınan namaz yeniden kılınmalı, vaktinden önce açılan oruç da kaza edilmelidir. Bunu yalnızca camiinizin takvimi daha erkense yapın.</string>
-    <string name="adjust_strong_body">Taqwa’daki %1$s vakti ile %3$s arasındaki fark en fazla %2$s; %4$s onu bu vaktin öncesine alır. Vaktinden önce kılınan namaz yeniden kılınmalıdır. Bunu yalnızca camiinizin takvimi bu kadar erkense yapın.</string>
-    <string name="adjust_strong_body_maghrib">Taqwa’daki %1$s vakti ile %3$s arasındaki fark en fazla %2$s; %4$s onu bu vaktin öncesine alır. Vaktinden önce kılınan namaz yeniden kılınmalı, vaktinden önce açılan oruç da kaza edilmelidir. Bunu yalnızca camiinizin takvimi bu kadar erkense yapın.</string>
+    <string name="adjust_strong_body">WahdahApp’daki %1$s vakti ile %3$s arasındaki fark en fazla %2$s; %4$s onu bu vaktin öncesine alır. Vaktinden önce kılınan namaz yeniden kılınmalıdır. Bunu yalnızca camiinizin takvimi bu kadar erkense yapın.</string>
+    <string name="adjust_strong_body_maghrib">WahdahApp’daki %1$s vakti ile %3$s arasındaki fark en fazla %2$s; %4$s onu bu vaktin öncesine alır. Vaktinden önce kılınan namaz yeniden kılınmalı, vaktinden önce açılan oruç da kaza edilmelidir. Bunu yalnızca camiinizin takvimi bu kadar erkense yapın.</string>
     <string name="adjust_keep">%1$s kalsın</string>
     <string name="adjust_use">%1$s uygula</string>
     <string name="adjust_note">Bir vakti, takvimdeki vakitten en fazla bir saat kaydırır. Yalnızca camiinizin panosu farklıysa kullanın.</string>
@@ -322,6 +322,7 @@
     <string name="method_singapore">Singapur</string>
     <string name="method_turkey">Diyanet İşleri Başkanlığı</string>
     <string name="method_moonsighting">Hilal Gözlem Komitesi</string>
+    <string name="method_wahdah_islamiyah">Vahdet İslamiyye</string>
     <string name="method_picker_note">Kurumlar, Sabah ve Yatsı için güneşin ufkun ne kadar altına inmesi gerektiği konusunda farklı görüştedir. Mahallenizdeki caminin uyduğu yöntemi seçin.</string>
 
     <string name="high_lat_automatic">Otomatik</string>
@@ -334,11 +335,11 @@
     <string name="about_times_title">Bu vakitler hakkında</string>
     <string name="about_prayer_times_settings">Namaz vakitleri ayarları</string>
     <string name="timetable_cautious">İhtiyatlı vakitler</string>
-    <string name="timetable_calculated">Taqwa hesabı</string>
+    <string name="timetable_calculated">WahdahApp hesabı</string>
     <string name="about_who_publishes">Vakitleri kim yayımlıyor</string>
     <string name="about_who_publishes_body">%2$s için kullanılan namaz vakitlerini %1$s yayımlar.</string>
-    <string name="about_not_affiliated">Taqwa’nın %1$s ile bir bağı yoktur.</string>
-    <string name="about_how_reproduces">Taqwa bu vakitleri nasıl hesaplıyor</string>
+    <string name="about_not_affiliated">WahdahApp’nın %1$s ile bir bağı yoktur.</string>
+    <string name="about_how_reproduces">WahdahApp bu vakitleri nasıl hesaplıyor</string>
     <string name="about_method_intro">%1$s hesaplama yöntemi: %2$s.</string>
     <string name="about_method_fajr_angle">sabah (imsak) ufkun %1$s° altında</string>
     <string name="about_method_isha_angle">yatsı ufkun %1$s° altında</string>
@@ -357,19 +358,19 @@
     <string name="about_checked_through">%1$s tarafından yayımlanan takvimle %2$s tarihine kadar karşılaştırıldı.</string>
     <string name="about_not_measured_unit">%1$s için ölçülmedi.</string>
     <string name="about_checked_so_far_with_data">Şimdiye kadar %1$s gün kontrol edildi: hiçbir vakit %2$s vaktinden önce değil, en fazla %3$s dakika sonra.</string>
-    <string name="about_checked_so_far_without_data">Taqwa bu vakitleri henüz %1$s takvimiyle karşılaştırmadı.</string>
+    <string name="about_checked_so_far_without_data">WahdahApp bu vakitleri henüz %1$s takvimiyle karşılaştırmadı.</string>
     <string name="about_not_followed_irn_tromso">%1$s takviminin Mekke saatine göre sabah vakti, güneş doğduktan sonraya düştüğü nisan sonundan mayıs ortasına kadar ve temmuz sonundan ağustos ortasına kadar izlenmez; gece yarısı güneşi günlerindeki güneş doğuşu da izlenmez ve akşam vakti hiçbir zaman gerçek gün batımından önce girmez.</string>
     <string name="about_authority_method_title">%1$s yöntemi</string>
-    <string name="about_authority_unchecked_body">%2$s için namaz vakitlerini %1$s yayımlar. Taqwa bunları %1$s yöntemiyle, bir güvenlik payı ekleyerek hesaplar.</string>
-    <string name="about_majority_unchecked_body">%2$s camilerinin çoğu %1$s yöntemine uyuyor. Taqwa vakitleri bu yöntemle, bir güvenlik payı ekleyerek hesaplar.</string>
+    <string name="about_authority_unchecked_body">%2$s için namaz vakitlerini %1$s yayımlar. WahdahApp bunları %1$s yöntemiyle, bir güvenlik payı ekleyerek hesaplar.</string>
+    <string name="about_majority_unchecked_body">%2$s camilerinin çoğu %1$s yöntemine uyuyor. WahdahApp vakitleri bu yöntemle, bir güvenlik payı ekleyerek hesaplar.</string>
     <string name="about_nearby_heading">Bazı yerel camilerin bunun yerine uyduğu takvimler</string>
-    <string name="about_cautious_body">%1$s camileri iyi niyetle farklı takvimlere uyuyor ve hiçbirine çoğunluk uymuyor. Taqwa %2$s takvimlerini birleştirir: her namaz, hepsinde vakit girdikten sonra gösterilir.</string>
+    <string name="about_cautious_body">%1$s camileri iyi niyetle farklı takvimlere uyuyor ve hiçbirine çoğunluk uymuyor. WahdahApp %2$s takvimlerini birleştirir: her namaz, hepsinde vakit girdikten sonra gösterilir.</string>
     <string name="about_cautious_maghrib_guard">Akşam bugün istisnadır: vakti %1$s takviminin gün batımı hesabına göre girer, %2$s takviminin yüksek enlem kuralıyla belirlediği daha geç akşam vaktine göre değil.</string>
     <string name="about_cautious_maghrib_no_sunset">Akşam bugün istisnadır, çünkü burada gün batımı yok: en çok uyulan takvim olan %1$s takvimine uyar, %2$s takviminin daha geç akşam vaktine değil.</string>
     <string name="about_which_decides">Bugün her vakti hangi takvim belirliyor</string>
     <string name="about_stat_never_before_decider">onu belirleyen takvimin vaktinden önce başlangıç</string>
     <string name="about_cautious_checked">Burada uyulan takvimlerle karşılaştırıldı.</string>
-    <string name="about_calculated_body">Taqwa, %1$s için resmî bir Sünni takvim bulamadı; bu yüzden ihtiyatlı biçimde hesaplıyor: %2$s.</string>
+    <string name="about_calculated_body">WahdahApp, %1$s için resmî bir Sünni takvim bulamadı; bu yüzden ihtiyatlı biçimde hesaplıyor: %2$s.</string>
     <string name="about_asr_heading">İkindi</string>
     <string name="about_asr_known">%1$s: %3$s; çünkü %2$s camilerinin çoğu buna uyuyor.</string>
     <string name="about_asr_unknown">%1$s: %3$s, yani daha geç vakit; çünkü %2$s için çoğunluğun mezhebi bilinmiyor. Bunu Ayarlar’dan değiştirebilirsiniz.</string>
@@ -381,9 +382,9 @@
     <string name="about_stop_eating">Bugün en geç %1$s itibarıyla yemeyi bırakın.</string>
 
     <!-- Kaynaklar -->
-    <string name="attribution_intro">Taqwa, başkalarının karşılıksız verdiği emeğin üzerine kuruldu. Lisansları anılmalarını gerektiriyor; zaten hakları da bu.</string>
+    <string name="attribution_intro">WahdahApp, başkalarının karşılıksız verdiği emeğin üzerine kuruldu. Lisansları anılmalarını gerektiriyor; zaten hakları da bu.</string>
     <string name="credit_calculation">Namaz vakti hesaplaması</string>
-    <string name="credit_calculation_detail">Taqwa’nın kendi motoru. Kıble yönü, Batoul Apps’in Adhan kütüphanesiyle hesaplanır (MIT lisansı).</string>
+    <string name="credit_calculation_detail">WahdahApp’nın kendi motoru. Kıble yönü, Batoul Apps’in Adhan kütüphanesiyle hesaplanır (MIT lisansı).</string>
     <string name="credit_cities">Şehir veritabanı</string>
     <string name="credit_cities_detail">GeoNames cities15000, CC BY 4.0 lisansı.</string>
     <string name="credit_typeface">Manrope yazı tipi</string>
@@ -481,8 +482,8 @@
 
     <!-- Ana ekranda olmayan bir widget’ı önermek (Görünüm önizlemeleri) -->
     <string name="appearance_widget_add">Ana ekrana ekle</string>
-    <string name="appearance_widget_add_ios_hold">Taqwa simgesine basılı tutun, sonra bir widget seçin.</string>
-    <string name="appearance_widget_add_ios_plus">Ana ekrana basılı tutun, artı işaretine dokunun, sonra Taqwa’yı aratın.</string>
+    <string name="appearance_widget_add_ios_hold">WahdahApp simgesine basılı tutun, sonra bir widget seçin.</string>
+    <string name="appearance_widget_add_ios_plus">Ana ekrana basılı tutun, artı işaretine dokunun, sonra WahdahApp’yı aratın.</string>
     <string name="appearance_widget_add_android">Ana ekrana basılı tutun, sonra Widget’lar bölümünü seçin.</string>
     <string name="widget_background_follow_theme">Sistem</string>
     <string name="widget_background_light">Açık</string>
@@ -513,9 +514,9 @@
     <string name="qibla_cardinal_east">D</string>
     <string name="qibla_cardinal_south">G</string>
     <string name="qibla_cardinal_west">B</string>
-    <string name="notifications_exact_alarms_off">Taqwa için tam alarmlar kapalı; bu yüzden bildirim bir saate kadar geç gelebilir. Tam dakikasında çalabilmesi için “Alarmlar ve hatırlatıcılar” iznini verin.</string>
+    <string name="notifications_exact_alarms_off">WahdahApp için tam alarmlar kapalı; bu yüzden bildirim bir saate kadar geç gelebilir. Tam dakikasında çalabilmesi için “Alarmlar ve hatırlatıcılar” iznini verin.</string>
     <string name="notifications_allow_exact_alarms">Tam alarmlara izin ver</string>
-    <string name="notifications_blocked">Sistem ayarlarında Taqwa için bildirimler kapalı; yeniden izin verilene kadar hiçbir namaz uyarısı gösterilemez.</string>
+    <string name="notifications_blocked">Sistem ayarlarında WahdahApp için bildirimler kapalı; yeniden izin verilene kadar hiçbir namaz uyarısı gösterilemez.</string>
     <string name="notifications_open_settings">Bildirim ayarlarını aç</string>
     <string name="hijri_tabular">Hesaplanan</string>
     <!-- Alt sekme çubuğu (yineleme 1; yineleme 8: Kıble Namaz ekranına katlandı; dilim 2: Kur’an
@@ -542,6 +543,12 @@
     <string name="quran_juz_range">%1$s %2$s – %3$s %4$s</string>
     <string name="quran_next_surah">Sonraki: %1$s</string>
     <string name="quran_juz_page">%1$s. cüz · %2$s. sayfa</string>
+    <string name="mushaf_assets_title">Medine Mushafı</string>
+    <string name="mushaf_assets_body">Basılı Medine Mushafı sayfaları ve ayet koordinatları yaklaşık 83 MB’tır. Bir kez indirin, ardından Mushaf çevrimdışı açılır.</string>
+    <string name="mushaf_assets_download">Şimdi indir</string>
+    <string name="mushaf_assets_downloading">Mushaf indiriliyor…</string>
+    <string name="mushaf_assets_preparing">Sayfalar hazırlanıyor…</string>
+    <string name="mushaf_assets_verifying">İndirme denetleniyor…</string>
     <string name="quran_reader_aa">Okuma ayarları</string>
     <string name="quran_reader_mushaf">Mushaf görünümü</string>
     <string name="quran_sheet_size">Arapça yazı boyutu</string>
@@ -738,4 +745,41 @@
     <string name="notifications_section_sound">SES</string>
     <string name="notifications_section_iqama">KAMET HATIRLATMASI</string>
     <string name="notifications_iqama_not_friday">Cuma günleri kamet hatırlatması yok: önce hutbe okunur.</string>
+    <string name="prayer_download_pdf">PDF vakit çizelgesini indir</string>
+    <string name="prayer_pdf_title">Namaz vakti çizelgesi PDF</string>
+    <string name="prayer_pdf_previous">Önceki ay</string>
+    <string name="prayer_pdf_next">Sonraki ay</string>
+    <string name="prayer_pdf_download">PDF indir</string>
+    <string name="prayer_pdf_cancel">Vazgeç</string>
+    <string name="prayer_pdf_saved">PDF İndirilenler'e kaydedildi: %1$s</string>
+    <string name="prayer_pdf_failed">PDF kaydedilemedi. Boş alan olup olmadığını denetleyip yeniden deneyin.</string>
+    <string name="prayer_pdf_unsupported">PDF dışa aktarma Android 10 veya üstünü gerektirir.</string>
+    <string name="prayer_pdf_no_viewer">Kaydedildi, ancak PDF okuyacak bir uygulama yüklü değil.</string>
+    <string name="attribution_origin_title">WahdahApp</string>
+    <string name="attribution_origin_body">WahdahApp, açık kaynaklı Taqwa projesinden (Mohamed Abulgasem) geliştirilmiştir; namaz vakti hesabı, görsel tema ve yerel özellik entegrasyonunda değişiklikler içerir.</string>
+    <string name="attribution_taqwa_title">Taqwa (özgün proje)</string>
+    <string name="attribution_taqwa_body">Mohamed Abulgasem'in özgün açık kaynaklı projesi.</string>
+    <string name="settings_help">YARDIM</string>
+    <string name="settings_send_feedback">Geri bildirim gönder</string>
+    <string name="settings_crash_copy">Son çökme raporunu kopyala</string>
+    <string name="settings_crash_copy_done">Kopyalandı</string>
+    <string name="settings_crash_delete">Son çökme raporunu sil</string>
+    <string name="settings_crash_delete_body">Son çökmenin teknik raporu bu telefondan silinir. Bu işlem geri alınamaz.</string>
+    <string name="settings_reset">Tüm ayarları sıfırla</string>
+    <string name="settings_reset_body">Konumunuz, ayarlarınız, yer imleriniz ve tesbih sayaçlarınız silinir ve uygulama baştan başlar. İndirilen tilavetler ve Mushaf sayfaları kalır.</string>
+    <string name="crash_copy">Raporu kopyala</string>
+    <string name="crash_copied">Rapor kopyalandı</string>
+    <string name="mushaf_assets_download_mobile">Mobil veriyle indir</string>
+    <string name="mushaf_assets_failed">İndirme tamamlanmadı. Bağlantınızı denetleyip yeniden deneyin.</string>
+    <string name="settings_mushaf">Mushaf sayfaları</string>
+    <string name="settings_mushaf_not_downloaded">İndirilmedi</string>
+    <string name="settings_mushaf_delete_title">Mushaf sayfaları silinsin mi?</string>
+    <string name="settings_mushaf_delete_body">İndirilmiş %1$s sayfa görüntüsü bu telefondan silinir. Kur'an metni ve yer imleriniz kalır; Mushaf açıldığında yeniden indirilir.</string>
+    <string name="settings_diagnostics_copy">Tanılama kaydını kopyala</string>
+    <string name="prayer_pdf_doc_title">Namaz Vakitleri</string>
+    <string name="prayer_pdf_col_date">Tarih</string>
+    <string name="prayer_pdf_col_day">Gün</string>
+    <string name="prayer_pdf_col_gregorian">Miladi</string>
+    <string name="prayer_pdf_file_prefix">Namaz-Vakitleri</string>
+    <string name="prayer_pdf_month_label">%1$s %2$s H</string>
 </resources>

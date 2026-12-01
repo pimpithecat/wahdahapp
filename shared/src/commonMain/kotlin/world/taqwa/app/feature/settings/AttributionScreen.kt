@@ -27,6 +27,10 @@ import world.taqwa.app.quran.TextKind
 import world.taqwa.app.quran.TranslationInfo
 import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.attribution_intro
+import world.taqwa.app.resources.attribution_origin_body
+import world.taqwa.app.resources.attribution_origin_title
+import world.taqwa.app.resources.attribution_taqwa_body
+import world.taqwa.app.resources.attribution_taqwa_title
 import world.taqwa.app.resources.credit_adhkar
 import world.taqwa.app.resources.credit_adhkar_detail
 import world.taqwa.app.resources.credit_audio
@@ -73,6 +77,16 @@ internal fun sourceUrl(source: String): String = "https://$source"
  */
 @Composable
 private fun credits(translations: List<TranslationInfo>, reciters: List<Reciter>): List<Credit> = listOf(
+    Credit(
+        what = stringResource(Res.string.attribution_origin_title),
+        detail = stringResource(Res.string.attribution_origin_body),
+        source = "salat.markazsunnah.com",
+    ),
+    Credit(
+        what = stringResource(Res.string.attribution_taqwa_title),
+        detail = stringResource(Res.string.attribution_taqwa_body),
+        source = "github.com/MohamedAbulgasem/Taqwa",
+    ),
     Credit(
         what = stringResource(Res.string.credit_calculation),
         detail = stringResource(Res.string.credit_calculation_detail),

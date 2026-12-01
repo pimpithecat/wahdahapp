@@ -65,7 +65,7 @@ object Registry {
     val otherMethods: List<RegistryEntry> by lazy {
         listOf(
             "other.mwl", "other.isna", "other.egyptian", "other.ummalqura", "other.karachi", "other.moonsighting",
-            "other.turkey", "other.kuwait", "other.qatar", "other.dubai", "other.singapore",
+            "other.turkey", "other.kuwait", "other.qatar", "other.dubai", "other.singapore", "other.wahdah",
         ).map { requireNotNull(byId(it)) { "missing Other method $it" } }
     }
 

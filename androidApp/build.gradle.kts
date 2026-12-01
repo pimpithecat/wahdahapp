@@ -19,12 +19,20 @@ dependencies {
 
 // ── Store signing ─────────────────────────────────────────────────────────────────
 // The upload key lives outside the repository. `keystore.properties` at the repository root
-// (git-ignored; keystore.properties.example shows the shape) names it. When the file is absent
-// the release build is left unsigned, as before, so any machine can still build and a debug key
-// can sign a device copy by hand. scripts/release.sh builds the store artefacts.
+// (git-ignored; keystore.properties.example shows the shape) names it. A release build without
+// the file must stop rather than succeed unsigned: scripts/release.sh guards the same thing, and
+// an unsigned AAB only fails later, at Play. A debug build still needs no key.
 val keystoreProperties: Properties? = rootProject.file("keystore.properties")
     .takeIf { it.isFile }
     ?.let { file -> Properties().also { props -> file.inputStream().use { props.load(it) } } }
+
+val asksForRelease = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
+if (asksForRelease && keystoreProperties == null) {
+    throw GradleException(
+        "androidApp: a release build needs keystore.properties at the repository root " +
+            "(see keystore.properties.example). Refusing to produce an unsigned artefact.",
+    )
+}
 
 android {
     namespace = "world.taqwa.app"
@@ -56,11 +64,11 @@ android {
 
 
     defaultConfig {
-        applicationId = "world.taqwa.app"
+        applicationId = "com.wahdahapp.id"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 39
-        versionName = "1.3.0"
+        versionCode = 41
+        versionName = "1.3.2"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21

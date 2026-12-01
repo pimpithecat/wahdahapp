@@ -3,14 +3,20 @@ package world.taqwa.app.feature.quran
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -26,12 +32,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.design.LocalTaqwaColors
+import world.taqwa.app.design.TaqwaText
+import world.taqwa.app.design.components.TaqwaCard
+import world.taqwa.app.design.components.TaqwaPrimaryButton
+import world.taqwa.app.design.components.TaqwaTextLink
 import world.taqwa.app.feature.recitation.BackToAyahPill
 import world.taqwa.app.feature.recitation.Follow
 import world.taqwa.app.feature.recitation.HeaderState
@@ -42,11 +55,22 @@ import world.taqwa.app.feature.recitation.rememberFollowing
 import world.taqwa.app.i18n.LocalPlatformFormat
 import world.taqwa.app.i18n.isRtlLocale
 import world.taqwa.app.quran.LineType
+import world.taqwa.app.mushaf.MushafAssetRepository
+import world.taqwa.app.mushaf.MushafAssetsState
 import world.taqwa.app.quran.MushafPage
 import world.taqwa.app.quran.ReadingMode
 import world.taqwa.app.quran.ReadingSettings
 import world.taqwa.app.resources.Res
+import world.taqwa.app.resources.mushaf_assets_body
+import world.taqwa.app.resources.mushaf_assets_download
+import world.taqwa.app.resources.mushaf_assets_download_mobile
+import world.taqwa.app.resources.mushaf_assets_downloading
+import world.taqwa.app.resources.mushaf_assets_failed
+import world.taqwa.app.resources.mushaf_assets_preparing
+import world.taqwa.app.resources.mushaf_assets_title
+import world.taqwa.app.resources.mushaf_assets_verifying
 import world.taqwa.app.resources.quran_juz_page
+import world.taqwa.app.resources.recitation_retry
 import world.taqwa.app.share.shareText
 import world.taqwa.app.design.components.TaqwaBottomSheet
 
@@ -79,6 +103,9 @@ fun MushafScreen(
     /** Opened at the voice, so it follows the recitation at once (Screen.Mushaf.followVoice). */
     followVoice: Boolean = false,
     pageLoader: suspend (Int) -> MushafPage,
+    assets: MushafAssetRepository,
+    assetsState: MushafAssetsState? = null,
+    onDownloadAssets: (Boolean) -> Unit = {},
     onBack: () -> Unit,
     onToggleMode: () -> Unit,
     onChangeSettings: (ReadingSettings) -> Unit,
@@ -265,76 +292,80 @@ fun MushafScreen(
         }
 
         Box(Modifier.weight(1f).padding(bottom = recitation.barSpace)) {
-            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-                HorizontalPager(
-                    state = pagerState,
-                    beyondViewportPageCount = 1,
-                    modifier = Modifier.fillMaxSize(),
-                ) { index ->
-                    val number = index + 1
-                    val page by produceState<MushafPage?>(initialValue = null, number) {
-                        value = pageLoader(number)
-                    }
-                    // Read into a val: `highlighted` is a delegated property, which Kotlin will
-                    // not smart-cast, and the pill's actions all need the pair non-null.
-                    val selected = highlighted
-                    page?.let {
-                        MushafPageView(
-                            page = it,
-                            surahOf = ready.surahsByNumber::get,
-                            basmala = ready.basmala,
-                            highlighted = highlighted,
-                            bookmarked = selected != null && selected in ready.bookmarked,
-                            onTapAyah = { surah, ayah ->
-                                // A second tap on the same ayah clears it (spec §2.4).
-                                highlighted = if (highlighted == surah to ayah) null else surah to ayah
-                            },
-                            onClearHighlight = { highlighted = null },
-                            onBookmark = { selected?.let { (surah, ayah) -> onToggleBookmark(surah, ayah) } },
-                            onCopy = {
-                                selected?.let { (surah, ayah) ->
-                                    scope.launch {
-                                        shareTextFor(surah, ayah)?.let { clipboard.setText(AnnotatedString(it)) }
+            val gate = assetsState
+            if (gate != null && gate != MushafAssetsState.Ready) {
+                MushafAssetsDownloadCard(state = gate, onDownload = onDownloadAssets)
+            } else {
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                    HorizontalPager(
+                        state = pagerState,
+                        beyondViewportPageCount = 1,
+                        modifier = Modifier.fillMaxSize(),
+                    ) { index ->
+                        val number = index + 1
+                        val page by produceState<MushafPage?>(initialValue = null, number) {
+                            value = pageLoader(number)
+                        }
+                        // Read into a val: `highlighted` is a delegated property, which Kotlin will
+                        // not smart-cast, and the pill's actions all need the pair non-null.
+                        val selected = highlighted
+                        page?.let {
+                            MushafPageView(
+                                page = it,
+                                assets = assets,
+                                highlighted = highlighted,
+                                bookmarked = selected != null && selected in ready.bookmarked,
+                                onTapAyah = { surah, ayah ->
+                                    // A second tap on the same ayah clears it (spec §2.4).
+                                    highlighted = if (highlighted == surah to ayah) null else surah to ayah
+                                },
+                                onClearHighlight = { highlighted = null },
+                                onBookmark = { selected?.let { (surah, ayah) -> onToggleBookmark(surah, ayah) } },
+                                onCopy = {
+                                    selected?.let { (surah, ayah) ->
+                                        scope.launch {
+                                            shareTextFor(surah, ayah)?.let { clipboard.setText(AnnotatedString(it)) }
+                                        }
                                     }
-                                }
-                            },
-                            onShare = {
-                                selected?.let { (surah, ayah) ->
-                                    scope.launch { shareTextFor(surah, ayah)?.let(::shareText) }
-                                }
-                            },
-                            playing = recitation.playing,
-                            playingLive = recitation.live,
-                            onPlay = {
-                                selected?.let { (surah, ayah) ->
-                                    if (recitation.playing == surah to ayah) {
-                                        recitation.onToggle()
-                                    } else {
-                                        recitation.onPlayAyah(surah, ayah)
+                                },
+                                onShare = {
+                                    selected?.let { (surah, ayah) ->
+                                        scope.launch { shareTextFor(surah, ayah)?.let(::shareText) }
                                     }
-                                }
-                            },
-                            onPlayAyah = { surah, ayah ->
-                                if (recitation.playing == surah to ayah) recitation.onToggle() else recitation.onPlayAyah(surah, ayah)
-                            },
-                        )
+                                },
+                                playing = recitation.playing,
+                                playingLive = recitation.live,
+                                onPlay = {
+                                    selected?.let { (surah, ayah) ->
+                                        if (recitation.playing == surah to ayah) {
+                                            recitation.onToggle()
+                                        } else {
+                                            recitation.onPlayAyah(surah, ayah)
+                                        }
+                                    }
+                                },
+                                onPlayAyah = { surah, ayah ->
+                                    if (recitation.playing == surah to ayah) recitation.onToggle() else recitation.onPlayAyah(surah, ayah)
+                                },
+                            )
+                        }
                     }
                 }
+                val pill = following.pill
+                val target = playingPage
+                if (pill != null && target != null) {
+                    BackToAyahPill(
+                        ayah = pill,
+                        onClick = {
+                            following.rearm()
+                            following.pill = null
+                            scope.launch { following.move { pagerState.animateScrollToPage(target - 1) } }
+                        },
+                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = PillGap),
+                    )
+                }
             }
-            val pill = following.pill
-            val target = playingPage
-            if (pill != null && target != null) {
-                BackToAyahPill(
-                    ayah = pill,
-                    onClick = {
-                        following.rearm()
-                        following.pill = null
-                        scope.launch { following.move { pagerState.animateScrollToPage(target - 1) } }
-                    },
-                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = PillGap),
-                )
             }
-        }
 
         if (showSheet) {
             TaqwaBottomSheet(onDismissRequest = { showSheet = false }) {
@@ -360,6 +391,92 @@ fun MushafScreen(
                     onReadAloud = recitation.onReadAloud,
                     onGetVoice = recitation.onGetVoice,
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MushafAssetsDownloadCard(state: MushafAssetsState, onDownload: (Boolean) -> Unit) {
+    val colors = LocalTaqwaColors.current
+    Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.widthIn(max = 420.dp)) {
+            TaqwaCard {
+                Column(
+                    Modifier.padding(20.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        stringResource(Res.string.mushaf_assets_title),
+                        style = TaqwaText.screenTitle,
+                        color = colors.textPrimary,
+                        textAlign = TextAlign.Center,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        stringResource(Res.string.mushaf_assets_body),
+                        style = TaqwaText.caption,
+                        color = colors.textSecondary,
+                        textAlign = TextAlign.Center,
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    when (state) {
+                        is MushafAssetsState.Downloading -> {
+                            val fraction = state.fraction
+                            if (fraction != null) {
+                                LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth())
+                            } else {
+                                LinearProgressIndicator(Modifier.fillMaxWidth())
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            val label = stringResource(Res.string.mushaf_assets_downloading)
+                            Text(
+                                if (fraction == null) label else "$label ${(fraction * 100).roundToInt()}%",
+                                style = TaqwaText.caption,
+                                color = colors.textSecondary,
+                            )
+                        }
+                        is MushafAssetsState.Extracting -> {
+                            val fraction = state.fraction
+                            if (fraction != null) {
+                                LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth())
+                            } else {
+                                LinearProgressIndicator(Modifier.fillMaxWidth())
+                            }
+                            Spacer(Modifier.height(8.dp))
+                            val label = stringResource(Res.string.mushaf_assets_preparing)
+                            Text(
+                                if (fraction == null) label else "$label ${(fraction * 100).roundToInt()}%",
+                                style = TaqwaText.caption,
+                                color = colors.textSecondary,
+                            )
+                        }
+                        MushafAssetsState.Verifying -> {
+                            LinearProgressIndicator(Modifier.fillMaxWidth())
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                stringResource(Res.string.mushaf_assets_verifying),
+                                style = TaqwaText.caption,
+                                color = colors.textSecondary,
+                            )
+                        }
+                        is MushafAssetsState.Failed -> {
+                            Text(
+                                stringResource(Res.string.mushaf_assets_failed),
+                                style = TaqwaText.caption,
+                                color = colors.textSecondary,
+                                textAlign = TextAlign.Center,
+                            )
+                            Spacer(Modifier.height(12.dp))
+                            TaqwaPrimaryButton(stringResource(Res.string.recitation_retry), onClick = { onDownload(false) })
+                            TaqwaTextLink(stringResource(Res.string.mushaf_assets_download_mobile), onClick = { onDownload(true) })
+                        }
+                        else -> {
+                            TaqwaPrimaryButton(stringResource(Res.string.mushaf_assets_download), onClick = { onDownload(false) })
+                            TaqwaTextLink(stringResource(Res.string.mushaf_assets_download_mobile), onClick = { onDownload(true) })
+                        }
+                    }
+                }
             }
         }
     }

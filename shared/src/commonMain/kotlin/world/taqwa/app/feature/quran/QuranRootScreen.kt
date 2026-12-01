@@ -79,6 +79,7 @@ import world.taqwa.app.quran.Revelation
 import world.taqwa.app.quran.SearchHit
 import world.taqwa.app.quran.Surah
 import world.taqwa.app.quran.displayName
+import world.taqwa.app.quran.localizedMeaning
 import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.quran_ayah_n
 import world.taqwa.app.resources.quran_bookmarks_empty
@@ -682,7 +683,7 @@ private fun SurahRow(surah: Surah, onClick: () -> Unit) {
                 Text(
                     stringResource(
                         Res.string.quran_surah_subtitle,
-                        surah.meaning,
+                        surah.localizedMeaning(format.languageTag()),
                         format.localizedDigits(surah.ayahCount),
                         revelationName(surah.revelation),
                     ),

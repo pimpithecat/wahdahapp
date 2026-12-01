@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Taqwa</string>
+    <string name="app_name">WahdahApp</string>
     <!-- The language these strings are written in; the one fact every "is the UI Arabic?" decision reads. -->
     <string name="ui_language">en</string>
 
@@ -15,7 +15,7 @@
     <string name="sheet_a11y_drag_handle">Drag handle</string>
 
     <!-- Onboarding -->
-    <string name="onboarding_welcome_title">Taqwa</string>
+    <string name="onboarding_welcome_title">WahdahApp</string>
     <string name="onboarding_welcome_body">Prayer times, qibla and the Quran. Free forever. No ads, no account, works offline.</string>
     <string name="onboarding_welcome_cta">Get started</string>
     <string name="onboarding_location_title">Where are you?</string>
@@ -25,15 +25,15 @@
     <string name="onboarding_notifications_body">A notification for each prayer. You pick the sound for every prayer separately, and can change it whenever you like.</string>
     <string name="onboarding_notifications_secondary">Not now</string>
     <string name="onboarding_exact_title">Alarms &amp; reminders</string>
-    <string name="onboarding_exact_body">Android can ring at the exact prayer time only if “Alarms &amp; reminders” is allowed for Taqwa. Without it, a notification can arrive up to an hour late.</string>
+    <string name="onboarding_exact_body">Android can ring at the exact prayer time only if “Alarms &amp; reminders” is allowed for WahdahApp. Without it, a notification can arrive up to an hour late.</string>
     <string name="onboarding_widget_title">On your home screen</string>
-    <string name="onboarding_widget_body">The Taqwa widget shows the next prayer and a live countdown, without opening the app.</string>
-    <string name="onboarding_widget_body_ios">The Taqwa widget shows the next prayer and a live countdown, without opening the app. To add it, touch and hold the Taqwa icon on your home screen and choose a widget size.</string>
-    <string name="onboarding_widget_body_ios_legacy">The Taqwa widget shows the next prayer and a live countdown, without opening the app. To add it, touch and hold your home screen, tap the plus in the top corner, then search for Taqwa.</string>
+    <string name="onboarding_widget_body">The WahdahApp widget shows the next prayer and a live countdown, without opening the app.</string>
+    <string name="onboarding_widget_body_ios">The WahdahApp widget shows the next prayer and a live countdown, without opening the app. To add it, touch and hold the WahdahApp icon on your home screen and choose a widget size.</string>
+    <string name="onboarding_widget_body_ios_legacy">The WahdahApp widget shows the next prayer and a live countdown, without opening the app. To add it, touch and hold your home screen, tap the plus in the top corner, then search for WahdahApp.</string>
     <string name="onboarding_widget_cta_add">Add widget</string>
     <string name="onboarding_widget_cta_done">Done</string>
     <string name="onboarding_widget_secondary">Maybe later</string>
-    <string name="onboarding_widget_steps_android">Your home screen does not let apps add widgets, so add it yourself: touch and hold an empty spot on your home screen (or pinch it), tap Widgets, find Taqwa and drag the widget into place.</string>
+    <string name="onboarding_widget_steps_android">Your home screen does not let apps add widgets, so add it yourself: touch and hold an empty spot on your home screen (or pinch it), tap Widgets, find WahdahApp and drag the widget into place.</string>
 
     <!-- Prayer names. The Arabic name that sits beside these is never a resource: it is the
          same in every locale, so it lives in PrayerNaming. -->
@@ -66,7 +66,7 @@
         <item quantity="other">%1$s minutes</item>
     </plurals>
     <string name="prayer_exact_alarms_label">EXACT ALARMS OFF</string>
-    <string name="prayer_exact_alarms_body">Android can ring up to an hour late until “Alarms &amp; reminders” is allowed for Taqwa.</string>
+    <string name="prayer_exact_alarms_body">Android can ring up to an hour late until “Alarms &amp; reminders” is allowed for WahdahApp.</string>
     <string name="prayer_no_location_title">No location yet</string>
     <string name="prayer_choose_city">Choose a city</string>
     <string name="prayer_location_settings">Turn on location in Settings</string>
@@ -76,26 +76,42 @@
     <!-- Prayer engine: the Prayer screen (Task 10) -->
     <!-- The card the ⓘ after the date opens (spec §2.1): whose times these are, by the entry's class. %1$s is the timetable's short name, %2$s the place. -->
     <string name="prayer_whose_checked_title">%1$s timetable</string>
-    <string name="prayer_whose_checked_body">%1$s’s times for %2$s, reproduced by Taqwa and checked against its published timetable.</string>
+    <string name="prayer_whose_checked_body">%1$s’s times for %2$s, reproduced by WahdahApp and checked against its published timetable.</string>
     <string name="prayer_whose_unchecked_title">%1$s method, not yet fully checked</string>
-    <string name="prayer_whose_unchecked_body">Taqwa calculates the times for %2$s by the %1$s method, with a safety margin.</string>
-    <string name="prayer_whose_cautious_body">Mosques here follow different timetables, so Taqwa shows each prayer once they have all begun it.</string>
-    <string name="prayer_whose_calculated_body">No local timetable is known here, so Taqwa calculates these times on the safe side.</string>
+    <string name="prayer_whose_unchecked_body">WahdahApp calculates the times for %2$s by the %1$s method, with a safety margin.</string>
+    <string name="prayer_whose_cautious_body">Mosques here follow different timetables, so WahdahApp shows each prayer once they have all begun it.</string>
+    <string name="prayer_whose_calculated_body">No local timetable is known here, so WahdahApp calculates these times on the safe side.</string>
     <!-- The link to About these times; the screen adds the chevron. -->
     <string name="prayer_about_these_times">About these times</string>
+    <string name="prayer_download_pdf">Download PDF schedule</string>
+    <string name="prayer_pdf_title">Prayer schedule PDF</string>
+    <string name="prayer_pdf_previous">Previous month</string>
+    <string name="prayer_pdf_next">Next month</string>
+    <string name="prayer_pdf_download">Download PDF</string>
+    <string name="prayer_pdf_cancel">Cancel</string>
+    <string name="prayer_pdf_saved">PDF saved to Downloads: %1$s</string>
+    <string name="prayer_pdf_failed">Could not save the PDF. Check that there is free space and try again.</string>
+    <string name="prayer_pdf_unsupported">PDF export needs Android 10 or later.</string>
+    <string name="prayer_pdf_no_viewer">Saved, but no app to read PDFs is installed.</string>
+    <string name="prayer_pdf_doc_title">Prayer schedule</string>
+    <string name="prayer_pdf_col_date">Date</string>
+    <string name="prayer_pdf_col_day">Day</string>
+    <string name="prayer_pdf_col_gregorian">Gregorian</string>
+    <string name="prayer_pdf_file_prefix">Prayer-Schedule</string>
+    <string name="prayer_pdf_month_label">%1$s %2$s H</string>
     <!-- Screen-reader labels (spec §2.4): %1$s names the times ("Times by Diyanet", "Cautious times"), %2$s the place. -->
     <string name="prayer_times_by">Times by %1$s</string>
     <string name="prayer_whose_a11y">%1$s, %2$s. Opens whose times these are</string>
     <string name="prayer_about_a11y">%1$s, %2$s. Opens About these times</string>
     <!-- The pill after a prayer's name when a high-latitude rule set its time (spec §2.1, the Jumuʿah pill's style); approved terms in §2.4. -->
     <string name="prayer_set_by_rule">Set by rule</string>
-    <!-- The source label on the times card where an authority's published method is followed but not yet proven against its timetable (spec §2.1); approved by Mohamed 22 Oct 2026, beside "Cautious times" and "Calculated by Taqwa". -->
+    <!-- The source label on the times card where an authority's published method is followed but not yet proven against its timetable (spec §2.1); approved by Mohamed 22 Oct 2026, beside "Cautious times" and "Calculated by WahdahApp". -->
     <string name="prayer_source_published_method">Published method</string>
     <!-- On a polar day, one line under the prayer list instead of the pills; it opens About these times. Some times, not all, follow the nearby latitude. -->
     <string name="prayer_polar_line">The sun does not rise or set here today, so some times follow the nearest latitude where it does.</string>
     <!-- One-time cards below the prayer list (spec §2.1): the cautious-times card, then the Sunni card on a later launch. -->
     <string name="prayer_card_cautious_title">Mosques here follow different timetables</string>
-    <string name="prayer_card_cautious_body">Taqwa shows each prayer once they have all begun it.</string>
+    <string name="prayer_card_cautious_body">WahdahApp shows each prayer once they have all begun it.</string>
     <string name="prayer_card_sunni_title">These are Sunni prayer times</string>
     <string name="prayer_card_sunni_body">In Shia (Ja’fari) practice, Maghrib and iftar are later.</string>
     <string name="prayer_match_my_mosque">Match my mosque</string>
@@ -124,7 +140,7 @@
     <string name="prayer_clock_region_paraguay">Paraguay</string>
     <!-- "Show where timetables differ", under the current prayer (spec §2.1): %1$s a timetable's short name, %2$s the next prayer, %3$s a time. -->
     <string name="prayer_differ_before">%1$s’s %2$s begins at %3$s</string>
-    <string name="prayer_differ_after">%1$s’s %2$s has begun · Taqwa shows it from %3$s</string>
+    <string name="prayer_differ_after">%1$s’s %2$s has begun · WahdahApp shows it from %3$s</string>
     <!-- "Show both Asr times": the other school’s Asr under Asr ("Standard 16:24"). %1$s is the school (madhab_standard or madhab_hanafi), %2$s its time; one string, so each language puts them in its own order. -->
     <string name="prayer_other_asr">%1$s %2$s</string>
 
@@ -138,24 +154,37 @@
     <string name="settings_notifications">Notifications</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_language">Language</string>
-    <string name="settings_about">About Taqwa</string>
+    <string name="settings_about">About WahdahApp</string>
     <string name="settings_attribution">Attribution &amp; licences</string>
-    <string name="settings_rate">Rate Taqwa</string>
-    <string name="settings_share">Share Taqwa</string>
-    <string name="settings_share_message">Taqwa: prayer times, the Quran and the Qibla. Free, with no ads and no account.</string>
+    <string name="settings_help">HELP</string>
+    <string name="settings_mushaf">Mushaf pages</string>
+    <string name="settings_mushaf_not_downloaded">Not downloaded</string>
+    <string name="settings_mushaf_delete_title">Delete the Mushaf pages?</string>
+    <string name="settings_mushaf_delete_body">%1$s of downloaded page images are removed from this phone. The Quran text and your bookmarks stay, and the Mushaf downloads again when you open it.</string>
+    <string name="settings_send_feedback">Send feedback</string>
+    <string name="settings_crash_copy">Copy last crash report</string>
+    <string name="settings_crash_copy_done">Copied</string>
+    <string name="settings_crash_delete">Delete last crash report</string>
+    <string name="settings_crash_delete_body">The technical report of the last crash is removed from this phone. This cannot be undone.</string>
+    <string name="settings_diagnostics_copy">Copy diagnostic log</string>
+    <string name="settings_reset">Reset all settings</string>
+    <string name="settings_reset_body">Your location, settings, bookmarks and tasbeeh counts are removed, and the app starts again from the beginning. Downloaded recitations and Mushaf pages stay.</string>
+    <string name="settings_rate">Rate WahdahApp</string>
+    <string name="settings_share">Share WahdahApp</string>
+    <string name="settings_share_message">WahdahApp: prayer times, the Quran and the Qibla. Free, with no ads and no account.</string>
     <string name="settings_not_set">Not set</string>
     <string name="settings_notifications_off">Off</string>
     <string name="settings_notifications_on_count">%1$s on</string>
-    <string name="settings_version_value">1.3.0</string>
+    <string name="settings_version_value">1.3.2</string>
 
-    <!-- About screen (privacy spec §6). "Taqwa" is the product name and stays in Latin script in
+    <!-- About screen (privacy spec §6). "WahdahApp" is the product name and stays in Latin script in
          both locales, as on the icon. -->
     <string name="about_tagline">Free, for everyone, for good.</string>
     <string name="about_privacy_label">PRIVACY</string>
     <string name="about_stays_title">Stays on your phone</string>
     <string name="about_stays_body">Location, settings, bookmarks and counts never leave it.</string>
     <string name="about_online_title">Online only when you ask</string>
-    <string name="about_online_body">The internet is used for one thing: recitations you choose to download, from Taqwa’s public repository on GitHub.</string>
+    <string name="about_online_body">Nothing about you is uploaded. The app goes online only to download what you ask for — recitations and Mushaf page images from public sources — and, once you have used recitation, to check once a day for an updated reciter list.</string>
     <string name="about_nothing_title">No account, no ads, no analytics</string>
     <string name="about_nothing_body">Nothing to sign into, nothing to sell.</string>
     <string name="about_links_label">MORE</string>
@@ -165,17 +194,19 @@
     <string name="about_licence">Licence</string>
     <string name="about_licence_value">GPL-3.0</string>
     <string name="about_website">Website</string>
-    <string name="about_website_value">taqwa.world</string>
-    <string name="about_icon_open_website">Open taqwa.world</string>
+    <string name="about_website_value">salat.markazsunnah.com</string>
+    <string name="about_icon_open_website">Open salat.markazsunnah.com</string>
     <string name="about_report_problem">Report a problem</string>
 
     <!-- Crash report (crash spec §3): the sheet on the launch after a crash, and the email's
          line when there is no report to send. -->
-    <string name="crash_sheet_title">Taqwa closed unexpectedly</string>
-    <string name="crash_sheet_body">A technical report was saved on your phone. Sending it to support@taqwa.world helps fix the problem. It contains the app version, your phone model and the error, nothing else.</string>
+    <string name="crash_sheet_title">WahdahApp closed unexpectedly</string>
+    <string name="crash_sheet_body">A technical report was saved on your phone. Sending it to support@markazsunnah.com helps fix the problem. It contains the app version, your phone model and the error, nothing else.</string>
     <string name="crash_send">Send report</string>
     <string name="crash_not_now">Not now</string>
     <string name="crash_mail_no_report">No crash report is saved on this phone.</string>
+    <string name="crash_copy">Copy report</string>
+    <string name="crash_copied">Report copied</string>
 
     <!-- Appearance -->
     <string name="appearance_theme_label">THEME</string>
@@ -271,7 +302,7 @@
     <!-- Under Automatic when it follows the timetable most local mosques follow, not an authority’s (London Unified, the ISNA and Karachi conventions): %1$s is its name. -->
     <string name="timetable_auto_majority">%1$s, followed by most mosques here</string>
     <string name="timetable_auto_cautious">Cautious times: each prayer once this place’s timetables have all begun it</string>
-    <string name="timetable_auto_calculated">Calculated by Taqwa: no timetable is known for this place</string>
+    <string name="timetable_auto_calculated">Calculated by WahdahApp: no timetable is known for this place</string>
     <string name="timetable_times_today">Fajr %1$s, Maghrib %2$s, Isha %3$s today</string>
     <string name="timetable_nearby_label">ALSO USED NEARBY</string>
     <string name="timetable_other_methods">Other methods</string>
@@ -286,7 +317,7 @@
     <string name="timetable_later_fast">Its fast begins %1$s after %2$s on some days. Follow it only if your mosque does.</string>
     <string name="timetable_of_authority">%1$s’s</string>
     <string name="timetable_of_cautious">the cautious times</string>
-    <string name="timetable_of_taqwa">Taqwa’s</string>
+    <string name="timetable_of_taqwa">WahdahApp’s</string>
     <plurals name="timetable_minutes">
         <item quantity="one">%1$s minute</item>
         <item quantity="other">%1$s minutes</item>
@@ -301,21 +332,21 @@
     <string name="match_hour_apart">Both times are exactly an hour off: your board may be on summer or winter time. Its Fajr begins at %1$s and its Isha at %2$s.</string>
     <string name="match_one_fajr">Its Fajr matches, but its Isha begins at %1$s.</string>
     <string name="match_one_isha">Its Isha matches, but its Fajr begins at %1$s.</string>
-    <string name="match_none">No timetable Taqwa knows matches both times.</string>
+    <string name="match_none">No timetable WahdahApp knows matches both times.</string>
     <string name="match_fajr_isha">Fajr %1$s, Isha %2$s</string>
     <string name="match_use">Use this timetable</string>
-    <string name="match_in_use">Taqwa already follows this timetable.</string>
+    <string name="match_in_use">WahdahApp already follows this timetable.</string>
     <string name="timetable_source_authority">%1$s’s time</string>
     <string name="timetable_source_cautious">the cautious time</string>
-    <string name="timetable_source_taqwa">Taqwa’s time</string>
+    <string name="timetable_source_taqwa">WahdahApp’s time</string>
     <string name="timetable_source_latest">the latest local timetable</string>
     <string name="adjust_paused_for">%1$s · paused (set for %2$s)</string>
     <string name="adjust_timetable_paused_note">Earlier adjustments wait until %1$s is confirmed in Timetable.</string>
     <string name="adjust_confirm_title">Show %1$s before %2$s?</string>
     <string name="adjust_confirm_body">A prayer prayed before its time must be repeated. Only do this if your mosque’s timetable is earlier.</string>
     <string name="adjust_confirm_body_maghrib">A prayer prayed before its time must be repeated, and a fast broken before it must be made up. Only do this if your mosque’s timetable is earlier.</string>
-    <string name="adjust_strong_body">Taqwa’s %1$s is at most %2$s after %3$s, so %4$s moves it before that time. A prayer prayed before its time must be repeated. Only do this if your mosque’s timetable is this much earlier.</string>
-    <string name="adjust_strong_body_maghrib">Taqwa’s %1$s is at most %2$s after %3$s, so %4$s moves it before that time. A prayer prayed before its time must be repeated, and a fast broken before it must be made up. Only do this if your mosque’s timetable is this much earlier.</string>
+    <string name="adjust_strong_body">WahdahApp’s %1$s is at most %2$s after %3$s, so %4$s moves it before that time. A prayer prayed before its time must be repeated. Only do this if your mosque’s timetable is this much earlier.</string>
+    <string name="adjust_strong_body_maghrib">WahdahApp’s %1$s is at most %2$s after %3$s, so %4$s moves it before that time. A prayer prayed before its time must be repeated, and a fast broken before it must be made up. Only do this if your mosque’s timetable is this much earlier.</string>
     <string name="adjust_keep">Keep %1$s</string>
     <string name="adjust_use">Use %1$s</string>
     <string name="adjust_note">Moves a time by up to an hour from the timetable’s. Use it only when your mosque’s board differs.</string>
@@ -344,6 +375,7 @@
     <string name="method_singapore">Singapore</string>
     <string name="method_turkey">Diyanet (Türkiye)</string>
     <string name="method_moonsighting">Moonsighting Committee</string>
+    <string name="method_wahdah_islamiyah">Wahdah Islamiyah</string>
     <string name="method_picker_note">Authorities differ on how far below the horizon the sun must be for Fajr and Isha. Pick the one your local mosque follows.</string>
 
     <string name="high_lat_automatic">Automatic</string>
@@ -357,11 +389,11 @@
     <!-- The link on About these times to Settings › Prayer times; hidden when About was opened from there. -->
     <string name="about_prayer_times_settings">Prayer times settings</string>
     <string name="timetable_cautious">Cautious times</string>
-    <string name="timetable_calculated">Calculated by Taqwa</string>
+    <string name="timetable_calculated">Calculated by WahdahApp</string>
     <string name="about_who_publishes">Who publishes them</string>
     <string name="about_who_publishes_body">%1$s publishes the prayer times used in %2$s.</string>
-    <string name="about_not_affiliated">Taqwa is not affiliated with %1$s.</string>
-    <string name="about_how_reproduces">How Taqwa reproduces them</string>
+    <string name="about_not_affiliated">WahdahApp is not affiliated with %1$s.</string>
+    <string name="about_how_reproduces">How WahdahApp reproduces them</string>
     <string name="about_method_intro">The way %1$s calculates: %2$s.</string>
     <string name="about_method_fajr_angle">dawn (Fajr) at %1$s° below the horizon</string>
     <string name="about_method_isha_angle">nightfall (Isha) at %1$s° below the horizon</string>
@@ -380,15 +412,15 @@
     <string name="about_checked_through">Checked against %1$s’s published timetable through %2$s.</string>
     <string name="about_not_measured_unit">Not measured for %1$s.</string>
     <string name="about_checked_so_far_with_data">Checked on %1$s days so far: never before %2$s’s, up to %3$s minutes after.</string>
-    <string name="about_checked_so_far_without_data">Taqwa has not yet compared them with %1$s’s own timetable.</string>
-    <!-- About at Tromsø (ruling R82), after "Checked on … days so far": what of IRN's Makkah-time calendar Taqwa does not follow. %1$s is the authority's short name. -->
+    <string name="about_checked_so_far_without_data">WahdahApp has not yet compared them with %1$s’s own timetable.</string>
+    <!-- About at Tromsø (ruling R82), after "Checked on … days so far": what of IRN's Makkah-time calendar WahdahApp does not follow. %1$s is the authority's short name. -->
     <string name="about_not_followed_irn_tromso">%1$s’s Makkah-time Fajr is not followed from late April to mid-May and from late July to mid-August, when it falls after sunrise, nor its sunrise under the midnight sun; Maghrib never comes before the real sunset.</string>
     <string name="about_authority_method_title">%1$s method</string>
-    <string name="about_authority_unchecked_body">%1$s publishes the prayer times for %2$s. Taqwa calculates them the way %1$s does, with a safety margin.</string>
+    <string name="about_authority_unchecked_body">%1$s publishes the prayer times for %2$s. WahdahApp calculates them the way %1$s does, with a safety margin.</string>
     <!-- About, not yet fully checked, for a convention most mosques follow with no authority behind it (spec §6.2 b): %1$s its name, %2$s the place. -->
-    <string name="about_majority_unchecked_body">Most mosques in %2$s follow the %1$s method. Taqwa calculates the times by it, with a safety margin.</string>
+    <string name="about_majority_unchecked_body">Most mosques in %2$s follow the %1$s method. WahdahApp calculates the times by it, with a safety margin.</string>
     <string name="about_nearby_heading">Timetables some local mosques follow instead</string>
-    <string name="about_cautious_body">Mosques in %1$s follow different timetables in good faith, and none is followed by most. Taqwa combines %2$s: each prayer once all have begun it.</string>
+    <string name="about_cautious_body">Mosques in %1$s follow different timetables in good faith, and none is followed by most. WahdahApp combines %2$s: each prayer once all have begun it.</string>
     <!-- About, cautious times (ruling R155's far-north guard, spec §3.6): shown only on a day another timetable's Maghrib is later than the one shown because a high-latitude rule sets it rather than the sun (Diyanet's five-hour winter day in the far north, a time borrowed on a polar day). %1$s the timetable whose Maghrib from the sun (its sunset plus its own minutes) is shown, %2$s the timetable(s) whose Maghrib is later; at Trondheim in December both can be Diyanet. "Set by a high-latitude rule" echoes the "Set by rule" pill and the "High latitude rule" setting. -->
     <string name="about_cautious_maghrib_guard">Maghrib is the exception today: it follows the sun, as %1$s calculates it, rather than the later Maghrib of %2$s, set by a high-latitude rule.</string>
     <!-- The same, on a day the sun does not set at the place (a polar day or a polar night), when only the most-followed timetable's own Maghrib counts. %1$s the most-followed timetable's short name, %2$s the timetable(s) whose Maghrib is later. -->
@@ -397,7 +429,7 @@
     <!-- About, cautious times (rulings R100, R105, R111 and R112, site parity): the proof tiles and sentence a cautious place shows — "0" / "starts before the timetable that decides it" beside "days at N places" (about_stat_days_at_places), then the sentence. "The timetable that decides it" is the one the table above names for each time (the latest to begin it; on a far-north guard day, for Maghrib, the one whose time from the sun is shown, or the most-followed where the sun does not set), which is what the gate checks a start against — never "any of them": on such a day another timetable's Maghrib is later. No date: a cautious stamp's last date is one member's, not every member's. -->
     <string name="about_stat_never_before_decider">starts before the timetable that decides it</string>
     <string name="about_cautious_checked">Checked against the timetables followed here.</string>
-    <string name="about_calculated_body">Taqwa found no official Sunni timetable for %1$s, so it calculates one on the safe side: %2$s.</string>
+    <string name="about_calculated_body">WahdahApp found no official Sunni timetable for %1$s, so it calculates one on the safe side: %2$s.</string>
     <string name="about_asr_heading">Asr</string>
     <string name="about_asr_known">%1$s: %3$s, because most mosques in %2$s follow it.</string>
     <string name="about_asr_unknown">%1$s: %3$s, the later time, because %2$s’s majority school is not known. You can change it in Settings.</string>
@@ -409,9 +441,14 @@
     <string name="about_stop_eating">Stop eating by %1$s today.</string>
 
     <!-- Attribution -->
-    <string name="attribution_intro">Taqwa is built on work other people gave away. Their licences require credit, and it is owed regardless.</string>
+    <string name="attribution_intro">WahdahApp is built on work other people gave away. Their licences require credit, and it is owed regardless.</string>
+
+    <string name="attribution_origin_title">WahdahApp</string>
+    <string name="attribution_origin_body">WahdahApp is developed from the open-source Taqwa project (by Mohamed Abulgasem) with modifications to prayer-time calculation, the visual theme, and local feature integration.</string>
+    <string name="attribution_taqwa_title">Taqwa (original project)</string>
+    <string name="attribution_taqwa_body">The original open-source project by Mohamed Abulgasem.</string>
     <string name="credit_calculation">Prayer time calculation</string>
-    <string name="credit_calculation_detail">Taqwa’s own engine. The Qibla bearing uses Adhan by Batoul Apps, MIT licence.</string>
+    <string name="credit_calculation_detail">WahdahApp’s own engine. The Qibla bearing uses Adhan by Batoul Apps, MIT licence.</string>
     <string name="credit_cities">City database</string>
     <string name="credit_cities_detail">GeoNames cities15000, CC BY 4.0.</string>
     <string name="credit_typeface">Manrope typeface</string>
@@ -512,8 +549,8 @@
 
     <!-- Offering a widget that is not on the home screen (Appearance previews) -->
     <string name="appearance_widget_add">Add to home screen</string>
-    <string name="appearance_widget_add_ios_hold">Touch and hold the Taqwa icon, then choose a widget.</string>
-    <string name="appearance_widget_add_ios_plus">Touch and hold the home screen, tap the plus, then search for Taqwa.</string>
+    <string name="appearance_widget_add_ios_hold">Touch and hold the WahdahApp icon, then choose a widget.</string>
+    <string name="appearance_widget_add_ios_plus">Touch and hold the home screen, tap the plus, then search for WahdahApp.</string>
     <string name="appearance_widget_add_android">Touch and hold the home screen, then choose Widgets.</string>
     <string name="widget_background_follow_theme">System</string>
     <string name="widget_background_light">Light</string>
@@ -545,9 +582,9 @@
     <string name="qibla_cardinal_east">E</string>
     <string name="qibla_cardinal_south">S</string>
     <string name="qibla_cardinal_west">W</string>
-    <string name="notifications_exact_alarms_off">Exact alarms are turned off for Taqwa, so a notification can arrive up to an hour late. Allow “Alarms &amp; reminders” so it can ring at the exact minute.</string>
+    <string name="notifications_exact_alarms_off">Exact alarms are turned off for WahdahApp, so a notification can arrive up to an hour late. Allow “Alarms &amp; reminders” so it can ring at the exact minute.</string>
     <string name="notifications_allow_exact_alarms">Allow exact alarms</string>
-    <string name="notifications_blocked">Notifications are turned off for Taqwa in system settings, so no prayer alert can be shown until they are allowed again.</string>
+    <string name="notifications_blocked">Notifications are turned off for WahdahApp in system settings, so no prayer alert can be shown until they are allowed again.</string>
     <string name="notifications_open_settings">Open notification settings</string>
     <string name="hijri_tabular">Tabular</string>
     <!-- Bottom tab bar (iteration 1: the owner asked for it after seeing Today on a phone;
@@ -574,6 +611,14 @@
     <string name="quran_juz_range">%1$s %2$s to %3$s %4$s</string>
     <string name="quran_next_surah">Next: %1$s</string>
     <string name="quran_juz_page">Juz %1$s · Page %2$s</string>
+    <string name="mushaf_assets_title">Mushaf Madinah</string>
+    <string name="mushaf_assets_body">The printed Madinah Mushaf pages and ayah coordinates are about 83 MB. Download them once, then the Mushaf opens offline.</string>
+    <string name="mushaf_assets_download">Download now</string>
+    <string name="mushaf_assets_download_mobile">Download using mobile data</string>
+    <string name="mushaf_assets_failed">The download did not finish. Check your connection, then try again.</string>
+    <string name="mushaf_assets_downloading">Downloading the Mushaf…</string>
+    <string name="mushaf_assets_preparing">Preparing the pages…</string>
+    <string name="mushaf_assets_verifying">Checking the download…</string>
     <string name="quran_reader_aa">Reading settings</string>
     <string name="quran_reader_mushaf">Mushaf</string>
     <string name="quran_sheet_size">Arabic size</string>

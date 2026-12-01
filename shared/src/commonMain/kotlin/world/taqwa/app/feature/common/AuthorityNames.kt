@@ -74,6 +74,7 @@ import world.taqwa.app.resources.method_qatar
 import world.taqwa.app.resources.method_singapore
 import world.taqwa.app.resources.method_turkey
 import world.taqwa.app.resources.method_umm_al_qura
+import world.taqwa.app.resources.method_wahdah_islamiyah
 import world.taqwa.app.resources.timetable_calculated
 import world.taqwa.app.resources.timetable_cautious
 import world.taqwa.app.resources.timetable_chicago_eighteen
@@ -183,5 +184,6 @@ fun authorityNameRes(key: String): StringResource? = when (key) {
     "method_qatar" -> Res.string.method_qatar
     "method_dubai" -> Res.string.method_dubai
     "method_singapore" -> Res.string.method_singapore
+    "method_wahdah_islamiyah" -> Res.string.method_wahdah_islamiyah
     else -> null
 }

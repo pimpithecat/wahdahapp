@@ -19,6 +19,7 @@ import world.taqwa.app.quran.SearchHit
 import world.taqwa.app.quran.SearchQuery
 import world.taqwa.app.quran.Surah
 import world.taqwa.app.quran.TranslationInfo
+import world.taqwa.app.quran.localizedMeaning
 import world.taqwa.app.settings.Bookmark
 import world.taqwa.app.settings.BookmarkStore
 import world.taqwa.app.settings.SettingsRepository
@@ -213,7 +214,7 @@ class QuranRootViewModel(
     private var latestBookmarks: List<Bookmark> = emptyList()
 
     suspend fun load() {
-        val surahs = source.surahs()
+        val surahs = source.surahs().map { it.copy(meaning = it.localizedMeaning(languageTag)) }
         val byNumber = surahs.associateBy { it.number }
         val juzRows = computeJuzRows(source.juzs(), surahs)
         val reading = settings.readingSettings(languageTag).first()

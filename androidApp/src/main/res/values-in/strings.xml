@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Taqwa</string>
+    <string name="app_name">WahdahApp</string>
     <!-- Widget picker titles (android:label on each receiver). -->
     <string name="widget_small_label">Salat berikutnya</string>
     <string name="widget_medium_label">Waktu salat</string>

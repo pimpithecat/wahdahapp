@@ -1,8 +1,7 @@
 package world.taqwa.app.qibla
 
-import com.batoulapps.adhan2.Coordinates
-import com.batoulapps.adhan2.Qibla
 import world.taqwa.app.domain.GeoLocation
+import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -11,8 +10,9 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * Everything decidable about pointing at the Kaaba, decided without a device. The bearing comes
- * from adhan2; the distance is our own haversine, which adhan2 does not provide.
+ * Everything decidable about pointing at the Kaaba, decided without a device. The bearing is the
+ * standard great-circle initial bearing (spherical trigonometry, `atan2`); the distance is a
+ * haversine.
  */
 object QiblaMath {
 
@@ -20,9 +20,16 @@ object QiblaMath {
     const val KAABA_LONGITUDE = 39.8262
     private const val EARTH_RADIUS_KM = 6371.0
 
-    /** Great-circle bearing to the Kaaba, degrees clockwise from true north. */
-    fun bearing(from: GeoLocation): Double =
-        Qibla(Coordinates(from.latitude, from.longitude)).direction
+    /** Great-circle initial bearing to the Kaaba, degrees clockwise from true north. */
+    fun bearing(from: GeoLocation): Double {
+        fun rad(degrees: Double) = degrees * PI / 180.0
+        val latP = rad(from.latitude)
+        val latK = rad(KAABA_LATITUDE)
+        val deltaLon = rad(KAABA_LONGITUDE - from.longitude)
+        val y = sin(deltaLon) * cos(latK)
+        val x = cos(latP) * sin(latK) - sin(latP) * cos(latK) * cos(deltaLon)
+        return (atan2(y, x) * 180.0 / PI + 360.0) % 360.0
+    }
 
     /** Haversine distance to the Kaaba, in kilometres. */
     fun distanceKm(from: GeoLocation): Double {

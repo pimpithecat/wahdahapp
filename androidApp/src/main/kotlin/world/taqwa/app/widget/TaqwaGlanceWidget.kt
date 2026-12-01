@@ -342,11 +342,11 @@ private fun TinyCard(render: WidgetRender, size: DpSize) {
  * exists so that "in" never dangles; "Taqwa" before the app has ever written a snapshot. The rule
  * is [WidgetCountdown.headline], shared with the iOS widget. */
 private fun labelText(render: WidgetRender): String =
-    render.content?.let { WidgetCountdown.headline(it, render.remainingMinutes) } ?: "Taqwa"
+    render.content?.let { WidgetCountdown.headline(it, render.remainingMinutes) } ?: "WahdahApp"
 
 /** "Maghrib · المغرب" -> "Maghrib": the bilingual name is two words too many for one cell. */
 private fun shortName(render: WidgetRender): String =
-    render.content?.nextPrayerDisplayName?.substringBefore(" · ")?.trim() ?: "Taqwa"
+    render.content?.nextPrayerDisplayName?.substringBefore(" · ")?.trim() ?: "WahdahApp"
 
 /** Built here by interpolation, so it needs its own pass through [WidgetDigits.localize] to match
  * the pre-formatted clock times beside it (I9) — against the mirror's recorded digit choice, so

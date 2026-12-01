@@ -39,6 +39,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
@@ -47,6 +48,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.rememberScrollState
@@ -86,6 +88,7 @@ import world.taqwa.app.design.contentWidth
 import world.taqwa.app.design.components.CountdownRing
 import world.taqwa.app.design.components.CountdownRingSize
 import world.taqwa.app.design.components.TaqwaCard
+import world.taqwa.app.design.components.TaqwaBottomSheet
 import world.taqwa.app.design.components.drawHorizon
 import world.taqwa.app.design.components.drawMisbaha
 import world.taqwa.app.design.components.TaqwaPrimaryButton
@@ -113,6 +116,12 @@ import world.taqwa.app.resources.prayer_location_settings
 import world.taqwa.app.resources.prayer_choose_city
 import world.taqwa.app.resources.prayer_current_location
 import world.taqwa.app.resources.prayer_exact_alarms_body
+import world.taqwa.app.resources.prayer_download_pdf
+import world.taqwa.app.resources.prayer_pdf_cancel
+import world.taqwa.app.resources.prayer_pdf_download
+import world.taqwa.app.resources.prayer_pdf_next
+import world.taqwa.app.resources.prayer_pdf_previous
+import world.taqwa.app.resources.prayer_pdf_title
 import world.taqwa.app.resources.prayer_exact_alarms_label
 import world.taqwa.app.resources.madhab_hanafi
 import world.taqwa.app.resources.madhab_standard
@@ -157,8 +166,13 @@ fun PrayerScreen(
     onMatchMyMosque: () -> Unit = {},
     /** A one-time card was answered, by either of its actions. */
     onAnswerCard: (OneTimeCard) -> Unit = {},
+    pdfSupported: Boolean = false,
+    onExportPdf: (Int) -> Unit = {},
+    /** The Hijri month the sheet names for an offset; "" when there is nothing to name. */
+    pdfMonthLabel: @Composable (Int) -> String = { "" },
 ) {
     val colors = LocalTaqwaColors.current
+    var pdfSheetOpen by remember { mutableStateOf(false) }
     val actions = ReadyActions(
         onOpenQibla = onOpenQibla,
         onOpenAdhkar = onOpenAdhkar,
@@ -167,12 +181,26 @@ fun PrayerScreen(
         onOpenAboutTimes = onOpenAboutTimes,
         onMatchMyMosque = onMatchMyMosque,
         onAnswerCard = onAnswerCard,
+        pdfSupported = pdfSupported,
+        onExportPdf = onExportPdf,
+        onOpenPdfSheet = { pdfSheetOpen = true },
+        pdfMonthLabel = pdfMonthLabel,
     )
     Box(Modifier.fillMaxSize().background(colors.background)) {
         when (state) {
             PrayerUiState.Loading -> Unit
             PrayerUiState.NeedsLocation -> NeedsLocationBody(onChooseCity, onOpenLocationSettings)
             is PrayerUiState.Ready -> ReadyBody(state, actions, exactAlarmsOff)
+        }
+        if (pdfSheetOpen) {
+            PdfScheduleSheet(
+                monthLabel = actions.pdfMonthLabel,
+                onExport = { offset ->
+                    pdfSheetOpen = false
+                    actions.onExportPdf(offset)
+                },
+                onDismiss = { pdfSheetOpen = false },
+            )
         }
     }
 }
@@ -186,6 +214,10 @@ private class ReadyActions(
     val onOpenAboutTimes: () -> Unit,
     val onMatchMyMosque: () -> Unit,
     val onAnswerCard: (OneTimeCard) -> Unit,
+    val pdfSupported: Boolean,
+    val onExportPdf: (Int) -> Unit,
+    val onOpenPdfSheet: () -> Unit,
+    val pdfMonthLabel: @Composable (Int) -> String,
 )
 
 @Composable
@@ -621,7 +653,15 @@ private fun TimesAndNotes(state: PrayerUiState.Ready, zone: TimeZone, format: Pl
         }
         val body = subcompose(SourceBodySlot) {
             Column {
-                TimelineCard(state, zone, format, source = if (onEdge) source else null, onOpenAboutTimes = actions.onOpenAboutTimes)
+                TimelineCard(
+                    state,
+                    zone,
+                    format,
+                    source = if (onEdge) source else null,
+                    onOpenAboutTimes = actions.onOpenAboutTimes,
+                    pdfSupported = actions.pdfSupported,
+                    onExportPdf = { actions.onOpenPdfSheet() },
+                )
                 UnderTheList(state, actions, sourceLine = if (onEdge) null else source)
             }
         }.first().measure(constraints)
@@ -665,10 +705,20 @@ private fun TimelineCard(
     format: PlatformFormat,
     source: SourceLabel? = null,
     onOpenAboutTimes: () -> Unit = {},
+    pdfSupported: Boolean = false,
+    onExportPdf: () -> Unit = {},
 ) {
     Box(Modifier.fillMaxWidth().padding(horizontal = Gutter)) {
         TaqwaCard {
-            Spacer(Modifier.height(if (source != null) 4.dp + SourceLabelAir else 4.dp))
+            Spacer(
+                Modifier.height(
+                    when {
+                        pdfSupported -> 24.dp
+                        source != null -> 4.dp + SourceLabelAir
+                        else -> 4.dp
+                    },
+                ),
+            )
             PrayerTimeline(
                 state.today.rows,
                 horizontalPadding = TimelineCardPadding,
@@ -680,8 +730,111 @@ private fun TimelineCard(
             }
             Spacer(Modifier.height(4.dp))
         }
+        if (pdfSupported) {
+            PdfDownloadButton(
+                Modifier.align(Alignment.TopEnd).padding(end = 10.dp).offset(y = (-20).dp),
+                onClick = onExportPdf,
+            )
+        }
         if (source != null) SourceEdgeLabel(source.words, source.label, onOpenAboutTimes)
     }
+}
+
+/**
+ * The month the PDF will carry, and the two gestures that change it. Offsets are whole Hijri
+ * months from the month the reference date falls in; the route owns the calendar arithmetic, so
+ * this sheet only names what it is given and hands the offset back.
+ */
+@Composable
+private fun PdfScheduleSheet(
+    monthLabel: @Composable (Int) -> String,
+    onExport: (Int) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val colors = LocalTaqwaColors.current
+    var offset by remember { mutableStateOf(0) }
+    TaqwaBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            Modifier
+                .padding(horizontal = 24.dp)
+                .padding(bottom = 24.dp)
+                .windowInsetsPadding(WindowInsets.navigationBars),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                stringResource(Res.string.prayer_pdf_title),
+                style = TaqwaText.screenTitle.copy(fontSize = 20.sp),
+                color = colors.textPrimary,
+            )
+            // The month gets its own line: TaqwaTextLink fills the width it is given, so two of
+            // them in the same Row as the label squeezed the label to one character per line.
+            Text(
+                monthLabel(offset),
+                style = TaqwaText.rowLabel,
+                color = colors.textPrimary,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Row(Modifier.fillMaxWidth()) {
+                TaqwaTextLink(
+                    stringResource(Res.string.prayer_pdf_previous),
+                    onClick = { offset-- },
+                    modifier = Modifier.weight(1f),
+                )
+                TaqwaTextLink(
+                    stringResource(Res.string.prayer_pdf_next),
+                    onClick = { offset++ },
+                    modifier = Modifier.weight(1f),
+                )
+            }
+            TaqwaPrimaryButton(
+                stringResource(Res.string.prayer_pdf_download),
+                onClick = { onExport(offset) },
+            )
+            TaqwaTextLink(
+                stringResource(Res.string.prayer_pdf_cancel),
+                onClick = onDismiss,
+            )
+        }
+    }
+}
+
+@Composable
+private fun PdfDownloadButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val colors = LocalTaqwaColors.current
+    val description = stringResource(Res.string.prayer_download_pdf)
+    Box(
+        modifier
+            .size(40.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics { contentDescription = description },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            Modifier
+                .size(26.dp)
+                .clip(CircleShape)
+                .drawBehind {
+                    val edge = size.height / 2f
+                    drawRect(colors.background, size = Size(size.width, edge))
+                    drawRect(colors.surface, topLeft = Offset(0f, edge), size = Size(size.width, size.height - edge))
+                },
+            contentAlignment = Alignment.Center,
+        ) {
+            Canvas(Modifier.size(18.dp)) { drawDownloadGlyph(colors.textTertiary) }
+        }
+    }
+}
+
+private fun DrawScope.drawDownloadGlyph(color: Color) {
+    val stroke = 1.6.dp.toPx()
+    val w = size.width
+    val h = size.height
+    drawLine(color, Offset(w * 0.5f, h * 0.16f), Offset(w * 0.5f, h * 0.62f), stroke, StrokeCap.Round)
+    drawLine(color, Offset(w * 0.34f, h * 0.45f), Offset(w * 0.5f, h * 0.64f), stroke, StrokeCap.Round)
+    drawLine(color, Offset(w * 0.66f, h * 0.45f), Offset(w * 0.5f, h * 0.64f), stroke, StrokeCap.Round)
+    drawLine(color, Offset(w * 0.22f, h * 0.8f), Offset(w * 0.78f, h * 0.8f), stroke, StrokeCap.Round)
 }
 
 /**

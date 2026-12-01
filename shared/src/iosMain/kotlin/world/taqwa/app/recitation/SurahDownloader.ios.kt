@@ -46,6 +46,7 @@ import platform.Network.nw_path_status_satisfied
 import platform.darwin.dispatch_async
 import platform.darwin.dispatch_get_main_queue
 import world.taqwa.app.quran.QuranSource
+import world.taqwa.app.crash.diagnosticLog
 import world.taqwa.app.settings.SettingsRepository
 
 /**
@@ -88,7 +89,9 @@ actual class SurahDownloader actual constructor(
      * that fails is a chip with Retry, never a crash: [commit] and `DownloadLoop.finish` turn real
      * failures into that chip, and this handler, which cannot know the key, only stands behind them.
      */
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, _ -> })
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default + CoroutineExceptionHandler { _, failure ->
+        diagnosticLog.record(failure, source = "SurahDownloader")
+    })
     private val fs = FileSystem.SYSTEM
     private val reported = MutableStateFlow<Map<DownloadKey, DownloadState>>(emptyMap())
 

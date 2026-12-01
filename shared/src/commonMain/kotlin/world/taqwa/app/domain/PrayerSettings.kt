@@ -21,6 +21,9 @@ enum class CalculationMethodId {
     DUBAI, KUWAIT, QATAR, SINGAPORE, TURKEY, MOONSIGHTING_COMMITTEE
 }
 
+/** The timetable id of the Wahdah Islamiyah calculation method, computed by `WebPrayerCalculator`. */
+const val WAHDAH_ISLAMIYAH_TIMETABLE = "other.wahdah"
+
 /**
  * The prayer-time settings (spec §2.2), populated once from an old install by
  * [world.taqwa.app.settings.SettingsRepository]'s migration and, from then on, written per field:

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">تقوى</string>
+    <string name="app_name">WahdahApp</string>
     <string name="ui_language">ar</string>
 
     <string name="language_name">العربية</string>
@@ -11,7 +11,7 @@
     <string name="sheet_a11y_drag_handle">مقبض السحب</string>
 
     <!-- Onboarding -->
-    <string name="onboarding_welcome_title">تقوى</string>
+    <string name="onboarding_welcome_title">WahdahApp</string>
     <string name="onboarding_welcome_body">مواقيت الصلاة والقبلة والقرآن. مجانًا إلى الأبد. بلا إعلانات ولا حساب، ويعمل دون اتصال.</string>
     <string name="onboarding_welcome_cta">ابدأ</string>
     <string name="onboarding_location_title">أين أنت؟</string>
@@ -21,15 +21,15 @@
     <string name="onboarding_notifications_body">إشعار لكل صلاة. تختار الصوت لكل صلاة على حدة، ويمكنك تغييره متى شئت.</string>
     <string name="onboarding_notifications_secondary">ليس الآن</string>
     <string name="onboarding_exact_title">المنبهات والتذكيرات</string>
-    <string name="onboarding_exact_body">لا يمكن أن يرنّ أندرويد في وقت الصلاة بالضبط إلا إذا سُمح لتقوى بـ«المنبهات والتذكيرات». بدونها قد يتأخر الإشعار حتى ساعة.</string>
+    <string name="onboarding_exact_body">لا يمكن أن يرنّ أندرويد في وقت الصلاة بالضبط إلا إذا سُمح لWahdahApp بـ«المنبهات والتذكيرات». بدونها قد يتأخر الإشعار حتى ساعة.</string>
     <string name="onboarding_widget_title">على شاشتك الرئيسية</string>
-    <string name="onboarding_widget_body">تعرض أداة تقوى الصلاة القادمة وعدًّا تنازليًا مباشرًا من دون فتح التطبيق.</string>
-    <string name="onboarding_widget_body_ios">تعرض أداة تقوى الصلاة القادمة وعدًّا تنازليًا مباشرًا من دون فتح التطبيق. لإضافتها، اضغط مطولًا على أيقونة تقوى في الشاشة الرئيسية واختر حجم الأداة.</string>
-    <string name="onboarding_widget_body_ios_legacy">تعرض أداة تقوى الصلاة القادمة وعدًّا تنازليًا مباشرًا من دون فتح التطبيق. لإضافتها، اضغط مطولًا على الشاشة الرئيسية، ثم اضغط علامة الزائد في الزاوية العلوية وابحث عن تقوى.</string>
+    <string name="onboarding_widget_body">تعرض أداة WahdahApp الصلاة القادمة وعدًّا تنازليًا مباشرًا من دون فتح التطبيق.</string>
+    <string name="onboarding_widget_body_ios">تعرض أداة WahdahApp الصلاة القادمة وعدًّا تنازليًا مباشرًا من دون فتح التطبيق. لإضافتها، اضغط مطولًا على أيقونة WahdahApp في الشاشة الرئيسية واختر حجم الأداة.</string>
+    <string name="onboarding_widget_body_ios_legacy">تعرض أداة WahdahApp الصلاة القادمة وعدًّا تنازليًا مباشرًا من دون فتح التطبيق. لإضافتها، اضغط مطولًا على الشاشة الرئيسية، ثم اضغط علامة الزائد في الزاوية العلوية وابحث عن WahdahApp.</string>
     <string name="onboarding_widget_cta_add">إضافة الأداة</string>
     <string name="onboarding_widget_cta_done">تم</string>
     <string name="onboarding_widget_secondary">لاحقًا</string>
-    <string name="onboarding_widget_steps_android">شاشتك الرئيسية لا تسمح للتطبيقات بإضافة الأدوات، فأضفها بنفسك: اضغط مطولًا على مكان فارغ في الشاشة الرئيسية (أو اضمم إصبعيك عليها)، ثم اضغط «الأدوات» أو «التطبيقات المصغّرة»، وابحث عن تقوى واسحب الأداة إلى مكانها.</string>
+    <string name="onboarding_widget_steps_android">شاشتك الرئيسية لا تسمح للتطبيقات بإضافة الأدوات، فأضفها بنفسك: اضغط مطولًا على مكان فارغ في الشاشة الرئيسية (أو اضمم إصبعيك عليها)، ثم اضغط «الأدوات» أو «التطبيقات المصغّرة»، وابحث عن WahdahApp واسحب الأداة إلى مكانها.</string>
 
     <!-- Prayer names -->
     <string name="prayer_fajr">الفجر</string>
@@ -65,7 +65,7 @@
         <item quantity="other">%1$s دقيقة</item>
     </plurals>
     <string name="prayer_exact_alarms_label">المنبهات الدقيقة معطّلة</string>
-    <string name="prayer_exact_alarms_body">قد يتأخر التنبيه حتى ساعة ما لم يُسمح لتقوى بـ«المنبهات والتذكيرات».</string>
+    <string name="prayer_exact_alarms_body">قد يتأخر التنبيه حتى ساعة ما لم يُسمح لWahdahApp بـ«المنبهات والتذكيرات».</string>
     <string name="prayer_no_location_title">لا يوجد موقع بعد</string>
     <string name="prayer_choose_city">اختر مدينة</string>
     <string name="prayer_location_settings">تفعيل الموقع من الإعدادات</string>
@@ -73,11 +73,11 @@
 
     <!-- Prayer engine: the Prayer screen (Task 10) -->
     <string name="prayer_whose_checked_title">جدول %1$s</string>
-    <string name="prayer_whose_checked_body">مواقيت %1$s في %2$s، أعاد تقوى حسابها وتحقّق منها مقارنةً بالجدول المنشور.</string>
+    <string name="prayer_whose_checked_body">مواقيت %1$s في %2$s، أعاد WahdahApp حسابها وتحقّق منها مقارنةً بالجدول المنشور.</string>
     <string name="prayer_whose_unchecked_title">طريقة %1$s، لم يُتحقَّق منها كاملًا بعد</string>
-    <string name="prayer_whose_unchecked_body">يحسب تقوى مواقيت %2$s بطريقة %1$s، مع هامش احتياط.</string>
-    <string name="prayer_whose_cautious_body">تتبع المساجد هنا جداول مختلفة، لذا يعرض تقوى كل صلاة بعد دخول وقتها فيها جميعًا.</string>
-    <string name="prayer_whose_calculated_body">لا يُعرف هنا جدول محلي، لذا يحسب تقوى هذه المواقيت احتياطًا.</string>
+    <string name="prayer_whose_unchecked_body">يحسب WahdahApp مواقيت %2$s بطريقة %1$s، مع هامش احتياط.</string>
+    <string name="prayer_whose_cautious_body">تتبع المساجد هنا جداول مختلفة، لذا يعرض WahdahApp كل صلاة بعد دخول وقتها فيها جميعًا.</string>
+    <string name="prayer_whose_calculated_body">لا يُعرف هنا جدول محلي، لذا يحسب WahdahApp هذه المواقيت احتياطًا.</string>
     <string name="prayer_about_these_times">عن هذه المواقيت</string>
     <string name="prayer_times_by">مواقيت %1$s</string>
     <string name="prayer_whose_a11y">%1$s، %2$s. يفتح مصدر هذه المواقيت</string>
@@ -86,7 +86,7 @@
     <string name="prayer_source_published_method">الطريقة المعتمدة</string>
     <string name="prayer_polar_line">لا تشرق الشمس ولا تغرب هنا اليوم، لذا تتبع بعض المواقيت أقرب خط عرض تشرق فيه وتغرب.</string>
     <string name="prayer_card_cautious_title">تتبع المساجد هنا جداول مختلفة</string>
-    <string name="prayer_card_cautious_body">يعرض تقوى كل صلاة بعد دخول وقتها فيها جميعًا.</string>
+    <string name="prayer_card_cautious_body">يعرض WahdahApp كل صلاة بعد دخول وقتها فيها جميعًا.</string>
     <string name="prayer_card_sunni_title">هذه مواقيت الصلاة عند أهل السنة</string>
     <string name="prayer_card_sunni_body">عند الشيعة (الجعفرية) يتأخر المغرب والإفطار.</string>
     <string name="prayer_match_my_mosque">مطابقة مواقيت مسجدي</string>
@@ -111,7 +111,7 @@
     <string name="prayer_clock_region_chihuahua">تشيواوا</string>
     <string name="prayer_clock_region_paraguay">باراغواي</string>
     <string name="prayer_differ_before">يبدأ %2$s حسب %1$s الساعة %3$s</string>
-    <string name="prayer_differ_after">دخل %2$s حسب %1$s · يعرضه تقوى من الساعة %3$s</string>
+    <string name="prayer_differ_after">دخل %2$s حسب %1$s · يعرضه WahdahApp من الساعة %3$s</string>
     <string name="prayer_other_asr">عصر %1$s %2$s</string>
 
     <!-- Settings root -->
@@ -124,23 +124,23 @@
     <string name="settings_notifications">الإشعارات</string>
     <string name="settings_appearance">المظهر</string>
     <string name="settings_language">اللغة</string>
-    <string name="settings_about">عن تقوى</string>
+    <string name="settings_about">عن WahdahApp</string>
     <string name="settings_attribution">الإسناد والتراخيص</string>
-    <string name="settings_rate">قيّم تقوى</string>
-    <string name="settings_share">شارك تقوى</string>
-    <string name="settings_share_message">تقوى: مواقيت الصلاة والقرآن والقبلة. مجاني، بلا إعلانات ولا حساب.</string>
+    <string name="settings_rate">قيّم WahdahApp</string>
+    <string name="settings_share">شارك WahdahApp</string>
+    <string name="settings_share_message">WahdahApp: مواقيت الصلاة والقرآن والقبلة. مجاني، بلا إعلانات ولا حساب.</string>
     <string name="settings_not_set">غير محدد</string>
     <string name="settings_notifications_off">معطّلة</string>
     <string name="settings_notifications_on_count">%1$s مُفعّلة</string>
-    <string name="settings_version_value">1.3.0</string>
+    <string name="settings_version_value">1.3.2</string>
 
-    <!-- شاشة «عن تقوى». الاسم «Taqwa» يبقى بالحروف اللاتينية كما على الأيقونة. -->
+    <!-- شاشة «عن WahdahApp». الاسم «WahdahApp» يبقى بالحروف اللاتينية كما على الأيقونة. -->
     <string name="about_tagline">مجاني، للجميع، دائمًا.</string>
     <string name="about_privacy_label">الخصوصية</string>
     <string name="about_stays_title">يبقى على هاتفك</string>
     <string name="about_stays_body">الموقع والإعدادات والعلامات والعدّاد لا تغادره.</string>
     <string name="about_online_title">متصل فقط عندما تطلب</string>
-    <string name="about_online_body">يُستخدم الإنترنت لشيء واحد: التلاوات التي تختار تنزيلها، من مستودع تقوى العام على GitHub.</string>
+    <string name="about_online_body">لا يُرفع أي شيء عنك. يتصل التطبيق بالإنترنت فقط لتنزيل ما تطلبه — التلاوات وصور صفحات المصحف من مصادر عامة — ولمرة واحدة يوميًا، بعد أن تستخدم التلاوة، للتحقق من قائمة القرّاء المحدَّثة.</string>
     <string name="about_nothing_title">بلا حساب، بلا إعلانات، بلا تحليلات</string>
     <string name="about_nothing_body">لا شيء لتسجيل الدخول إليه، ولا شيء للبيع.</string>
     <string name="about_links_label">المزيد</string>
@@ -150,13 +150,13 @@
     <string name="about_licence">الرخصة</string>
     <string name="about_licence_value">GPL-3.0</string>
     <string name="about_website">الموقع الإلكتروني</string>
-    <string name="about_website_value">taqwa.world</string>
-    <string name="about_icon_open_website">افتح taqwa.world</string>
+    <string name="about_website_value">salat.markazsunnah.com</string>
+    <string name="about_icon_open_website">افتح salat.markazsunnah.com</string>
     <string name="about_report_problem">الإبلاغ عن مشكلة</string>
 
     <!-- تقرير الأعطال: الورقة التي تظهر عند التشغيل بعد عطل، وسطر البريد حين لا يوجد تقرير. -->
-    <string name="crash_sheet_title">أُغلق تقوى بشكل غير متوقع</string>
-    <string name="crash_sheet_body">حُفظ تقرير تقني على هاتفك. إرساله إلى support@taqwa.world يساعد على إصلاح المشكلة. يحتوي على إصدار التطبيق وطراز هاتفك والخطأ، لا غير.</string>
+    <string name="crash_sheet_title">أُغلق WahdahApp بشكل غير متوقع</string>
+    <string name="crash_sheet_body">حُفظ تقرير تقني على هاتفك. إرساله إلى support@markazsunnah.com يساعد على إصلاح المشكلة. يحتوي على إصدار التطبيق وطراز هاتفك والخطأ، لا غير.</string>
     <string name="crash_send">إرسال التقرير</string>
     <string name="crash_not_now">ليس الآن</string>
     <string name="crash_mail_no_report">لا يوجد تقرير أعطال محفوظ على هذا الهاتف.</string>
@@ -252,7 +252,7 @@
     <string name="timetable_auto_authority">الجدول الصادر عن %1$s لهذا المكان</string>
     <string name="timetable_auto_majority">%1$s، وتتبعه أغلب المساجد هنا</string>
     <string name="timetable_auto_cautious">الأوقات الأحوط: كل صلاة بعد أن تبدأها جداول المكان كلها</string>
-    <string name="timetable_auto_calculated">حساب تقوى: لا يُعرف جدول لهذا المكان</string>
+    <string name="timetable_auto_calculated">حساب WahdahApp: لا يُعرف جدول لهذا المكان</string>
     <string name="timetable_times_today">اليوم: الفجر %1$s، المغرب %2$s، العشاء %3$s</string>
     <string name="timetable_nearby_label">مستخدمة أيضًا في المنطقة</string>
     <string name="timetable_other_methods">طرق أخرى</string>
@@ -266,7 +266,7 @@
     <string name="timetable_later_fast">يتأخر الإمساك فيه عن %2$s بـ%1$s في بعض الأيام. لا تتبعه إلا إذا كان مسجدك يتبعه.</string>
     <string name="timetable_of_authority">وقت %1$s</string>
     <string name="timetable_of_cautious">الأوقات الأحوط</string>
-    <string name="timetable_of_taqwa">وقت تقوى</string>
+    <string name="timetable_of_taqwa">وقت WahdahApp</string>
     <plurals name="timetable_minutes">
         <item quantity="zero">%1$s دقيقة</item>
         <item quantity="one">%1$s دقيقة</item>
@@ -285,21 +285,21 @@
     <string name="match_hour_apart">الوقتان يختلفان بساعة تمامًا: ربما تتبع لوحتك التوقيت الصيفي أو الشتوي. يبدأ الفجر فيه الساعة %1$s والعشاء الساعة %2$s.</string>
     <string name="match_one_fajr">فجره مطابق، لكن عشاءه يبدأ الساعة %1$s.</string>
     <string name="match_one_isha">عشاؤه مطابق، لكن فجره يبدأ الساعة %1$s.</string>
-    <string name="match_none">لا يطابق الوقتين أيُّ جدول يعرفه تقوى.</string>
+    <string name="match_none">لا يطابق الوقتين أيُّ جدول يعرفه WahdahApp.</string>
     <string name="match_fajr_isha">الفجر %1$s، العشاء %2$s</string>
     <string name="match_use">استخدام هذا الجدول</string>
-    <string name="match_in_use">يتّبع تقوى هذا الجدول بالفعل.</string>
+    <string name="match_in_use">يتّبع WahdahApp هذا الجدول بالفعل.</string>
     <string name="timetable_source_authority">وقت %1$s</string>
     <string name="timetable_source_cautious">الوقت الأحوط</string>
-    <string name="timetable_source_taqwa">وقت تقوى</string>
+    <string name="timetable_source_taqwa">وقت WahdahApp</string>
     <string name="timetable_source_latest">آخر الجداول المحلية وقتًا</string>
     <string name="adjust_paused_for">%1$s · موقوف (ضُبط على جدول %2$s)</string>
     <string name="adjust_timetable_paused_note">تنتظر التعديلات التي تقدّم الوقت حتى يُؤكَّد جدول %1$s في «جدول المواقيت».</string>
     <string name="adjust_confirm_title">إظهار %1$s قبل %2$s؟</string>
     <string name="adjust_confirm_body">الصلاة قبل وقتها تجب إعادتها. لا تفعل هذا إلا إذا كان جدول مسجدك أبكر.</string>
     <string name="adjust_confirm_body_maghrib">الصلاة قبل وقتها تجب إعادتها، ومن أفطر قبل الوقت وجب عليه القضاء. لا تفعل هذا إلا إذا كان جدول مسجدك أبكر.</string>
-    <string name="adjust_strong_body">%1$s في تقوى لا يتأخر عن %3$s بأكثر من %2$s، فتعديل %4$s يجعله قبل ذلك الوقت. الصلاة قبل وقتها تجب إعادتها. لا تفعل هذا إلا إذا كان جدول مسجدك أبكر بهذا القدر.</string>
-    <string name="adjust_strong_body_maghrib">%1$s في تقوى لا يتأخر عن %3$s بأكثر من %2$s، فتعديل %4$s يجعله قبل ذلك الوقت. الصلاة قبل وقتها تجب إعادتها، ومن أفطر قبل الوقت وجب عليه القضاء. لا تفعل هذا إلا إذا كان جدول مسجدك أبكر بهذا القدر.</string>
+    <string name="adjust_strong_body">%1$s في WahdahApp لا يتأخر عن %3$s بأكثر من %2$s، فتعديل %4$s يجعله قبل ذلك الوقت. الصلاة قبل وقتها تجب إعادتها. لا تفعل هذا إلا إذا كان جدول مسجدك أبكر بهذا القدر.</string>
+    <string name="adjust_strong_body_maghrib">%1$s في WahdahApp لا يتأخر عن %3$s بأكثر من %2$s، فتعديل %4$s يجعله قبل ذلك الوقت. الصلاة قبل وقتها تجب إعادتها، ومن أفطر قبل الوقت وجب عليه القضاء. لا تفعل هذا إلا إذا كان جدول مسجدك أبكر بهذا القدر.</string>
     <string name="adjust_keep">إبقاء %1$s</string>
     <string name="adjust_use">استخدام %1$s</string>
     <string name="adjust_note">يُقدّم الوقت أو يؤخّره حتى ساعة عن وقت الجدول. استخدمه فقط إذا اختلفت لوحة مسجدك.</string>
@@ -328,6 +328,7 @@
     <string name="method_singapore">سنغافورة</string>
     <string name="method_turkey">ديانت (تركيا)</string>
     <string name="method_moonsighting">لجنة تحرّي الهلال</string>
+    <string name="method_wahdah_islamiyah">الوحدة الإسلامية</string>
     <string name="method_picker_note">تختلف الجهات في مقدار انخفاض الشمس تحت الأفق لتحديد الفجر والعشاء. اختر ما يعمل به مسجدك.</string>
 
     <string name="high_lat_automatic">تلقائي</string>
@@ -340,11 +341,11 @@
     <string name="about_times_title">عن هذه المواقيت</string>
     <string name="about_prayer_times_settings">إعدادات مواقيت الصلاة</string>
     <string name="timetable_cautious">الأوقات الأحوط</string>
-    <string name="timetable_calculated">حساب تقوى</string>
+    <string name="timetable_calculated">حساب WahdahApp</string>
     <string name="about_who_publishes">من يصدرها</string>
     <string name="about_who_publishes_body">مواقيت الصلاة المعتمدة في %2$s تصدر عن %1$s.</string>
-    <string name="about_not_affiliated">لا علاقة رسمية بين تقوى و%1$s.</string>
-    <string name="about_how_reproduces">كيف يعيد تقوى حسابها</string>
+    <string name="about_not_affiliated">لا علاقة رسمية بين WahdahApp و%1$s.</string>
+    <string name="about_how_reproduces">كيف يعيد WahdahApp حسابها</string>
     <string name="about_method_intro">طريقة حساب %1$s: %2$s.</string>
     <string name="about_method_fajr_angle">الفجر عند %1$s° تحت الأفق</string>
     <string name="about_method_isha_angle">العشاء عند %1$s° تحت الأفق</string>
@@ -363,19 +364,19 @@
     <string name="about_checked_through">قورنت بجدول %1$s المنشور حتى %2$s.</string>
     <string name="about_not_measured_unit">لم يُقَس الفرق بعد في %1$s.</string>
     <string name="about_checked_so_far_with_data">عدد الأيام المفحوصة حتى الآن: %1$s. لم تسبق وقت %2$s قط، وأقصى تأخر عنه بالدقائق: %3$s.</string>
-    <string name="about_checked_so_far_without_data">لم يقارن تقوى هذه المواقيت بعد بجدول %1$s نفسه.</string>
-    <string name="about_not_followed_irn_tromso">لا يتّبع تقوى فجرَ %1$s بتوقيت مكة من أواخر أبريل إلى منتصف مايو ومن أواخر يوليو إلى منتصف أغسطس، إذ يقع بعد الشروق، ولا شروقَه في أيام شمس منتصف الليل؛ ولا يحين المغرب أبدًا قبل الغروب الحقيقي.</string>
+    <string name="about_checked_so_far_without_data">لم يقارن WahdahApp هذه المواقيت بعد بجدول %1$s نفسه.</string>
+    <string name="about_not_followed_irn_tromso">لا يتّبع WahdahApp فجرَ %1$s بتوقيت مكة من أواخر أبريل إلى منتصف مايو ومن أواخر يوليو إلى منتصف أغسطس، إذ يقع بعد الشروق، ولا شروقَه في أيام شمس منتصف الليل؛ ولا يحين المغرب أبدًا قبل الغروب الحقيقي.</string>
     <string name="about_authority_method_title">طريقة %1$s</string>
-    <string name="about_authority_unchecked_body">مواقيت الصلاة في %2$s تصدر عن %1$s. ويحسبها تقوى بطريقة %1$s نفسها، مع هامش احتياط.</string>
-    <string name="about_majority_unchecked_body">تتبع أغلب المساجد في %2$s طريقة %1$s، ويحسب تقوى المواقيت بها مع هامش احتياط.</string>
+    <string name="about_authority_unchecked_body">مواقيت الصلاة في %2$s تصدر عن %1$s. ويحسبها WahdahApp بطريقة %1$s نفسها، مع هامش احتياط.</string>
+    <string name="about_majority_unchecked_body">تتبع أغلب المساجد في %2$s طريقة %1$s، ويحسب WahdahApp المواقيت بها مع هامش احتياط.</string>
     <string name="about_nearby_heading">جداول تتبعها بعض المساجد المحلية بدلًا منه</string>
-    <string name="about_cautious_body">تتبع المساجد في %1$s جداول مختلفة بحسن نية، ولا يتبع أغلبُها جدولًا واحدًا. يجمع تقوى بين %2$s: فيعرض كل صلاة بعد دخول وقتها فيها جميعًا.</string>
-    <string name="about_cautious_maghrib_guard">المغرب استثناء اليوم: يتبع فيه تقوى مغربَ %1$s المحسوبَ من غروب الشمس، لا مغربَ %2$s الأكثرَ تأخرًا، الذي تحدّده قاعدةٌ لخطوط العرض العليا.</string>
-    <string name="about_cautious_maghrib_no_sunset">المغرب استثناء اليوم لأنه لا غروب هنا: يتبع فيه تقوى مغربَ %1$s، الجدول الأكثر اتباعًا، لا مغربَ %2$s الأكثرَ تأخرًا.</string>
+    <string name="about_cautious_body">تتبع المساجد في %1$s جداول مختلفة بحسن نية، ولا يتبع أغلبُها جدولًا واحدًا. يجمع WahdahApp بين %2$s: فيعرض كل صلاة بعد دخول وقتها فيها جميعًا.</string>
+    <string name="about_cautious_maghrib_guard">المغرب استثناء اليوم: يتبع فيه WahdahApp مغربَ %1$s المحسوبَ من غروب الشمس، لا مغربَ %2$s الأكثرَ تأخرًا، الذي تحدّده قاعدةٌ لخطوط العرض العليا.</string>
+    <string name="about_cautious_maghrib_no_sunset">المغرب استثناء اليوم لأنه لا غروب هنا: يتبع فيه WahdahApp مغربَ %1$s، الجدول الأكثر اتباعًا، لا مغربَ %2$s الأكثرَ تأخرًا.</string>
     <string name="about_which_decides">أي جدول يحدّد كل وقت اليوم</string>
     <string name="about_stat_never_before_decider">بداية قبل وقت الجدول الذي يحدّده</string>
     <string name="about_cautious_checked">قورنت بالجداول المتّبعة هنا.</string>
-    <string name="about_calculated_body">لم يجد تقوى جدولًا سنيًا رسميًا في %1$s، لذا يحسب مواقيته احتياطًا: %2$s.</string>
+    <string name="about_calculated_body">لم يجد WahdahApp جدولًا سنيًا رسميًا في %1$s، لذا يحسب مواقيته احتياطًا: %2$s.</string>
     <string name="about_asr_heading">العصر</string>
     <string name="about_asr_known">%1$s: %3$s، لأن أغلب المساجد في %2$s تعمل به.</string>
     <string name="about_asr_unknown">%1$s: %3$s، وهو الأخير من الوقتين، لأن مذهب الأغلبية في %2$s غير معروف. يمكنك تغييره من الإعدادات.</string>
@@ -387,9 +388,9 @@
     <string name="about_stop_eating">أمسِك عن الطعام اليوم في موعد أقصاه %1$s.</string>
 
     <!-- Attribution -->
-    <string name="attribution_intro">بُني تقوى على عمل تبرّع به آخرون. تراخيصهم توجب ذكرهم، وهو حقّهم على أي حال.</string>
+    <string name="attribution_intro">بُني WahdahApp على عمل تبرّع به آخرون. تراخيصهم توجب ذكرهم، وهو حقّهم على أي حال.</string>
     <string name="credit_calculation">حساب مواقيت الصلاة</string>
-    <string name="credit_calculation_detail">محرّك تقوى الخاص. ويُحسب اتجاه القبلة بمكتبة Adhan من Batoul Apps، رخصة MIT.</string>
+    <string name="credit_calculation_detail">محرّك WahdahApp الخاص. ويُحسب اتجاه القبلة بمكتبة Adhan من Batoul Apps، رخصة MIT.</string>
     <string name="credit_cities">قاعدة بيانات المدن</string>
     <string name="credit_cities_detail">GeoNames cities15000، رخصة CC BY 4.0.</string>
     <string name="credit_typeface">خط Manrope</string>
@@ -487,8 +488,8 @@
 
     <!-- Offering a widget that is not on the home screen (Appearance previews) -->
     <string name="appearance_widget_add">إضافة إلى الشاشة الرئيسية</string>
-    <string name="appearance_widget_add_ios_hold">اضغط مطولًا على أيقونة تقوى ثم اختر ودجة.</string>
-    <string name="appearance_widget_add_ios_plus">اضغط مطولًا على الشاشة الرئيسية ثم اضغط على علامة الزائد وابحث عن تقوى.</string>
+    <string name="appearance_widget_add_ios_hold">اضغط مطولًا على أيقونة WahdahApp ثم اختر ودجة.</string>
+    <string name="appearance_widget_add_ios_plus">اضغط مطولًا على الشاشة الرئيسية ثم اضغط على علامة الزائد وابحث عن WahdahApp.</string>
     <string name="appearance_widget_add_android">اضغط مطولًا على الشاشة الرئيسية ثم اختر الودجات.</string>
     <string name="widget_background_follow_theme">حسب النظام</string>
     <string name="widget_background_light">فاتح</string>
@@ -515,9 +516,9 @@
     <string name="qibla_cardinal_east">ق</string>
     <string name="qibla_cardinal_south">ج</string>
     <string name="qibla_cardinal_west">غ</string>
-    <string name="notifications_exact_alarms_off">المنبهات الدقيقة معطّلة لتطبيق تقوى، لذا قد يتأخر الإشعار حتى ساعة. اسمح بـ«المنبهات والتذكيرات» ليتمكّن من الرنين في وقته بالضبط.</string>
+    <string name="notifications_exact_alarms_off">المنبهات الدقيقة معطّلة لتطبيق WahdahApp، لذا قد يتأخر الإشعار حتى ساعة. اسمح بـ«المنبهات والتذكيرات» ليتمكّن من الرنين في وقته بالضبط.</string>
     <string name="notifications_allow_exact_alarms">السماح بالمنبهات الدقيقة</string>
-    <string name="notifications_blocked">الإشعارات معطّلة لتطبيق تقوى في إعدادات النظام، لذا لن يظهر أي تنبيه للصلاة حتى يُسمح بها من جديد.</string>
+    <string name="notifications_blocked">الإشعارات معطّلة لتطبيق WahdahApp في إعدادات النظام، لذا لن يظهر أي تنبيه للصلاة حتى يُسمح بها من جديد.</string>
     <string name="notifications_open_settings">فتح إعدادات الإشعارات</string>
     <string name="hijri_tabular">حسابي</string>
     <!-- Bottom tab bar (iteration 1; iteration 8: two tabs; slice 2: the Quran tab arrives) -->
@@ -541,6 +542,12 @@
     <string name="quran_juz_range">من %1$s %2$s إلى %3$s %4$s</string>
     <string name="quran_next_surah">التالية: %1$s</string>
     <string name="quran_juz_page">الجزء %1$s · صفحة %2$s</string>
+    <string name="mushaf_assets_title">مصحف المدينة</string>
+    <string name="mushaf_assets_body">تحتاج صفحات مصحف المدينة المطبوعة وإحداثيات الآيات إلى نحو 83 ميغابايت. نزّلها مرة واحدة، ثم يُفتح المصحف دون إنترنت.</string>
+    <string name="mushaf_assets_download">نزّل الآن</string>
+    <string name="mushaf_assets_downloading">جارٍ تنزيل المصحف…</string>
+    <string name="mushaf_assets_preparing">جارٍ تجهيز الصفحات…</string>
+    <string name="mushaf_assets_verifying">جارٍ التحقق من التنزيل…</string>
     <string name="quran_reader_aa">إعدادات القراءة</string>
     <string name="quran_reader_mushaf">المصحف</string>
     <string name="quran_sheet_size">حجم النص العربي</string>
@@ -747,4 +754,41 @@
     <string name="notifications_section_sound">الصوت</string>
     <string name="notifications_section_iqama">تذكير الإقامة</string>
     <string name="notifications_iqama_not_friday">لا تذكير بالإقامة يوم الجمعة، فالخطبة قبلها.</string>
+    <string name="prayer_download_pdf">تنزيل جدول المواقيت PDF</string>
+    <string name="prayer_pdf_title">جدول المواقيت PDF</string>
+    <string name="prayer_pdf_previous">الشهر السابق</string>
+    <string name="prayer_pdf_next">الشهر التالي</string>
+    <string name="prayer_pdf_download">تنزيل PDF</string>
+    <string name="prayer_pdf_cancel">إلغاء</string>
+    <string name="prayer_pdf_saved">حُفظ ملف PDF في التنزيلات: %1$s</string>
+    <string name="prayer_pdf_failed">تعذّر حفظ ملف PDF. تحقّق من توفر مساحة، ثم أعد المحاولة.</string>
+    <string name="prayer_pdf_unsupported">تصدير PDF يحتاج أندرويد 10 أو أحدث.</string>
+    <string name="prayer_pdf_no_viewer">حُفظ الملف، لكن لا يوجد تطبيق لقراءة PDF.</string>
+    <string name="attribution_origin_title">WahdahApp</string>
+    <string name="attribution_origin_body">طُوِّر WahdahApp من مشروع تقوى مفتوح المصدر (لـ Mohamed Abulgasem) مع تعديلات في حساب مواقيت الصلاة والمظهر البصري وتكامل ميزات محلية.</string>
+    <string name="attribution_taqwa_title">تقوى (المشروع الأصلي)</string>
+    <string name="attribution_taqwa_body">المشروع الأصلي مفتوح المصدر لـ Mohamed Abulgasem.</string>
+    <string name="settings_help">المساعدة</string>
+    <string name="settings_send_feedback">إرسال ملاحظات</string>
+    <string name="settings_crash_copy">نسخ تقرير العطل الأخير</string>
+    <string name="settings_crash_copy_done">نُسخ</string>
+    <string name="settings_crash_delete">حذف تقرير العطل الأخير</string>
+    <string name="settings_crash_delete_body">يُحذف التقرير التقني للعطل الأخير من هذا الهاتف. لا يمكن التراجع عن ذلك.</string>
+    <string name="settings_reset">إعادة ضبط كل الإعدادات</string>
+    <string name="settings_reset_body">تُحذف إعداداتك وموقعك وعلاماتك وعدّاد التسبيح، ويبدأ التطبيق من جديد. تبقى التلاوات وصفحات المصحف المنزّلة.</string>
+    <string name="crash_copy">نسخ التقرير</string>
+    <string name="crash_copied">نُسخ التقرير</string>
+    <string name="mushaf_assets_download_mobile">التنزيل عبر بيانات الجوال</string>
+    <string name="mushaf_assets_failed">لم يكتمل التنزيل. تحقّق من اتصالك، ثم أعد المحاولة.</string>
+    <string name="settings_mushaf">صفحات المصحف</string>
+    <string name="settings_mushaf_not_downloaded">لم تُنزَّل</string>
+    <string name="settings_mushaf_delete_title">حذف صفحات المصحف؟</string>
+    <string name="settings_mushaf_delete_body">تُحذف %1$s من صور الصفحات المنزّلة من هذا الهاتف. يبقى نص القرآن وعلاماتك، ويُنزَّل المصحف من جديد عند فتحه.</string>
+    <string name="settings_diagnostics_copy">نسخ سجل التشخيص</string>
+    <string name="prayer_pdf_doc_title">جدول المواقيت</string>
+    <string name="prayer_pdf_col_date">التاريخ</string>
+    <string name="prayer_pdf_col_day">اليوم</string>
+    <string name="prayer_pdf_col_gregorian">الميلادي</string>
+    <string name="prayer_pdf_file_prefix">Mawaqit</string>
+    <string name="prayer_pdf_month_label">%1$s %2$s هـ</string>
 </resources>

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">تقویٰ</string>
+    <string name="app_name">WahdahApp</string>
     <string name="ui_language">ur</string>
 
     <string name="language_name">اردو</string>
@@ -11,7 +11,7 @@
     <string name="sheet_a11y_drag_handle">گھسیٹنے کا ہینڈل</string>
 
     <!-- Onboarding -->
-    <string name="onboarding_welcome_title">تقویٰ</string>
+    <string name="onboarding_welcome_title">WahdahApp</string>
     <string name="onboarding_welcome_body">نماز کے اوقات، قبلہ اور قرآن۔ ہمیشہ کے لیے مفت۔ نہ اشتہار، نہ اکاؤنٹ، اور آف لائن بھی چلتا ہے۔</string>
     <string name="onboarding_welcome_cta">شروع کریں</string>
     <string name="onboarding_location_title">آپ کہاں ہیں؟</string>
@@ -21,15 +21,15 @@
     <string name="onboarding_notifications_body">ہر نماز کے لیے ایک اطلاع۔ ہر نماز کی آواز آپ الگ الگ چن سکتے ہیں، اور جب چاہیں بدل سکتے ہیں۔</string>
     <string name="onboarding_notifications_secondary">ابھی نہیں</string>
     <string name="onboarding_exact_title">الارم اور یاد دہانیاں</string>
-    <string name="onboarding_exact_body">اینڈرائیڈ عین نماز کے وقت پر تبھی بج سکتا ہے جب تقویٰ کو ”الارم اور یاد دہانیاں“ کی اجازت ہو۔ اس کے بغیر اطلاع ایک گھنٹے تک دیر سے آ سکتی ہے۔</string>
+    <string name="onboarding_exact_body">اینڈرائیڈ عین نماز کے وقت پر تبھی بج سکتا ہے جب WahdahApp کو ”الارم اور یاد دہانیاں“ کی اجازت ہو۔ اس کے بغیر اطلاع ایک گھنٹے تک دیر سے آ سکتی ہے۔</string>
     <string name="onboarding_widget_title">آپ کی ہوم اسکرین پر</string>
-    <string name="onboarding_widget_body">تقویٰ کا ویجٹ ایپ کھولے بغیر اگلی نماز اور چلتی ہوئی الٹی گنتی دکھاتا ہے۔</string>
-    <string name="onboarding_widget_body_ios">تقویٰ کا ویجٹ ایپ کھولے بغیر اگلی نماز اور چلتی ہوئی الٹی گنتی دکھاتا ہے۔ اسے شامل کرنے کے لیے ہوم اسکرین پر تقویٰ کے آئیکن کو دبا کر رکھیں اور ویجٹ کا سائز چنیں۔</string>
-    <string name="onboarding_widget_body_ios_legacy">تقویٰ کا ویجٹ ایپ کھولے بغیر اگلی نماز اور چلتی ہوئی الٹی گنتی دکھاتا ہے۔ اسے شامل کرنے کے لیے ہوم اسکرین کو دبا کر رکھیں، اوپر کونے میں جمع کے نشان پر ٹیپ کریں، پھر تقویٰ تلاش کریں۔</string>
+    <string name="onboarding_widget_body">WahdahApp کا ویجٹ ایپ کھولے بغیر اگلی نماز اور چلتی ہوئی الٹی گنتی دکھاتا ہے۔</string>
+    <string name="onboarding_widget_body_ios">WahdahApp کا ویجٹ ایپ کھولے بغیر اگلی نماز اور چلتی ہوئی الٹی گنتی دکھاتا ہے۔ اسے شامل کرنے کے لیے ہوم اسکرین پر WahdahApp کے آئیکن کو دبا کر رکھیں اور ویجٹ کا سائز چنیں۔</string>
+    <string name="onboarding_widget_body_ios_legacy">WahdahApp کا ویجٹ ایپ کھولے بغیر اگلی نماز اور چلتی ہوئی الٹی گنتی دکھاتا ہے۔ اسے شامل کرنے کے لیے ہوم اسکرین کو دبا کر رکھیں، اوپر کونے میں جمع کے نشان پر ٹیپ کریں، پھر WahdahApp تلاش کریں۔</string>
     <string name="onboarding_widget_cta_add">ویجٹ شامل کریں</string>
     <string name="onboarding_widget_cta_done">ہو گیا</string>
     <string name="onboarding_widget_secondary">شاید بعد میں</string>
-    <string name="onboarding_widget_steps_android">آپ کی ہوم اسکرین ایپس کو ویجٹ شامل کرنے نہیں دیتی، اس لیے اسے خود شامل کریں: ہوم اسکرین پر کسی خالی جگہ کو دبا کر رکھیں (یا دو انگلیاں اسکرین پر قریب لائیں)، ویجٹس پر ٹیپ کریں، تقویٰ تلاش کریں اور ویجٹ کو کھینچ کر اس کی جگہ پر رکھ دیں۔</string>
+    <string name="onboarding_widget_steps_android">آپ کی ہوم اسکرین ایپس کو ویجٹ شامل کرنے نہیں دیتی، اس لیے اسے خود شامل کریں: ہوم اسکرین پر کسی خالی جگہ کو دبا کر رکھیں (یا دو انگلیاں اسکرین پر قریب لائیں)، ویجٹس پر ٹیپ کریں، WahdahApp تلاش کریں اور ویجٹ کو کھینچ کر اس کی جگہ پر رکھ دیں۔</string>
 
     <!-- Prayer names -->
     <string name="prayer_fajr">فجر</string>
@@ -57,7 +57,7 @@
         <item quantity="other">%1$s منٹ</item>
     </plurals>
     <string name="prayer_exact_alarms_label">عین وقت کے الارم بند</string>
-    <string name="prayer_exact_alarms_body">جب تک تقویٰ کو ”الارم اور یاد دہانیاں“ کی اجازت نہ ہو، اینڈرائیڈ ایک گھنٹے تک دیر سے بجا سکتا ہے۔</string>
+    <string name="prayer_exact_alarms_body">جب تک WahdahApp کو ”الارم اور یاد دہانیاں“ کی اجازت نہ ہو، اینڈرائیڈ ایک گھنٹے تک دیر سے بجا سکتا ہے۔</string>
     <string name="prayer_no_location_title">ابھی کوئی مقام نہیں</string>
     <string name="prayer_choose_city">شہر چنیں</string>
     <string name="prayer_location_settings">ترتیبات سے مقام فعال کریں</string>
@@ -65,11 +65,11 @@
 
     <!-- Prayer engine: the Prayer screen (Task 10) -->
     <string name="prayer_whose_checked_title">%1$s کا نقشۂ اوقات</string>
-    <string name="prayer_whose_checked_body">%2$s کے لیے %1$s کے اوقات، جنہیں تقویٰ نے دوبارہ حساب کر کے شائع شدہ نقشۂ اوقات سے ملا کر جانچا ہے۔</string>
+    <string name="prayer_whose_checked_body">%2$s کے لیے %1$s کے اوقات، جنہیں WahdahApp نے دوبارہ حساب کر کے شائع شدہ نقشۂ اوقات سے ملا کر جانچا ہے۔</string>
     <string name="prayer_whose_unchecked_title">%1$s کا طریقہ، ابھی پوری طرح جانچا نہیں گیا</string>
-    <string name="prayer_whose_unchecked_body">تقویٰ %2$s کے اوقات %1$s کے طریقے سے نکالتا ہے، اور احتیاط کی کچھ گنجائش رکھتا ہے۔</string>
-    <string name="prayer_whose_cautious_body">یہاں کی مساجد کے نقشۂ اوقات مختلف ہیں، اس لیے تقویٰ ہر نماز تب دکھاتا ہے جب سب کے ہاں اس کا وقت شروع ہو چکا ہو۔</string>
-    <string name="prayer_whose_calculated_body">یہاں کا کوئی مقامی نقشۂ اوقات معلوم نہیں، اس لیے تقویٰ یہ اوقات احتیاط کے ساتھ نکالتا ہے۔</string>
+    <string name="prayer_whose_unchecked_body">WahdahApp %2$s کے اوقات %1$s کے طریقے سے نکالتا ہے، اور احتیاط کی کچھ گنجائش رکھتا ہے۔</string>
+    <string name="prayer_whose_cautious_body">یہاں کی مساجد کے نقشۂ اوقات مختلف ہیں، اس لیے WahdahApp ہر نماز تب دکھاتا ہے جب سب کے ہاں اس کا وقت شروع ہو چکا ہو۔</string>
+    <string name="prayer_whose_calculated_body">یہاں کا کوئی مقامی نقشۂ اوقات معلوم نہیں، اس لیے WahdahApp یہ اوقات احتیاط کے ساتھ نکالتا ہے۔</string>
     <string name="prayer_about_these_times">ان اوقات کے بارے میں</string>
     <string name="prayer_times_by">%1$s کے اوقات</string>
     <string name="prayer_whose_a11y">%1$s، %2$s۔ اوقات کا ماخذ کھولتا ہے</string>
@@ -78,7 +78,7 @@
     <string name="prayer_source_published_method">جاری کردہ طریقہ</string>
     <string name="prayer_polar_line">آج یہاں سورج نہ طلوع ہوتا ہے نہ غروب، اس لیے کچھ اوقات اُس قریب ترین عرض بلد کے مطابق ہیں جہاں سورج طلوع اور غروب ہوتا ہے۔</string>
     <string name="prayer_card_cautious_title">یہاں کی مساجد کے نقشۂ اوقات مختلف ہیں</string>
-    <string name="prayer_card_cautious_body">تقویٰ ہر نماز تب دکھاتا ہے جب سب کے ہاں اس کا وقت شروع ہو چکا ہو۔</string>
+    <string name="prayer_card_cautious_body">WahdahApp ہر نماز تب دکھاتا ہے جب سب کے ہاں اس کا وقت شروع ہو چکا ہو۔</string>
     <string name="prayer_card_sunni_title">یہ اہلِ سنت کے اوقاتِ نماز ہیں</string>
     <string name="prayer_card_sunni_body">شیعہ (جعفری) فقہ میں مغرب اور افطار بعد میں ہوتے ہیں۔</string>
     <string name="prayer_match_my_mosque">اپنی مسجد سے ملائیں</string>
@@ -103,7 +103,7 @@
     <string name="prayer_clock_region_chihuahua">چیواوا</string>
     <string name="prayer_clock_region_paraguay">پیراگوئے</string>
     <string name="prayer_differ_before">%1$s کے مطابق %2$s کا وقت %3$s پر شروع ہوتا ہے</string>
-    <string name="prayer_differ_after">%1$s کے مطابق %2$s کا وقت شروع ہو چکا ہے · تقویٰ اسے %3$s سے دکھاتا ہے</string>
+    <string name="prayer_differ_after">%1$s کے مطابق %2$s کا وقت شروع ہو چکا ہے · WahdahApp اسے %3$s سے دکھاتا ہے</string>
     <string name="prayer_other_asr">عصرِ %1$s %2$s</string>
 
     <!-- Settings root -->
@@ -116,23 +116,23 @@
     <string name="settings_notifications">اطلاعات</string>
     <string name="settings_appearance">ظاہری شکل</string>
     <string name="settings_language">زبان</string>
-    <string name="settings_about">تقویٰ کے بارے میں</string>
+    <string name="settings_about">WahdahApp کے بارے میں</string>
     <string name="settings_attribution">اعتراف اور لائسنس</string>
-    <string name="settings_rate">تقویٰ کو ریٹ کریں</string>
-    <string name="settings_share">تقویٰ شیئر کریں</string>
-    <string name="settings_share_message">تقویٰ: نماز کے اوقات، قرآن اور قبلہ۔ مفت، نہ اشتہار، نہ اکاؤنٹ۔</string>
+    <string name="settings_rate">WahdahApp کو ریٹ کریں</string>
+    <string name="settings_share">WahdahApp شیئر کریں</string>
+    <string name="settings_share_message">WahdahApp: نماز کے اوقات، قرآن اور قبلہ۔ مفت، نہ اشتہار، نہ اکاؤنٹ۔</string>
     <string name="settings_not_set">مقرر نہیں</string>
     <string name="settings_notifications_off">بند</string>
     <string name="settings_notifications_on_count">%1$s فعال</string>
-    <string name="settings_version_value">1.3.0</string>
+    <string name="settings_version_value">1.3.2</string>
 
-    <!-- «تقویٰ کے بارے میں» کی اسکرین۔ -->
+    <!-- «WahdahApp کے بارے میں» کی اسکرین۔ -->
     <string name="about_tagline">مفت، سب کے لیے، ہمیشہ کے لیے۔</string>
     <string name="about_privacy_label">رازداری</string>
     <string name="about_stays_title">آپ کے فون پر رہتا ہے</string>
     <string name="about_stays_body">مقام، ترتیبات، محفوظ آیات اور گنتی کبھی فون سے باہر نہیں جاتیں۔</string>
     <string name="about_online_title">آن لائن صرف جب آپ کہیں</string>
-    <string name="about_online_body">انٹرنیٹ صرف ایک کام کے لیے استعمال ہوتا ہے: وہ تلاوتیں جو آپ خود ڈاؤن لوڈ کرنا چاہیں، GitHub پر تقویٰ کے عوامی مخزن سے۔</string>
+    <string name="about_online_body">آپ کے بارے میں کچھ بھی اپ لوڈ نہیں ہوتا۔ ایپ صرف وہی ڈاؤن لوڈ کرنے کے لیے آن لائن ہوتی ہے جو آپ مانگیں — تلاوتیں اور مصحف کے صفحات کی تصاویر، عوامی ذرائع سے — اور تلاوت استعمال کرنے کے بعد دن میں ایک بار قاریوں کی تازہ فہرست جانچنے کے لیے۔</string>
     <string name="about_nothing_title">نہ اکاؤنٹ، نہ اشتہار، نہ تجزیات</string>
     <string name="about_nothing_body">نہ کہیں سائن اِن کرنا ہے، نہ کچھ بیچنا ہے۔</string>
     <string name="about_links_label">مزید</string>
@@ -142,13 +142,13 @@
     <string name="about_licence">لائسنس</string>
     <string name="about_licence_value">GPL-3.0</string>
     <string name="about_website">ویب سائٹ</string>
-    <string name="about_website_value">taqwa.world</string>
-    <string name="about_icon_open_website">taqwa.world کھولیں</string>
+    <string name="about_website_value">salat.markazsunnah.com</string>
+    <string name="about_icon_open_website">salat.markazsunnah.com کھولیں</string>
     <string name="about_report_problem">مسئلے کی اطلاع دیں</string>
 
     <!-- کریش رپورٹ: کریش کے بعد اگلی بار کھلنے پر دکھائی جانے والی شیٹ، اور ای میل کی وہ سطر جب بھیجنے کے لیے کوئی رپورٹ نہ ہو۔ -->
-    <string name="crash_sheet_title">تقویٰ اچانک بند ہو گیا</string>
-    <string name="crash_sheet_body">آپ کے فون پر ایک تکنیکی رپورٹ محفوظ کی گئی ہے۔ اسے support@taqwa.world پر بھیجنے سے مسئلہ حل کرنے میں مدد ملتی ہے۔ اس میں صرف ایپ کا ورژن، آپ کے فون کا ماڈل اور خرابی کی تفصیل ہوتی ہے، اور کچھ نہیں۔</string>
+    <string name="crash_sheet_title">WahdahApp اچانک بند ہو گیا</string>
+    <string name="crash_sheet_body">آپ کے فون پر ایک تکنیکی رپورٹ محفوظ کی گئی ہے۔ اسے support@markazsunnah.com پر بھیجنے سے مسئلہ حل کرنے میں مدد ملتی ہے۔ اس میں صرف ایپ کا ورژن، آپ کے فون کا ماڈل اور خرابی کی تفصیل ہوتی ہے، اور کچھ نہیں۔</string>
     <string name="crash_send">رپورٹ بھیجیں</string>
     <string name="crash_not_now">ابھی نہیں</string>
     <string name="crash_mail_no_report">اس فون پر کوئی کریش رپورٹ محفوظ نہیں ہے۔</string>
@@ -240,7 +240,7 @@
     <string name="timetable_auto_authority">وہ نقشۂ اوقات جو %1$s اس جگہ کے لیے جاری کرتا ہے</string>
     <string name="timetable_auto_majority">%1$s، جس پر یہاں کی اکثر مساجد چلتی ہیں</string>
     <string name="timetable_auto_cautious">احتیاطی اوقات: ہر نماز تب، جب اس جگہ کے تمام نقشۂ اوقات میں اس کا وقت شروع ہو چکا ہو</string>
-    <string name="timetable_auto_calculated">تقویٰ کا حساب: اس جگہ کا کوئی نقشۂ اوقات معلوم نہیں</string>
+    <string name="timetable_auto_calculated">WahdahApp کا حساب: اس جگہ کا کوئی نقشۂ اوقات معلوم نہیں</string>
     <string name="timetable_times_today">آج فجر %1$s، مغرب %2$s، عشاء %3$s</string>
     <string name="timetable_nearby_label">آس پاس بھی رائج</string>
     <string name="timetable_other_methods">دیگر طریقے</string>
@@ -254,7 +254,7 @@
     <string name="timetable_later_fast">کچھ دنوں میں اس میں سحری کا اختتام %2$s سے %1$s بعد ہوتا ہے۔ اسے صرف تب اپنائیں جب آپ کی مسجد اس پر چلتی ہو۔</string>
     <string name="timetable_of_authority">%1$s کے وقت</string>
     <string name="timetable_of_cautious">احتیاطی اوقات</string>
-    <string name="timetable_of_taqwa">تقویٰ کے وقت</string>
+    <string name="timetable_of_taqwa">WahdahApp کے وقت</string>
     <plurals name="timetable_minutes">
         <item quantity="one">%1$s منٹ</item>
         <item quantity="other">%1$s منٹ</item>
@@ -269,21 +269,21 @@
     <string name="match_hour_apart">دونوں اوقات میں ٹھیک ایک گھنٹے کا فرق ہے: ہو سکتا ہے آپ کا بورڈ گرمیوں یا سردیوں کے وقت پر ہو۔ اس کی فجر %1$s اور عشاء %2$s پر شروع ہوتی ہے۔</string>
     <string name="match_one_fajr">اس کی فجر ملتی ہے، مگر عشاء %1$s پر شروع ہوتی ہے۔</string>
     <string name="match_one_isha">اس کی عشاء ملتی ہے، مگر فجر %1$s پر شروع ہوتی ہے۔</string>
-    <string name="match_none">تقویٰ کا جانا پہچانا کوئی نقشۂ اوقات دونوں اوقات سے نہیں ملتا۔</string>
+    <string name="match_none">WahdahApp کا جانا پہچانا کوئی نقشۂ اوقات دونوں اوقات سے نہیں ملتا۔</string>
     <string name="match_fajr_isha">فجر %1$s، عشاء %2$s</string>
     <string name="match_use">یہ نقشۂ اوقات اپنائیں</string>
-    <string name="match_in_use">تقویٰ پہلے ہی یہی نقشۂ اوقات اپنائے ہوئے ہے۔</string>
+    <string name="match_in_use">WahdahApp پہلے ہی یہی نقشۂ اوقات اپنائے ہوئے ہے۔</string>
     <string name="timetable_source_authority">%1$s کے وقت</string>
     <string name="timetable_source_cautious">احتیاطی وقت</string>
-    <string name="timetable_source_taqwa">تقویٰ کے وقت</string>
+    <string name="timetable_source_taqwa">WahdahApp کے وقت</string>
     <string name="timetable_source_latest">سب سے بعد والے مقامی نقشۂ اوقات</string>
     <string name="adjust_paused_for">%1$s · موقوف (%2$s کے لیے رکھا گیا)</string>
     <string name="adjust_timetable_paused_note">وقت کو پہلے کرنے والی ترمیمات تب تک رکی رہیں گی جب تک نقشۂ اوقات میں %1$s کی تصدیق نہ ہو۔</string>
     <string name="adjust_confirm_title">کیا %1$s کو %2$s سے پہلے دکھایا جائے؟</string>
     <string name="adjust_confirm_body">وقت سے پہلے پڑھی گئی نماز دہرانی ہوگی۔ یہ صرف تب کریں جب آپ کی مسجد کا نقشۂ اوقات پہلے ہو۔</string>
     <string name="adjust_confirm_body_maghrib">وقت سے پہلے پڑھی گئی نماز دہرانی ہوگی، اور وقت سے پہلے کھولا گیا روزہ قضا کرنا ہوگا۔ یہ صرف تب کریں جب آپ کی مسجد کا نقشۂ اوقات پہلے ہو۔</string>
-    <string name="adjust_strong_body">تقویٰ میں %1$s، %3$s سے زیادہ سے زیادہ %2$s بعد ہے، اس لیے %4$s اسے اُس وقت سے پہلے لے آتا ہے۔ وقت سے پہلے پڑھی گئی نماز دہرانی ہوگی۔ یہ صرف تب کریں جب آپ کی مسجد کا نقشۂ اوقات اتنا ہی پہلے ہو۔</string>
-    <string name="adjust_strong_body_maghrib">تقویٰ میں %1$s، %3$s سے زیادہ سے زیادہ %2$s بعد ہے، اس لیے %4$s اسے اُس وقت سے پہلے لے آتا ہے۔ وقت سے پہلے پڑھی گئی نماز دہرانی ہوگی، اور وقت سے پہلے کھولا گیا روزہ قضا کرنا ہوگا۔ یہ صرف تب کریں جب آپ کی مسجد کا نقشۂ اوقات اتنا ہی پہلے ہو۔</string>
+    <string name="adjust_strong_body">WahdahApp میں %1$s، %3$s سے زیادہ سے زیادہ %2$s بعد ہے، اس لیے %4$s اسے اُس وقت سے پہلے لے آتا ہے۔ وقت سے پہلے پڑھی گئی نماز دہرانی ہوگی۔ یہ صرف تب کریں جب آپ کی مسجد کا نقشۂ اوقات اتنا ہی پہلے ہو۔</string>
+    <string name="adjust_strong_body_maghrib">WahdahApp میں %1$s، %3$s سے زیادہ سے زیادہ %2$s بعد ہے، اس لیے %4$s اسے اُس وقت سے پہلے لے آتا ہے۔ وقت سے پہلے پڑھی گئی نماز دہرانی ہوگی، اور وقت سے پہلے کھولا گیا روزہ قضا کرنا ہوگا۔ یہ صرف تب کریں جب آپ کی مسجد کا نقشۂ اوقات اتنا ہی پہلے ہو۔</string>
     <string name="adjust_keep">%1$s پر قائم رہیں</string>
     <string name="adjust_use">%1$s استعمال کریں</string>
     <string name="adjust_note">کسی وقت کو نقشۂ اوقات کے وقت سے ایک گھنٹے تک آگے پیچھے کرتا ہے۔ صرف تب استعمال کریں جب آپ کی مسجد کا بورڈ مختلف ہو۔</string>
@@ -295,7 +295,7 @@
     <string name="prayer_times_hijri_label">ہجری تاریخ</string>
     <string name="hijri_day_before">ایک دن پہلے</string>
     <string name="hijri_day_after">ایک دن بعد</string>
-    <string name="hijri_method_note">یہ حسابی تقویم ہے، رؤیتِ ہلال نہیں۔ اس میں امّ القریٰ اور مقامی رؤیتِ ہلال سے ایک دن کا فرق ہو سکتا ہے؛ اپنے علاقے کے مطابق کرنے کے لیے ترمیم استعمال کریں۔</string>
+    <string name="hijri_method_note">یہ حسابی WahdahAppم ہے، رؤیتِ ہلال نہیں۔ اس میں امّ القریٰ اور مقامی رؤیتِ ہلال سے ایک دن کا فرق ہو سکتا ہے؛ اپنے علاقے کے مطابق کرنے کے لیے ترمیم استعمال کریں۔</string>
     <string name="prayer_times_show_sunrise">طلوعِ آفتاب دکھائیں</string>
     <string name="adjustments_none">کوئی نہیں</string>
     <string name="adjustments_one">1 نماز</string>
@@ -312,6 +312,7 @@
     <string name="method_singapore">سنگاپور</string>
     <string name="method_turkey">دیانت (ترکیہ)</string>
     <string name="method_moonsighting">رؤیتِ ہلال کمیٹی (عالمی)</string>
+    <string name="method_wahdah_islamiyah">وحدہ اسلامیہ</string>
     <string name="method_picker_note">فجر اور عشاء کے لیے سورج کو افق سے کتنا نیچے ہونا چاہیے، اس پر ادارے مختلف رائے رکھتے ہیں۔ وہی چنیں جس پر آپ کی مقامی مسجد عمل کرتی ہے۔</string>
 
     <string name="high_lat_automatic">خودکار</string>
@@ -324,11 +325,11 @@
     <string name="about_times_title">ان اوقات کے بارے میں</string>
     <string name="about_prayer_times_settings">نماز کے اوقات کی ترتیبات</string>
     <string name="timetable_cautious">احتیاطی اوقات</string>
-    <string name="timetable_calculated">تقویٰ کا حساب</string>
+    <string name="timetable_calculated">WahdahApp کا حساب</string>
     <string name="about_who_publishes">انہیں کون جاری کرتا ہے</string>
     <string name="about_who_publishes_body">%2$s میں رائج اوقاتِ نماز %1$s جاری کرتا ہے۔</string>
-    <string name="about_not_affiliated">تقویٰ کا %1$s سے کوئی تعلق نہیں۔</string>
-    <string name="about_how_reproduces">تقویٰ انہیں کیسے دوبارہ نکالتا ہے</string>
+    <string name="about_not_affiliated">WahdahApp کا %1$s سے کوئی تعلق نہیں۔</string>
+    <string name="about_how_reproduces">WahdahApp انہیں کیسے دوبارہ نکالتا ہے</string>
     <string name="about_method_intro">%1$s کا طریقۂ حساب: %2$s۔</string>
     <string name="about_method_fajr_angle">فجر افق سے %1$s° نیچے</string>
     <string name="about_method_isha_angle">عشاء افق سے %1$s° نیچے</string>
@@ -347,19 +348,19 @@
     <string name="about_checked_through">%1$s کے شائع شدہ نقشۂ اوقات سے %2$s تک ملا کر جانچا گیا۔</string>
     <string name="about_not_measured_unit">%1$s کے لیے ابھی ناپا نہیں گیا۔</string>
     <string name="about_checked_so_far_with_data">اب تک %1$s دن جانچے گئے: کبھی %2$s کے وقت سے پہلے نہیں، زیادہ سے زیادہ %3$s منٹ بعد۔</string>
-    <string name="about_checked_so_far_without_data">تقویٰ نے ابھی انہیں %1$s کے اپنے نقشۂ اوقات سے نہیں ملایا۔</string>
+    <string name="about_checked_so_far_without_data">WahdahApp نے ابھی انہیں %1$s کے اپنے نقشۂ اوقات سے نہیں ملایا۔</string>
     <string name="about_not_followed_irn_tromso">اپریل کے آخر سے مئی کے وسط تک اور جولائی کے آخر سے اگست کے وسط تک %1$s کی مکہ کے وقت والی فجر اختیار نہیں کی جاتی، کیونکہ تب وہ طلوعِ آفتاب کے بعد آتی ہے، اور نہ آدھی رات کے سورج کے دنوں میں اس کا طلوعِ آفتاب؛ مغرب کا وقت کبھی اصل غروبِ آفتاب سے پہلے شروع نہیں ہوتا۔</string>
     <string name="about_authority_method_title">%1$s کا طریقہ</string>
-    <string name="about_authority_unchecked_body">%1$s، %2$s کے لیے اوقاتِ نماز جاری کرتا ہے۔ تقویٰ انہیں %1$s ہی کے طریقے سے نکالتا ہے، اور احتیاط کی کچھ گنجائش رکھتا ہے۔</string>
-    <string name="about_majority_unchecked_body">%2$s کی اکثر مساجد %1$s کے طریقے پر چلتی ہیں۔ تقویٰ اوقات اسی طریقے سے نکالتا ہے، اور احتیاط کی کچھ گنجائش رکھتا ہے۔</string>
+    <string name="about_authority_unchecked_body">%1$s، %2$s کے لیے اوقاتِ نماز جاری کرتا ہے۔ WahdahApp انہیں %1$s ہی کے طریقے سے نکالتا ہے، اور احتیاط کی کچھ گنجائش رکھتا ہے۔</string>
+    <string name="about_majority_unchecked_body">%2$s کی اکثر مساجد %1$s کے طریقے پر چلتی ہیں۔ WahdahApp اوقات اسی طریقے سے نکالتا ہے، اور احتیاط کی کچھ گنجائش رکھتا ہے۔</string>
     <string name="about_nearby_heading">وہ نقشۂ اوقات جن پر کچھ مقامی مساجد اس کے بجائے چلتی ہیں</string>
-    <string name="about_cautious_body">%1$s کی مساجد نیک نیتی سے مختلف نقشۂ اوقات پر چلتی ہیں، اور کسی ایک پر اکثریت نہیں۔ تقویٰ %2$s کو یکجا کرتا ہے: ہر نماز تب دکھائی جاتی ہے جب سب میں اس کا وقت شروع ہو چکا ہو۔</string>
-    <string name="about_cautious_maghrib_guard">آج مغرب اس اصول سے مستثنیٰ ہے: تقویٰ اس میں %1$s کے حساب سے غروبِ آفتاب کی پیروی کرتا ہے، نہ کہ %2$s کے اُس مغرب کی جو بعد میں آتا ہے اور بلند عرض بلد کے قاعدے سے طے ہوتا ہے۔</string>
-    <string name="about_cautious_maghrib_no_sunset">آج مغرب اس اصول سے مستثنیٰ ہے، کیونکہ یہاں غروبِ آفتاب نہیں ہوتا: تقویٰ اس میں %1$s پر چلتا ہے، جو سب سے زیادہ مانا جانے والا نقشۂ اوقات ہے، نہ کہ %2$s کے اُس مغرب پر جو بعد میں آتا ہے۔</string>
+    <string name="about_cautious_body">%1$s کی مساجد نیک نیتی سے مختلف نقشۂ اوقات پر چلتی ہیں، اور کسی ایک پر اکثریت نہیں۔ WahdahApp %2$s کو یکجا کرتا ہے: ہر نماز تب دکھائی جاتی ہے جب سب میں اس کا وقت شروع ہو چکا ہو۔</string>
+    <string name="about_cautious_maghrib_guard">آج مغرب اس اصول سے مستثنیٰ ہے: WahdahApp اس میں %1$s کے حساب سے غروبِ آفتاب کی پیروی کرتا ہے، نہ کہ %2$s کے اُس مغرب کی جو بعد میں آتا ہے اور بلند عرض بلد کے قاعدے سے طے ہوتا ہے۔</string>
+    <string name="about_cautious_maghrib_no_sunset">آج مغرب اس اصول سے مستثنیٰ ہے، کیونکہ یہاں غروبِ آفتاب نہیں ہوتا: WahdahApp اس میں %1$s پر چلتا ہے، جو سب سے زیادہ مانا جانے والا نقشۂ اوقات ہے، نہ کہ %2$s کے اُس مغرب پر جو بعد میں آتا ہے۔</string>
     <string name="about_which_decides">آج ہر وقت کون سا نقشۂ اوقات طے کرتا ہے</string>
     <string name="about_stat_never_before_decider">اسے طے کرنے والے نقشۂ اوقات کے وقت سے پہلے آغاز</string>
     <string name="about_cautious_checked">یہاں رائج نقشۂ اوقات سے ملا کر جانچا گیا۔</string>
-    <string name="about_calculated_body">تقویٰ کو %1$s کے لیے کوئی سرکاری سنی نقشۂ اوقات نہیں ملا، اس لیے وہ احتیاط کے ساتھ خود حساب کرتا ہے: %2$s۔</string>
+    <string name="about_calculated_body">WahdahApp کو %1$s کے لیے کوئی سرکاری سنی نقشۂ اوقات نہیں ملا، اس لیے وہ احتیاط کے ساتھ خود حساب کرتا ہے: %2$s۔</string>
     <string name="about_asr_heading">عصر</string>
     <string name="about_asr_known">%1$s: %3$s، کیونکہ %2$s کی اکثر مساجد اسی پر چلتی ہیں۔</string>
     <string name="about_asr_unknown">%1$s: %3$s، یعنی بعد والا وقت، کیونکہ %2$s میں اکثریت کا مسلک معلوم نہیں۔ آپ اسے ترتیبات میں بدل سکتے ہیں۔</string>
@@ -371,9 +372,9 @@
     <string name="about_stop_eating">آج %1$s تک کھانا پینا بند کر دیں۔</string>
 
     <!-- Attribution -->
-    <string name="attribution_intro">تقویٰ اُس کام پر کھڑا ہے جو دوسروں نے بلا معاوضہ دیا۔ اُن کے لائسنس اعتراف کا تقاضا کرتے ہیں، اور یہ ویسے بھی اُن کا حق ہے۔</string>
+    <string name="attribution_intro">WahdahApp اُس کام پر کھڑا ہے جو دوسروں نے بلا معاوضہ دیا۔ اُن کے لائسنس اعتراف کا تقاضا کرتے ہیں، اور یہ ویسے بھی اُن کا حق ہے۔</string>
     <string name="credit_calculation">نماز کے اوقات کا حساب</string>
-    <string name="credit_calculation_detail">تقویٰ کا اپنا انجن۔ قبلے کی سمت Batoul Apps کی Adhan لائبریری سے نکالی جاتی ہے، MIT لائسنس۔</string>
+    <string name="credit_calculation_detail">WahdahApp کا اپنا انجن۔ قبلے کی سمت Batoul Apps کی Adhan لائبریری سے نکالی جاتی ہے، MIT لائسنس۔</string>
     <string name="credit_cities">شہروں کا ڈیٹابیس</string>
     <string name="credit_cities_detail">GeoNames cities15000، CC BY 4.0۔</string>
     <string name="credit_typeface">Manrope ٹائپ فیس</string>
@@ -471,8 +472,8 @@
 
     <!-- Offering a widget that is not on the home screen (Appearance previews) -->
     <string name="appearance_widget_add">ہوم اسکرین پر شامل کریں</string>
-    <string name="appearance_widget_add_ios_hold">تقویٰ کے آئیکن کو دبا کر رکھیں، پھر کوئی ویجٹ چنیں۔</string>
-    <string name="appearance_widget_add_ios_plus">ہوم اسکرین کو دبا کر رکھیں، جمع کے نشان پر ٹیپ کریں، پھر تقویٰ تلاش کریں۔</string>
+    <string name="appearance_widget_add_ios_hold">WahdahApp کے آئیکن کو دبا کر رکھیں، پھر کوئی ویجٹ چنیں۔</string>
+    <string name="appearance_widget_add_ios_plus">ہوم اسکرین کو دبا کر رکھیں، جمع کے نشان پر ٹیپ کریں، پھر WahdahApp تلاش کریں۔</string>
     <string name="appearance_widget_add_android">ہوم اسکرین کو دبا کر رکھیں، پھر ویجٹس چنیں۔</string>
     <string name="widget_background_follow_theme">نظام کے مطابق</string>
     <string name="widget_background_light">روشن</string>
@@ -499,9 +500,9 @@
     <string name="qibla_cardinal_east">مش</string>
     <string name="qibla_cardinal_south">ج</string>
     <string name="qibla_cardinal_west">مغ</string>
-    <string name="notifications_exact_alarms_off">تقویٰ کے لیے عین وقت کے الارم بند ہیں، اس لیے اطلاع ایک گھنٹے تک دیر سے آ سکتی ہے۔ ”الارم اور یاد دہانیاں“ کی اجازت دیں تاکہ اطلاع عین وقت پر بج سکے۔</string>
+    <string name="notifications_exact_alarms_off">WahdahApp کے لیے عین وقت کے الارم بند ہیں، اس لیے اطلاع ایک گھنٹے تک دیر سے آ سکتی ہے۔ ”الارم اور یاد دہانیاں“ کی اجازت دیں تاکہ اطلاع عین وقت پر بج سکے۔</string>
     <string name="notifications_allow_exact_alarms">عین وقت کے الارم کی اجازت دیں</string>
-    <string name="notifications_blocked">نظام کی ترتیبات میں تقویٰ کی اطلاعات بند ہیں، اس لیے دوبارہ اجازت ملنے تک نماز کی کوئی اطلاع نہیں دکھائی جا سکتی۔</string>
+    <string name="notifications_blocked">نظام کی ترتیبات میں WahdahApp کی اطلاعات بند ہیں، اس لیے دوبارہ اجازت ملنے تک نماز کی کوئی اطلاع نہیں دکھائی جا سکتی۔</string>
     <string name="notifications_open_settings">اطلاعات کی ترتیبات کھولیں</string>
     <string name="hijri_tabular">حسابی</string>
     <!-- Bottom tab bar -->
@@ -525,6 +526,12 @@
     <string name="quran_juz_range">%1$s %2$s سے %3$s %4$s تک</string>
     <string name="quran_next_surah">اگلی: %1$s</string>
     <string name="quran_juz_page">پارہ %1$s · صفحہ %2$s</string>
+    <string name="mushaf_assets_title">مدینہ مصحف</string>
+    <string name="mushaf_assets_body">مدینہ مصحف کے چھپے ہوئے صفحات اور آیات کے نقاط تقریباً 83 MB ہیں۔ ایک بار ڈاؤن لوڈ کریں، پھر مصحف بغیر انٹرنیٹ کھل جائے گا۔</string>
+    <string name="mushaf_assets_download">ابھی ڈاؤن لوڈ کریں</string>
+    <string name="mushaf_assets_downloading">مصحف ڈاؤن لوڈ ہو رہا ہے…</string>
+    <string name="mushaf_assets_preparing">صفحات تیار کیے جا رہے ہیں…</string>
+    <string name="mushaf_assets_verifying">ڈاؤن لوڈ کی جانچ ہو رہی ہے…</string>
     <string name="quran_reader_aa">پڑھنے کی ترتیبات</string>
     <string name="quran_reader_mushaf">مصحف</string>
     <string name="quran_sheet_size">عربی متن کا سائز</string>
@@ -719,4 +726,41 @@
     <string name="notifications_section_sound">آواز</string>
     <string name="notifications_section_iqama">اقامت کی یاد دہانی</string>
     <string name="notifications_iqama_not_friday">جمعہ کو اقامت کی یاد دہانی نہیں: پہلے خطبہ ہوتا ہے۔</string>
+    <string name="prayer_download_pdf">PDF اوقاتِ نماز ڈاؤن لوڈ کریں</string>
+    <string name="prayer_pdf_title">اوقاتِ نماز PDF</string>
+    <string name="prayer_pdf_previous">پچھلا مہینہ</string>
+    <string name="prayer_pdf_next">اگلا مہینہ</string>
+    <string name="prayer_pdf_download">PDF ڈاؤن لوڈ کریں</string>
+    <string name="prayer_pdf_cancel">منسوخ</string>
+    <string name="prayer_pdf_saved">PDF ڈاؤن لوڈز میں محفوظ ہو گئی: %1$s</string>
+    <string name="prayer_pdf_failed">PDF محفوظ نہ ہو سکی۔ جگہ خالی ہے یا نہیں جانچ کر دوبارہ کوشش کریں۔</string>
+    <string name="prayer_pdf_unsupported">PDF برآمد کرنے کے لیے Android 10 یا اس کے بعد کا ورژن درکار ہے۔</string>
+    <string name="prayer_pdf_no_viewer">محفوظ ہو گئی، مگر PDF پڑھنے کی کوئی ایپ نصب نہیں۔</string>
+    <string name="attribution_origin_title">WahdahApp</string>
+    <string name="attribution_origin_body">WahdahApp اوپن سورس Taqwa منصوبے (Mohamed Abulgasem) سے تیار کی گئی ہے، جس میں اوقاتِ نماز کے حساب، بصری تھیم اور مقامی خصوصیات کے امتزاج میں تبدیلیاں کی گئی ہیں۔</string>
+    <string name="attribution_taqwa_title">تقویٰ (اصل منصوبہ)</string>
+    <string name="attribution_taqwa_body">Mohamed Abulgasem کا اصل اوپن سورس منصوبہ۔</string>
+    <string name="settings_help">مدد</string>
+    <string name="settings_send_feedback">رائے بھیجیں</string>
+    <string name="settings_crash_copy">آخری کریش رپورٹ نقل کریں</string>
+    <string name="settings_crash_copy_done">نقل ہو گئی</string>
+    <string name="settings_crash_delete">آخری کریش رپورٹ حذف کریں</string>
+    <string name="settings_crash_delete_body">آخری کریش کی تکنیکی رپورٹ اس فون سے حذف ہو جائے گی۔ یہ واپس نہیں ہو سکتا۔</string>
+    <string name="settings_reset">تمام ترتیبات ری سیٹ کریں</string>
+    <string name="settings_reset_body">آپ کا مقام، ترتیبات، محفوظ آیات اور تسبیح کی گنتی حذف ہو جائیں گی، اور ایپ دوبارہ شروع سے چلے گی۔ ڈاؤن لوڈ شدہ تلاوتیں اور مصحف کے صفحات باقی رہیں گے۔</string>
+    <string name="crash_copy">رپورٹ نقل کریں</string>
+    <string name="crash_copied">رپورٹ نقل ہو گئی</string>
+    <string name="mushaf_assets_download_mobile">موبائل ڈیٹا سے ڈاؤن لوڈ کریں</string>
+    <string name="mushaf_assets_failed">ڈاؤن لوڈ مکمل نہیں ہوا۔ اپنا کنکشن جانچ کر دوبارہ کوشش کریں۔</string>
+    <string name="settings_mushaf">مصحف کے صفحات</string>
+    <string name="settings_mushaf_not_downloaded">ڈاؤن لوڈ نہیں</string>
+    <string name="settings_mushaf_delete_title">مصحف کے صفحات حذف کریں؟</string>
+    <string name="settings_mushaf_delete_body">ڈاؤن لوڈ شدہ %1$s صفحوں کی تصاویر اس فون سے حذف ہو جائیں گی۔ قرآن کا متن اور آپ کی محفوظ آیات باقی رہیں گی، اور مصحف کھولنے پر دوبارہ ڈاؤن لوڈ ہو گا۔</string>
+    <string name="settings_diagnostics_copy">تشخیصی لاگ نقل کریں</string>
+    <string name="prayer_pdf_doc_title">اوقاتِ نماز</string>
+    <string name="prayer_pdf_col_date">تاریخ</string>
+    <string name="prayer_pdf_col_day">دن</string>
+    <string name="prayer_pdf_col_gregorian">عیسوی</string>
+    <string name="prayer_pdf_file_prefix">Auqat-Namaz</string>
+    <string name="prayer_pdf_month_label">%1$s %2$s ھ</string>
 </resources>

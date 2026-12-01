@@ -6,6 +6,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import world.taqwa.app.mushaf.MushafAssetDownloadManager
+import world.taqwa.app.mushaf.MushafAssetsState
+import world.taqwa.app.mushaf.enqueueMushafAssetDownload
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -81,9 +84,14 @@ class MushafViewModel(
     private val bookmarks: BookmarkStore,
     private val languageTag: String,
     startPage: Int,
+    /** Phase 1: the image/coordinate downloader. Null in tests that do not exercise assets. */
+    private val mushafAssetDownloader: MushafAssetDownloadManager? = null,
 ) {
     private val _state = MutableStateFlow<MushafUiState>(MushafUiState.Loading)
     val state: StateFlow<MushafUiState> = _state.asStateFlow()
+
+    /** The Phase 1 asset download progress, ready for the download sheet to collect. */
+    val mushafAssetsState: StateFlow<MushafAssetsState>? = mushafAssetDownloader?.state
 
     private var scope: CoroutineScope? = null
     private var positionJob: Job? = null
@@ -113,6 +121,7 @@ class MushafViewModel(
     /** Call once, from a `LaunchedEffect(viewModel) { viewModel.start(this) }`. */
     fun start(scope: CoroutineScope) {
         this.scope = scope
+        scope.launch { mushafAssetDownloader?.refresh() }
         scope.launch {
             // Same filter as the reader's: this DataStore also receives the debounced reading
             // position, and without it every page turn would re-run applySettings.
@@ -126,6 +135,11 @@ class MushafViewModel(
                 _state.update { (it as? MushafUiState.Ready)?.copy(bookmarked = bookmarkedAyahs) ?: it }
             }
         }
+    }
+
+    /** Starts the on-demand Mushaf asset download, if this screen was given one. */
+    fun ensureMushafAssets(allowMetered: Boolean = false) {
+        mushafAssetDownloader?.let { enqueueMushafAssetDownload(it, allowMetered) }
     }
 
     private suspend fun applySettings(newSettings: ReadingSettings) {

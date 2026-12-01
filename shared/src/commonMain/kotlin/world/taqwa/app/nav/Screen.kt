@@ -47,7 +47,7 @@ sealed interface Screen {
     /** Settings › Prayer times › Timetable (spec §2.2): Automatic, the timetables used nearby, Other methods. */
     data object Timetable : Screen
 
-    /** Settings › Prayer times › Timetable › Other methods: the eleven that apply anywhere. */
+    /** Settings › Prayer times › Timetable › Other methods: the twelve that apply anywhere. */
     data object OtherMethods : Screen
 
     /** Match my mosque (spec §2.2): the board's Fajr and Isha against the timetables Taqwa knows. */

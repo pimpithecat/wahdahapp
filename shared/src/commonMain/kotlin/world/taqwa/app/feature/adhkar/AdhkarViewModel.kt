@@ -28,6 +28,7 @@ import world.taqwa.app.adhkar.AdhkarPhase
 import world.taqwa.app.adhkar.AdhkarProgress
 import world.taqwa.app.adhkar.AdhkarSet
 import world.taqwa.app.adhkar.AdhkarText
+import world.taqwa.app.crash.diagnosticLog
 import world.taqwa.app.adhkar.AdhkarWindows
 import world.taqwa.app.adhkar.QuranPrefix
 import world.taqwa.app.adhkar.pagesFor
@@ -237,7 +238,9 @@ class AdhkarViewModel(
      * the settings watch, and nothing here is worth a crash.
      */
     private val work = CoroutineScope(
-        scope.coroutineContext + SupervisorJob(scope.coroutineContext[Job]) + CoroutineExceptionHandler { _, _ -> },
+        scope.coroutineContext + SupervisorJob(scope.coroutineContext[Job]) + CoroutineExceptionHandler { _, failure ->
+            diagnosticLog.record(failure, source = "AdhkarViewModel")
+        },
     )
 
     /**

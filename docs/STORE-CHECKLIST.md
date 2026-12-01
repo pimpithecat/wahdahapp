@@ -1,5 +1,11 @@
 # Store launch runbook
 
+> **Closed-test identity (WahdahApp, from build 39):** the Android listing this runbook now
+> serves is **WahdahApp**, package **`com.wahdahapp.id`**, on the closed testing track. Where this
+> document still says `world.taqwa.app`, it describes the upstream Taqwa listing; the app's own
+> links, `site/stores.json` and `tools/store/capture-android.sh` follow the closed-test id. The
+> account, key and Play Console steps below are unchanged.
+
 Everything between the code on `main` and Taqwa being live on Google Play and the App Store, in
 the order to do it. Rewritten 14 September 2026 for the accounts Mohamed decided on: a new Google
 account **mohamed.abulgasem.ly@gmail.com** for Google Play and a new Apple Account with the same

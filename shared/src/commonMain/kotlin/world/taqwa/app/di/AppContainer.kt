@@ -8,6 +8,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.first
 import world.taqwa.app.adhkar.AdhkarSet
 import world.taqwa.app.audio.ClipPlayer
+import world.taqwa.app.crash.diagnosticLog
 import world.taqwa.app.feature.recitation.RecitationController
 import world.taqwa.app.feature.recitation.asPort
 import world.taqwa.app.feature.recitation.asRecitationPort
@@ -16,6 +17,8 @@ import world.taqwa.app.city.CityRepository
 import world.taqwa.app.location.LocationRefresher
 import world.taqwa.app.location.LocationRepository
 import world.taqwa.app.location.createLocationProvider
+import world.taqwa.app.mushaf.MushafAssetDownloadManager
+import world.taqwa.app.mushaf.MushafAssetRepository
 import world.taqwa.app.notifications.NotificationCoordinator
 import world.taqwa.app.notifications.adhkarNotificationId
 import world.taqwa.app.notifications.createNotificationScheduler
@@ -66,6 +69,12 @@ class AppContainer {
         },
     )
     val quranRepository by lazy { QuranRepository() }
+
+    // Phase 1 Mushaf assets. Lazy for the same reason as the recitation paths: constructing the
+    // repository resolves (and on iOS creates) the app's mushaf directory, which an install that
+    // never opens the image Mushaf should not pay for.
+    val mushafAssetRepository by lazy { MushafAssetRepository() }
+    val mushafAssetDownloader by lazy { MushafAssetDownloadManager(mushafAssetRepository) }
 
     /**
      * Recitation (spec 3a). The paths are shared by both so the library and the manifest cache
@@ -127,7 +136,9 @@ class AppContainer {
             // its siblings, but an uncaught throw still reaches the default handler and the
             // process with it.
             scope = CoroutineScope(
-                SupervisorJob() + Dispatchers.Main.immediate + CoroutineExceptionHandler { _, _ -> },
+                SupervisorJob() + Dispatchers.Main.immediate + CoroutineExceptionHandler { _, failure ->
+                    diagnosticLog.record(failure, source = "RecitationController")
+                },
             ),
             // Swallowed for the same reason the refresh is: a flag that failed to write is
             // retried by the next tap, and a tap to play must never be the thing that takes the

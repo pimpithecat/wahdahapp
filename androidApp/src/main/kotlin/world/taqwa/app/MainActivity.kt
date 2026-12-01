@@ -1,14 +1,20 @@
 package world.taqwa.app
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import world.taqwa.app.di.appContainer
+import world.taqwa.app.i18n.AppLocale
 import world.taqwa.app.nav.LaunchRequests
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // appContext is now assigned in TaqwaApplication.onCreate, which runs before this on

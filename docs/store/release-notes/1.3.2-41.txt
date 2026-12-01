@@ -1,0 +1,83 @@
+<en-GB>
+What's new in 1.3.2:
+• Rate and Share now open WahdahApp's own listing
+• Edge-to-edge fixed for Android 15/16, and predictive back
+• The keyboard no longer covers fields in Tasbeeh and search
+• Help: copy the diagnostic log; the feedback email includes it
+• Settings › Quran: Mushaf page size, delete and re-download
+• The PDF schedule follows the app's language
+• Fixed a crash when saving the PDF
+• The app now follows your phone's language
+• Added the missing ar/bn/fr/tr/ur translations
+</en-GB>
+<ar>
+الجديد في 1.3.2:
+• «تقييم» و«مشاركة» يفتحان صفحة WahdahApp
+• إصلاح العرض من الحافة إلى الحافة على أندرويد 15/16، ودعم الرجوع التنبؤي
+• لوحة المفاتيح لم تعد تغطي الحقول في التسبيح والبحث
+• المساعدة: نسخ سجل التشخيص، ويُرفق تلقائيًا برسالة الملاحظات
+• الإعدادات › القرآن: حجم صفحات المصحف، وحذفها وإعادة تنزيلها
+• جدول المواقيت PDF يتبع لغة التطبيق، مع اختيار الشهر
+• إصلاح عطل عند حفظ PDF
+• التطبيق يتبع لغة الهاتف
+• إكمال ترجمات ar/bn/fr/tr/ur
+</ar>
+<fr-FR>
+Nouveautés de la 1.3.2 :
+• « Noter » et « Partager » ouvrent la page WahdahApp
+• Edge-to-edge corrigé pour Android 15/16, retour prédictif
+• Le clavier ne couvre plus Tasbih et la recherche
+• Aide : copier le journal de diagnostic, joint à l'avis
+• Paramètres › Coran : taille du Moushaf, supprimer et retélécharger
+• Le calendrier PDF suit la langue de l'app, avec choix du mois
+• Plantage à l'enregistrement du PDF corrigé
+• L'app suit la langue du téléphone ; traductions complétées
+</fr-FR>
+<tr-TR>
+1.3.2 sürümündeki yenilikler:
+• "Değerlendir" ve "Paylaş" WahdahApp sayfasını açıyor
+• Android 15/16 için edge-to-edge düzeltildi, öngörülü geri
+• Klavye artık Tesbih ve aramada alanları kapatmıyor
+• Yardım: tanılama kaydını kopyala, geri bildirim e-postasına eklenir
+• Ayarlar › Kur'an: Mushaf sayfa boyutu, silme ve yeniden indirme
+• PDF çizelgesi uygulama dilini izliyor, ay seçimi var
+• PDF kaydederken oluşan çökme giderildi
+• App telefonun dilini izliyor
+• ar/bn/fr/tr/ur çevirileri tamamlandı
+</tr-TR>
+<id>
+Yang baru di 1.3.2:
+• Rate dan Share kini membuka listing WahdahApp
+• Tampilan edge-to-edge dirapikan untuk Android 15/16, prediktif back
+• Keyboard tidak lagi menutupi kolom di Tasbeeh dan pencarian
+• Bantuan: salin log diagnostik, dan email masukan membawanya
+• Pengaturan › Quran: ukuran halaman Mushaf, bisa dihapus dan diunduh ulang
+• PDF jadwal mengikuti bahasa app, ada pemilih bulan
+• Crash saat menyimpan PDF diperbaiki
+• App mengikuti bahasa ponsel
+• Terjemahan ar/bn/fr/tr/ur lengkap
+</id>
+<ur>
+1.3.2 میں نیا کیا ہے:
+• "ریٹ" اور "شیئر" اب WahdahApp کا صفحہ کھولتے ہیں
+• Android 15/16 کے لیے edge-to-edge درست، پیش گوئی والا واپسی
+• کی بورڈ اب تسبیح اور تلاش کے خانے نہیں ڈھکتا
+• مدد: تشخیصی لاگ نقل کریں، رائے کے ای میل میں شامل ہوتا ہے
+• ترتیبات › قرآن: مصحف صفحات کا حجم، حذف اور دوبارہ ڈاؤن لوڈ
+• PDF شیڈول ایپ کی زبان میں، مہینہ منتخب کرنے کے ساتھ
+• PDF محفوظ کرتے وقت کا کریش درست
+• ایپ فون کی زبان کی پیروی کرتی ہے
+• ar/bn/fr/tr/ur تراجم مکمل
+</ur>
+<bn-BD>
+1.3.2 সংস্করণে যা নতুন:
+• "রেট" ও "শেয়ার" এখন WahdahApp-এর পৃষ্ঠা খোলে
+• Android 15/16-এ edge-to-edge ঠিক, পূর্বানুমানযোগ্য ব্যাক
+• কিবোর্ড আর তাসবিহ ও অনুসন্ধানের ঘর ঢাকে না
+• সহায়তা: ডায়াগনস্টিক লগ কপি করুন, মতামতের ইমেইলে যুক্ত হয়
+• সেটিংস › কুরআন: মুসহাফ পৃষ্ঠার আকার, মুছে ফেলা ও পুনরায় ডাউনলোড
+• PDF সময়সূচি অ্যাপের ভাষায়, মাস বাছাইসহ
+• PDF সংরক্ষণের সময়ের ক্র্যাশ ঠিক করা হয়েছে
+• অ্যাপ ফোনের ভাষা অনুসরণ করে
+• ar/bn/fr/tr/ur অনুবাদ সম্পূর্ণ
+</bn-BD>

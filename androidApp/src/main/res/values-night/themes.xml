@@ -4,6 +4,6 @@
          phone flashes a white window and a white splash before the first Compose frame.
          DarkColors.background, matching the light theme's own windowBackground. -->
     <style name="Theme.Taqwa" parent="@android:style/Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#0B0D0C</item>
+        <item name="android:windowBackground">#121212</item>
     </style>
 </resources>

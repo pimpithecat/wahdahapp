@@ -6,6 +6,7 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.TextFieldValue
@@ -204,10 +205,17 @@ internal fun MushafRoute(
             bookmarks = container.bookmarkStore,
             languageTag = platformFormat.languageTag(),
             startPage = screen.page,
+            mushafAssetDownloader = container.mushafAssetDownloader,
         )
     }
     LaunchedEffect(viewModel) { viewModel.start(this) }
     val mushafState by viewModel.state.collectAsState()
+    val assetsStateFlow = viewModel.mushafAssetsState
+    val assetsState by if (assetsStateFlow != null) {
+        assetsStateFlow.collectAsState()
+    } else {
+        remember { mutableStateOf<world.taqwa.app.mushaf.MushafAssetsState?>(null) }
+    }
     MushafScreen(
         state = mushafState,
         startPage = screen.page,
@@ -216,6 +224,9 @@ internal fun MushafRoute(
         },
         followVoice = screen.followVoice,
         pageLoader = viewModel::page,
+        assets = container.mushafAssetRepository,
+        assetsState = assetsState,
+        onDownloadAssets = viewModel::ensureMushafAssets,
         onBack = { navigator.pop() },
         onToggleMode = {
             scope.launch {

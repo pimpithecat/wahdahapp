@@ -147,7 +147,7 @@ fun TimetableScreen(
 }
 
 /**
- * Settings › Timetable › **Other methods**: the eleven that apply anywhere (ruling R50), each
+ * Settings › Timetable › **Other methods**: the twelve that apply anywhere (ruling R50), each
  * with today's Fajr, Maghrib and Isha, chosen through the same earlier-than check.
  */
 @Composable

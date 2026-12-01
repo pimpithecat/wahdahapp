@@ -34,19 +34,29 @@ fun TaqwaTheme(mode: ThemeMode, content: @Composable () -> Unit) {
         MaterialTheme(
             colorScheme = if (dark) {
                 darkColorScheme(
+                    primary = colors.primary,
+                    onPrimary = colors.onPrimary,
+                    primaryContainer = colors.primaryContainer,
+                    onPrimaryContainer = colors.onPrimaryContainer,
+                    secondary = colors.secondary,
+                    onSecondary = colors.onPrimary,
                     background = colors.background,
                     surface = colors.surface,
                     onBackground = colors.textPrimary,
                     onSurface = colors.textPrimary,
-                    primary = colors.accent,
                 )
             } else {
                 lightColorScheme(
+                    primary = colors.primary,
+                    onPrimary = colors.onPrimary,
+                    primaryContainer = colors.primaryContainer,
+                    onPrimaryContainer = colors.onPrimaryContainer,
+                    secondary = colors.secondary,
+                    onSecondary = colors.onPrimary,
                     background = colors.background,
                     surface = colors.surface,
                     onBackground = colors.textPrimary,
                     onSurface = colors.textPrimary,
-                    primary = colors.accent,
                 )
             },
             typography = TaqwaTypography(),

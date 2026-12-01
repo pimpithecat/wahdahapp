@@ -1,8 +1,10 @@
 package world.taqwa.app.feature.settings
 
 import kotlinx.datetime.LocalDate
+import world.taqwa.app.domain.GeoLocation
 import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.PrayerSettings
+import world.taqwa.app.domain.WAHDAH_ISLAMIYAH_TIMETABLE
 import world.taqwa.app.prayer.PrayerTimesEngine
 import world.taqwa.app.prayer.engine.PrayerEngine
 import world.taqwa.app.prayer.engine.method.AsrSchool
@@ -132,6 +134,25 @@ class TimetableStatusTest {
         assertEquals(emptyList(), timetableRowIds(automatic, london, "other.mwl"))
         assertEquals(emptyList(), timetableRowIds(automatic, london, "tr.diyanet"))
         assertEquals(emptyList(), timetableRowIds(automatic, london, "no.such.entry"))
+    }
+
+    @Test
+    fun wahdahIsTheDefaultAndKemenagStaysSelectable() {
+        val location = GeoLocation(-5.1477, 119.4327, "Asia/Makassar", "Makassar", "ID")
+        val engine = PrayerTimesEngine()
+        val wahdah = PrayerSettings(timetable = WAHDAH_ISLAMIYAH_TIMETABLE)
+        val day = engine.dayFor(location, date, wahdah)
+        val status = TimetableStatus.of(wahdah, day)
+        assertEquals(WAHDAH_ISLAMIYAH_TIMETABLE, status.selectedId)
+        assertEquals(WAHDAH_ISLAMIYAH_TIMETABLE, status.effectiveId)
+        assertEquals("method_wahdah_islamiyah", status.automatic.nameKey)
+        val rows = timetableRowIds(day.resolution.entry, PrayerTimesEngine.placeOf(location), WAHDAH_ISLAMIYAH_TIMETABLE)
+        assertTrue("id.kemenag" in rows)
+        val kemenagSettings = PrayerSettings(timetable = "id.kemenag", timetableConfirmed = true)
+        val kemenag = TimetableStatus.of(kemenagSettings, engine.dayFor(location, date, kemenagSettings))
+        assertEquals("id.kemenag", kemenag.selectedId)
+        assertEquals("id.kemenag", kemenag.effectiveId)
+        assertFalse(kemenag.paused)
     }
 
     @Test

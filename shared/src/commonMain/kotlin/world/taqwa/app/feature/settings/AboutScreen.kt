@@ -1,6 +1,7 @@
 package world.taqwa.app.feature.settings
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -17,29 +18,30 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.about.AboutLinks
 import world.taqwa.app.crash.ReportMail
 import world.taqwa.app.crash.crashLogStore
 import world.taqwa.app.crash.deviceInfoOrUnknown
+import world.taqwa.app.crash.versionLabel
 import world.taqwa.app.design.LocalTaqwaColors
-import world.taqwa.app.design.LocalTaqwaDark
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.CardDivider
 import world.taqwa.app.design.components.TaqwaRow
-import world.taqwa.app.feature.onboarding.drawMihrab
 import world.taqwa.app.i18n.uiLanguage
 import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.about_icon_open_website
@@ -62,7 +64,7 @@ import world.taqwa.app.resources.about_website
 import world.taqwa.app.resources.about_website_value
 import world.taqwa.app.resources.crash_mail_no_report
 import world.taqwa.app.resources.settings_about
-import world.taqwa.app.resources.settings_version_value
+import world.taqwa.app.resources.wahdah_logo
 
 /**
  * Settings › About Taqwa (privacy spec §6): who made this, what it promises, and where the
@@ -77,6 +79,9 @@ fun AboutScreen(onBack: () -> Unit) {
     val website = AboutLinks.website(uiLanguage().code)
     val policy = AboutLinks.privacyPolicy(uiLanguage().code)
     val noReportLine = stringResource(Res.string.crash_mail_no_report)
+    // The version and build number Play shipped, not a hand-maintained string: a tester's report
+    // then names the exact build even when two builds carry the same release name.
+    val version = remember { versionLabel() }
     // A device with no browser fails silently rather than crashing (spec §6.3).
     fun open(url: String) {
         runCatching { uriHandler.openUri(url) }
@@ -90,10 +95,10 @@ fun AboutScreen(onBack: () -> Unit) {
             ) {
                 Column(Modifier.weight(1f)) {
                     // The product name, in Latin script in both locales, as on the icon.
-                    Text("Taqwa", style = TaqwaText.screenTitle, color = colors.textPrimary)
+                    Text("WahdahApp", style = TaqwaText.screenTitle, color = colors.textPrimary)
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        stringResource(Res.string.settings_version_value),
+                        version,
                         style = TaqwaText.caption,
                         color = colors.textSecondary,
                     )
@@ -146,34 +151,31 @@ fun AboutScreen(onBack: () -> Unit) {
 /**
  * The app icon as it sits on the home screen: a rounded tile with the mihrab in the icon's own
  * colours — a white tile with the near-black arch in light, and the same two swapped in dark,
- * the amber point unchanged. Literal colours on purpose: they are the launcher asset's, not the
- * theme's, and the tile has to read as the icon rather than as one more surface. A hairline
+ * the teal point following the theme's primary. The tile and arch are literal colours on purpose:
+ * they are the launcher asset's, not the theme's, and the tile has to read as the icon rather than as one more surface. A hairline
  * keeps its edge on a card of nearly the same colour in either theme. Tapping it opens the
  * website: the clip comes before the click so the ripple keeps the tile's corners, and the
  * description names the destination for screen readers, since the tile has no text of its own.
  */
 @Composable
 private fun AppIconTile(contentDescription: String, onClick: () -> Unit) {
-    val dark = LocalTaqwaDark.current
     val hairline = LocalTaqwaColors.current.hairline
-    val tile = if (dark) IconInk else IconPaper
-    val arch = if (dark) IconPaper else IconInk
     val shape = RoundedCornerShape(14.dp)
     Box(
         Modifier
             .size(56.dp)
             .clip(shape)
-            .background(tile)
+            .background(Color.White)
             .border(1.dp, hairline, shape)
             .clickable(onClickLabel = contentDescription, role = Role.Button, onClick = onClick)
             .semantics { this.contentDescription = contentDescription },
     ) {
-        // The launcher draws the mark at 78 % of its canvas so no mask clips it; the same here.
-        Canvas(Modifier.fillMaxSize()) { scale(0.78f) { drawMihrab(arch, IconAmber) } }
+        Image(
+            painter = painterResource(Res.drawable.wahdah_logo),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize().padding(5.dp),
+            contentScale = ContentScale.Fit,
+        )
     }
 }
-
-private val IconPaper = Color(0xFFFFFFFF)
-private val IconInk = Color(0xFF16160F)
-private val IconAmber = Color(0xFFE3A21C)
 

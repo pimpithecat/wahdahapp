@@ -75,7 +75,7 @@ fun TaqwaSegmented(options: List<String>, selectedIndex: Int, onSelect: (Int) ->
                     label,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = if (selected) colors.background else colors.textSecondary,
+                    color = if (selected) colors.onPrimary else colors.textSecondary,
                     textAlign = TextAlign.Center,
                 )
             }

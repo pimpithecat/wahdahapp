@@ -9,8 +9,8 @@ adhan = "0.0.7"
 kotlinx-datetime = "0.8.0"
 kotlinx-coroutines = "1.10.2"
 datastore = "1.1.7"
-androidx-activity = "1.9.3"
-androidx-core = "1.15.0"
+androidx-activity = "1.13.0"
+androidx-core = "1.19.1"
 androidx-glance = "1.1.1"
 # Slice 3a: surah downloads survive the app being backgrounded, which on Android means
 # WorkManager. 2.11.2 is the latest stable; 2.12.0 is still RC.

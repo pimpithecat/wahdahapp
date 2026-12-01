@@ -1,10 +1,11 @@
 # Politique de confidentialité de Taqwa
 
-_Dernière mise à jour le 29 septembre 2026. S’applique à Taqwa 1.0.0 et aux versions ultérieures sur Android et iOS._
+_Dernière mise à jour le 7 novembre 2026. S’applique à Taqwa 1.0.0 et aux versions ultérieures sur Android et iOS._
 
 Taqwa est une application islamique gratuite, sans compte, sans publicité et sans outil d’analyse. Elle
-fonctionne hors ligne. La seule chose pour laquelle elle utilise Internet est le téléchargement
-des récitations du Coran, et uniquement lorsque vous le lui demandez.
+fonctionne hors ligne. Elle ne se connecte que pour télécharger ce que vous demandez — les
+récitations du Coran et les images des pages du Moushaf — et, une fois la récitation utilisée, pour
+vérifier une fois par jour la liste des récitateurs.
 
 ## Ce qui reste sur votre téléphone
 
@@ -48,10 +49,21 @@ Une fois que vous avez ouvert quoi que ce soit qui touche à la récitation, que
 des récitateurs, les paramètres de Récitation ou un téléchargement, l’application vérifie aussi une
 fois par jour s’il existe une liste de récitateurs plus récente, depuis le même dépôt. Cette
 requête est la même pour tout le monde et ne révèle rien d’autre que votre adresse IP. Tant que
-vous n’avez pas utilisé la récitation une première fois, l’application ne fait aucune requête réseau.
+vous n’avez pas utilisé la récitation une première fois ni téléchargé les pages du Moushaf,
+l’application ne fait aucune requête réseau.
 
 Les récitations téléchargées peuvent être supprimées récitateur par récitateur dans Paramètres ›
 Coran › Récitation › Téléchargements.
+
+## Images des pages du Moushaf
+
+Le Moushaf en images — les pages du Coran telles qu’elles sont imprimées — télécharge ses images
+de pages et les coordonnées des versets depuis le service de fichiers public de Quran.app
+(files.quran.app), et uniquement lorsque vous choisissez de les télécharger. L’ensemble pèse
+environ 83 Mo et est stocké sur votre téléphone ; désinstaller l’application le supprime. Comme
+pour tout téléchargement, la requête montre à ce service votre adresse IP et le fichier que vous
+avez demandé, et ne comporte rien qui vous identifie : aucun compte, aucun identifiant d’appareil,
+aucun cookie.
 
 ## Lecture à voix haute
 

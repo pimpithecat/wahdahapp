@@ -143,6 +143,7 @@ class PrayerViewModelTest {
         hijriOffset: Int = 0,
     ): PrayerViewModel {
         val repo = settings(store)
+        repo.setTimetable("automatic")
         repo.setHijriOffsetDays(hijriOffset)
         val vm = PrayerViewModel(
             engine = PrayerTimesEngine(),
@@ -252,18 +253,21 @@ class PrayerViewModelTest {
     private val dammam = GeoLocation(26.4344, 50.1033, "Asia/Riyadh", "Dammam", "SA")
     private val istanbul = GeoLocation(41.0082, 28.9784, "Europe/Istanbul", "Istanbul", "TR")
 
-    private fun TestScope.cardViewModel(
+    private suspend fun TestScope.cardViewModel(
         store: String,
         location: GeoLocation,
         session: OneTimeCardSession = OneTimeCardSession(),
         repo: SettingsRepository = settings(store),
-    ) = PrayerViewModel(
-        engine = PrayerTimesEngine(),
-        settings = repo,
-        locationOf = { location },
-        now = { Instant.parse("2026-10-01T18:00:00Z") },
-        cardSession = session,
-    )
+    ): PrayerViewModel {
+        repo.setTimetable("automatic")
+        return PrayerViewModel(
+            engine = PrayerTimesEngine(),
+            settings = repo,
+            locationOf = { location },
+            now = { Instant.parse("2026-10-01T18:00:00Z") },
+            cardSession = session,
+        )
+    }
 
     @Test
     fun istanbulNamesDiyanetAsAClassATimetableWithNoCard() = runTest {
@@ -340,6 +344,7 @@ class PrayerViewModelTest {
         configure: suspend (SettingsRepository) -> Unit,
     ): PrayerUiState.Ready {
         val repo = settings(store)
+        repo.setTimetable("automatic")
         configure(repo)
         val vm = PrayerViewModel(engine = PrayerTimesEngine(), settings = repo, locationOf = { location }, now = { now })
         vm.refresh()
