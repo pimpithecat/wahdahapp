@@ -1,0 +1,52 @@
+name: Promote a Play release
+
+# Moves the newest completed release from one track to another without rebuilding. The AAB
+# that internal testing proved is the one that ships: nothing is uploaded here, so the
+# version code Play already has cannot be refused as a duplicate.
+#
+# Needs PLAY_SERVICE_ACCOUNT_JSON (the same key release.yml uses), invited in Play Console
+# with permission to release to the target track. See docs/RELEASE-AUTOMATION.md.
+on:
+  workflow_dispatch:
+    inputs:
+      from_track:
+        description: "Track the release currently lives in"
+        type: string
+        default: internal
+      to_track:
+        description: "Track to promote to (production, beta, alpha, or a closed-test track name)"
+        type: string
+        default: production
+      user_fraction:
+        description: "Staged rollout fraction 0.0-1.0; empty or 1 = 100%"
+        type: string
+        default: "0.1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote-${{ inputs.to_track }}
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Authenticate to Google Play
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          credentials_json: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+
+      - name: Promote the release
+        env:
+          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: |
+          ./scripts/play-promote.sh \
+            "${{ inputs.from_track }}" \
+            "${{ inputs.to_track }}" \
+            "${{ inputs.user_fraction }}"

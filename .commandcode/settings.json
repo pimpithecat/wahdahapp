@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(./gradlew:*)",
+      "Shell(python3 - <<'PY' import re p='docs/store/listing/id.md'; t=open(p,encoding='utf-8').read() m=re.search(r'^### Full description \\(4000\\)\\s*\\n(.*?)\\n### ', t, re.S|re.M) print(len(m.group(1).strip())) PY)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

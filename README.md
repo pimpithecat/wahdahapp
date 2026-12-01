@@ -1,8 +1,20 @@
+<!--
+  This repository is the WahdahApp fork of Taqwa: same GPLv3 code, published on Google Play
+  as com.wahdahapp.id, Android only. See docs/FORK.md for what diverges and how to sync
+  with upstream. The rest of this README is upstream's.
+-->
+
 <p align="center">
   <img src="docs/screenshots/icon.png" width="96" alt="Taqwa app icon: a mihrab arch with an amber dot">
 </p>
 
-<h1 align="center">Taqwa</h1>
+<h1 align="center">WahdahApp <small>(fork of Taqwa)</small></h1>
+
+<p align="center">
+  Jadwal salat, kiblat, dan Quran untuk Android.<br>
+  <a href="https://play.google.com/store/apps/details?id=com.wahdahapp.id">Google Play</a> ·
+  Sumber modifikasi ini tersedia di repo ini (GPLv3); lihat <a href="docs/FORK.md">docs/FORK.md</a>.
+</p>
 
 <p align="center">
   Prayer times, Qibla and the Quran.<br>

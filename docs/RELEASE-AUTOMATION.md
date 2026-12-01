@@ -133,6 +133,12 @@ yang sama dan Play akan menolaknya.
 3. Kalau lolos: **Promote release** ke Closed/Production.
    Untuk production pilih **staged rollout** 10% → 50% → 100%.
 
+   Tanpa membuka Console: Actions › **Promote a Play release** › Run workflow.
+   Isi `from_track` (default `internal`), `to_track` (default `production`), dan
+   `user_fraction` (`0.1` = 10%, kosongkan atau `1` = 100%). Workflow ini **tidak**
+   membangun ulang dan **tidak** mengunggah AAB — ia memakai rilis yang sudah diuji
+   di internal, jadi versionCode-nya tidak mungkin bentrok.
+
 ---
 
 ## 5. Troubleshooting
@@ -163,8 +169,8 @@ mekanisme itu, jadi:
 
 ## 7. Langkah lanjutan (opsional)
 
-- **Promosi otomatis** internal → production dengan staged rollout, memakai
-  Google Play Developer API (`edits.tracks.update`) dan secret yang sama.
+- **Promosi otomatis** sudah tersedia lewat `.github/workflows/promote.yml`
+  (`scripts/play-promote.sh`), memakai secret service account yang sama.
 - **Fastlane `supply`** untuk memperbarui listing, screenshot, dan catatan rilis
   di 7 bahasa tanpa membuka Play Console.
 - **Firebase App Distribution** untuk tester internal sebelum menyentuh Play.
