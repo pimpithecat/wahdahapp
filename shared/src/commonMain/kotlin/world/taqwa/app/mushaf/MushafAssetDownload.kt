@@ -54,9 +54,15 @@ sealed interface MushafAssetsState {
     data class Failed(val reason: String) : MushafAssetsState
 }
 
-/** Streams one URL to [destination]. Returns false for a network or HTTP failure. */
+/** Streams one URL to [destination], refusing a response larger than [maxBytes]. Returns false for
+ *  a network or HTTP failure, or for a body past the cap. */
 fun interface MushafFileDownloader {
-    suspend fun download(url: String, destination: Path, onProgress: (Long, Long) -> Unit): Boolean
+    suspend fun download(
+        url: String,
+        destination: Path,
+        maxBytes: Long,
+        onProgress: (Long, Long) -> Unit,
+    ): Boolean
 }
 
 expect fun createMushafFileDownloader(): MushafFileDownloader
@@ -129,10 +135,10 @@ class MushafAssetDownloadManager(
         val imagesZip = MushafAssetRepository.imagesZip(directory)
         val ayahZip = MushafAssetRepository.ayahInfoZip(directory)
 
-        if (!downloadOne(IMAGES_URL, imagesZip, MushafAssetPhase.IMAGES)) {
+        if (!downloadOne(IMAGES_URL, imagesZip, MushafAssetPhase.IMAGES, MAX_IMAGES_BYTES)) {
             throw IllegalStateException("Gambar halaman Mushaf gagal diunduh")
         }
-        val ayahDownloaded = downloadOne(AYAH_INFO_URL, ayahZip, MushafAssetPhase.AYAH_INFO)
+        val ayahDownloaded = downloadOne(AYAH_INFO_URL, ayahZip, MushafAssetPhase.AYAH_INFO, MAX_AYAH_BYTES)
 
         extractImages(imagesZip)
         if (ayahDownloaded) {
@@ -154,10 +160,15 @@ class MushafAssetDownloadManager(
         _state.value = MushafAssetsState.Ready
     }
 
-    private suspend fun downloadOne(url: String, destination: Path, phase: MushafAssetPhase): Boolean {
+    private suspend fun downloadOne(
+        url: String,
+        destination: Path,
+        phase: MushafAssetPhase,
+        maxBytes: Long,
+    ): Boolean {
         var lastReported = 0L
         _state.value = MushafAssetsState.Downloading(phase, 0, 0)
-        val ok = downloader.download(url, destination) { downloaded, total ->
+        val ok = downloader.download(url, destination, maxBytes) { downloaded, total ->
             if (downloaded == total || downloaded - lastReported >= REPORT_STEP_BYTES) {
                 lastReported = downloaded
                 _state.value = MushafAssetsState.Downloading(phase, downloaded, total)
@@ -225,5 +236,13 @@ class MushafAssetDownloadManager(
         const val VERSION = "8"
         const val REPORT_STEP_BYTES = 256L * 1024L
         const val EXTRACT_REPORT_EVERY = 16
+
+        /**
+         * Caps for the two zips, so a wrong or hostile response cannot fill the phone.
+         * The image zip is about 81 MB and the coordinate zip about 2 MB; the room above
+         * each lets the published set grow without letting it grow without bound.
+         */
+        const val MAX_IMAGES_BYTES = 120L * 1024L * 1024L
+        const val MAX_AYAH_BYTES = 16L * 1024L * 1024L
     }
 }

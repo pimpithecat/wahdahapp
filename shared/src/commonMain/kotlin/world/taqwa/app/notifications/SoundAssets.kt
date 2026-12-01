@@ -41,13 +41,21 @@ object SoundAssets {
     private val CHIME = 3.79.seconds
 
     /**
+     * A recording from the phone has no bundled files: its Takbir level is the original's (a
+     * personal recording cannot be cut at its first phrase), and the scheduler and preview player
+     * play the copied file itself wherever the whole adhan is wanted.
+     */
+    private fun bundled(voice: AdhanVoice): AdhanVoice =
+        if (voice == AdhanVoice.CUSTOM) AdhanVoice.ORIGINAL else voice
+
+    /**
      * The voice's file-name infix: nothing at all for the original, so its four files keep the
      * names — and, through [NotificationChannels], the Android channel ids — they already have.
      */
     private fun infix(voice: AdhanVoice, separator: Char): String =
-        if (voice == AdhanVoice.ORIGINAL) "" else "$separator${voice.name.lowercase()}"
+        bundled(voice).let { if (it == AdhanVoice.ORIGINAL) "" else "$separator${it.name.lowercase()}" }
 
-    private fun clips(voice: AdhanVoice): VoiceClips = CLIPS.getValue(voice)
+    private fun clips(voice: AdhanVoice): VoiceClips = CLIPS.getValue(bundled(voice))
 
     /** Android `res/raw/` resource name, no extension — Android resource names forbid hyphens. */
     fun androidRawResourceName(

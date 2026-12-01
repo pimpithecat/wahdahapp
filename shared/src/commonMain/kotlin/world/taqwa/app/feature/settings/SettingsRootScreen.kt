@@ -48,6 +48,7 @@ import world.taqwa.app.crash.ReportMail
 import world.taqwa.app.crash.crashLogStore
 import world.taqwa.app.crash.deviceInfoOrUnknown
 import world.taqwa.app.crash.diagnosticLog
+import world.taqwa.app.crash.notificationDiagnosticsOrNone
 import world.taqwa.app.crash.versionLabel
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.notifications.canOpenAppLanguageSettings
@@ -121,6 +122,8 @@ internal val SettingsGutter = 24.dp
 internal fun SettingsScaffold(
     title: String,
     onBack: (() -> Unit)?,
+    /** Given, the screen scrolls with it, so a row it anchors stays put; see [ScrollAnchor]. */
+    anchor: ScrollAnchor? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = LocalTaqwaColors.current
@@ -131,7 +134,8 @@ internal fun SettingsScaffold(
             // safeDrawing, not systemBars: held sideways the navigation bar and the camera cutout
             // move to the edges, and only safeDrawing reports those horizontal insets.
             .windowInsetsPadding(WindowInsets.safeDrawing)
-            .verticalScroll(rememberScrollState()),
+            .then(anchor?.scroller ?: Modifier)
+            .verticalScroll(anchor?.scroll ?: rememberScrollState()),
     ) {
         // The scroller stays full-bleed so the background reaches both edges; only the column of
         // chrome and cards inside it is capped, chevron and title included — a title pinned to
@@ -426,7 +430,7 @@ private fun SettingsHelpSection(onResetSettings: () -> Unit) {
             stringResource(Res.string.settings_send_feedback),
             onClick = {
                 val info = deviceInfoOrUnknown()
-                val body = ReportMail.body(info, report, noReportLine) +
+                val body = ReportMail.body(info, report, noReportLine, notificationDiagnosticsOrNone()) +
                     // The failures the app survived are the half a tester cannot describe; a
                     // short tail keeps the mailto body inside what mail apps accept.
                     (diagnostics?.let { "\n\n--- diagnostics ---\n" + it.takeLast(900) } ?: "")

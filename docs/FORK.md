@@ -34,6 +34,18 @@ Files edited often enough that an upstream change to them needs a human:
 | Fork-only code | `shared/…/mushaf/`, `shared/…/schedule/`, `shared/…/i18n/AppLocale.kt`, `shared/…/crash/DiagnosticLog.kt` |
 | CI/CD | `.github/workflows/release.yml`, `.github/workflows/promote.yml`, `scripts/play-*.sh` |
 
+## Ported from upstream after the fork
+
+| Rilis | Dari upstream | Isi |
+|---|---|---|
+| 1.3.4 | `7e75aeae` | Security review: batas ukuran unduhan recitation, batas body manifest, akses controller Media3 |
+| 1.3.4 | `d77f72f3` (subset) | Channel notifikasi dibuat saat alarm tiba (adhan tidak hilang setelah update) + diagnosa notifikasi di email dukungan |
+| 1.3.4 | `d404d625` | 121 nama kota + pencarian kota per kata dan tanpa spasi |
+| 1.3.4 | `f48ac8cf` | Tata letak Settings › Notifications: salat lebih dulu, lalu pengingat, lalu ibadah sunah |
+| 1.3.4 | `30f9548b` (subset) | “From your phone”: rekaman adhan sendiri, tanpa suara Makkah/Madinah dan tanpa adhan penuh |
+
+Ditambah perubahan milik fork sendiri di rilis yang sama: batas ukuran unduhan zip Mushaf.
+
 Upstream is Android + iOS. The fork ships **Android only**, so iOS files are kept untouched
 and never need to build. The `iOS` and `Website` workflows are disabled in the repository
 (Actions › workflow › Enable workflow re-enables them); `Tests`, `Release artefacts` and
@@ -61,6 +73,22 @@ git commit -m "Gate: re-prove the fork's engine"
 
 Then drop `continue-on-error: true` from the stamp step in `release.yml` and restore the hard
 failure in `scripts/release.sh`.
+
+## Running it on the PC
+
+`scripts/try-on-pc.sh` builds the debug APK, boots the `wahdahapp` emulator (made on first run from
+the SDK's own x86_64 system image), installs it and opens it:
+
+```bash
+scripts/try-on-pc.sh              # build, boot, install, open
+scripts/try-on-pc.sh --no-build   # install the APK already built
+scripts/try-on-pc.sh --headless   # no window, for a screenshot or a smoke run
+scripts/try-on-pc.sh --stop       # shut the emulator down
+```
+
+The whole loop is one command, and `-r` keeps the app's data so the second run lands where the
+first left off. On Wayland/Hyprland the emulator window is a normal window; set
+`WAHDAH_GPU=swiftshader_indirect` if the host GPU gives a blank screen.
 
 ## Version and release
 

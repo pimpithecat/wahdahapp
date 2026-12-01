@@ -1,0 +1,70 @@
+<en-GB>
+What's new in 1.3.4:
+• Adhan: choose a recording from your own phone (Settings › Notifications › Adhan voice)
+• The adhan is no longer lost after an app update
+• Report a problem now includes the phone's notification state, for faster support
+• City search finds "bandaaceh" and "aceh", not only "banda aceh"
+• 121 city names corrected
+• Notifications: the five prayers first, reminders and voluntary prayers below
+• Safer downloads: a response larger than expected is refused
+</en-GB>
+<ar>
+الجديد في 1.3.4:
+• الأذان: اختر تسجيلًا من هاتفك (الإعدادات › الإشعارات › صوت الأذان)
+• لم يعد الأذان يضيع بعد تحديث التطبيق
+• «أبلغ عن مشكلة» يتضمن الآن حالة إشعارات الهاتف
+• البحث عن المدن يجد «bandaaceh» و«aceh» لا «banda aceh» فقط
+• تصحيح 121 اسم مدينة
+• الإشعارات: الصلوات الخمس أولًا، ثم التذكيرات والنوافل
+• تنزيلات أكثر أمانًا: يُرفض أي رد أكبر من المتوقع
+</ar>
+<fr-FR>
+Nouveautés de la 1.3.4 :
+• Adhan : choisissez un enregistrement de votre téléphone (Réglages › Notifications)
+• L’adhan n’est plus perdu après une mise à jour
+• « Signaler un problème » inclut l’état des notifications du téléphone
+• La recherche trouve « bandaaceh » et « aceh », pas seulement « banda aceh »
+• 121 noms de villes corrigés
+• Notifications : les cinq prières d’abord, puis rappels et prières surérogatoires
+• Téléchargements plus sûrs : une réponse trop grosse est refusée
+</fr-FR>
+<tr-TR>
+1.3.4 sürümündeki yenilikler:
+• Ezan: telefonunuzdaki bir kaydı seçin (Ayarlar › Bildirimler › Ezan sesi)
+• Uygulama güncellendikten sonra ezan artık kaybolmuyor
+• "Sorun bildir" artık telefonun bildirim durumunu da içeriyor
+• Şehir araması "bandaaceh" ve "aceh"i de buluyor, yalnızca "banda aceh"i değil
+• 121 şehir adı düzeltildi
+• Bildirimler: önce beş vakit, sonra hatırlatmalar ve nafile ibadetler
+• Daha güvenli indirmeler: beklenenden büyük yanıt reddedilir
+</tr-TR>
+<id>
+Yang baru di 1.3.4:
+• Adhan: pilih rekaman dari ponsel sendiri (Pengaturan › Notifikasi › Suara adhan)
+• Adhan tidak hilang lagi setelah aplikasi diperbarui
+• "Laporkan masalah" menyertakan status notifikasi ponsel
+• Pencarian kota menemukan "bandaaceh" dan "aceh", bukan hanya "banda aceh"
+• 121 nama kota diperbaiki
+• Notifikasi: lima salat dulu, pengingat dan ibadah sunah di bawah
+• Unduhan lebih aman: respons yang terlalu besar ditolak
+</id>
+<ur>
+1.3.4 میں نیا کیا ہے:
+• اذان: اپنے فون سے کوئی ریکارڈنگ منتخب کریں (ترتیبات › اطلاعات › اذان کی آواز)
+• ایپ اپ ڈیٹ ہونے کے بعد اذان اب ضائع نہیں ہوتی
+• ”مسئلہ بتائیں“ اب فون کی اطلاعات کی حالت بھی شامل کرتا ہے
+• شہر کی تلاش ”bandaaceh“ اور ”aceh“ بھی ڈھونڈتی ہے، صرف ”banda aceh“ نہیں
+• 121 شہروں کے نام درست کیے گئے
+• اطلاعات: پہلے پانچ نمازیں، پھر یاد دہانیاں اور نوافل
+• محفوظ ڈاؤن لوڈ: توقع سے بڑا جواب مسترد کر دیا جاتا ہے
+</ur>
+<bn-BD>
+1.3.4 সংস্করণে যা নতুন:
+• আজান: আপনার নিজের ফোন থেকে রেকর্ডিং বেছে নিন (সেটিংস › বিজ্ঞপ্তি › আজানের স্বর)
+• অ্যাপ আপডেটের পরে আজান আর হারায় না
+• "সমস্যা জানান"-এ এখন ফোনের বিজ্ঞপ্তির অবস্থাও থাকে
+• শহর অনুসন্ধানে "bandaaceh" ও "aceh"-ও পাওয়া যায়, শুধু "banda aceh" নয়
+• ১২১টি শহরের নাম সংশোধন
+• বিজ্ঞপ্তি: আগে পাঁচ ওয়াক্ত, পরে یادদেহানি ও নফল ইবাদত
+• আরও নিরাপদ ডাউনলোড: প্রত্যাশার চেয়ে বড় উত্তর প্রত্যাখ্যান করা হয়
+</bn-BD>

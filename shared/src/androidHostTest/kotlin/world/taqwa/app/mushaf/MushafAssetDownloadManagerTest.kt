@@ -40,7 +40,7 @@ class MushafAssetDownloadManagerTest {
                 ),
             )
             val ayahInfo = zip(mapOf("ayahinfo_1260.db" to byteArrayOf(4, 5, 6)))
-            val downloader = MushafFileDownloader { url, destination, onProgress ->
+            val downloader = MushafFileDownloader { url, destination, _, onProgress ->
                 val bytes = when {
                     url.endsWith("images_1260.zip") -> images
                     url.endsWith("ayahinfo_1260.zip") -> ayahInfo
@@ -94,7 +94,7 @@ class MushafAssetDownloadManagerTest {
                 repository = repository,
                 files = files,
                 directory = root,
-                downloader = MushafFileDownloader { _, _, _ -> false },
+                downloader = MushafFileDownloader { _, _, _, _ -> false },
                 expectedPages = 1,
             )
             manager.download()
@@ -119,7 +119,7 @@ class MushafAssetDownloadManagerTest {
                 ),
                 files = files,
                 directory = root,
-                downloader = MushafFileDownloader { _, _, _ -> false },
+                downloader = MushafFileDownloader { _, _, _, _ -> false },
             )
             // The scheduler on Android calls these instead of queueing work that cannot run.
             manager.markNeedsWifi()

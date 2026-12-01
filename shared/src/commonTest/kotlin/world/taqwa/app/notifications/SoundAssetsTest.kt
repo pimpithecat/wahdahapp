@@ -75,13 +75,32 @@ class SoundAssetsTest {
     }
 
     // Two voices must never resolve to the same clip, or picking one would silently play the other.
+    // A recording from the phone has no bundled clip: it plays its own file, and ORIGINAL's is the
+    // fallback, so it is left out of the uniqueness rule.
     @Test
     fun theVoicedLevelsResolveToADifferentFilePerVoice() {
+        val bundled = AdhanVoice.entries.filter { it != AdhanVoice.CUSTOM }
         listOf(PrayerSound.TAKBIR, PrayerSound.ADHAN).forEach { sound ->
-            val android = AdhanVoice.entries.map { SoundAssets.androidRawResourceName(sound, it) }
-            val ios = AdhanVoice.entries.map { SoundAssets.iosResourceFileName(sound, it) }
-            assertEquals(AdhanVoice.entries.size, android.toSet().size, "$sound android")
-            assertEquals(AdhanVoice.entries.size, ios.toSet().size, "$sound ios")
+            val android = bundled.map { SoundAssets.androidRawResourceName(sound, it) }
+            val ios = bundled.map { SoundAssets.iosResourceFileName(sound, it) }
+            assertEquals(bundled.size, android.toSet().size, "$sound android")
+            assertEquals(bundled.size, ios.toSet().size, "$sound ios")
+        }
+    }
+
+    @Test
+    fun aCustomRecordingFallsBackToTheBundledOriginalWhenItIsMissing() {
+        listOf(PrayerSound.TAKBIR, PrayerSound.ADHAN).forEach { sound ->
+            assertEquals(
+                SoundAssets.androidRawResourceName(sound, AdhanVoice.ORIGINAL),
+                SoundAssets.androidRawResourceName(sound, AdhanVoice.CUSTOM),
+                "$sound android",
+            )
+            assertEquals(
+                SoundAssets.iosResourceFileName(sound, AdhanVoice.ORIGINAL),
+                SoundAssets.iosResourceFileName(sound, AdhanVoice.CUSTOM),
+                "$sound ios",
+            )
         }
     }
 

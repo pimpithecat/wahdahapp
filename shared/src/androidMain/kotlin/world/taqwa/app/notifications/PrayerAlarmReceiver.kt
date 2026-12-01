@@ -1,5 +1,6 @@
 package world.taqwa.app.notifications
 
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -83,6 +84,15 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
             return
         }
 
+        // The channel is made by the plan that armed this alarm, so it is almost always there.
+        // When it is not, the alarm was armed by an older build whose channel ids differ, and
+        // Android would drop the post without a word; so it is made here, and the plan is rebuilt
+        // after the post so the next alarms are this build's own. A channel that exists is never
+        // touched. Guarded like everything else on this path: it must never cost the post.
+        runCatching {
+            AndroidNotificationScheduler(context).ensureChannel(prayer, sound, voice, kind)
+        }
+
         val builder = NotificationCompat.Builder(context, NotificationChannels.channelId(prayer, sound, voice, kind))
             .setSmallIcon(notificationSmallIconResId)
             .setContentTitle(title)
@@ -97,6 +107,16 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
         // Tagged with its id for the adhkar reminder, so a finished set can withdraw it from the
         // shade by id alone (AndroidNotificationScheduler.cancel). Null, as always, for the rest.
         NotificationManagerCompat.from(context).notify(AdhkarReminderDelivery.tagFor(kind, id), notificationId, builder.build())
+        // A prayer's own alarm is noted for the support email only once the notification is
+        // posted, so the note can never stand between the alarm and the adhan; and marked when its
+        // channel was still missing, so a post Android dropped is not read as one delivered.
+        runCatching {
+            if (kind == NotificationKind.PRAYER) {
+                val channelId = NotificationChannels.channelId(prayer, sound, voice, kind)
+                val missing = context.getSystemService(NotificationManager::class.java).getNotificationChannel(channelId) == null
+                AlarmLog.alarmPosted(context, missing)
+            }
+        }
 
         afterAlarm(context)
     }

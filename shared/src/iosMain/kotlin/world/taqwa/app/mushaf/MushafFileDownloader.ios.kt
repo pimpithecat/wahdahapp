@@ -28,6 +28,7 @@ actual fun createMushafFileDownloader(): MushafFileDownloader = object : MushafF
     override suspend fun download(
         url: String,
         destination: Path,
+        maxBytes: Long,
         onProgress: (Long, Long) -> Unit,
     ): Boolean = suspendCancellableCoroutine { continuation ->
         val target = NSURL.URLWithString(url)
@@ -46,6 +47,12 @@ actual fun createMushafFileDownloader(): MushafFileDownloader = object : MushafF
                 totalBytesWritten: Long,
                 totalBytesExpectedToWrite: Long,
             ) {
+                if (totalBytesWritten > maxBytes) {
+                    downloadTask.cancel()
+                    if (continuation.isActive) continuation.resume(false)
+                    session.finishTasksAndInvalidate()
+                    return
+                }
                 onProgress(totalBytesWritten, totalBytesExpectedToWrite)
             }
 

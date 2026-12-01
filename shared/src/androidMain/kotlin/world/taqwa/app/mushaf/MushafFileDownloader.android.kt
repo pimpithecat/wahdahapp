@@ -13,6 +13,7 @@ actual fun createMushafFileDownloader(): MushafFileDownloader = object : MushafF
     override suspend fun download(
         url: String,
         destination: Path,
+        maxBytes: Long,
         onProgress: (Long, Long) -> Unit,
     ): Boolean = withContext(Dispatchers.IO) {
         val files = FileSystem.SYSTEM
@@ -32,6 +33,12 @@ actual fun createMushafFileDownloader(): MushafFileDownloader = object : MushafF
                 return@withContext false
             }
             val total = connection.contentLengthLong
+            if (total > maxBytes) {
+                // A body that says it is past the cap is refused before a byte is written.
+                connection.disconnect()
+                runCatching { files.delete(part) }
+                return@withContext false
+            }
             var written = 0L
             onProgress(0L, total)
             connection.inputStream.use { input ->
@@ -42,6 +49,11 @@ actual fun createMushafFileDownloader(): MushafFileDownloader = object : MushafF
                         if (read < 0) break
                         sink.write(buffer, 0, read)
                         written += read
+                        if (written > maxBytes) {
+                            // A body that lied about its size is stopped as soon as it passes it.
+                            runCatching { files.delete(part) }
+                            return@withContext false
+                        }
                         onProgress(written, total)
                     }
                 }

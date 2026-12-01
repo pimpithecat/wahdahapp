@@ -37,6 +37,7 @@ import world.taqwa.app.about.AboutLinks
 import world.taqwa.app.crash.ReportMail
 import world.taqwa.app.crash.crashLogStore
 import world.taqwa.app.crash.deviceInfoOrUnknown
+import world.taqwa.app.crash.notificationDiagnosticsOrNone
 import world.taqwa.app.crash.versionLabel
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
@@ -141,7 +142,7 @@ fun AboutScreen(onBack: () -> Unit) {
             // The support email (crash spec §3.2), carrying the last crash report if there is one.
             LinkRow(stringResource(Res.string.about_report_problem), null, forward) {
                 val info = deviceInfoOrUnknown()
-                val body = ReportMail.body(info, crashLogStore.read(), noReportLine)
+                val body = ReportMail.body(info, crashLogStore.read(), noReportLine, notificationDiagnosticsOrNone())
                 open(ReportMail.mailto(AboutLinks.SUPPORT_EMAIL, ReportMail.subject(info), body))
             }
         }
