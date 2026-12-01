@@ -24,23 +24,22 @@ satu klik di Play Console (atau bisa diotomatiskan nanti, lihat §7).
 
 ### 2.1 Repo GitHub
 
-Repo ini masih memakai `origin` milik upstream Taqwa. Ganti supaya push masuk ke repo Anda:
+Sudah selesai: repo publik <https://github.com/pimpithecat/wahdahapp>, dengan
+
+- `origin` = `git@github.com:pimpithecat/wahdahapp.git` (tempat CI berjalan),
+- `upstream` = `https://github.com/MohamedAbulgasem/Taqwa.git` (sumber pembaruan),
+- branch `main` dilindungi dari force-push dan penghapusan.
+
+Mengambil pembaruan Taqwa:
 
 ```bash
-# sekali saja: simpan upstream untuk sinkronisasi Taqwa
-git remote rename origin upstream
-
-# repo Anda sendiri (buat dulu di github.com/new)
-git remote add origin git@github.com:<akun-anda>/salat-app.git
-git push -u origin main
-git push origin --tags
+git fetch upstream
+git rebase upstream/main     # selesaikan konflik, lihat docs/FORK.md
+git push origin main
 ```
 
-Setelah ini:
-
-- `origin` = repo Anda, tempat CI berjalan.
-- `upstream` = `MohamedAbulgasem/Taqwa`, untuk mengambil pembaruan:
-  `git fetch upstream && git rebase upstream/main`.
+Workflow **iOS** dan **Website** dimatikan karena fork ini Android saja. Nyalakan lagi
+lewat Actions › pilih workflow › **Enable workflow** kalau suatu saat dibutuhkan.
 
 ### 2.2 Secrets
 
@@ -53,6 +52,9 @@ Settings › Secrets and variables › Actions › **New repository secret**:
 | `UPLOAD_KEY_ALIAS` | alias kunci | `taqwa-upload` |
 | `UPLOAD_KEY_PASSWORD` | password kunci | dari `keystore.properties` |
 | `PLAY_SERVICE_ACCOUNT_JSON` | isi file JSON service account | lihat §2.3 |
+
+Empat secret upload key **sudah dipasang** di repo ini. Yang masih kurang hanya
+`PLAY_SERVICE_ACCOUNT_JSON`.
 
 `keystore.properties` dan file `.jks` **tidak boleh** masuk repo — keduanya sudah
 di-`.gitignore`. Simpan juga backup `.jks` + password di password manager: kalau hilang,

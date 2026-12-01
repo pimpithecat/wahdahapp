@@ -35,7 +35,32 @@ Files edited often enough that an upstream change to them needs a human:
 | CI/CD | `.github/workflows/release.yml`, `.github/workflows/promote.yml`, `scripts/play-*.sh` |
 
 Upstream is Android + iOS. The fork ships **Android only**, so iOS files are kept untouched
-and never need to build.
+and never need to build. The `iOS` and `Website` workflows are disabled in the repository
+(Actions › workflow › Enable workflow re-enables them); `Tests`, `Release artefacts` and
+`Promote a Play release` are the ones that matter.
+
+## Prayer-time proof stamps
+
+Upstream proves its engine against 794 official timetables and records the result in
+`tools/timetables/official/stamps/*.json`. A stamp hashes the engine, so the fork's web
+calculator (`WebPrayerCalculator`, the `schedule` package) makes every upstream stamp stale and
+`checkStamps` reports all of them. The tables themselves are not in the public repository: they
+live in `official/archive/`, git-ignored, kept on upstream's local-only branch
+`local/official-data-never-push` (which must never be pushed).
+
+The archive is absent here, so the gate cannot be re-run and the stamps cannot honestly be
+regenerated. `release.yml` and `scripts/release.sh` therefore report a stale stamp and continue.
+To restore the proof on a machine that holds the archive:
+
+```bash
+./gradlew -p tools/timetables gate
+./gradlew -p tools/timetables generateProofStamps
+git add tools/timetables/official/stamps
+git commit -m "Gate: re-prove the fork's engine"
+```
+
+Then drop `continue-on-error: true` from the stamp step in `release.yml` and restore the hard
+failure in `scripts/release.sh`.
 
 ## Version and release
 
