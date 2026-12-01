@@ -50,7 +50,7 @@ jobs:
         run: |
           gcloud auth activate-service-account --key-file="$GOOGLE_GHA_CREDS_PATH" \
             --project="$GOOGLE_CLOUD_PROJECT" --quiet
-          echo "token=$(gcloud auth print-access-token)" >> "$GITHUB_OUTPUT"
+          echo "token=$(gcloud auth print-access-token --scopes=https://www.googleapis.com/auth/androidpublisher)" >> "$GITHUB_OUTPUT"
 
       - name: Promote the release
         env:
