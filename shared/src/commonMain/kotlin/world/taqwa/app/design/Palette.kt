@@ -3,6 +3,12 @@ package world.taqwa.app.design
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
+/**
+ * Wahdah Islamiyah's own palette (design system v3.4): Globe Teal for the primary, Menara Emerald
+ * for the secondary, and a canvas that is pure white in light and deep teal-slate in dark. The
+ * field names are the app's own — screens read `primary`, `surface`, `textPrimary` — so only the
+ * values changed when the brand arrived.
+ */
 @Immutable
 data class TaqwaColors(
     val background: Color,
@@ -23,33 +29,46 @@ data class TaqwaColors(
 val LightColors = TaqwaColors(
     background = Color(0xFFFFFFFF),
     surface = Color(0xFFFFFFFF),
-    hairline = Color(0xFFDDEBED),
-    textPrimary = Color(0xFF111111),
-    textSecondary = Color(0xFF5C6B6E),
-    textTertiary = Color(0xFF98A6A8),
-    primary = Color(0xFF53B5BE),
-    onPrimary = Color(0xFFFFFFFF),
-    primaryContainer = Color(0xFFD8EFF5),
-    onPrimaryContainer = Color(0xFF0F3A3F),
-    secondary = Color(0xFF3E9B56),
-    accent = Color(0xFF53B5BE),
-    ring = Color(0xFF75C3B2),
+    hairline = Color(0xFFE3F3F6),
+    textPrimary = Color(0xFF0E2329),
+    textSecondary = Color(0xFF4D666E),
+    textTertiary = Color(0xFF7F979E),
+    primary = Color(0xFF007A87),
+    onPrimary = Color(0xFFF2FAFB),
+    primaryContainer = Color(0xFFE3F3F6),
+    onPrimaryContainer = Color(0xFF004E59),
+    secondary = Color(0xFF1D7A5E),
+    accent = Color(0xFF007A87),
+    ring = Color(0xFF007A87),
 )
 
 val DarkColors = TaqwaColors(
-    background = Color(0xFF121212),
-    surface = Color(0xFF1B1F1F),
-    hairline = Color(0xFF2C3536),
-    textPrimary = Color(0xFFEDEDED),
-    textSecondary = Color(0xFFA7B4B6),
-    textTertiary = Color(0xFF6F7D7F),
-    primary = Color(0xFF7CCBD2),
-    onPrimary = Color(0xFF062B2F),
-    primaryContainer = Color(0xFF1E3A3D),
-    onPrimaryContainer = Color(0xFFD8EFF5),
-    secondary = Color(0xFF9AD6C7),
-    accent = Color(0xFF7CCBD2),
-    ring = Color(0xFF7FC59A),
+    background = Color(0xFF071317),
+    surface = Color(0xFF10242B),
+    hairline = Color(0xFF183540),
+    textPrimary = Color(0xFFEAF4F6),
+    textSecondary = Color(0xFF7F9CA3),
+    // The spec's muted, held back to 75 % so a third-level line recedes further than the second.
+    textTertiary = Color(0xFF7F9CA3).copy(alpha = 0.75f),
+    primary = Color(0xFF00AAB9),
+    onPrimary = Color(0xFF041014),
+    primaryContainer = Color(0xFF004E59),
+    onPrimaryContainer = Color(0xFFEAF4F6),
+    secondary = Color(0xFF63C2A2),
+    accent = Color(0xFF00AAB9),
+    ring = Color(0xFF00AAB9),
 )
+
+/** Semantic status colours from `tokens.json` §3.6, for the few places a state is not a brand role. */
+object StatusColors {
+    val successLight = Color(0xFF146C43)
+    val successDark = Color(0xFF4FD196)
+    val warningLight = Color(0xFF9A5B00)
+    val warningDark = Color(0xFFF5B841)
+    val dangerLight = Color(0xFFB42318)
+    val dangerDark = Color(0xFFF97066)
+    val infoLight = Color(0xFF175CD3)
+    val infoDark = Color(0xFF6DA8F8)
+}
 
 val PreviewWallpaper = Color(0xFF8FA6A8)

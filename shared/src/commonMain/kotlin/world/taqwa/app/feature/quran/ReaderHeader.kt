@@ -40,7 +40,7 @@ import world.taqwa.app.design.components.drawSpeaker
 import world.taqwa.app.design.contentWidth
 import world.taqwa.app.design.mushafFamily
 import world.taqwa.app.design.quran
-import world.taqwa.app.feature.settings.BackChevron
+import world.taqwa.app.feature.settings.PushedTopBar
 import world.taqwa.app.i18n.isRtlLocale
 import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.quran_reader_aa
@@ -79,34 +79,19 @@ fun ReaderHeader(
     recitation: HeaderState = HeaderState.Idle,
     onRecitation: () -> Unit = {},
 ) {
-    val colors = LocalTaqwaColors.current
     val arabic = isRtlLocale()
-    Row(
-        Modifier
-            // Capped with the cards below it (spec: one content-width rule): on a landscape
-            // screen an uncapped header would put the back chevron and the "Aa" button a whole
-            // hand apart, with the surah name stranded in between.
-            .contentWidth()
-            .defaultMinSize(minHeight = 56.dp)
-            .padding(horizontal = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    PushedTopBar(
+        title = if (caption.isBlank()) title else "$title  ·  $caption",
+        onBack = onBack,
+        // The Arabic name keeps the mushaf face the rest of the app names surahs in; the Latin
+        // title is the design system's 18 sp SemiBold, one line with an ellipsis.
+        titleStyle = if (arabic) {
+            TaqwaText.quran(20).copy(fontFamily = mushafFamily())
+        } else {
+            TaqwaText.Latin.rowLabel.copy(fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+        },
     ) {
-        BackChevron(onBack)
-        Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
-            if (arabic) {
-                Text(title, style = TaqwaText.quran(20).copy(fontFamily = mushafFamily()), color = colors.textPrimary, maxLines = 1)
-            } else {
-                Text(
-                    title,
-                    style = TaqwaText.rowLabel.copy(fontWeight = FontWeight.ExtraBold),
-                    color = colors.textPrimary,
-                    maxLines = 1,
-                )
-            }
-            Text(caption, style = TaqwaText.caption.copy(fontSize = 12.sp), color = colors.textSecondary, maxLines = 1)
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Row(Modifier.padding(end = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             HeaderIconButton(
                 selected = mushafSelected,
                 description = stringResource(Res.string.quran_reader_mushaf),

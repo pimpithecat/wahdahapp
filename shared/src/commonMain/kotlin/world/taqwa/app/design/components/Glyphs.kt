@@ -10,6 +10,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.unit.dp
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -21,26 +22,14 @@ import kotlin.math.sin
  * literal 16-unit coordinates tuned for a specific `Canvas` size, not a general-purpose icon API.
  */
 
-/** Line weight of every glyph here: the mockup's 1.4 px in a 16 px box. */
-internal fun DrawScope.glyphStroke() = Stroke(width = size.width * 0.0875f, cap = StrokeCap.Round, join = StrokeJoin.Round)
+/** Line weight of every custom glyph here: the design system's 1.8 dp. Applied in dp rather
+ * than as a fraction of the box, so a 16 dp glyph and a 24 dp one weigh the same. */
+internal fun DrawScope.glyphStroke() =
+    Stroke(width = 1.8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
 
-/** An open book: two facing pages and the spine between them. Reads as "Quran" the way the
- * mihrab reads as "prayer" — a shape borrowed from the design mockups, not a generic glyph. */
-internal fun DrawScope.drawBook(tint: Color) {
-    val u = size.width / 16f
-    val pages = Path().apply {
-        moveTo(8f * u, 3.2f * u)
-        cubicTo(6.6f * u, 2.1f * u, 4.4f * u, 1.9f * u, 1.8f * u, 2.4f * u)
-        lineTo(1.8f * u, 12.8f * u)
-        cubicTo(4.4f * u, 12.3f * u, 6.6f * u, 12.5f * u, 8f * u, 13.7f * u)
-        cubicTo(9.4f * u, 12.5f * u, 11.6f * u, 12.3f * u, 14.2f * u, 12.8f * u)
-        lineTo(14.2f * u, 2.4f * u)
-        cubicTo(11.6f * u, 1.9f * u, 9.4f * u, 2.1f * u, 8f * u, 3.2f * u)
-        close()
-    }
-    drawPath(pages, tint, style = glyphStroke())
-    drawLine(tint, Offset(8f * u, 3.2f * u), Offset(8f * u, 13.7f * u), strokeWidth = size.width * 0.0875f, cap = StrokeCap.Round)
-}
+/** The Quran's own Material Symbols mark, `menu_book`. */
+internal fun DrawScope.drawBook(tint: Color) =
+    drawMaterialSymbol(MaterialSymbols.MENU_BOOK, tint)
 
 /** A bookmark: a pennant with a notch at the foot. Filled when the ayah is kept. */
 internal fun DrawScope.drawBookmark(tint: Color, filled: Boolean) {
@@ -56,32 +45,13 @@ internal fun DrawScope.drawBookmark(tint: Color, filled: Boolean) {
     drawPath(path, tint, style = if (filled) Fill else glyphStroke())
 }
 
-/** Copy: two overlapping rounded rectangles, the back one peeking out top-start. */
-internal fun DrawScope.drawCopy(tint: Color) {
-    val u = size.width / 16f
-    val corner = CornerRadius(1.2f * u)
-    drawRoundRect(tint, topLeft = Offset(5.5f * u, 5.5f * u), size = Size(8f * u, 8f * u), cornerRadius = corner, style = glyphStroke())
-    val back = Path().apply {
-        moveTo(3.2f * u, 10.5f * u)
-        lineTo(3.2f * u, 3.4f * u)
-        quadraticTo(3.2f * u, 2.5f * u, 4.1f * u, 2.5f * u)
-        lineTo(10.5f * u, 2.5f * u)
-    }
-    drawPath(back, tint, style = glyphStroke())
-}
+/** Copy: Material Symbols `content_copy`. */
+internal fun DrawScope.drawCopy(tint: Color) =
+    drawMaterialSymbol(MaterialSymbols.CONTENT_COPY, tint)
 
-/** Share: a tray with an arrow rising out of it. */
-internal fun DrawScope.drawShare(tint: Color) {
-    val u = size.width / 16f
-    val tray = Path().apply {
-        moveTo(5f * u, 7.5f * u); lineTo(3.2f * u, 7.5f * u); lineTo(3.2f * u, 14f * u)
-        lineTo(12.8f * u, 14f * u); lineTo(12.8f * u, 7.5f * u); lineTo(11f * u, 7.5f * u)
-    }
-    drawPath(tray, tint, style = glyphStroke())
-    drawLine(tint, Offset(8f * u, 10.5f * u), Offset(8f * u, 2.2f * u), strokeWidth = size.width * 0.0875f, cap = StrokeCap.Round)
-    val head = Path().apply { moveTo(5.4f * u, 4.8f * u); lineTo(8f * u, 2.2f * u); lineTo(10.6f * u, 4.8f * u) }
-    drawPath(head, tint, style = glyphStroke())
-}
+/** Share: Material Symbols `share`. */
+internal fun DrawScope.drawShare(tint: Color) =
+    drawMaterialSymbol(MaterialSymbols.SHARE, tint)
 
 /**
  * A misbaha: a loop of beads with the larger head bead at the foot and a tassel under it — the
@@ -109,7 +79,7 @@ internal fun DrawScope.drawMisbaha(tint: Color) {
         )
     }
     drawCircle(tint, radius = 1.45f * u, center = Offset(8f * u, 12.9f * u))
-    val tassel = size.width * 0.069f
+    val tassel = 1.8.dp.toPx()
     drawLine(tint, Offset(8f * u, 14.2f * u), Offset(8f * u, 15.35f * u), strokeWidth = tassel, cap = StrokeCap.Round)
     val flare = Path().apply {
         moveTo(6.95f * u, 15.35f * u)
@@ -140,7 +110,7 @@ internal fun DrawScope.drawHorizon(tint: Color) {
 /** A plus in a ring, as the tasbeeh mockup's top-corner button draws it: add a dhikr of your own. */
 internal fun DrawScope.drawPlus(tint: Color) {
     val u = size.width / 16f
-    val stroke = size.width * 0.0875f
+    val stroke = 1.8.dp.toPx()
     drawCircle(tint, radius = 6f * u, center = Offset(8f * u, 8f * u), style = Stroke(width = stroke))
     drawLine(tint, Offset(5.5f * u, 8f * u), Offset(10.5f * u, 8f * u), strokeWidth = stroke, cap = StrokeCap.Round)
     drawLine(tint, Offset(8f * u, 5.5f * u), Offset(8f * u, 10.5f * u), strokeWidth = stroke, cap = StrokeCap.Round)
@@ -161,30 +131,8 @@ internal fun DrawScope.drawPlus(tint: Color) {
  * right-to-left interface — the cone should open the way the reading does. The equaliser beside
  * it is not mirrored: three bars have no direction to be wrong about.
  */
-internal fun DrawScope.drawSpeaker(tint: Color, pointsForward: Boolean = true) {
-    val u = size.width / 16f
-    fun x(value: Float) = (if (pointsForward) value else 16f - value) * u
-    val cone = Path().apply {
-        moveTo(x(2.4f), 6.2f * u)
-        lineTo(x(5f), 6.2f * u)
-        lineTo(x(8.3f), 3.1f * u)
-        lineTo(x(8.3f), 12.9f * u)
-        lineTo(x(5f), 9.8f * u)
-        lineTo(x(2.4f), 9.8f * u)
-        close()
-    }
-    drawPath(cone, tint, style = glyphStroke())
-    val inner = Path().apply {
-        moveTo(x(10.7f), 6.1f * u)
-        quadraticTo(x(12.1f), 8f * u, x(10.7f), 9.9f * u)
-    }
-    drawPath(inner, tint, style = glyphStroke())
-    val outer = Path().apply {
-        moveTo(x(12.7f), 4.2f * u)
-        quadraticTo(x(15.2f), 8f * u, x(12.7f), 11.8f * u)
-    }
-    drawPath(outer, tint, style = glyphStroke())
-}
+internal fun DrawScope.drawSpeaker(tint: Color, pointsForward: Boolean = true) =
+    drawMaterialSymbol(MaterialSymbols.VOLUME_UP, tint, mirror = !pointsForward)
 
 /**
  * Three bars rising and falling: the one cue on a Quran screen that recitation is live (spec
@@ -219,88 +167,36 @@ internal fun DrawScope.drawEqualiser(tint: Color, levels: List<Float>) {
  * controls mirrors itself and the glyphs have to follow it, or "next" would point back at the
  * button before it.
  */
-internal fun DrawScope.drawSkip(tint: Color, forward: Boolean) {
-    val u = size.width / 16f
-    fun x(value: Float) = (if (forward) value else 16f - value) * u
-    val triangle = Path().apply {
-        moveTo(x(3.2f), 3.4f * u)
-        lineTo(x(10.6f), 8f * u)
-        lineTo(x(3.2f), 12.6f * u)
-        close()
-    }
-    drawPath(triangle, tint, style = Fill)
-    drawLine(
-        tint,
-        Offset(x(12.3f), 3.4f * u),
-        Offset(x(12.3f), 12.6f * u),
-        strokeWidth = size.width * 0.115f,
-        cap = StrokeCap.Round,
-    )
-}
+internal fun DrawScope.drawSkip(tint: Color, forward: Boolean) =
+    drawMaterialSymbol(if (forward) MaterialSymbols.SKIP_NEXT else MaterialSymbols.SKIP_PREVIOUS, tint)
 
-/** A solid play triangle, optically centred: a triangle drawn on the true centre reads as sitting
- * left of it, so the ink is nudged a third of a unit along. */
-internal fun DrawScope.drawPlayTriangle(tint: Color) {
-    val u = size.width / 16f
-    val path = Path().apply {
-        moveTo(4.6f * u, 3f * u)
-        lineTo(12.6f * u, 8f * u)
-        lineTo(4.6f * u, 13f * u)
-        close()
-    }
-    drawPath(path, tint, style = Fill)
-}
+/** Material Symbols `play_arrow`, filled. */
+internal fun DrawScope.drawPlayTriangle(tint: Color) =
+    drawMaterialSymbol(MaterialSymbols.PLAY_ARROW, tint)
 
-/** Two bars. Rounded ends, like every other filled mark in the set. */
-internal fun DrawScope.drawPause(tint: Color) {
-    val u = size.width / 16f
-    val stroke = size.width * 0.155f
-    listOf(5.6f, 10.4f).forEach { x ->
-        drawLine(tint, Offset(x * u, 3.6f * u), Offset(x * u, 12.4f * u), strokeWidth = stroke, cap = StrokeCap.Round)
-    }
-}
+/** Material Symbols `pause`. */
+internal fun DrawScope.drawPause(tint: Color) =
+    drawMaterialSymbol(MaterialSymbols.PAUSE, tint)
 
-/** A plain cross: the player bar's dismiss. */
-internal fun DrawScope.drawClose(tint: Color) {
-    val u = size.width / 16f
-    val stroke = size.width * 0.0875f
-    drawLine(tint, Offset(4.5f * u, 4.5f * u), Offset(11.5f * u, 11.5f * u), strokeWidth = stroke, cap = StrokeCap.Round)
-    drawLine(tint, Offset(11.5f * u, 4.5f * u), Offset(4.5f * u, 11.5f * u), strokeWidth = stroke, cap = StrokeCap.Round)
-}
+/** Material Symbols `close`: the player bar's dismiss. */
+internal fun DrawScope.drawClose(tint: Color) =
+    drawMaterialSymbol(MaterialSymbols.CLOSE, tint)
 
 /**
  * A disclosure chevron. [pointsForward] is the caller's own reading of `LocalLayoutDirection`,
  * for the same reason [drawSkip] takes one: the shape is drawn from literal coordinates and a
  * `DrawScope` has no direction to consult.
  */
-internal fun DrawScope.drawChevron(tint: Color, pointsForward: Boolean) {
-    val u = size.width / 16f
-    fun x(value: Float) = (if (pointsForward) value else 16f - value) * u
-    val path = Path().apply {
-        moveTo(x(6.2f), 2.6f * u)
-        lineTo(x(11.2f), 8f * u)
-        lineTo(x(6.2f), 13.4f * u)
-    }
-    drawPath(path, tint, style = glyphStroke())
-}
+internal fun DrawScope.drawChevron(tint: Color, pointsForward: Boolean) =
+    drawMaterialSymbol(MaterialSymbols.CHEVRON_RIGHT, tint, mirror = !pointsForward)
 
 /**
  * An external link: a box with its top-trailing corner open and an arrow leaving through it.
  * [pointsForward] is the caller's reading of `LocalLayoutDirection`, as for [drawChevron]: the
  * arrow leaves toward the trailing edge in both directions.
  */
-internal fun DrawScope.drawExternalLink(tint: Color, pointsForward: Boolean) {
-    val u = size.width / 16f
-    fun x(value: Float) = (if (pointsForward) value else 16f - value) * u
-    val box = Path().apply {
-        moveTo(x(8.5f), 3.2f * u); lineTo(x(3.2f), 3.2f * u); lineTo(x(3.2f), 12.8f * u)
-        lineTo(x(12.8f), 12.8f * u); lineTo(x(12.8f), 7.5f * u)
-    }
-    drawPath(box, tint, style = glyphStroke())
-    drawLine(tint, Offset(x(7.2f), 8.8f * u), Offset(x(13.2f), 2.8f * u), strokeWidth = size.width * 0.0875f, cap = StrokeCap.Round)
-    val head = Path().apply { moveTo(x(9.6f), 2.8f * u); lineTo(x(13.2f), 2.8f * u); lineTo(x(13.2f), 6.4f * u) }
-    drawPath(head, tint, style = glyphStroke())
-}
+internal fun DrawScope.drawExternalLink(tint: Color, pointsForward: Boolean) =
+    drawMaterialSymbol(MaterialSymbols.OPEN_IN_NEW, tint, mirror = !pointsForward)
 
 /**
  * A small loudspeaker with one wave: read-aloud's "being read" mark (read-aloud spec §6), on the
@@ -339,6 +235,6 @@ internal fun DrawScope.drawReadAloudMark(tint: Color, pointsForward: Boolean) {
         useCenter = false,
         topLeft = Offset(x(if (pointsForward) 7.2f else 14f), 4.6f * u),
         size = Size(6.8f * u, 6.8f * u),
-        style = Stroke(width = size.width * 0.1f, cap = StrokeCap.Round),
+        style = Stroke(width = 1.8.dp.toPx(), cap = StrokeCap.Round),
     )
 }

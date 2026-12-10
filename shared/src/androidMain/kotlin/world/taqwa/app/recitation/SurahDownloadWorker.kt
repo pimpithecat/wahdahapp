@@ -244,6 +244,7 @@ class SurahDownloadWorker(
         ensureChannel(applicationContext, languageTag)
         val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
             .setSmallIcon(notificationSmallIconResId)
+            .setColor(0xFF004E59.toInt())
             .setOngoing(true)
             .setSilent(true)
             .setOnlyAlertOnce(true)

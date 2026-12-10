@@ -6,14 +6,20 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -27,10 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
@@ -39,9 +41,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.about.AboutLinks
 import world.taqwa.app.crash.ReportMail
@@ -56,9 +62,11 @@ import world.taqwa.app.notifications.openAppLanguageSettings
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.contentWidth
 import world.taqwa.app.design.components.CardDivider
+import world.taqwa.app.design.components.MaterialSymbols
 import world.taqwa.app.design.components.TaqwaCard
 import world.taqwa.app.design.components.TaqwaRow
 import world.taqwa.app.design.components.drawExternalLink
+import world.taqwa.app.design.components.drawMaterialSymbol
 import world.taqwa.app.design.components.drawShare
 import world.taqwa.app.domain.NotificationSettings
 import world.taqwa.app.domain.ObligatoryPrayers
@@ -110,13 +118,61 @@ import world.taqwa.app.resources.nav_a11y_back
 internal val SettingsGutter = 24.dp
 
 /**
+ * A pushed screen's top app bar: 56 dp, one line, chevron and title centred together on the same
+ * line, on the page's surface with a 1.5 dp hairline at its foot (DESIGN.md §5). It is fixed above
+ * the scrolling body, so the chevron and the title stay put as the page moves.
+ *
+ * The vertical inset is `statusBarsIgnoringVisibility`, not `statusBars`: opening a share sheet can
+ * hide the status bar for a moment, and a bar that collapsed to 56 dp minus its inset would jump
+ * under the notch and back again. The surface colour runs behind the status bar, so the two read
+ * as one surface.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+internal fun PushedTopBar(
+    title: String,
+    onBack: () -> Unit,
+    titleStyle: TextStyle = TaqwaText.Latin.rowLabel.copy(fontWeight = FontWeight.SemiBold, fontSize = 18.sp),
+    trailing: @Composable RowScope.() -> Unit = {},
+) {
+    val colors = LocalTaqwaColors.current
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(colors.surface)
+            .windowInsetsPadding(
+                WindowInsets.statusBarsIgnoringVisibility.only(WindowInsetsSides.Top),
+            ),
+    ) {
+        Row(
+            Modifier.contentWidth().height(56.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BackChevron(onBack, topPadding = 0.dp)
+            Text(
+                title,
+                style = titleStyle,
+                color = colors.textPrimary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(start = 4.dp, end = 12.dp)
+                    .semantics { heading() },
+            )
+            trailing()
+        }
+        Box(Modifier.fillMaxWidth().height(1.5.dp).background(colors.hairline))
+    }
+}
+
+/**
  * Back chevron, large title, scrolling body. Every settings screen is this shape, so it lives in
  * one place rather than being re-typed seven times with drifting paddings.
  *
  * [onBack] is null on the settings root, which is a tab root: there is nowhere above it, so it
- * shows a short spacer instead of the chevron rather than reserving the chevron's full height. A
- * tab root is reached by switching tabs, not by pushing, so the title it must line up with is the
- * Prayer tab's — the sub-screens it pushes are allowed to sit their titles lower.
+ * keeps the tab-root layout — a short spacer in place of the bar, then the large screen title. A
+ * pushed screen gets [PushedTopBar] instead.
  */
 @Composable
 internal fun SettingsScaffold(
@@ -127,56 +183,81 @@ internal fun SettingsScaffold(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val colors = LocalTaqwaColors.current
-    Column(
-        Modifier
-            .fillMaxSize()
-            .background(colors.background)
-            // safeDrawing, not systemBars: held sideways the navigation bar and the camera cutout
-            // move to the edges, and only safeDrawing reports those horizontal insets.
-            .windowInsetsPadding(WindowInsets.safeDrawing)
-            .then(anchor?.scroller ?: Modifier)
-            .verticalScroll(anchor?.scroll ?: rememberScrollState()),
-    ) {
-        // The scroller stays full-bleed so the background reaches both edges; only the column of
-        // chrome and cards inside it is capped, chevron and title included — a title pinned to
-        // the far left of a 900 dp landscape screen would sit half a hand away from its cards.
-        Column(Modifier.contentWidth()) {
-            if (onBack == null) {
+    if (onBack == null) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .background(colors.background)
+                // safeDrawing, not systemBars: held sideways the navigation bar and the camera cutout
+                // move to the edges, and only safeDrawing reports those horizontal insets.
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .then(anchor?.scroller ?: Modifier)
+                .verticalScroll(anchor?.scroll ?: rememberScrollState()),
+        ) {
+            // The scroller stays full-bleed so the background reaches both edges; only the column of
+            // chrome and cards inside it is capped, chevron and title included — a title pinned to
+            // the far left of a 900 dp landscape screen would sit half a hand away from its cards.
+            Column(Modifier.contentWidth()) {
                 // With the title's own 4 dp on top, this puts the title `TabRootTitleTop` below the
                 // status bar, level with the Prayer and Quran titles — the tabs the user switches
                 // between.
                 Spacer(Modifier.height(20.dp))
-            } else {
-                BackChevron(onBack)
+                Text(
+                    title,
+                    style = TaqwaText.screenTitle,
+                    color = colors.textPrimary,
+                    // Headings, so TalkBack's heading navigation and the VoiceOver rotor can jump from
+                    // section to section instead of walking every row (audit sr-headings).
+                    modifier = Modifier
+                        .padding(start = SettingsGutter, end = SettingsGutter, top = 4.dp)
+                        .semantics { heading() },
+                )
+                Spacer(Modifier.height(20.dp))
+                content()
+                Spacer(Modifier.height(40.dp))
             }
-            Text(
-                title,
-                style = TaqwaText.screenTitle,
-                color = colors.textPrimary,
-                // Headings, so TalkBack's heading navigation and the VoiceOver rotor can jump from
-                // section to section instead of walking every row (audit sr-headings).
-                modifier = Modifier
-                    .padding(start = SettingsGutter, end = SettingsGutter, top = 4.dp)
-                    .semantics { heading() },
-            )
-            Spacer(Modifier.height(20.dp))
-            content()
-            Spacer(Modifier.height(40.dp))
+        }
+        return
+    }
+
+    Column(Modifier.fillMaxSize().background(colors.background)) {
+        PushedTopBar(title, onBack)
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                // The bar already accounts for the status bar; horizontal and bottom insets are
+                // still the scroller's, for landscape and the gesture area.
+                .windowInsetsPadding(
+                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+                )
+                .then(anchor?.scroller ?: Modifier)
+                .verticalScroll(anchor?.scroll ?: rememberScrollState()),
+        ) {
+            Column(Modifier.contentWidth()) {
+                Spacer(Modifier.height(8.dp))
+                content()
+                Spacer(Modifier.height(40.dp))
+            }
         }
     }
 }
 
 /**
- * Pushed screens only; a tab root has nothing above it. Shared with the Qibla screen, which is
- * pushed from the Prayer screen's card and needs the same way back.
+ * The way back on every pushed screen. A Material Symbols Rounded `arrow_back` in a 44 dp target,
+ * with 8 dp of air above and before it — except in [PushedTopBar], which centres the 44 dp target
+ * in its own 56 dp row and so asks for no top padding.
  */
 @Composable
-internal fun BackChevron(onBack: () -> Unit) {
+internal fun BackChevron(onBack: () -> Unit, topPadding: Dp = 8.dp) {
     val colors = LocalTaqwaColors.current
     val back = stringResource(Res.string.nav_a11y_back)
+    // The arrow is mirrored by hand, as the drawn chevron was: under Arabic "back" is to the
+    // right, and an arrow still pointing left would send the eye the wrong way.
+    val pointsLeft = LocalLayoutDirection.current == LayoutDirection.Ltr
     Box(
         Modifier
-            .padding(start = 8.dp, top = 8.dp)
+            .padding(start = 8.dp, top = topPadding)
             .size(44.dp)
             .clip(CircleShape)
             .clickable(role = Role.Button, onClick = onBack)
@@ -185,23 +266,8 @@ internal fun BackChevron(onBack: () -> Unit) {
             .semantics { contentDescription = back },
         contentAlignment = Alignment.Center,
     ) {
-        // Drawn from literal coordinates, so unlike every `Row` and `padding(start=)` on these
-        // screens it does not mirror itself: under Arabic "back" is to the right, and a chevron
-        // still pointing left would send the eye the wrong way.
-        val pointsLeft = LocalLayoutDirection.current == LayoutDirection.Ltr
-        Canvas(Modifier.size(20.dp)) {
-            val w = size.width
-            fun x(fraction: Float) = if (pointsLeft) w * fraction else w * (1f - fraction)
-            val path = Path().apply {
-                moveTo(x(0.62f), w * 0.14f)
-                lineTo(x(0.30f), w * 0.50f)
-                lineTo(x(0.62f), w * 0.86f)
-            }
-            drawPath(
-                path = path,
-                color = colors.textPrimary,
-                style = Stroke(width = w * 0.11f, cap = StrokeCap.Round, join = StrokeJoin.Round),
-            )
+        Canvas(Modifier.size(24.dp)) {
+            drawMaterialSymbol(MaterialSymbols.ARROW_BACK, colors.textPrimary, mirror = !pointsLeft)
         }
     }
 }

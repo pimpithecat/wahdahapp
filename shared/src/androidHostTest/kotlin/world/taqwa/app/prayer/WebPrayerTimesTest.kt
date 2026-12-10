@@ -90,7 +90,8 @@ class WebPrayerTimesTest {
     @Test
     fun wahdahAndKemenagAreBothOfferedInSettings() {
         val wahdah = requireNotNull(Registry.byId(WAHDAH_ISLAMIYAH_TIMETABLE))
-        assertTrue(Registry.otherMethods.any { it.id == WAHDAH_ISLAMIYAH_TIMETABLE })
+        // Wahdah is the default row, not an "Other method"; its entry stays resolvable by id.
+        assertTrue(Registry.otherMethods.none { it.id == WAHDAH_ISLAMIYAH_TIMETABLE })
         assertTrue("id.kemenag" in wahdah.nearby)
         assertTrue("id.muhammadiyah" in wahdah.nearby)
     }

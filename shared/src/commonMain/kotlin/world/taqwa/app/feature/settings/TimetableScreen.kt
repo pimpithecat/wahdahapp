@@ -19,9 +19,11 @@ import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.components.CardDivider
 import world.taqwa.app.design.components.glyphStroke
+import world.taqwa.app.domain.WAHDAH_ISLAMIYAH_TIMETABLE
 import world.taqwa.app.feature.common.authorityShortName
 import world.taqwa.app.prayer.engine.registry.AboutTemplate
 import world.taqwa.app.resources.Res
+import world.taqwa.app.resources.method_wahdah_islamiyah
 import world.taqwa.app.resources.method_picker_note
 import world.taqwa.app.resources.prayer_times_paused_value
 import world.taqwa.app.resources.prayer_times_timetable
@@ -68,6 +70,8 @@ fun TimetableScreen(
     onOpenOtherMethods: () -> Unit,
     onOpenMatch: () -> Unit,
     onBack: () -> Unit,
+    /** Wahdah Islamiyah, the app's default, with today's times. Null only in previews. */
+    wahdah: TimetableOption? = null,
 ) {
     val colors = LocalTaqwaColors.current
     val selected = status.selectedId
@@ -75,6 +79,25 @@ fun TimetableScreen(
         if (status.outOfScope) {
             SettingsNote(stringResource(Res.string.timetable_out_of_scope, chosenName(status)))
             Spacer(Modifier.height(14.dp))
+        }
+        if (wahdah != null) {
+            // Wahdah Islamiyah is the app's own default, so it gets the first row rather than a
+            // place among "Other methods". Automatic follows it by itself in Indonesia; elsewhere
+            // this is the explicit choice.
+            SettingsCard(Modifier.selectableGroup()) {
+                TimetableChoiceRow(
+                    label = stringResource(Res.string.method_wahdah_islamiyah),
+                    detail = if (selected == WAHDAH_ISLAMIYAH_TIMETABLE && status.paused) {
+                        stringResource(Res.string.timetable_paused_row)
+                    } else {
+                        wahdah.today?.let { timesToday(it, zone) }
+                    },
+                    selected = selected == WAHDAH_ISLAMIYAH_TIMETABLE,
+                    checking = checking?.takeIf { it.id == WAHDAH_ISLAMIYAH_TIMETABLE }?.progress,
+                    onClick = { onChoose(WAHDAH_ISLAMIYAH_TIMETABLE) },
+                )
+            }
+            Spacer(Modifier.height(12.dp))
         }
         SettingsCard(Modifier.selectableGroup()) {
             val explanation = when (automaticAbout) {
@@ -115,7 +138,9 @@ fun TimetableScreen(
             }
             // Selected here when the timetable is an Other method not listed above: its name then
             // stands in for the list of examples.
-            val otherSelected = selected != AUTOMATIC_TIMETABLE && nearby.none { it.id == selected } &&
+            val otherSelected = selected != AUTOMATIC_TIMETABLE &&
+                selected != WAHDAH_ISLAMIYAH_TIMETABLE &&
+                nearby.none { it.id == selected } &&
                 status.highLatitude
             OtherMethodsRow(
                 selected = otherSelected,

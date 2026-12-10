@@ -7,34 +7,29 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.displayCutout
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -107,30 +102,33 @@ fun TaqwaTabScaffold(
     }
 }
 
-/**
- * What the bar and the space it occupies have to clear: the navigation bar, plus the camera cutout,
- * which sideways is a notch down one side rather than a band along the top. Deliberately not
- * `safeDrawing` — see [TaqwaTabScaffold].
- */
+/** What the bar and the space it occupies have to clear: the navigation bar, plus the camera
+ * cutout, which sideways is a notch down one side rather than a band along the top. The design
+ * system calls for `navigationBarsPadding`; the cutout joins it so the bar's items are reachable
+ * on a landscape phone. Deliberately not `safeDrawing` — see [TaqwaTabScaffold]. */
 private val BarInsets: WindowInsets
-    @Composable get() = WindowInsets.navigationBars.union(WindowInsets.displayCutout)
+    @Composable get() = WindowInsets.navigationBars
 
-/** 22 dp square above the label — bigger than the mockup's original 16 px now that the bar
- * carries three glyphs instead of two and each needs to read clearly on its own. */
-private val IconSize = 22.dp
+/** The icon's 24 dp box (DESIGN.md §5). */
+private val IconSize = 24.dp
+
+/** The active tab's brandSoft pill: 48 x 28, radius 14, behind the icon only. */
+private val PillWidth = 48.dp
+private val PillHeight = 28.dp
+private val PillRadius = 14.dp
 
 /** Content height. The navigation-bar inset is added beneath it, never subtracted from it. */
-private val BarHeight = 60.dp
+private val BarHeight = 64.dp
 
 /**
- * Prayer · Quran · Settings, as the mockup draws them: a hairline top border, the page background
- * beneath it (not a raised surface — the bar is the page's own edge, not a card), a 22 dp line
- * icon over a small semibold label, active in accent and inactive in secondary.
+ * Prayer · Quran · Settings, as the design system draws them: a hairline top border, the page
+ * background beneath it (not a raised surface — the bar is the page's own edge, not a card),
+ * a 24 dp Material Symbols Rounded icon over a small semibold label, the active tab marked by a
+ * brandSoft pill and the primary tint on both icon and label.
  *
  * Nothing mirrors by hand. The items sit in a `Row`, which resolves against
- * `LocalLayoutDirection`, so under Arabic they run from the right; the glyphs themselves are
- * not mirrored: the arch and the book are symmetric, and a sliders icon reads the same in either
- * direction, so the `Canvas` needs no help either.
+ * `LocalLayoutDirection`, so under Arabic they run from the right; a mosque, an open book and a
+ * tune glyph are all symmetric enough to read the same in either direction.
  */
 @Composable
 fun TaqwaTabBar(current: Tab?, onSelect: (Tab) -> Unit, modifier: Modifier = Modifier) {
@@ -144,8 +142,8 @@ fun TaqwaTabBar(current: Tab?, onSelect: (Tab) -> Unit, modifier: Modifier = Mod
                 // thumb able to reach neither.
                 .contentWidth()
                 // Outside the height, so the bar grows for the gesture bar rather than losing
-                // its own 56 dp to it. Sideways it is the horizontal insets that matter — the
-                // navigation bar and the cutout are then at the ends of this row, not under it.
+                // its own 64 dp to it. Sideways it is the horizontal insets that matter — the
+                // navigation bar is then at the ends of this row, not under it.
                 .windowInsetsPadding(
                     BarInsets.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
                 )
@@ -162,7 +160,7 @@ fun TaqwaTabBar(current: Tab?, onSelect: (Tab) -> Unit, modifier: Modifier = Mod
 @Composable
 private fun RowScope.TabItem(tab: Tab, selected: Boolean, onSelect: () -> Unit) {
     val colors = LocalTaqwaColors.current
-    val tint = if (selected) colors.accent else colors.textSecondary
+    val tint = if (selected) colors.primary else colors.textSecondary
     Column(
         // No ripple: a tab switch repaints the whole screen, which is feedback enough, and a
         // grey rectangle flashing across a third of the bar is louder than anything else here.
@@ -176,14 +174,29 @@ private fun RowScope.TabItem(tab: Tab, selected: Boolean, onSelect: () -> Unit) 
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Canvas(Modifier.size(IconSize)) {
-            when (tab) {
-                Tab.PRAYER -> drawMihrab(tint)
-                Tab.QURAN -> drawBook(tint)
-                Tab.SETTINGS -> drawSliders(tint)
+        Box(
+            Modifier
+                .size(PillWidth, PillHeight)
+                .then(
+                    if (selected) {
+                        Modifier
+                            .clip(RoundedCornerShape(PillRadius))
+                            .background(colors.primaryContainer)
+                    } else {
+                        Modifier
+                    },
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            Canvas(Modifier.size(IconSize)) {
+                when (tab) {
+                    Tab.PRAYER -> drawMaterialSymbol(MaterialSymbols.MOSQUE, tint)
+                    Tab.QURAN -> drawMaterialSymbol(MaterialSymbols.MENU_BOOK, tint)
+                    Tab.SETTINGS -> drawMaterialSymbol(MaterialSymbols.TUNE, tint)
+                }
             }
         }
-        Spacer(Modifier.height(5.dp))
+        Spacer(Modifier.height(4.dp))
         Text(
             stringResource(
                 when (tab) {
@@ -195,51 +208,5 @@ private fun RowScope.TabItem(tab: Tab, selected: Boolean, onSelect: () -> Unit) 
             style = TaqwaText.caption.copy(fontSize = 12.sp, fontWeight = FontWeight.SemiBold),
             color = tint,
         )
-    }
-}
-
-/**
- * The app's own mark, the one onboarding draws at 116 dp: a prayer niche open at the foot, with
- * the dot near its crown. The same 1024-unit geometry as `MihrabMark`, scaled to 16. The dot
- * takes the tint too — a tinted dot on a grey arch would keep the inactive tab lit.
- */
-private fun DrawScope.drawMihrab(tint: Color) {
-    val u = size.width / 16f
-    val arch = Path().apply {
-        moveTo(4.56f * u, 12.6f * u)
-        lineTo(4.56f * u, 8.13f * u)
-        cubicTo(4.56f * u, 5.81f * u, 5.94f * u, 4.19f * u, 8f * u, 3.38f * u)
-        cubicTo(10.06f * u, 4.19f * u, 11.44f * u, 5.81f * u, 11.44f * u, 8.13f * u)
-        lineTo(11.44f * u, 12.6f * u)
-    }
-    drawPath(arch, tint, style = glyphStroke())
-    drawCircle(tint, radius = 0.95f * u, center = Offset(8f * u, 6.3f * u))
-}
-
-/**
- * Three sliders: full-width tracks with a knob riding each one. The gear it replaces was a busy
- * radial shape next to two calm line drawings; this is the same handful of strokes as the book —
- * straight lines and one filled dot per row, on the same 16-unit grid — so the three tabs read as
- * one set. The knobs sit at different points along their tracks (a gear's eight-fold symmetry was
- * part of what made it look mechanical rather than drawn); each is painted over its track, which
- * at 22 dp reads as a knob on the line rather than a gap in it.
- *
- * The knob radius is 1.5 u against a 0.7 u half-stroke. Anything under about 1.3 u leaves less
- * than half a pixel of bulge either side at 22 dp and the glyph collapses into three plain rules;
- * 1.5 u is also what brings its ink close to the book's, which is the denser of the other two.
- * With the knobs it spans y 2.5–13.5, near enough the book's 1.9–13.7 to sit level with it.
- */
-private fun DrawScope.drawSliders(tint: Color) {
-    val u = size.width / 16f
-    val stroke = size.width * 0.0875f
-    listOf(4f to 10.5f, 8f to 5.5f, 12f to 9f).forEach { (y, knobX) ->
-        drawLine(
-            color = tint,
-            start = Offset(2.2f * u, y * u),
-            end = Offset(13.8f * u, y * u),
-            strokeWidth = stroke,
-            cap = StrokeCap.Round,
-        )
-        drawCircle(tint, radius = 1.5f * u, center = Offset(knobX * u, y * u))
     }
 }

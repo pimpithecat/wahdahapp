@@ -24,7 +24,7 @@ class TaqwaApplication : Application() {
         AppLocale.configure(this)
         // First, so that a crash anywhere below is already recorded (crash spec §2).
         installCrashHandler(crashLogStore)
-        notificationSmallIconResId = R.drawable.ic_stat_taqwa
+        notificationSmallIconResId = R.drawable.ic_stat_wahdah
         androidWidgetUpdateHook = { TaqwaWidgets.updateAll(applicationContext) }
         androidAyahWidgetUpdateHook = { TaqwaWidgets.updateAyah(applicationContext) }
         androidWidgetPinHook = { widget -> TaqwaWidgets.requestPin(applicationContext, widget) }

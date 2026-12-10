@@ -14,10 +14,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -84,7 +86,7 @@ import world.taqwa.app.design.components.TaqwaTextLink
 import world.taqwa.app.design.components.drawChevron
 import world.taqwa.app.design.components.drawSpeaker
 import world.taqwa.app.design.contentWidth
-import world.taqwa.app.feature.settings.BackChevron
+import world.taqwa.app.feature.settings.PushedTopBar
 import world.taqwa.app.i18n.LocalPlatformFormat
 import world.taqwa.app.i18n.isRtlLocale
 import world.taqwa.app.i18n.isolatedClock
@@ -191,61 +193,67 @@ fun AdhkarScreen(
     }
 
     Box(Modifier.fillMaxSize().background(colors.background)) {
-        Column(
-            Modifier
-                .fillMaxSize()
-                .windowInsetsPadding(WindowInsets.safeDrawing)
-                .contentWidth(),
-        ) {
+        Column(Modifier.fillMaxSize()) {
             Header(state, onBack, onPlay.takeIf { page?.recited != null }, playing, onOpenReading)
-            if (!state.loaded) return@Column
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    // The bar owns the status-bar inset; the body keeps the horizontal and bottom ones.
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+                    )
+                    .contentWidth(),
+            ) {
+                if (!state.loaded) return@Column
 
-            Spacer(Modifier.height(12.dp))
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                TaqwaSegmented(
-                    options = listOf(
-                        stringResource(Res.string.adhkar_segment_morning),
-                        stringResource(Res.string.adhkar_segment_evening),
-                    ),
-                    selectedIndex = state.set.ordinal,
-                    onSelect = { onSelectSet(AdhkarSet.entries[it]) },
-                )
-            }
-            Spacer(Modifier.height(12.dp))
-            ProgressRow(state.completed, state.pages.size)
+                Spacer(Modifier.height(12.dp))
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    TaqwaSegmented(
+                        options = listOf(
+                            stringResource(Res.string.adhkar_segment_morning),
+                            stringResource(Res.string.adhkar_segment_evening),
+                        ),
+                        selectedIndex = state.set.ordinal,
+                        onSelect = { onSelectSet(AdhkarSet.entries[it]) },
+                    )
+                }
+                Spacer(Modifier.height(12.dp))
+                ProgressRow(state.completed, state.pages.size)
 
-            // Keyed on the set: the other set's pager opens on its own first undone page rather
-            // than sliding there from wherever this one was.
-            key(state.set) {
-                val pagerState = rememberPagerState(initialPage = state.currentPage) { state.pages.size + 1 }
-                SessionPagerSync(pagerState, state.currentPage, onGoTo)
-                HorizontalPager(state = pagerState, modifier = Modifier.weight(1f).fillMaxWidth()) { index ->
-                    val shown = state.pages.getOrNull(index)
-                    if (shown == null) {
-                        DonePage(state.set, state.opensAt, onBack)
-                    } else {
-                        AdhkarPageView(
-                            page = shown,
-                            arabicSizeSp = state.arabicSizeSp,
-                            showTranslation = state.showTranslation,
-                            transliteration = state.transliteration,
-                            onTap = { count() },
-                        )
+                // Keyed on the set: the other set's pager opens on its own first undone page rather
+                // than sliding there from wherever this one was.
+                key(state.set) {
+                    val pagerState = rememberPagerState(initialPage = state.currentPage) { state.pages.size + 1 }
+                    SessionPagerSync(pagerState, state.currentPage, onGoTo)
+                    HorizontalPager(state = pagerState, modifier = Modifier.weight(1f).fillMaxWidth()) { index ->
+                        val shown = state.pages.getOrNull(index)
+                        if (shown == null) {
+                            DonePage(state.set, state.opensAt, onBack)
+                        } else {
+                            AdhkarPageView(
+                                page = shown,
+                                arabicSizeSp = state.arabicSizeSp,
+                                showTranslation = state.showTranslation,
+                                transliteration = state.transliteration,
+                                onTap = { count() },
+                            )
+                        }
                     }
                 }
-            }
 
-            // Until the first tap of the session, as on the tasbeeh.
-            if (state.completed == 0 && state.pages.all { it.count == 0 }) {
-                Text(
-                    stringResource(Res.string.tasbeeh_hint),
-                    style = TaqwaText.caption.copy(fontSize = 12.sp),
-                    color = colors.textTertiary,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp),
-                )
+                // Until the first tap of the session, as on the tasbeeh.
+                if (state.completed == 0 && state.pages.all { it.count == 0 }) {
+                    Text(
+                        stringResource(Res.string.tasbeeh_hint),
+                        style = TaqwaText.caption.copy(fontSize = 12.sp),
+                        color = colors.textTertiary,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp),
+                    )
+                }
+                Foot(state, page, progress, bump.value, onGoTo)
             }
-            Foot(state, page, progress, bump.value, onGoTo)
         }
     }
 }
@@ -378,54 +386,35 @@ private fun Header(
     onOpenReading: () -> Unit,
 ) {
     val colors = LocalTaqwaColors.current
-    Row(
-        Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        BackChevron(onBack)
-        // Two lines each, not one: at a 200 % font, or in a longer language beside the speaker, a
-        // single line cut the caption's time off ("until 12:5…"). At 100 % both fit on one.
-        Column(Modifier.weight(1f).padding(start = 4.dp, end = 4.dp, top = 8.dp)) {
-            Text(
-                stringResource(if (state.set == AdhkarSet.EVENING) Res.string.adhkar_evening else Res.string.adhkar_morning),
-                style = TaqwaText.rowLabel.copy(fontWeight = FontWeight.ExtraBold),
-                color = colors.textPrimary,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (state.loaded) {
-                Text(
-                    phaseCaption(state),
-                    style = TaqwaText.caption.copy(fontSize = 12.sp),
-                    color = colors.textSecondary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-        if (onPlay != null) {
-            val mirrored = isRtlLocale()
-            HeaderButton(
-                description = stringResource(if (playing) Res.string.recitation_a11y_pause else Res.string.recitation_play),
-                onClick = onPlay,
-            ) {
-                val tint = if (playing) colors.accent else colors.textSecondary
-                if (playing) {
-                    Equaliser(tint, size = 17.dp)
-                } else {
-                    Canvas(Modifier.size(18.dp)) { drawSpeaker(tint, pointsForward = !mirrored) }
+    val name = stringResource(if (state.set == AdhkarSet.EVENING) Res.string.adhkar_evening else Res.string.adhkar_morning)
+    // The phase stays with the name, on the same line: the bar is the design system's one-line
+    // pushed-screen bar, and an ellipsis is better than a title that wraps under the chevron.
+    val caption = if (state.loaded) phaseCaption(state) else ""
+    PushedTopBar(title = if (caption.isEmpty()) name else "$name · $caption", onBack = onBack) {
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (onPlay != null) {
+                val mirrored = isRtlLocale()
+                HeaderButton(
+                    description = stringResource(if (playing) Res.string.recitation_a11y_pause else Res.string.recitation_play),
+                    onClick = onPlay,
+                ) {
+                    val tint = if (playing) colors.accent else colors.textSecondary
+                    if (playing) {
+                        Equaliser(tint, size = 17.dp)
+                    } else {
+                        Canvas(Modifier.size(18.dp)) { drawSpeaker(tint, pointsForward = !mirrored) }
+                    }
                 }
             }
-        }
-        HeaderButton(description = stringResource(Res.string.quran_reader_aa), onClick = onOpenReading) {
-            Text(
-                "Aa",
-                style = TaqwaText.caption.copy(fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.02).em),
-                color = colors.textSecondary,
-                // The button says what it opens; the two letters are its picture, not its name.
-                modifier = Modifier.clearAndSetSemantics {},
-            )
+            HeaderButton(description = stringResource(Res.string.quran_reader_aa), onClick = onOpenReading) {
+                Text(
+                    "Aa",
+                    style = TaqwaText.caption.copy(fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.02).em),
+                    color = colors.textSecondary,
+                    // The button says what it opens; the two letters are its picture, not its name.
+                    modifier = Modifier.clearAndSetSemantics {},
+                )
+            }
         }
     }
 }
@@ -435,7 +424,7 @@ private fun Header(
 private fun HeaderButton(description: String, onClick: () -> Unit, content: @Composable () -> Unit) {
     Box(
         Modifier
-            .padding(end = 8.dp, top = 8.dp)
+            .padding(end = 8.dp)
             .size(44.dp)
             .clip(CircleShape)
             .clickable(

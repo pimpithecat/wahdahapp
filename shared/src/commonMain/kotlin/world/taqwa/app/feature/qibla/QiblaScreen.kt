@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.safeDrawing
@@ -30,7 +32,7 @@ import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.contentWidth
-import world.taqwa.app.feature.settings.BackChevron
+import world.taqwa.app.feature.settings.PushedTopBar
 import world.taqwa.app.i18n.DigitGrouping
 import world.taqwa.app.i18n.LocalPlatformFormat
 import world.taqwa.app.i18n.PlatformFormat
@@ -65,29 +67,29 @@ internal fun localizedGroupedKm(km: Double, format: PlatformFormat): String =
 @Composable
 fun QiblaScreen(state: QiblaUiState, onBack: () -> Unit, modifier: Modifier = Modifier) {
     val colors = LocalTaqwaColors.current
-    // The background stays full-bleed; the dial, its readout and the chevron sit in a capped,
-    // centred column inside it, so held sideways the compass does not drift to one edge.
-    // safeDrawing, not systemBars: sideways the navigation bar and the cutout are on the sides.
-    BoxWithConstraints(
-        modifier
-            .fillMaxSize()
-            .background(colors.background)
-            .windowInsetsPadding(WindowInsets.safeDrawing),
-    ) {
-        // The chevron, title and subtitle above the dial take about 120 dp, and the readout below
-        // it another 90; on a sideways phone that leaves less than the dial's full 312 dp, so the
-        // dial shrinks to what is actually there rather than running off the bottom of the screen.
-        val dialSize = minOf(DialSize, maxHeight - 210.dp, maxWidth - 32.dp)
-        Column(
-            Modifier.fillMaxSize().contentWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
+    // The background stays full-bleed; the dial and its readout sit in a capped, centred column
+    // inside it, so held sideways the compass does not drift to one edge. The bar is the shared
+    // pushed-screen bar; the content below it pads for the horizontal and bottom insets only.
+    Column(modifier.fillMaxSize().background(colors.background)) {
+        PushedTopBar(stringResource(Res.string.qibla_title), onBack)
+        BoxWithConstraints(
+            Modifier
+                .fillMaxWidth()
+                .weight(1f)
+                .windowInsetsPadding(
+                    WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+                ),
         ) {
-            // Pushed from the Prayer screen's Qibla card (iteration 8), so it gets the same chevron
-            // every other pushed screen has, in the same place.
-            Box(Modifier.fillMaxWidth()) { BackChevron(onBack) }
-            Text(stringResource(Res.string.qibla_title), style = TaqwaText.screenTitle, color = colors.textPrimary)
-            Spacer(Modifier.height(4.dp))
-            when (state) {
+            // The subtitle above the dial takes about 30 dp and the readout below it another 90;
+            // on a sideways phone that leaves less than the dial's full 312 dp, so the dial
+            // shrinks to what is actually there rather than running off the bottom of the screen.
+            val dialSize = minOf(DialSize, maxHeight - 130.dp, maxWidth - 32.dp)
+            Column(
+                Modifier.fillMaxSize().contentWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Spacer(Modifier.height(8.dp))
+                when (state) {
                 is QiblaUiState.NoSensor ->
                     Subtitle(stringResource(Res.string.qibla_no_sensor_title), colors.textSecondary)
                 is QiblaUiState.Searching ->
@@ -197,6 +199,7 @@ fun QiblaScreen(state: QiblaUiState, onBack: () -> Unit, modifier: Modifier = Mo
                 }
             }
             Spacer(Modifier.weight(1f))
+            }
         }
     }
 }

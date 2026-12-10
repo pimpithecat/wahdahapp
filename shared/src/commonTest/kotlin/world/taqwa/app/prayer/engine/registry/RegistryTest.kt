@@ -1073,10 +1073,14 @@ class RegistryTest {
         val ids = Registry.otherMethods.map { it.id }
         val old = listOf(
             "other.mwl", "other.isna", "other.egyptian", "other.ummalqura", "other.karachi", "other.moonsighting",
-            "other.turkey", "other.kuwait", "other.qatar", "other.dubai", "other.singapore", "other.wahdah",
+            "other.turkey", "other.kuwait", "other.qatar", "other.dubai", "other.singapore",
         )
         // Ruling R50: the named timetables are offered where Automatic lists them, not everywhere.
         assertEquals(old, ids)
+        // Wahdah Islamiyah is the default and has its own row, so it is not listed as an "Other method"…
+        assertTrue(ids.none { it == "other.wahdah" })
+        // …but its stored id lives on, because users' preferences already carry it.
+        assertEquals("method_wahdah_islamiyah", Registry.byId("other.wahdah")!!.shortNameKey)
         assertTrue(ids.none { "tehran" in it })
         val farAway = Place(-13.83333, -171.76666, "Pacific/Apia", "WS")
         for (entry in Registry.otherMethods) {
@@ -1122,7 +1126,7 @@ class RegistryTest {
     fun `the old picker's methods take the plain safe rounding and never an authority's fitted margins`() {
         val safe = margins(start = SAFE_START, sunrise = SAFE_SUNRISE)
         val old = Registry.otherMethods.filter { it.id.startsWith("other.") }
-        assertEquals(12, old.size)
+        assertEquals(11, old.size)
         for (entry in old) {
             val method = assertNotNull(entry.method, entry.id)
             // Task 7h's OtherMethodsProofTest measured adhan2 0.0.7's own Asr up to ~34 s later than

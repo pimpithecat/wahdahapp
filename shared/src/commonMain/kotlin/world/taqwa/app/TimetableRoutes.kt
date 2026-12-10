@@ -19,6 +19,7 @@ import kotlinx.datetime.toLocalDateTime
 import world.taqwa.app.di.AppContainer
 import world.taqwa.app.domain.GeoLocation
 import world.taqwa.app.domain.PrayerSettings
+import world.taqwa.app.domain.WAHDAH_ISLAMIYAH_TIMETABLE
 import world.taqwa.app.feature.settings.AUTOMATIC_TIMETABLE
 import world.taqwa.app.feature.settings.ChoiceInProgress
 import world.taqwa.app.feature.settings.MatchCheck
@@ -159,8 +160,17 @@ internal fun TimetableRoute(
     // The stored choice keeps a row of its own where it applies here but is not listed nearby (review M8).
     val nearby = remember(location, day.resolution.entry.id, prayerSettings.timetable) {
         timetableRowIds(day.resolution.entry, PrayerTimesEngine.placeOf(location), prayerSettings.timetable)
+            // Wahdah has the first row above Automatic, never a second one among the nearby list.
+            .filter { it != WAHDAH_ISLAMIYAH_TIMETABLE }
     }
-    val times by rememberOwnTimes(engine, location, prayerSettings, today, listOf(AUTOMATIC_TIMETABLE) + nearby, day.resolution.entry.shortNameKey)
+    val times by rememberOwnTimes(
+        engine,
+        location,
+        prayerSettings,
+        today,
+        listOf(AUTOMATIC_TIMETABLE, WAHDAH_ISLAMIYAH_TIMETABLE) + nearby,
+        day.resolution.entry.shortNameKey,
+    )
     val chooser = rememberTimetableChooser(location, prayerSettings, today, scope, settings, container) { navigator.pop() }
     TimetableScreen(
         status = status,
@@ -179,6 +189,8 @@ internal fun TimetableRoute(
         onOpenOtherMethods = { navigator.push(Screen.OtherMethods) },
         onOpenMatch = { navigator.push(Screen.MatchMyMosque) },
         onBack = { navigator.pop() },
+        wahdah = times[WAHDAH_ISLAMIYAH_TIMETABLE]
+            ?: TimetableOption(WAHDAH_ISLAMIYAH_TIMETABLE, "method_wahdah_islamiyah"),
     )
 }
 
@@ -253,7 +265,8 @@ internal fun MatchMyMosqueRoute(
     // Automatic's own first (a board that follows it needs nothing changed), then the timetables
     // used here, then the Other methods (spec §2.2).
     val ids = remember(location, day.resolution.entry.id) {
-        (listOf(AUTOMATIC_TIMETABLE) + nearbyIds(location, day) + Registry.otherMethods.map { it.id }).distinct()
+        (listOf(AUTOMATIC_TIMETABLE) + WAHDAH_ISLAMIYAH_TIMETABLE + nearbyIds(location, day) +
+            Registry.otherMethods.map { it.id }).distinct()
     }
     val times by rememberOwnTimes(engine, location, prayerSettings, today, ids, day.resolution.entry.shortNameKey)
     var fajrText by remember { mutableStateOf("") }

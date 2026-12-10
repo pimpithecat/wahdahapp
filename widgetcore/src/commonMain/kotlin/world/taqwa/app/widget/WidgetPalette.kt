@@ -27,9 +27,9 @@ object WidgetPalette {
         // screen the near-black page tone read as a hole in the wallpaper, and the card tone is
         // what the in-app ayah card and prayer rows are drawn on (Mohamed, 10 September 2026).
         return if (dark) {
-            WidgetPaletteColors(0xFF1B1F1FL, 0xFFEDEDEDL, 0xFF7CCBD2L, alpha)
+            WidgetPaletteColors(0xFF10242BL, 0xFFEAF4F6L, 0xFF00AAB9L, alpha)
         } else {
-            WidgetPaletteColors(0xFFFFFFFFL, 0xFF111111L, 0xFF53B5BEL, alpha)
+            WidgetPaletteColors(0xFFFFFFFFL, 0xFF0E2329L, 0xFF007A87L, alpha)
         }
     }
 }

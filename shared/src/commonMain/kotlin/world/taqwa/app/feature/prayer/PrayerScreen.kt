@@ -87,9 +87,11 @@ import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.contentWidth
 import world.taqwa.app.design.components.CountdownRing
 import world.taqwa.app.design.components.CountdownRingSize
+import world.taqwa.app.design.components.MaterialSymbols
 import world.taqwa.app.design.components.TaqwaCard
 import world.taqwa.app.design.components.TaqwaBottomSheet
 import world.taqwa.app.design.components.drawHorizon
+import world.taqwa.app.design.components.drawMaterialSymbol
 import world.taqwa.app.design.components.drawMisbaha
 import world.taqwa.app.design.components.TaqwaPrimaryButton
 import world.taqwa.app.design.components.TaqwaTextLink
@@ -490,33 +492,18 @@ private val HeaderGlyphGap = 2.dp
  */
 private val CityLineMinHeight = HeaderGlyphSize - HeaderGlyphNudge + HeaderGlyphGap
 
-/** The air added above Fajr while the source label sits on the card's top edge. */
-internal val SourceLabelAir = 8.dp
-
-/** The edge label's own inset either side of its words, where it breaks the hairline. */
-internal val SourceLabelPad = 6.dp
-
 /**
- * What sits between the prayer list and the Qibla card, each only where it applies (spec §2.1):
- * the source line ("Cautious times ›", "Published method ›", "Calculated by Taqwa ›"), only when
- * the source label could not fit the card's edge, and, on a polar day, the line that says some times
- * follow a nearby latitude (both open About these times), then the one-time card due this launch.
- * The exact-alarms card keeps its place under the Qibla card.
+ * What sits between the prayer list and the Qibla card, only where it applies (spec §2.1): on a
+ * polar day, the line that says some times follow a nearby latitude (it opens About these times),
+ * then the one-time card due this launch. The exact-alarms card keeps its place under the Qibla
+ * card. The old source label that sat on the card's top edge is gone — the ⓘ on the date line is
+ * the one way in to "About these times".
  */
 @Composable
-private fun UnderTheList(state: PrayerUiState.Ready, actions: ReadyActions, sourceLine: SourceLabel?) {
+private fun UnderTheList(state: PrayerUiState.Ready, actions: ReadyActions) {
     val about = stringResource(Res.string.prayer_about_these_times)
-    val anyLine = sourceLine != null || state.polar
+    val anyLine = state.polar
     if (anyLine) Spacer(Modifier.height(2.dp))
-    if (sourceLine != null) {
-        TertiaryLine(
-            text = sourceLine.name,
-            label = sourceLine.label,
-            onClick = actions.onOpenAboutTimes,
-            horizontalPadding = Gutter + 6.dp,
-            onClickLabel = about,
-        )
-    }
     if (state.polar) {
         val sentence = stringResource(Res.string.prayer_polar_line)
         TertiaryLine(
@@ -623,102 +610,39 @@ private fun Countdown(
 }
 
 /**
- * The times card and the lines under it. Where the times are not an authority's own checked
- * timetable, a label set into the card's top hairline says where they come from (spec §2.1):
- * "Cautious times", "Published method" or "Calculated by Taqwa" ([sourceLabelRes]). It takes no
- * line of its own, so the Qibla card keeps its place, lower than for any other city only by
- * [SourceLabelAir]. The label is measured first, as it will be drawn: when it cannot fit that edge
- * (a long language at a large text size on a narrow phone) it becomes a line under the list.
+ * The times card and the lines under it. There is no source label on the card's edge any more:
+ * the ⓘ on the date line and, on a polar day, the latitude note are the way to "About these times".
  */
 @Composable
 private fun TimesAndNotes(state: PrayerUiState.Ready, zone: TimeZone, format: PlatformFormat, actions: ReadyActions) {
-    val place = state.cityDisplayName ?: stringResource(Res.string.prayer_current_location)
-    val language = uiLanguage()
-    val source = sourceLabelRes(state.whose)?.let { res ->
-        val name = stringResource(res)
-        SourceLabel(
-            words = name.uppercaseIn(language),
-            name = name,
-            label = stringResource(Res.string.prayer_about_a11y, name, isolated(place)),
+    Column {
+        TimelineCard(
+            state,
+            zone,
+            format,
+            onOpenAboutTimes = actions.onOpenAboutTimes,
+            pdfSupported = actions.pdfSupported,
+            onExportPdf = { actions.onOpenPdfSheet() },
         )
-    }
-    SubcomposeLayout { constraints ->
-        val onEdge = source != null && run {
-            // Measured but never placed, and silent: only its width is wanted.
-            val label = subcompose(SourceMeasureSlot) {
-                SourceLabelWords(source.words, Modifier.clearAndSetSemantics {})
-            }.first().measure(Constraints())
-            val cardWidth = constraints.maxWidth - (Gutter * 2).roundToPx()
-            SourceLabelStart.roundToPx() + label.width <= cardWidth - CardCornerClearance.roundToPx()
-        }
-        val body = subcompose(SourceBodySlot) {
-            Column {
-                TimelineCard(
-                    state,
-                    zone,
-                    format,
-                    source = if (onEdge) source else null,
-                    onOpenAboutTimes = actions.onOpenAboutTimes,
-                    pdfSupported = actions.pdfSupported,
-                    onExportPdf = { actions.onOpenPdfSheet() },
-                )
-                UnderTheList(state, actions, sourceLine = if (onEdge) null else source)
-            }
-        }.first().measure(constraints)
-        layout(body.width, body.height) { body.place(0, 0) }
+        UnderTheList(state, actions)
     }
 }
 
-/** Where the times come from, in the three forms it is shown in. */
-private class SourceLabel(
-    /** On the card's edge: upper case where the script has one. */
-    val words: String,
-    /** On the line under the list, as written. */
-    val name: String,
-    /** For a screen reader, either way: "Cautious times, Cape Town. Opens About these times". */
-    val label: String,
-)
-
-private const val SourceMeasureSlot = "source-label"
-private const val SourceBodySlot = "times"
-
 /** The timeline's own inset inside the card, either side. */
 private val TimelineCardPadding = 16.dp
-
-/** Where the edge label begins: its words start where the prayer names start. */
-private val SourceLabelStart = TimelineCardPadding + TimelineNameInset - SourceLabelPad
-
-/**
- * The inset after the chevron. Its 10 dp canvas leaves about 2.5 dp of air past the tip, and the
- * first letter's side bearing about 0.5 dp before the words, so 4 dp here reads as the
- * [SourceLabelPad] at the start: the hairline stops the same distance from the words and the tip.
- */
-private val SourceChevronEndPad = 4.dp
-
-/** The card's corner radius ([TaqwaCard]): the label must end on the straight part of the edge. */
-private val CardCornerClearance = 18.dp
 
 @Composable
 private fun TimelineCard(
     state: PrayerUiState.Ready,
     zone: TimeZone,
     format: PlatformFormat,
-    source: SourceLabel? = null,
     onOpenAboutTimes: () -> Unit = {},
     pdfSupported: Boolean = false,
     onExportPdf: () -> Unit = {},
 ) {
     Box(Modifier.fillMaxWidth().padding(horizontal = Gutter)) {
         TaqwaCard {
-            Spacer(
-                Modifier.height(
-                    when {
-                        pdfSupported -> 24.dp
-                        source != null -> 4.dp + SourceLabelAir
-                        else -> 4.dp
-                    },
-                ),
-            )
+            Spacer(Modifier.height(if (pdfSupported) 24.dp else 4.dp))
             PrayerTimeline(
                 state.today.rows,
                 horizontalPadding = TimelineCardPadding,
@@ -736,7 +660,6 @@ private fun TimelineCard(
                 onClick = onExportPdf,
             )
         }
-        if (source != null) SourceEdgeLabel(source.words, source.label, onOpenAboutTimes)
     }
 }
 
@@ -822,75 +745,14 @@ private fun PdfDownloadButton(modifier: Modifier = Modifier, onClick: () -> Unit
                 },
             contentAlignment = Alignment.Center,
         ) {
-            Canvas(Modifier.size(18.dp)) { drawDownloadGlyph(colors.textTertiary) }
+            Canvas(Modifier.size(18.dp)) { drawMaterialSymbol(MaterialSymbols.DOWNLOAD, colors.textTertiary) }
         }
     }
 }
 
-private fun DrawScope.drawDownloadGlyph(color: Color) {
-    val stroke = 1.6.dp.toPx()
-    val w = size.width
-    val h = size.height
-    drawLine(color, Offset(w * 0.5f, h * 0.16f), Offset(w * 0.5f, h * 0.62f), stroke, StrokeCap.Round)
-    drawLine(color, Offset(w * 0.34f, h * 0.45f), Offset(w * 0.5f, h * 0.64f), stroke, StrokeCap.Round)
-    drawLine(color, Offset(w * 0.66f, h * 0.45f), Offset(w * 0.5f, h * 0.64f), stroke, StrokeCap.Round)
-    drawLine(color, Offset(w * 0.22f, h * 0.8f), Offset(w * 0.78f, h * 0.8f), stroke, StrokeCap.Round)
-}
-
 /**
- * The source label ("Cautious times ›" …) on the card's top hairline. Its 48 dp target is centred
- * on the hairline, half above the card and half inside it, and takes no height: it is laid over the
- * card's top edge. The words carry a background split at the hairline, the screen's above and the
- * card's below, which is what breaks the line around them. One stop for a screen reader, read like
- * the line it becomes when it cannot fit.
+ * The PDF glyph sits in the button above; the icon set supplies it (Material Symbols `download`).
  */
-@Composable
-private fun SourceEdgeLabel(words: String, label: String, onClick: () -> Unit) {
-    val colors = LocalTaqwaColors.current
-    val about = stringResource(Res.string.prayer_about_these_times)
-    Box(
-        Modifier
-            .padding(start = SourceLabelStart)
-            // Centred on the 1 dp hairline the card draws inside its top edge.
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-                layout(placeable.width, placeable.height) {
-                    placeable.place(0, (0.5.dp.toPx() - placeable.height / 2f).roundToInt())
-                }
-            }
-            .heightIn(min = 48.dp)
-            .clickable(
-                interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                indication = null,
-                role = Role.Button,
-                onClickLabel = about,
-                onClick = onClick,
-            )
-            .clearAndSetSemantics { contentDescription = label },
-        contentAlignment = Alignment.CenterStart,
-    ) {
-        SourceLabelWords(
-            words,
-            Modifier.drawBehind {
-                val edge = size.height / 2
-                drawRect(colors.background, size = Size(size.width, edge))
-                drawRect(colors.surface, topLeft = Offset(0f, edge), size = Size(size.width, size.height - edge))
-            },
-        )
-    }
-}
-
-/** The label's words and chevron with their inset either side: what is drawn, and what is measured. */
-@Composable
-private fun SourceLabelWords(words: String, modifier: Modifier = Modifier) {
-    val colors = LocalTaqwaColors.current
-    val pointsForward = LocalLayoutDirection.current == LayoutDirection.Ltr
-    Row(modifier.padding(start = SourceLabelPad, end = SourceChevronEndPad), verticalAlignment = Alignment.CenterVertically) {
-        Text(words, style = TaqwaText.sectionLabel, color = colors.textSecondary, maxLines = 1, softWrap = false)
-        Spacer(Modifier.width(4.dp))
-        Canvas(Modifier.size(10.dp)) { drawChevron(colors.textSecondary, pointsForward) }
-    }
-}
 
 /**
  * The quiet lines under the rows (spec §2.1): the other school's Asr under Asr ("Standard {time}"),

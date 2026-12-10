@@ -132,6 +132,7 @@ private fun Timetable(status: TimetableStatus, about: AboutTemplate, automatic: 
     TimetableScreen(
         status = status, automaticAbout = about, automatic = automatic, nearby = nearby, zone = londonZone, checking = checking,
         warning = null, onChoose = {}, onKeepAutomatic = {}, onFollow = {}, onOpenOtherMethods = {}, onOpenMatch = {}, onBack = {},
+        wahdah = luptToday.copy(id = "other.wahdah", nameKey = "method_wahdah_islamiyah"),
     )
 
 @Preview

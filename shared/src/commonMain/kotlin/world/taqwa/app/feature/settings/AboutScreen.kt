@@ -22,7 +22,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
@@ -34,12 +33,9 @@ import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.about.AboutLinks
-import world.taqwa.app.crash.ReportMail
-import world.taqwa.app.crash.crashLogStore
-import world.taqwa.app.crash.deviceInfoOrUnknown
-import world.taqwa.app.crash.notificationDiagnosticsOrNone
 import world.taqwa.app.crash.versionLabel
 import world.taqwa.app.design.LocalTaqwaColors
+import world.taqwa.app.design.LocalTaqwaDark
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.CardDivider
 import world.taqwa.app.design.components.TaqwaRow
@@ -55,7 +51,6 @@ import world.taqwa.app.resources.about_online_body
 import world.taqwa.app.resources.about_online_title
 import world.taqwa.app.resources.about_privacy_label
 import world.taqwa.app.resources.about_privacy_policy
-import world.taqwa.app.resources.about_report_problem
 import world.taqwa.app.resources.about_source
 import world.taqwa.app.resources.about_source_value
 import world.taqwa.app.resources.about_stays_body
@@ -63,9 +58,9 @@ import world.taqwa.app.resources.about_stays_title
 import world.taqwa.app.resources.about_tagline
 import world.taqwa.app.resources.about_website
 import world.taqwa.app.resources.about_website_value
-import world.taqwa.app.resources.crash_mail_no_report
 import world.taqwa.app.resources.settings_about
-import world.taqwa.app.resources.wahdah_logo
+import world.taqwa.app.resources.wahdah_mark
+import world.taqwa.app.resources.wahdah_mark_dark
 
 /**
  * Settings › About Taqwa (privacy spec §6): who made this, what it promises, and where the
@@ -79,7 +74,6 @@ fun AboutScreen(onBack: () -> Unit) {
     val forward = LocalLayoutDirection.current == LayoutDirection.Ltr
     val website = AboutLinks.website(uiLanguage().code)
     val policy = AboutLinks.privacyPolicy(uiLanguage().code)
-    val noReportLine = stringResource(Res.string.crash_mail_no_report)
     // The version and build number Play shipped, not a hand-maintained string: a tester's report
     // then names the exact build even when two builds carry the same release name.
     val version = remember { versionLabel() }
@@ -138,41 +132,33 @@ fun AboutScreen(onBack: () -> Unit) {
             LinkRow(stringResource(Res.string.about_licence), stringResource(Res.string.about_licence_value), forward) {
                 open(AboutLinks.LICENCE)
             }
-            CardDivider()
-            // The support email (crash spec §3.2), carrying the last crash report if there is one.
-            LinkRow(stringResource(Res.string.about_report_problem), null, forward) {
-                val info = deviceInfoOrUnknown()
-                val body = ReportMail.body(info, crashLogStore.read(), noReportLine, notificationDiagnosticsOrNone())
-                open(ReportMail.mailto(AboutLinks.SUPPORT_EMAIL, ReportMail.subject(info), body))
-            }
         }
     }
 }
 
 /**
- * The app icon as it sits on the home screen: a rounded tile with the mihrab in the icon's own
- * colours — a white tile with the near-black arch in light, and the same two swapped in dark,
- * the teal point following the theme's primary. The tile and arch are literal colours on purpose:
- * they are the launcher asset's, not the theme's, and the tile has to read as the icon rather than as one more surface. A hairline
- * keeps its edge on a card of nearly the same colour in either theme. Tapping it opens the
- * website: the clip comes before the click so the ripple keeps the tile's corners, and the
- * description names the destination for screen readers, since the tile has no text of its own.
+ * The Wahdah Islamiyah mark as it sits on the home screen: the design system's own `wahdah-mark`
+ * art in light and `wahdah-mark-dark` in dark, on the card's surface inside a hairline rounded
+ * tile. Tapping it opens the website: the clip comes before the click so the ripple keeps the
+ * tile's corners, and the description names the destination for screen readers, since the tile
+ * has no text of its own.
  */
 @Composable
 private fun AppIconTile(contentDescription: String, onClick: () -> Unit) {
-    val hairline = LocalTaqwaColors.current.hairline
+    val colors = LocalTaqwaColors.current
+    val dark = LocalTaqwaDark.current
     val shape = RoundedCornerShape(14.dp)
     Box(
         Modifier
             .size(56.dp)
             .clip(shape)
-            .background(Color.White)
-            .border(1.dp, hairline, shape)
+            .background(colors.surface)
+            .border(1.dp, colors.hairline, shape)
             .clickable(onClickLabel = contentDescription, role = Role.Button, onClick = onClick)
             .semantics { this.contentDescription = contentDescription },
     ) {
         Image(
-            painter = painterResource(Res.drawable.wahdah_logo),
+            painter = painterResource(if (dark) Res.drawable.wahdah_mark_dark else Res.drawable.wahdah_mark),
             contentDescription = null,
             modifier = Modifier.fillMaxSize().padding(5.dp),
             contentScale = ContentScale.Fit,

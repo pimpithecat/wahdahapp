@@ -17,12 +17,14 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -83,7 +85,7 @@ import world.taqwa.app.design.components.TaqwaRow
 import world.taqwa.app.design.components.TaqwaTextLink
 import world.taqwa.app.design.components.drawPlus
 import world.taqwa.app.design.contentWidth
-import world.taqwa.app.feature.settings.BackChevron
+import world.taqwa.app.feature.settings.PushedTopBar
 import world.taqwa.app.i18n.LocalPlatformFormat
 import world.taqwa.app.i18n.isLatinScriptUi
 import world.taqwa.app.i18n.uiLanguage
@@ -242,34 +244,43 @@ fun TasbeehScreen(
         // and the chips want some 470 dp of height and a landscape phone has about 430 of it, so
         // the column crushed everything it could and dropped what it could not. Two panes, as the
         // Prayer screen already does sideways, give the ring its height back.
-        BoxWithConstraints(
-            Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing),
-        ) {
-            if (maxWidth > maxHeight) {
-                LandscapeBody(
-                    state = state,
-                    paneHeight = maxHeight,
-                    progress = animatedProgress,
-                    scale = bump.value,
-                    onBack = onBack,
-                    onCount = { count() },
-                    onSelect = onSelect,
-                    onLongPress = { sheet = TasbeehSheet.EditCustom(it) },
-                    onAddCustom = { sheet = TasbeehSheet.NewCustom },
-                    onReset = { sheet = TasbeehSheet.ResetConfirm },
+        Column(Modifier.fillMaxSize()) {
+            PushedTopBar(stringResource(Res.string.tasbeeh_title), onBack) {
+                GlyphButton(
+                    description = stringResource(Res.string.tasbeeh_add_custom),
+                    onClick = { sheet = TasbeehSheet.NewCustom },
                 )
-            } else {
-                PortraitBody(
-                    state = state,
-                    progress = animatedProgress,
-                    scale = bump.value,
-                    onBack = onBack,
-                    onCount = { count() },
-                    onSelect = onSelect,
-                    onLongPress = { sheet = TasbeehSheet.EditCustom(it) },
-                    onAddCustom = { sheet = TasbeehSheet.NewCustom },
-                    onReset = { sheet = TasbeehSheet.ResetConfirm },
-                )
+            }
+            BoxWithConstraints(
+                Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .windowInsetsPadding(
+                        WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
+                    ),
+            ) {
+                if (maxWidth > maxHeight) {
+                    LandscapeBody(
+                        state = state,
+                        paneHeight = maxHeight,
+                        progress = animatedProgress,
+                        scale = bump.value,
+                        onCount = { count() },
+                        onSelect = onSelect,
+                        onLongPress = { sheet = TasbeehSheet.EditCustom(it) },
+                        onReset = { sheet = TasbeehSheet.ResetConfirm },
+                    )
+                } else {
+                    PortraitBody(
+                        state = state,
+                        progress = animatedProgress,
+                        scale = bump.value,
+                        onCount = { count() },
+                        onSelect = onSelect,
+                        onLongPress = { sheet = TasbeehSheet.EditCustom(it) },
+                        onReset = { sheet = TasbeehSheet.ResetConfirm },
+                    )
+                }
             }
         }
     }
@@ -306,27 +317,12 @@ private fun PortraitBody(
     state: TasbeehUiState,
     progress: Float,
     scale: Float,
-    onBack: () -> Unit,
     onCount: () -> Unit,
     onSelect: (String) -> Unit,
     onLongPress: (TasbeehPreset) -> Unit,
-    onAddCustom: () -> Unit,
     onReset: () -> Unit,
 ) {
     Column(Modifier.fillMaxSize().contentWidth()) {
-        Row(
-            Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            BackChevron(onBack)
-            ScreenName(Modifier.weight(1f))
-            GlyphButton(
-                description = stringResource(Res.string.tasbeeh_add_custom),
-                onClick = onAddCustom,
-            )
-        }
-
         Box(
             Modifier
                 .weight(1f)
@@ -380,24 +376,14 @@ private fun LandscapeBody(
     paneHeight: Dp,
     progress: Float,
     scale: Float,
-    onBack: () -> Unit,
     onCount: () -> Unit,
     onSelect: (String) -> Unit,
     onLongPress: (TasbeehPreset) -> Unit,
-    onAddCustom: () -> Unit,
     onReset: () -> Unit,
 ) {
-    val diameter = minOf(RingSize, paneHeight - HeaderRowHeight - StackReserve).coerceAtLeast(96.dp)
+    val diameter = minOf(RingSize, paneHeight - StackReserve).coerceAtLeast(96.dp)
     Row(Modifier.fillMaxSize()) {
         Column(Modifier.weight(1f).fillMaxHeight()) {
-            Row(
-                Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                BackChevron(onBack)
-                ScreenName(Modifier.weight(1f))
-            }
             Box(
                 Modifier
                     .weight(1f)
@@ -414,12 +400,6 @@ private fun LandscapeBody(
             }
         }
         Column(Modifier.width(ChipColumnWidth).fillMaxHeight()) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                GlyphButton(
-                    description = stringResource(Res.string.tasbeeh_add_custom),
-                    onClick = onAddCustom,
-                )
-            }
             ChipColumn(state, onSelect, onLongPress, Modifier.weight(1f))
             TaqwaTextLink(
                 stringResource(Res.string.tasbeeh_reset),

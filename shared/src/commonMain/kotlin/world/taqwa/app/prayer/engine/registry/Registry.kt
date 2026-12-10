@@ -61,11 +61,15 @@ object Registry {
      * Settings' "Other methods", the only timetables that apply anywhere (ruling R50): the old
      * picker's methods without Tehran (controller ruling R12). A named timetable (Muhammadiyah,
      * London Unified, a cautious member …) is offered where Automatic lists it, see [inScope].
+     *
+     * Wahdah Islamiyah is deliberately absent: it is the app's default and gets its own first row
+     * on the Timetable screen, not a place in "Other methods". Its registry entry stays under the
+     * id `other.wahdah`, because that id is stored in users' preferences.
      */
     val otherMethods: List<RegistryEntry> by lazy {
         listOf(
             "other.mwl", "other.isna", "other.egyptian", "other.ummalqura", "other.karachi", "other.moonsighting",
-            "other.turkey", "other.kuwait", "other.qatar", "other.dubai", "other.singapore", "other.wahdah",
+            "other.turkey", "other.kuwait", "other.qatar", "other.dubai", "other.singapore",
         ).map { requireNotNull(byId(it)) { "missing Other method $it" } }
     }
 

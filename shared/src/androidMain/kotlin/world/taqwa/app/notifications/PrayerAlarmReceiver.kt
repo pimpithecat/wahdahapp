@@ -95,6 +95,8 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
 
         val builder = NotificationCompat.Builder(context, NotificationChannels.channelId(prayer, sound, voice, kind))
             .setSmallIcon(notificationSmallIconResId)
+            // Wahdah's brandDeep: the design system's notification accent (DESIGN.md §2).
+            .setColor(0xFF004E59.toInt())
             .setContentTitle(title)
             .setContentText(body)
             .setPriority(NotificationCompat.PRIORITY_HIGH)

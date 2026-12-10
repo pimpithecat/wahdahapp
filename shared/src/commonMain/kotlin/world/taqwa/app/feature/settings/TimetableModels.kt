@@ -2,6 +2,7 @@ package world.taqwa.app.feature.settings
 
 import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.PrayerSettings
+import world.taqwa.app.domain.WAHDAH_ISLAMIYAH_TIMETABLE
 import world.taqwa.app.prayer.engine.EngineDay
 import world.taqwa.app.prayer.engine.day.PrayerDay
 import world.taqwa.app.prayer.engine.method.AsrSchool
@@ -51,7 +52,7 @@ enum class TimetableKind {
             // Only a single timetable can be "the one most mosques follow": an entry that became
             // cautious (Chicago did, in Task 7g) is worded by its own template, never as a majority.
             entry.id in MAJORITY_TIMETABLES && entry.method != null && entry.entryClass != EntryClass.C -> MAJORITY
-            Registry.otherMethods.any { it.id == entry.id } -> METHOD
+            Registry.otherMethods.any { it.id == entry.id } || entry.id == WAHDAH_ISLAMIYAH_TIMETABLE -> METHOD
             else -> AUTHORITY
         }
     }
@@ -125,7 +126,8 @@ data class TimetableStatus(
                 effective = effective.timetableName(),
                 effectiveId = effective.entry.id,
                 saudiFajr = effective.entry.id == UMM_AL_QURA && effective.saudi,
-                highLatitude = stored != null && Registry.otherMethods.any { it.id == stored },
+                highLatitude = stored != null &&
+                    (Registry.otherMethods.any { it.id == stored } || stored == WAHDAH_ISLAMIYAH_TIMETABLE),
                 whereDiffer = effective.entryClass == EntryClass.C,
                 school = automatic.entry.school,
                 schoolKnown = automatic.entry.schoolKnown,
@@ -144,7 +146,8 @@ data class TimetableStatus(
  * timetable is held to Automatic anyway (ruling R52), and no other timetable follows the rule.
  */
 fun highLatitudeNeedsCheck(settings: PrayerSettings): Boolean =
-    settings.timetableConfirmed && Registry.otherMethods.any { it.id == settings.timetable }
+    settings.timetableConfirmed &&
+        (Registry.otherMethods.any { it.id == settings.timetable } || settings.timetable == WAHDAH_ISLAMIYAH_TIMETABLE)
 
 /** Today's own times of a timetable, for its row and Match my mosque's card. */
 data class OwnTimes(val fajr: Instant, val dhuhr: Instant, val asr: Instant, val maghrib: Instant, val isha: Instant)
@@ -176,7 +179,12 @@ fun timetableRowIds(automatic: RegistryEntry, place: Place, storedId: String?): 
     val stored = storedId
         ?.takeIf { it != AUTOMATIC_TIMETABLE && it != automatic.id && it !in nearby }
         ?.let { Registry.byId(it) }
-        ?.takeIf { entry -> Registry.otherMethods.none { it.id == entry.id } && Registry.inScope(entry, place) }
+        ?.takeIf { entry ->
+            // Wahdah has its own row above Automatic; the Other methods live on their own screen.
+            entry.id != WAHDAH_ISLAMIYAH_TIMETABLE &&
+                Registry.otherMethods.none { it.id == entry.id } &&
+                Registry.inScope(entry, place)
+        }
     return nearby + listOfNotNull(stored?.id)
 }
 
