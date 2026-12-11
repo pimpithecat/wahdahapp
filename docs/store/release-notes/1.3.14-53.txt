@@ -1,0 +1,63 @@
+<en-GB>
+What's new in 1.3.14:
+• Hijri date now follows the Sharia Board of Wahdah Islamiyah (rukyat), with Hisab as an option
+• Duha times appear on the home screen (turn off in Settings › Prayer times)
+• Long-press an ayah in the Mushaf for play, share, copy, bookmark and translation actions
+• Switching between Surah, Juz and Bookmarks no longer jumps back to Surah
+• Cards and corners are unified; Settings is more compact
+• Sharing an ayah now includes the app download link
+</en-GB>
+<ar>
+الجديد في 1.3.14:
+• التاريخ الهجري يتبع الآن قرار هيئة الشريعة في Wahdah Islamiyah (رؤية)، مع خيار الحساب
+• مواعيد الضحى تظهر في الشاشة الرئيسية (يمكن إيقافها من الإعدادات › مواقيت الصلاة)
+• اضغط مطولًا على آية في المصحف للتشغيل والمشاركة والنسخ والإشارة والترجمة
+• التنقل بين سور وجزء وإشارات لم يعد يعيدك إلى سور
+• تم توحيد البطاقات والزوايا؛ الإعدادات أصبحت أكثر إيجازًا
+• مشاركة الآية تتضمن الآن رابط تنزيل التطبيق
+</ar>
+<fr-FR>
+Nouveautés de la 1.3.14 :
+• La date hégirienne suit le Conseil de la charia de Wahdah Islamiyah (rukyat), avec Hisab en option
+• Horaires du Duha sur l'accueil (désactivables dans Réglages › Horaires de prière)
+• Appui long sur un verset du Moushaf : lecture, partage, copie, signet, traduction
+• Changer d'onglet Sourate/Juz/Signets ne renvoie plus à Sourate
+• Cartes et angles harmonisés ; Réglages plus compacts
+• Le partage d'un verset inclut le lien de téléchargement
+</fr-FR>
+<tr-TR>
+1.3.14 sürümündeki yenilikler:
+• Hicri tarih artık Wahdah İslamiyye Şeriat Kurulu'nun (rüyet) kararını izliyor; Hisab seçeneği de var
+• Duha vakitleri ana ekranda görünüyor (Ayarlar › Namaz vakitleri'nden kapatılabilir)
+• Mushafta bir ayete uzun basınca oynatma, paylaşma, kopyalama, yer imi ve çeviri açılıyor
+• Sûre, Cüz ve Yer imleri sekmeleri arasında geçiş artık Sûre'ye dönmüyor
+• Kartlar ve köşeler birleştirildi; Ayarlar daha derli toplu
+• Ayet paylaşımına uygulama indirme bağlantısı eklendi
+</tr-TR>
+<id>
+Yang baru di 1.3.14:
+• Tanggal Hijriah kini mengikuti keputusan Dewan Syariah Wahdah Islamiyah (rukyat), dengan pilihan Hisab
+• Jadwal Duha tampil di beranda (bisa dimatikan di Pengaturan › Waktu salat)
+• Tekan lama ayat di mushaf untuk memutar, membagikan, menyalin, menandai, dan membuka terjemahan
+• Pindah tab Surah/Juz/Penanda tidak lagi melempar kembali ke Surah
+• Kartu dan sudut tampilan diseragamkan; Pengaturan lebih ringkas
+• Saat berbagi ayat, tautan unduh aplikasi ikut disertakan
+</id>
+<ur>
+1.3.14 میں نیا کیا ہے:
+• ہجری تاریخ اب Wahdah Islamiyah کی شرعی بورڈ کے فیصلے (رویت) کی پیروی کرتی ہے، حساب کا اختیار بھی موجود ہے
+• چاشت کے اوقات ہوم اسکرین پر نظر آتے ہیں (ترتیبات › نماز کے اوقات میں بند کریں)
+• مصحف میں آیت پر دیر تک دبانے سے چلانا، شیئر، نقل، بک مارک اور ترجمہ کھلتا ہے
+• سورہ، پارہ اور بک مارک ٹیب بدلنے پر اب سورہ پر واپس نہیں جاتا
+• کارڈ اور کونے یکساں کیے گئے؛ ترتیبات زیادہ مختصر ہیں
+• آیت شیئر کرنے پر ایپ ڈاؤن لوڈ لنک بھی شامل ہوتا ہے
+</ur>
+<bn-BD>
+1.3.14 সংস্করণে যা নতুন:
+• হিজরি তারিখ এখন Wahdah Islamiyah-র শরিয়া বোর্ডের সিদ্ধান্ত (রুকইয়াত) অনুসরণ করে; হিসাবের বিকল্পও আছে
+• দুহা সময় হোম স্ক্রিনে দেখা যায় (সেটিংস › নামাজের সময়সূচি থেকে বন্ধ করা যায়)
+• মুসহাফে আয়াতে দীর্ঘক্ষণ চাপ দিয়ে চালানো, শেয়ার, কপি, বুকমার্ক ও অনুবাদ খোলা যায়
+• সূরা, জুজ ও বুকমার্ক ট্যাব বদলালে আর সূরায় ফিরে যায় না
+• কার্ড ও কোণ একরকম করা হয়েছে; সেটিংস আরও সংক্ষিপ্ত
+• আয়াত শেয়ারে অ্যাপ ডাউনলোডের লিংকও থাকে
+</bn-BD>
