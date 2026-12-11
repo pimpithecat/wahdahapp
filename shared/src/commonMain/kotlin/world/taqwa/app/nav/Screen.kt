@@ -25,6 +25,8 @@ sealed interface Screen {
         val surah: Int,
         val ayah: Int,
         val selectAyah: Boolean = false,
+        /** A one-off arrival highlight: scroll here and tint the card briefly, without selecting it. */
+        val focusAyah: Int? = null,
         val request: Long = 0,
         val followVoice: Boolean = false,
     ) : Screen
@@ -38,6 +40,9 @@ sealed interface Screen {
         val page: Int,
         val highlightSurah: Int? = null,
         val highlightAyah: Int? = null,
+        /** A one-off arrival highlight, distinct from the selected ayah above. */
+        val focusSurah: Int? = null,
+        val focusAyah: Int? = null,
         val request: Long = 0,
         val followVoice: Boolean = false,
     ) : Screen

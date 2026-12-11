@@ -1,6 +1,7 @@
 package world.taqwa.app
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -8,7 +9,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -63,6 +66,8 @@ import world.taqwa.app.notifications.returnToFrontReschedules
 import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.ui_language
 import world.taqwa.app.feature.quran.QuranRootScreen
+import world.taqwa.app.feature.quran.QuranRootViewModel
+import world.taqwa.app.feature.quran.RootTab
 import world.taqwa.app.feature.recitation.PlayerBar
 import world.taqwa.app.feature.recitation.playerBarShown
 import world.taqwa.app.feature.recitation.playerBarSpace
@@ -349,6 +354,25 @@ fun App(container: AppContainer) {
                 // so the caret comes back with it rather than jumping to the start of the text.
                 val quranQueryState = remember { mutableStateOf(TextFieldValue()) }
                 var quranQuery by quranQueryState
+                // The tab and each list's scroll position live out here for the same reason the
+                // query does: a pushed reader disposes the root, and Back must return to the same
+                // tab, at the same row. rememberSaveable carries them through process death too.
+                val quranTabOrdinalState = rememberSaveable { mutableIntStateOf(RootTab.SURAH.ordinal) }
+                val quranSurahList = rememberLazyListState()
+                val quranJuzList = rememberLazyListState()
+                val quranBookmarkList = rememberLazyListState()
+                // The root's view model outlives the root itself: without that, Back from a
+                // reader started at Loading, emptied the list and lost its scroll position before
+                // the database answered. One object per app visit keeps the ready lists in memory.
+                val quranRootViewModel = remember {
+                    QuranRootViewModel(
+                        source = container.quranRepository,
+                        settings = settings,
+                        bookmarks = container.bookmarkStore,
+                        languageTag = platformFormat.languageTag(),
+                        initialTab = RootTab.entries.getOrElse(quranTabOrdinalState.value) { RootTab.SURAH },
+                    )
+                }
 
                 // The bar belongs to the Quran tab (spec §5.3): on Prayer and Settings it is
                 // hidden and playback simply goes on, which is what a media app does when you
@@ -437,6 +461,11 @@ fun App(container: AppContainer) {
                                 settings = settings,
                                 platformFormat = platformFormat,
                                 quranQueryState = quranQueryState,
+                                quranTabOrdinalState = quranTabOrdinalState,
+                                viewModel = quranRootViewModel,
+                                surahListState = quranSurahList,
+                                juzListState = quranJuzList,
+                                bookmarkListState = quranBookmarkList,
                                 navigator = navigator,
                                 barSpace = barSpace,
                             )

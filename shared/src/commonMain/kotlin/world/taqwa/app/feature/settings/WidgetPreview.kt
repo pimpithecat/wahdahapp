@@ -25,6 +25,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.stringResource
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.PreviewWallpaper
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.domain.ObligatoryPrayers
@@ -64,7 +65,7 @@ fun WidgetPreview(
     Row(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(WahdahRadius.card))
             .background(PreviewWallpaper)
             .padding(14.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -78,7 +79,7 @@ fun WidgetPreview(
 private fun WidgetSurface(colors: WidgetPaletteColors, modifier: Modifier, content: @Composable () -> Unit) {
     Box(
         modifier
-            .clip(RoundedCornerShape(16.dp))
+            .clip(RoundedCornerShape(WahdahRadius.card))
             .background(Color(colors.backgroundArgb).copy(alpha = colors.backgroundAlpha)),
         contentAlignment = Alignment.Center,
     ) { content() }

@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.TaqwaBottomSheet
@@ -86,7 +87,7 @@ internal fun ClockLine(onClick: () -> Unit, horizontalPadding: Dp) {
             .padding(horizontal = horizontalPadding)
             .fillMaxWidth()
             .defaultMinSize(minHeight = 44.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(WahdahRadius.inner))
             .background(colors.ring.copy(alpha = 0.16f).compositeOver(colors.surface))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },

@@ -545,7 +545,7 @@
     <string name="quran_juz_page">Juz %1$s · Halaman %2$s</string>
     <string name="mushaf_assets_title">Mushaf Madinah</string>
     <string name="mushaf_assets_body">Halaman Mushaf Madinah dan koordinat ayat berukuran sekitar 83 MB untuk diunduh (sekitar 77 MB di ponsel). Unduh sekali, lalu Mushaf bisa dibuka tanpa internet.</string>
-    <string name="mushaf_assets_body_short">Halaman Mushaf Madinah, sekali · sekitar 83 MB.</string>
+    <string name="mushaf_assets_body_short">Sekali unduh, lalu bisa dibuka tanpa internet. Ukuran sekitar 83 MB.</string>
     <string name="mushaf_assets_quota_note">Data seluler · sekitar 83 MB.</string>
     <string name="mushaf_assets_download">Unduh sekarang</string>
     <string name="mushaf_assets_downloading">Mengunduh Mushaf…</string>
@@ -783,7 +783,7 @@
     <string name="adhan_voice_remove">Hapus</string>
     <string name="adhan_voice_pick_failed">Berkas itu tidak bisa dibaca sebagai audio.</string>
     <string name="adhan_voice_custom_detail">%1$s · %2$s</string>
-    <string name="hijri_mode_rukyat">Rukyat · Dewan Syariah WI</string>
+    <string name="hijri_mode_rukyat">Rukyat</string>
     <string name="hijri_mode_hisab">Hisab</string>
     <string name="hijri_hisab_note">Kalender aritmetika. Bisa berbeda sehari dari keputusan lembaga; pilih Rukyat untuk mengikuti SK.</string>
     <string name="hijri_sk_line">SK %1$s · %2$s · metode %3$s</string>
@@ -806,4 +806,6 @@
     <string name="quran_mushaf_sheet_title">QS. %1$s: Ayat %2$s (Juz %3$s)</string>
     <string name="quran_action_open_translation">Buka terjemahan ayat ini</string>
     <string name="quran_action_pause">Jeda</string>
+    <string name="quran_share_cta">WahdahApp, gratis di Play Store</string>
+    <string name="hijri_mode_rukyat_a11y">Rukyat, Dewan Syariah Wahdah Islamiyah</string>
 </resources>

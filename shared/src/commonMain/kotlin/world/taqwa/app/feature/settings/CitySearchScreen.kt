@@ -32,6 +32,7 @@ import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.city.City
 import world.taqwa.app.city.CityRepository
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.CardDivider
@@ -73,9 +74,9 @@ fun CitySearchScreen(
             Modifier
                 .padding(horizontal = SettingsGutter)
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(18.dp))
+                .clip(RoundedCornerShape(WahdahRadius.card))
                 .background(colors.surface)
-                .border(1.dp, colors.hairline, RoundedCornerShape(18.dp))
+                .border(1.dp, colors.hairline, RoundedCornerShape(WahdahRadius.card))
                 .padding(horizontal = 16.dp, vertical = 14.dp),
         ) {
             BasicTextField(

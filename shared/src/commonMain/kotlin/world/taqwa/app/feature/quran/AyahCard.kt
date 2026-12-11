@@ -98,6 +98,8 @@ fun AyahCard(
     translationLanguage: String,
     sizeSp: Int,
     selected: Boolean,
+    /** A one-off arrival tint, 0..1; separate from [selected], so no action row opens. */
+    focusAlpha: Float = 0f,
     /** True for the ayah being recited (spec 3a §5.3). Kept apart from [selected] on purpose:
      * the voice lights one ayah and the finger selects another, and the action row belongs to
      * the finger. */
@@ -195,7 +197,9 @@ fun AyahCard(
         Box(
             Modifier
                 .fillMaxWidth()
-                .background(selectedTint),
+                .background(
+                    if (focusAlpha > 0f) colors.primaryContainer.copy(alpha = focusAlpha) else selectedTint,
+                ),
         ) {
             Column(Modifier.fillMaxWidth().padding(14.dp)) {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {

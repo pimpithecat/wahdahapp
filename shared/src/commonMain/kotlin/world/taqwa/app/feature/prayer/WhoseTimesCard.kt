@@ -45,6 +45,7 @@ import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.drawChevron
@@ -197,7 +198,7 @@ internal fun WhoseTimesCardContent(
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalTaqwaColors.current
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(WahdahRadius.card)
     Box(modifier) {
         Column(
             Modifier

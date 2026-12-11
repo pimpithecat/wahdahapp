@@ -623,7 +623,7 @@
     <string name="quran_juz_page">Juz %1$s · Page %2$s</string>
     <string name="mushaf_assets_title">Mushaf Madinah</string>
     <string name="mushaf_assets_body">The printed Madinah Mushaf pages and ayah coordinates are about 83 MB to download (about 77 MB on the phone). Download them once, then the Mushaf opens offline.</string>
-    <string name="mushaf_assets_body_short">Madinah Mushaf pages, once · about 83 MB.</string>
+    <string name="mushaf_assets_body_short">Downloaded once, then it opens offline. About 83 MB.</string>
     <string name="mushaf_assets_quota_note">Mobile data · about 83 MB.</string>
     <string name="mushaf_assets_download">Download now</string>
     <string name="mushaf_assets_download_mobile">Download using mobile data</string>
@@ -844,7 +844,7 @@
     <string name="adhan_voice_remove">Remove</string>
     <string name="adhan_voice_pick_failed">That file couldn’t be read as audio.</string>
     <string name="adhan_voice_custom_detail">%1$s · %2$s</string>
-    <string name="hijri_mode_rukyat">Rukyat · Sharia Board WI</string>
+    <string name="hijri_mode_rukyat">Rukyat</string>
     <string name="hijri_mode_hisab">Hisab</string>
     <string name="hijri_hisab_note">An arithmetic calendar. It can differ by a day from the board's decision; choose Rukyat to follow the SK.</string>
     <string name="hijri_sk_line">SK %1$s · %2$s · method %3$s</string>
@@ -867,4 +867,6 @@
     <string name="quran_mushaf_sheet_title">QS. %1$s: Ayah %2$s (Juz %3$s)</string>
     <string name="quran_action_open_translation">Open this ayah's translation</string>
     <string name="quran_action_pause">Pause</string>
+    <string name="quran_share_cta">WahdahApp, free on the Play Store</string>
+    <string name="hijri_mode_rukyat_a11y">Rukyat, Sharia Board of Wahdah Islamiyah</string>
 </resources>

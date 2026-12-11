@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.PreviewWallpaper
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.mushafFamily
@@ -99,7 +100,7 @@ fun AyahWidgetPreview(
     Box(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(WahdahRadius.card))
             .background(PreviewWallpaper)
             .padding(14.dp),
     ) {
@@ -131,7 +132,7 @@ private fun AyahCardSurface(shown: AyahPreviewContent, colors: WidgetPaletteColo
         Modifier
             .fillMaxWidth()
             .aspectRatio(CardAspectRatio)
-            .clip(RoundedCornerShape(19.dp))
+            .clip(RoundedCornerShape(WahdahRadius.card))
             .background(Color(colors.backgroundArgb).copy(alpha = colors.backgroundAlpha))
             .padding(14.dp),
     ) {

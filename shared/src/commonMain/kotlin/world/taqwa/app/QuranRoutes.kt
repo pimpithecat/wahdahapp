@@ -1,6 +1,8 @@
 package world.taqwa.app
 
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
+import org.jetbrains.compose.resources.stringResource
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
@@ -22,6 +24,7 @@ import world.taqwa.app.feature.quran.MushafViewModel
 import world.taqwa.app.feature.quran.QuranRootScreen
 import world.taqwa.app.feature.quran.QuranRootUiState
 import world.taqwa.app.feature.quran.QuranRootViewModel
+import world.taqwa.app.feature.quran.RootTab
 import world.taqwa.app.feature.quran.ReaderScreen
 import world.taqwa.app.feature.quran.ReaderUiState
 import world.taqwa.app.feature.quran.ReaderViewModel
@@ -34,6 +37,8 @@ import world.taqwa.app.nav.LaunchRequests
 import world.taqwa.app.nav.Navigator
 import world.taqwa.app.nav.Screen
 import world.taqwa.app.quran.displayName
+import world.taqwa.app.resources.Res
+import world.taqwa.app.resources.quran_share_cta
 import world.taqwa.app.quran.ReadingMode
 import world.taqwa.app.settings.SettingsRepository
 
@@ -43,18 +48,16 @@ internal fun QuranRootRoute(
     settings: SettingsRepository,
     platformFormat: PlatformFormat,
     quranQueryState: MutableState<TextFieldValue>,
+    quranTabOrdinalState: MutableState<Int>,
+    viewModel: QuranRootViewModel,
+    surahListState: LazyListState,
+    juzListState: LazyListState,
+    bookmarkListState: LazyListState,
     navigator: Navigator,
     barSpace: Dp,
 ) {
     var quranQuery by quranQueryState
-    val viewModel = remember {
-        QuranRootViewModel(
-            source = container.quranRepository,
-            settings = settings,
-            bookmarks = container.bookmarkStore,
-            languageTag = platformFormat.languageTag(),
-        )
-    }
+    val tab = RootTab.entries.getOrElse(quranTabOrdinalState.value) { RootTab.SURAH }
     LaunchedEffect(viewModel) {
         viewModel.load()
         viewModel.start(this)
@@ -91,11 +94,29 @@ internal fun QuranRootRoute(
             quranQuery = value
             if (changed) viewModel.setFilter(value.text)
         },
-        onTabChange = viewModel::setTab,
+        onTabChange = {
+            quranTabOrdinalState.value = it.ordinal
+            viewModel.setTab(it)
+        },
         pageFor = viewModel::pageFor,
-        onOpenReader = { surah, ayah -> navigator.push(Screen.Reader(surah, ayah)) },
-        onOpenMushaf = { page -> navigator.push(Screen.Mushaf(page)) },
+        onOpenReader = { surah, ayah, focusAyah ->
+            navigator.push(Screen.Reader(surah, ayah, focusAyah = focusAyah))
+        },
+        onOpenMushaf = { surah, ayah, page, focusAyah ->
+            navigator.push(
+                Screen.Mushaf(
+                    page = page,
+                    focusSurah = if (focusAyah != null) surah else null,
+                    focusAyah = focusAyah,
+                ),
+            )
+        },
         onRemoveBookmark = viewModel::removeBookmark,
+        listState = when (tab) {
+            RootTab.SURAH -> surahListState
+            RootTab.JUZ -> juzListState
+            RootTab.BOOKMARKS -> bookmarkListState
+        },
         barSpace = barSpace,
     )
 }
@@ -133,10 +154,12 @@ internal fun ReaderRoute(
     }
     LaunchedEffect(viewModel) { viewModel.start(this) }
     val readerState by viewModel.state.collectAsState()
+    val shareCta = stringResource(Res.string.quran_share_cta)
     ReaderScreen(
         state = readerState,
         initialAyah = screen.ayah,
         selectInitialAyah = screen.selectAyah,
+        focusAyah = screen.focusAyah,
         followVoice = screen.followVoice,
         onBack = { navigator.pop() },
         onToggleMode = {
@@ -152,12 +175,13 @@ internal fun ReaderRoute(
         // The surah's name and the reference digits follow the UI's own
         // language (spec 2b §2.3), which only this layer knows — so the
         // view model is handed both rather than resolving them itself.
-        shareTextFor = { ayah ->
+        shareTextFor = { ayah, forShare ->
             (readerState as? ReaderUiState.Ready)?.let { ready ->
                 viewModel.shareTextFor(
                     ayah = ayah,
                     surahName = ready.surah.displayName(layoutDirection == LayoutDirection.Rtl),
                     digits = platformFormat::localizedDigits,
+                    shareCta = if (forShare) shareCta else null,
                 )
             }
         },
@@ -217,12 +241,15 @@ internal fun MushafRoute(
     } else {
         remember { mutableStateOf<world.taqwa.app.mushaf.MushafAssetsState?>(null) }
     }
+    val shareCta = stringResource(Res.string.quran_share_cta)
     MushafScreen(
         state = mushafState,
         startPage = screen.page,
         initialHighlight = screen.highlightSurah?.let { sur ->
             screen.highlightAyah?.let { a -> sur to a }
         },
+        focusSurah = screen.focusSurah,
+        focusAyah = screen.focusAyah,
         followVoice = screen.followVoice,
         pageLoader = viewModel::page,
         assets = container.mushafAssetRepository,
@@ -241,20 +268,21 @@ internal fun MushafRoute(
         onOpenTranslation = { surah, ayah ->
             scope.launch {
                 viewModel.switchToReaderAt()
-                navigator.replace(Screen.Reader(surah, ayah, selectAyah = true))
+                navigator.replace(Screen.Reader(surah, ayah, focusAyah = ayah))
             }
         },
         // As in the reader's branch: the surah's name and the reference
         // digits are the UI language's business, so this layer resolves
         // them. A page can straddle two surahs, so the name is looked up
         // by the tapped ayah's own surah, never the header's.
-        shareTextFor = { surah, ayah ->
+        shareTextFor = { surah, ayah, forShare ->
             (mushafState as? MushafUiState.Ready)?.surahsByNumber?.get(surah)?.let { named ->
                 viewModel.shareTextFor(
                     surah = surah,
                     ayah = ayah,
                     surahName = named.displayName(layoutDirection == LayoutDirection.Rtl),
                     digits = platformFormat::localizedDigits,
+                    shareCta = if (forShare) shareCta else null,
                 )
             }
         },

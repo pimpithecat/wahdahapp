@@ -538,7 +538,7 @@
     <string name="quran_juz_page">پارہ %1$s · صفحہ %2$s</string>
     <string name="mushaf_assets_title">مدینہ مصحف</string>
     <string name="mushaf_assets_body">مدینہ مصحف کے چھپے ہوئے صفحات اور آیات کے نقاط ڈاؤن لوڈ کے لیے تقریباً 83 MB ہیں (فون پر تقریباً 77 MB)۔ ایک بار ڈاؤن لوڈ کریں، پھر مصحف بغیر انٹرنیٹ کھل جائے گا۔</string>
-    <string name="mushaf_assets_body_short">مدینہ مصحف کے صفحات، ایک بار · تقریباً 83 MB۔</string>
+    <string name="mushaf_assets_body_short">ایک بار ڈاؤن لوڈ کے بعد بغیر انٹرنیٹ کھلتا ہے۔ تقریباً 83 MB۔</string>
     <string name="mushaf_assets_quota_note">موبائل ڈیٹا · تقریباً 83 MB۔</string>
     <string name="mushaf_assets_download">ابھی ڈاؤن لوڈ کریں</string>
     <string name="mushaf_assets_downloading">مصحف ڈاؤن لوڈ ہو رہا ہے…</string>
@@ -789,7 +789,7 @@
     <string name="adhan_voice_remove">ہٹائیں</string>
     <string name="adhan_voice_pick_failed">یہ فائل آڈیو کے طور پر نہیں پڑھی جا سکی۔</string>
     <string name="adhan_voice_custom_detail">%1$s · %2$s</string>
-    <string name="hijri_mode_rukyat">رویت · شرعی بورڈ WI</string>
+    <string name="hijri_mode_rukyat">Rukyat</string>
     <string name="hijri_mode_hisab">حساب</string>
     <string name="hijri_hisab_note">حسابی کیلنڈر۔ بورڈ کے فیصلے سے ایک دن مختلف ہو سکتا ہے؛ SK کی پیروی کے لیے رویت منتخب کریں۔</string>
     <string name="hijri_sk_line">SK %1$s · %2$s · طریقہ %3$s</string>
@@ -812,4 +812,6 @@
     <string name="quran_mushaf_sheet_title">سورۃ %1$s: آیت %2$s (پارہ %3$s)</string>
     <string name="quran_action_open_translation">اس آیت کا ترجمہ کھولیں</string>
     <string name="quran_action_pause">وقف کریں</string>
+    <string name="quran_share_cta">WahdahApp، Play Store پر مفت</string>
+    <string name="hijri_mode_rukyat_a11y">رویت، Wahdah Islamiyah شرعی بورڈ</string>
 </resources>

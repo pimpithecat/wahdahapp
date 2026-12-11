@@ -223,7 +223,13 @@ class MushafViewModel(
      * and this screen holds pages — the tapped ayah's own text has to be fetched (once per surah).
      * [surahName] and [digits] come from the caller, which alone knows the UI's language.
      */
-    suspend fun shareTextFor(surah: Int, ayah: Int, surahName: String, digits: (Int) -> String): String? {
+    suspend fun shareTextFor(
+        surah: Int,
+        ayah: Int,
+        surahName: String,
+        shareCta: String? = null,
+        digits: (Int) -> String,
+    ): String? {
         val found = ayahsOf(surah).firstOrNull { it.number == ayah } ?: return null
         return AyahShareText.format(
             arabic = found.text,

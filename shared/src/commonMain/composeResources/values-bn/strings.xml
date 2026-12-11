@@ -542,7 +542,7 @@
     <string name="quran_juz_page">পারা %1$s · পৃষ্ঠা %2$s</string>
     <string name="mushaf_assets_title">মদিনা মুসহাফ</string>
     <string name="mushaf_assets_body">মদিনা মুসহাফের মুদ্রিত পৃষ্ঠা ও আয়াতের স্থানাঙ্ক ডাউনলোডে প্রায় 83 MB (ফোনে প্রায় 77 MB)। একবার ডাউনলোড করুন, এরপর মুসহাফ ইন্টারনেট ছাড়াই খুলবে।</string>
-    <string name="mushaf_assets_body_short">মদিনার মুসহাফের পৃষ্ঠা, একবার · প্রায় 83 MB।</string>
+    <string name="mushaf_assets_body_short">একবার ডাউনলোডের পর ইন্টারনেট ছাড়াই খোলে। প্রায় 83 MB।</string>
     <string name="mushaf_assets_quota_note">মোবাইল ডেটা · প্রায় 83 MB।</string>
     <string name="mushaf_assets_download">এখনই ডাউনলোড করুন</string>
     <string name="mushaf_assets_downloading">মুসহাফ ডাউনলোড হচ্ছে…</string>
@@ -794,7 +794,7 @@
     <string name="adhan_voice_remove">সরান</string>
     <string name="adhan_voice_pick_failed">ফাইলটি অডিও হিসেবে পড়া যায়নি।</string>
     <string name="adhan_voice_custom_detail">%1$s · %2$s</string>
-    <string name="hijri_mode_rukyat">রুকইয়াত · শরিয়া বোর্ড WI</string>
+    <string name="hijri_mode_rukyat">Rukyat</string>
     <string name="hijri_mode_hisab">হিসাব</string>
     <string name="hijri_hisab_note">পাটিগণিত ভিত্তিক ক্যালেন্ডার। বোর্ডের সিদ্ধান্ত থেকে এক দিন ভিন্ন হতে পারে; SK অনুসরণ করতে রুকইয়াত বেছে নিন।</string>
     <string name="hijri_sk_line">SK %1$s · %2$s · পদ্ধতি %3$s</string>
@@ -817,4 +817,6 @@
     <string name="quran_mushaf_sheet_title">সূরা %1$s: আয়াত %2$s (জুজ %3$s)</string>
     <string name="quran_action_open_translation">এই আয়াতের অনুবাদ খুলুন</string>
     <string name="quran_action_pause">বিরতি</string>
+    <string name="quran_share_cta">WahdahApp, Play Store-এ বিনামূল্যে</string>
+    <string name="hijri_mode_rukyat_a11y">রুকইয়াত, Wahdah Islamiyah শরিয়া বোর্ড</string>
 </resources>

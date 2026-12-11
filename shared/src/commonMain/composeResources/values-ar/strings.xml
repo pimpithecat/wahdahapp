@@ -554,7 +554,7 @@
     <string name="quran_juz_page">الجزء %1$s · صفحة %2$s</string>
     <string name="mushaf_assets_title">مصحف المدينة</string>
     <string name="mushaf_assets_body">تحتاج صفحات مصحف المدينة المطبوعة وإحداثيات الآيات إلى نحو 83 ميغابايت للتنزيل (نحو 77 ميغابايت على الهاتف). نزّلها مرة واحدة، ثم يُفتح المصحف دون إنترنت.</string>
-    <string name="mushaf_assets_body_short">صفحات مصحف المدينة، مرة واحدة · نحو 83 ميغابايت.</string>
+    <string name="mushaf_assets_body_short">يُنزَّل مرة واحدة ثم يُفتح دون إنترنت. نحو 83 ميغابايت.</string>
     <string name="mushaf_assets_quota_note">بيانات الجوال · نحو 83 ميغابايت.</string>
     <string name="mushaf_assets_download">نزّل الآن</string>
     <string name="mushaf_assets_downloading">جارٍ تنزيل المصحف…</string>
@@ -817,7 +817,7 @@
     <string name="adhan_voice_remove">إزالة</string>
     <string name="adhan_voice_pick_failed">تعذّرت قراءة هذا الملف كصوت.</string>
     <string name="adhan_voice_custom_detail">%1$s · %2$s</string>
-    <string name="hijri_mode_rukyat">رؤية · هيئة الشريعة WI</string>
+    <string name="hijri_mode_rukyat">Rukyat</string>
     <string name="hijri_mode_hisab">حساب</string>
     <string name="hijri_hisab_note">تقويم حسابي. قد يختلف يومًا عن قرار الهيئة؛ اختر الرؤية لمتابعة القرار.</string>
     <string name="hijri_sk_line">القرار %1$s · %2$s · الطريقة %3$s</string>
@@ -840,4 +840,6 @@
     <string name="quran_mushaf_sheet_title">سورة %1$s: الآية %2$s (الجزء %3$s)</string>
     <string name="quran_action_open_translation">افتح ترجمة هذه الآية</string>
     <string name="quran_action_pause">إيقاف مؤقت</string>
+    <string name="quran_share_cta">WahdahApp، مجانًا على Play Store</string>
+    <string name="hijri_mode_rukyat_a11y">رؤية، هيئة الشريعة في Wahdah Islamiyah</string>
 </resources>

@@ -73,6 +73,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.KeepScreenOn
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
@@ -842,9 +843,9 @@ private fun SheetField(label: String, value: String, onValueChange: (String) -> 
         Box(
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(18.dp))
+                .clip(RoundedCornerShape(WahdahRadius.card))
                 .background(colors.surface)
-                .border(1.dp, colors.hairline, RoundedCornerShape(18.dp))
+                .border(1.dp, colors.hairline, RoundedCornerShape(WahdahRadius.card))
                 .padding(horizontal = 16.dp, vertical = 14.dp),
         ) {
             BasicTextField(

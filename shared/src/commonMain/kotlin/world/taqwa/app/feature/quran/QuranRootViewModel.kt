@@ -195,6 +195,8 @@ class QuranRootViewModel(
     private val settings: SettingsRepository,
     private val bookmarks: BookmarkStore,
     private val languageTag: String,
+    /** The tab the tab root last showed, restored by its caller when the screen comes back. */
+    private val initialTab: RootTab = RootTab.SURAH,
 ) {
     private val _state = MutableStateFlow<QuranRootUiState>(QuranRootUiState.Loading)
     val state: StateFlow<QuranRootUiState> = _state.asStateFlow()
@@ -238,7 +240,7 @@ class QuranRootViewModel(
                 juzs = juzRows,
                 continueCard = continueCard,
                 filter = previous?.filter ?: "",
-                tab = previous?.tab ?: RootTab.SURAH,
+                tab = previous?.tab ?: initialTab,
                 mode = reading.mode,
                 search = previous?.search ?: SearchState.Idle,
                 bookmarks = previous?.bookmarks.orEmpty(),

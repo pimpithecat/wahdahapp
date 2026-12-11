@@ -121,6 +121,10 @@ fun MushafImagePageView(
     dark: Boolean,
     modifier: Modifier = Modifier,
     playing: Pair<Int, Int>? = null,
+    focus: Pair<Int, Int>? = null,
+    focusAlpha: Float = 0f,
+    focusFill: Color = accent,
+    focusBorder: Color = accent,
     onTapAyah: (Pair<Int, Int>) -> Unit = {},
     onTapPage: () -> Unit = {},
 ) {
@@ -188,5 +192,30 @@ fun MushafImagePageView(
         }
         highlighted?.let { drawAyah(it, if (dark) 0.22f else 0.16f, 0.55f) }
         playing?.let { drawAyah(it, if (dark) 0.40f else 0.28f, 0.85f) }
+        focus?.let { ayah ->
+            if (focusAlpha > 0f) {
+                info.ayahBounds[ayah]?.forEach { bounds ->
+                    val rect = Rect(
+                        left = transform.left + bounds.rect.left * transform.scale,
+                        top = transform.top + bounds.rect.top * transform.scale,
+                        right = transform.left + bounds.rect.right * transform.scale,
+                        bottom = transform.top + bounds.rect.bottom * transform.scale,
+                    )
+                    drawRoundRect(
+                        color = focusFill.copy(alpha = 0.25f * focusAlpha),
+                        topLeft = rect.topLeft,
+                        size = Size(rect.width, rect.height),
+                        cornerRadius = CornerRadius(6.dp.toPx()),
+                    )
+                    drawRoundRect(
+                        color = focusBorder.copy(alpha = focusAlpha),
+                        topLeft = rect.topLeft,
+                        size = Size(rect.width, rect.height),
+                        cornerRadius = CornerRadius(6.dp.toPx()),
+                        style = Stroke(width = 1.5.dp.toPx()),
+                    )
+                }
+            }
+        }
     }
 }

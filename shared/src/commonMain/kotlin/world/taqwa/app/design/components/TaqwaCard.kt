@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import kotlin.math.max
@@ -45,9 +46,9 @@ fun TaqwaCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.()
     Column(
         modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(WahdahRadius.card))
             .background(colors.surface)
-            .border(1.dp, colors.hairline, RoundedCornerShape(18.dp)),
+            .border(1.dp, colors.hairline, RoundedCornerShape(WahdahRadius.card)),
         content = content,
     )
 }
@@ -129,7 +130,7 @@ fun TaqwaRow(
      */
     revealSubtitle: Boolean? = null,
     /** Vertical air inside the row; 12 dp by default, less on the compact About blocks. */
-    verticalPadding: Dp = 12.dp,
+    verticalPadding: Dp = 16.dp,
 ) {
     val colors = LocalTaqwaColors.current
     val clickModifier = when {

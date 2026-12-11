@@ -555,7 +555,7 @@
     <string name="quran_juz_page">%1$s. cüz · %2$s. sayfa</string>
     <string name="mushaf_assets_title">Medine Mushafı</string>
     <string name="mushaf_assets_body">Basılı Medine Mushafı sayfaları ve ayet koordinatları indirmek için yaklaşık 83 MB’tır (telefonda yaklaşık 77 MB). Bir kez indirin, ardından Mushaf çevrimdışı açılır.</string>
-    <string name="mushaf_assets_body_short">Medine Mushaf sayfaları, bir kez · yaklaşık 83 MB.</string>
+    <string name="mushaf_assets_body_short">Bir kez indirilir, sonra internet olmadan açılır. Yaklaşık 83 MB.</string>
     <string name="mushaf_assets_quota_note">Mobil veri · yaklaşık 83 MB.</string>
     <string name="mushaf_assets_download">Şimdi indir</string>
     <string name="mushaf_assets_downloading">Mushaf indiriliyor…</string>
@@ -808,7 +808,7 @@
     <string name="adhan_voice_remove">Kaldır</string>
     <string name="adhan_voice_pick_failed">Bu dosya ses olarak okunamadı.</string>
     <string name="adhan_voice_custom_detail">%1$s · %2$s</string>
-    <string name="hijri_mode_rukyat">Rüyet · Şeriat Kurulu WI</string>
+    <string name="hijri_mode_rukyat">Rukyat</string>
     <string name="hijri_mode_hisab">Hisab</string>
     <string name="hijri_hisab_note">Aritmetik takvim. Kurul kararından bir gün farklı olabilir; SK'yı izlemek için Rüyet'i seçin.</string>
     <string name="hijri_sk_line">SK %1$s · %2$s · yöntem %3$s</string>
@@ -831,4 +831,6 @@
     <string name="quran_mushaf_sheet_title">QS. %1$s: %2$s. ayet (Cüz %3$s)</string>
     <string name="quran_action_open_translation">Bu ayetin çevirisini aç</string>
     <string name="quran_action_pause">Duraklat</string>
+    <string name="quran_share_cta">WahdahApp, Play Store'da ücretsiz</string>
+    <string name="hijri_mode_rukyat_a11y">Rukyat, Wahdah İslamiyye Şeriat Kurulu</string>
 </resources>

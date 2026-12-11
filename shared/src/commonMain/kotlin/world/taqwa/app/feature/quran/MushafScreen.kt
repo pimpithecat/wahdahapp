@@ -1,6 +1,7 @@
 package world.taqwa.app.feature.quran
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -51,12 +52,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.shape.RoundedCornerShape
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.components.LocalReduceMotion
 import world.taqwa.app.design.TaqwaText
@@ -122,6 +125,9 @@ fun MushafScreen(
     /** The ayah to open already highlighted, as a tap on the page would leave it; null when the
      * page itself is what was asked for. */
     initialHighlight: Pair<Int, Int>? = null,
+    /** A one-off arrival highlight, distinct from the selected ayah and its sheet. */
+    focusSurah: Int? = null,
+    focusAyah: Int? = null,
     /** Opened at the voice, so it follows the recitation at once (Screen.Mushaf.followVoice). */
     followVoice: Boolean = false,
     pageLoader: suspend (Int) -> MushafPage,
@@ -133,7 +139,7 @@ fun MushafScreen(
     onChangeSettings: (ReadingSettings) -> Unit,
     onPageShown: (Int) -> Unit,
     onToggleBookmark: (Int, Int) -> Unit,
-    shareTextFor: suspend (Int, Int) -> String?,
+    shareTextFor: suspend (surah: Int, ayah: Int, forShare: Boolean) -> String?,
     /** The selected ayah's translation, as a Reader opened with that ayah selected. */
     onOpenTranslation: (surah: Int, ayah: Int) -> Unit = { _, _ -> },
     /** The recitation surface (spec 3a §5). */
@@ -155,7 +161,7 @@ fun MushafScreen(
     // The sheet's copy and share need the ayah's text before a tap, so the selected reference is
     // resolved once and the two rows are hidden until it exists.
     val selectedText by produceState<String?>(null, highlighted) {
-        value = highlighted?.let { (surah, ayah) -> runCatching { shareTextFor(surah, ayah) }.getOrNull() }
+        value = highlighted?.let { (surah, ayah) -> runCatching { shareTextFor(surah, ayah, false) }.getOrNull() }
     }
     var copiedNotice by remember { mutableStateOf(false) }
     LaunchedEffect(copiedNotice) {
@@ -214,16 +220,49 @@ fun MushafScreen(
     var headerHidden by remember { mutableStateOf(false) }
     var headerInteraction by remember { mutableIntStateOf(0) }
     val reduceMotion = LocalReduceMotion.current
+    var arrival by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    val arrivalAlpha = remember { Animatable(0f) }
+    var answeredArrival by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    LaunchedEffect(focusSurah, focusAyah, ready != null) {
+        val focus = if (focusSurah != null && focusAyah != null) focusSurah to focusAyah else null
+        if (focus == null || focus == answeredArrival || ready == null) return@LaunchedEffect
+        answeredArrival = focus
+        // The page image and its ayah bounds arrive a beat after the route does.
+        delay(250)
+        arrival = focus
+        if (reduceMotion) {
+            arrivalAlpha.snapTo(1f)
+            delay(1_500)
+            arrivalAlpha.snapTo(0f)
+        } else {
+            arrivalAlpha.snapTo(1f)
+            delay(1_200)
+            arrivalAlpha.animateTo(0f, tween(300))
+        }
+        arrival = null
+    }
+    LaunchedEffect(highlighted) {
+        if (highlighted != null) {
+            arrival = null
+            arrivalAlpha.snapTo(0f)
+        }
+    }
     val density = LocalDensity.current
     val statusTop = WindowInsets.statusBarsIgnoringVisibility.getTop(density)
     val restTop = with(density) { statusTop.toDp() } + 8.dp
     val barSpec = if (reduceMotion) snap<androidx.compose.ui.unit.Dp>() else tween<androidx.compose.ui.unit.Dp>(180)
+    val waitingForAssets = assetsState != null && assetsState != MushafAssetsState.Ready
     val contentTop by animateDpAsState(if (headerHidden) restTop else 0.dp, barSpec, label = "mushafContentTop")
-    LaunchedEffect(headerInteraction, pagerState.currentPage, pagerState.isScrollInProgress) {
-        if (!pagerState.isScrollInProgress) {
+    LaunchedEffect(headerInteraction, pagerState.currentPage, pagerState.isScrollInProgress, waitingForAssets) {
+        if (!waitingForAssets && !pagerState.isScrollInProgress) {
             delay(2000)
             headerHidden = true
         }
+    }
+    // The download gate is not a page: it must always offer the bar's back button, and there is
+    // nothing to read behind it that a tap could uncover.
+    LaunchedEffect(waitingForAssets) {
+        if (waitingForAssets) headerHidden = false
     }
 
     // safeDrawing, not systemBars: sideways the navigation bar and the camera cutout sit on the
@@ -377,6 +416,8 @@ fun MushafScreen(
                                 page = it,
                                 assets = assets,
                                 highlighted = highlighted,
+                                focus = arrival,
+                                focusAlpha = arrivalAlpha.value,
                                 onTapAyah = { surah, ayah ->
                                     // A second press on the same ayah clears it (spec §2.4).
                                     highlighted = if (highlighted == surah to ayah) null else surah to ayah
@@ -457,7 +498,7 @@ fun MushafScreen(
             onPlay = {
                 if (recitation.playing == surahNumber to ayah) recitation.onToggle() else recitation.onPlayAyah(surahNumber, ayah)
             },
-            onShare = { selectedText?.let(::shareText) },
+            onShare = { selected?.let { (s, a) -> scope.launch { shareTextFor(s, a, true)?.let(::shareText) } } },
             onCopy = {
                 selectedText?.let {
                     clipboard.setText(AnnotatedString(it))
@@ -475,9 +516,9 @@ fun MushafScreen(
                 .align(Alignment.BottomCenter)
                 .navigationBarsPadding()
                 .padding(bottom = 96.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(WahdahRadius.inner))
                 .background(colors.surface)
-                .border(1.dp, colors.hairline, RoundedCornerShape(12.dp))
+                .border(1.dp, colors.hairline, RoundedCornerShape(WahdahRadius.inner))
                 .padding(horizontal = 16.dp, vertical = 10.dp),
         ) {
             Text(
@@ -511,11 +552,9 @@ private fun MushafAssetsDownloadCard(state: MushafAssetsState, onDownload: (Bool
                     Spacer(Modifier.height(4.dp))
                     Text(
                         stringResource(Res.string.mushaf_assets_body_short),
-                        style = TaqwaText.caption,
+                        style = TaqwaText.caption.copy(fontSize = 13.sp),
                         color = colors.textSecondary,
                         textAlign = TextAlign.Center,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
                     )
                     Spacer(Modifier.height(12.dp))
                     when (state) {

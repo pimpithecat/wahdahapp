@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
@@ -59,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.CardDivider
@@ -141,9 +143,11 @@ fun QuranRootScreen(
     onQueryChange: (TextFieldValue) -> Unit,
     onTabChange: (RootTab) -> Unit,
     pageFor: suspend (surah: Int, ayah: Int) -> Int,
-    onOpenReader: (surah: Int, ayah: Int) -> Unit,
-    onOpenMushaf: (page: Int) -> Unit,
+    onOpenReader: (surah: Int, ayah: Int, focusAyah: Int?) -> Unit,
+    onOpenMushaf: (surah: Int, ayah: Int, page: Int, focusAyah: Int?) -> Unit,
     onRemoveBookmark: (surah: Int, ayah: Int) -> Unit,
+    /** The list's own position, one state per tab so each tab comes back where it was. */
+    listState: LazyListState,
     /** The player bar's room at the foot of the list ([world.taqwa.app.feature.recitation.playerBarSpace]):
      * the bar is laid over the list, so without it the last surah, juz, bookmark or hit sat
      * under the bar and could not be scrolled out from beneath it. Zero while there is no bar. */
@@ -160,16 +164,18 @@ fun QuranRootScreen(
 
     // Translation mode opens the reader directly; Mushaf mode needs the page number first,
     // which only the database — through pageFor — knows.
-    fun open(surah: Int, ayah: Int) {
+    fun open(surah: Int, ayah: Int, focus: Boolean = false) {
+        val focusAyah = if (focus) ayah else null
         if (ready?.mode == ReadingMode.TRANSLATION) {
-            onOpenReader(surah, ayah)
+            onOpenReader(surah, ayah, focusAyah)
         } else {
-            scope.launch { onOpenMushaf(pageFor(surah, ayah)) }
+            scope.launch { onOpenMushaf(surah, ayah, pageFor(surah, ayah), focusAyah) }
         }
     }
 
     LazyColumn(
-        Modifier
+        state = listState,
+        modifier = Modifier
             .fillMaxSize()
             .background(colors.background)
             // safeDrawing, not systemBars: sideways the navigation bar and the camera cutout sit
@@ -206,7 +212,7 @@ fun QuranRootScreen(
             ready.continueCard?.let { card ->
                 item(key = "continue") {
                     Box(Modifier.contentWidth().padding(horizontal = SettingsGutter)) {
-                        ContinueReadingCard(card) { open(card.surah.number, card.ayah) }
+                        ContinueReadingCard(card) { open(card.surah.number, card.ayah, focus = true) }
                     }
                 }
                 item(key = "continue-gap") { Spacer(Modifier.height(12.dp)) }
@@ -234,7 +240,7 @@ fun QuranRootScreen(
                 RootTab.JUZ -> juzListItems(ready.juzs) { juz -> open(juz.startSurah.number, juz.startAyah) }
                 RootTab.BOOKMARKS -> bookmarkListItems(
                     rows = ready.bookmarks,
-                    onOpen = { row -> open(row.surah.number, row.bookmark.ayah) },
+                    onOpen = { row -> open(row.surah.number, row.bookmark.ayah, focus = true) },
                     onRemove = onRemoveBookmark,
                 )
             }
@@ -266,7 +272,7 @@ fun QuranRootScreen(
                     surahsByNumber = surahsByNumber,
                     query = results.query,
                     translationLanguage = ready.translationLanguage,
-                ) { hit -> open(hit.surah, hit.ayah) }
+                ) { hit -> open(hit.surah, hit.ayah, focus = true) }
             }
         }
 
@@ -512,9 +518,9 @@ private fun QuranSearchField(value: TextFieldValue, onValueChange: (TextFieldVal
         Modifier
             .fillMaxWidth()
             .defaultMinSize(minHeight = 44.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(WahdahRadius.inner))
             .background(colors.surface)
-            .border(1.dp, colors.hairline, RoundedCornerShape(14.dp))
+            .border(1.dp, colors.hairline, RoundedCornerShape(WahdahRadius.inner))
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),

@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.datetime.TimeZone
 import org.jetbrains.compose.resources.stringResource
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.CardDivider
@@ -320,7 +321,7 @@ private fun BoardTimeField(
             cursorBrush = SolidColor(colors.accent),
             modifier = Modifier
                 .width(96.dp)
-                .border(1.5.dp, colors.accent, RoundedCornerShape(10.dp))
+                .border(1.5.dp, colors.accent, RoundedCornerShape(WahdahRadius.inner))
                 .padding(horizontal = 10.dp, vertical = 8.dp),
         )
     }

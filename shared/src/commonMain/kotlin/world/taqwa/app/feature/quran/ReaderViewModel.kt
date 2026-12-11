@@ -238,7 +238,7 @@ class ReaderViewModel(
      * because both are localisation the view model has no business resolving: the surah's name
      * follows the UI language and the reference digits the UI's own numerals.
      */
-    fun shareTextFor(ayah: Int, surahName: String, digits: (Int) -> String): String? {
+    fun shareTextFor(ayah: Int, surahName: String, shareCta: String? = null, digits: (Int) -> String): String? {
         val ready = _state.value as? ReaderUiState.Ready ?: return null
         val found = ready.ayahs.firstOrNull { it.number == ayah } ?: return null
         val name = ready.translationName
@@ -251,6 +251,7 @@ class ReaderViewModel(
             surah = surah,
             ayah = found.number,
             digits = digits,
+            shareCta = shareCta,
         )
     }
 

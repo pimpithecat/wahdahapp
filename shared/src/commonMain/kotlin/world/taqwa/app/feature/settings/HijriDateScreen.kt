@@ -31,6 +31,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.stringResource
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.WahdahSpace
@@ -53,6 +54,7 @@ import world.taqwa.app.resources.hijri_hisab_note
 import world.taqwa.app.resources.hijri_last_updated
 import world.taqwa.app.resources.hijri_mode_hisab
 import world.taqwa.app.resources.hijri_mode_rukyat
+import world.taqwa.app.resources.hijri_mode_rukyat_a11y
 import world.taqwa.app.resources.hijri_mode_rukyat_short
 import world.taqwa.app.resources.hijri_never_updated
 import world.taqwa.app.resources.hijri_refresh_failed
@@ -114,6 +116,9 @@ internal fun HijriDateScreen(
             ),
             selected = mode,
             onSelect = onMode,
+            descriptions = mapOf(
+                HijriMode.RUKYAT to stringResource(Res.string.hijri_mode_rukyat_a11y),
+            ),
         )
         Spacer(Modifier.height(WahdahSpace.sectionGap))
         if (mode == HijriMode.RUKYAT) {
@@ -135,7 +140,7 @@ internal fun HijriDateScreen(
                     Modifier
                         .padding(horizontal = SettingsGutter)
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(WahdahRadius.inner))
                         .background(colors.primaryContainer)
                         .padding(horizontal = 14.dp, vertical = 12.dp),
                 ) {
@@ -227,7 +232,7 @@ private fun RefreshLine(
         Row(
             Modifier
                 .defaultMinSize(minHeight = 44.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(WahdahRadius.inner))
                 .clickable(enabled = status != HijriRefreshStatus.LOADING, onClick = onRefresh)
                 .padding(vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,

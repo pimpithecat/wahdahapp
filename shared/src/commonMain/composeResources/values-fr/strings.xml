@@ -555,7 +555,7 @@
     <string name="quran_juz_page">Juz %1$s · page %2$s</string>
     <string name="mushaf_assets_title">Moushaf de Médine</string>
     <string name="mushaf_assets_body">Les pages imprimées du Moushaf de Médine et les coordonnées des versets font environ 83 Mo à télécharger (environ 77 Mo sur le téléphone). Téléchargez-les une fois, puis le Moushaf s’ouvre hors ligne.</string>
-    <string name="mushaf_assets_body_short">Pages du Mushaf de Médine, une fois · environ 83 Mo.</string>
+    <string name="mushaf_assets_body_short">Téléchargé une fois, puis il s'ouvre hors ligne. Environ 83 Mo.</string>
     <string name="mushaf_assets_quota_note">Données mobiles · environ 83 Mo.</string>
     <string name="mushaf_assets_download">Télécharger maintenant</string>
     <string name="mushaf_assets_downloading">Téléchargement du Moushaf…</string>
@@ -808,7 +808,7 @@
     <string name="adhan_voice_remove">Retirer</string>
     <string name="adhan_voice_pick_failed">Ce fichier n’a pas pu être lu comme un son.</string>
     <string name="adhan_voice_custom_detail">%1$s · %2$s</string>
-    <string name="hijri_mode_rukyat">Rukyat · Conseil de la charia WI</string>
+    <string name="hijri_mode_rukyat">Rukyat</string>
     <string name="hijri_mode_hisab">Hisab</string>
     <string name="hijri_hisab_note">Calendrier arithmétique. Il peut différer d'un jour de la décision de l'institution ; choisissez Rukyat pour suivre le SK.</string>
     <string name="hijri_sk_line">SK %1$s · %2$s · méthode %3$s</string>
@@ -831,4 +831,6 @@
     <string name="quran_mushaf_sheet_title">QS. %1$s : verset %2$s (juz %3$s)</string>
     <string name="quran_action_open_translation">Ouvrir la traduction de ce verset</string>
     <string name="quran_action_pause">Pause</string>
+    <string name="quran_share_cta">WahdahApp, gratuit sur le Play Store</string>
+    <string name="hijri_mode_rukyat_a11y">Rukyat, Conseil de la charia de Wahdah Islamiyah</string>
 </resources>

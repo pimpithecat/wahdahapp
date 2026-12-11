@@ -28,6 +28,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -55,6 +57,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
+import world.taqwa.app.design.components.LocalReduceMotion
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -108,6 +111,8 @@ fun ReaderScreen(
     state: ReaderUiState,
     initialAyah: Int,
     selectInitialAyah: Boolean = false,
+    /** Scroll here and tint the card briefly, without selecting it (bookmarks, search, translation). */
+    focusAyah: Int? = null,
     /** Opened at the voice, so it follows the recitation at once (Screen.Reader.followVoice). */
     followVoice: Boolean = false,
     onBack: () -> Unit,
@@ -118,7 +123,7 @@ fun ReaderScreen(
     onToggleBookmark: (Int) -> Unit,
     /** The copy/share text for one ayah (spec 2b §2.3), null before the surah has loaded — built
      * by the view model, but with the surah name and digits this screen's own locale decides. */
-    shareTextFor: (Int) -> String?,
+    shareTextFor: (ayah: Int, forShare: Boolean) -> String?,
     /** The recitation surface (spec 3a §5): the header button, the ayah row's Play, the lit ayah
      * and the room the player bar takes at the foot. */
     recitation: QuranRecitation = QuranRecitation(),
@@ -185,17 +190,49 @@ fun ReaderScreen(
         var selectedAyah by remember(ready.surah.number) {
             mutableStateOf(initialAyah.takeIf { selectInitialAyah })
         }
+        val reduceMotion = LocalReduceMotion.current
+        var arrivalAyah by remember(ready.surah.number, focusAyah) { mutableStateOf<Int?>(null) }
+        val arrivalAlpha = remember(ready.surah.number, focusAyah) { Animatable(0f) }
 
         // Runs once per surah (the reader is composed afresh, with a fresh view model, whenever
         // its screen changes, by App.kt's `key(screen)`), so a settings change from the sheet does
         // not re-trigger the jump and fight the user's own scrolling.
-        LaunchedEffect(ready.surah.number) {
-            if (initialAyah > 1) {
-                val ayahIndex = ready.ayahs.indexOfFirst { it.number == initialAyah }
-                if (ayahIndex >= 0) {
-                    // Spec §2.3: the card lands 8 dp below the top edge, not flush against it.
-                    listState.scrollToItem((if (hasBasmala) 1 else 0) + ayahIndex, scrollOffset = -jumpOffsetPx)
+        LaunchedEffect(ready.surah.number, focusAyah) {
+            if (focusAyah == null) {
+                if (initialAyah > 1) {
+                    val ayahIndex = ready.ayahs.indexOfFirst { it.number == initialAyah }
+                    if (ayahIndex >= 0) {
+                        // Spec §2.3: the card lands 8 dp below the top edge, not flush against it.
+                        listState.scrollToItem((if (hasBasmala) 1 else 0) + ayahIndex, scrollOffset = -jumpOffsetPx)
+                    }
                 }
+                return@LaunchedEffect
+            }
+            val ayahIndex = ready.ayahs.indexOfFirst { it.number == focusAyah }
+            if (ayahIndex < 0) return@LaunchedEffect
+            // Arrival from a bookmark, a hit or the Mushaf's sheet puts the ayah near the middle,
+            // then tints it for 1.2 s before a 300 ms fade. It is not a selection: no action row.
+            listState.scrollToItem(
+                (if (hasBasmala) 1 else 0) + ayahIndex,
+                scrollOffset = -(listState.layoutInfo.viewportSize.height / 3),
+            )
+            arrivalAyah = focusAyah
+            if (reduceMotion) {
+                arrivalAlpha.snapTo(1f)
+                delay(1_500)
+                arrivalAlpha.snapTo(0f)
+            } else {
+                arrivalAlpha.snapTo(1f)
+                delay(1_200)
+                arrivalAlpha.animateTo(0f, tween(300))
+            }
+            arrivalAyah = null
+        }
+        // A tap that selects an ayah is the reader taking over: the arrival tint stops at once.
+        LaunchedEffect(selectedAyah) {
+            if (selectedAyah != null) {
+                arrivalAyah = null
+                arrivalAlpha.snapTo(0f)
             }
         }
 
@@ -365,6 +402,7 @@ fun ReaderScreen(
                             translationLanguage = ready.translationLanguage,
                             sizeSp = ready.settings.arabicSizeSp,
                             selected = selectedAyah == ayah.number,
+                            focusAlpha = if (arrivalAyah == ayah.number) arrivalAlpha.value else 0f,
                             playing = playingAyah == ayah.number,
                             live = recitation.live,
                             speaking = playingAyah == ayah.number && recitation.speaking,
@@ -381,11 +419,11 @@ fun ReaderScreen(
                                         // Answers the row, which only says "Copied" when something
                                         // actually was: null here means the text was not available.
                                         onCopy = {
-                                            val copy = shareTextFor(ayah.number)
+                                            val copy = shareTextFor(ayah.number, false)
                                             if (copy != null) clipboard.setText(AnnotatedString(copy))
                                             copy != null
                                         },
-                                        onShare = { shareTextFor(ayah.number)?.let(::shareText) },
+                                        onShare = { shareTextFor(ayah.number, true)?.let(::shareText) },
                                         // The equaliser only while the voice is actually going: a
                                         // paused ayah showing three bouncing bars would be the one
                                         // moving thing on a screen with nothing playing.
@@ -407,8 +445,8 @@ fun ReaderScreen(
                                 if (playingAyah == ayah.number) recitation.onToggle() else recitation.onPlayAyah(ready.surah.number, ayah.number)
                             },
                             onBookmark = { onToggleBookmark(ayah.number) },
-                            onCopy = { shareTextFor(ayah.number)?.let { clipboard.setText(AnnotatedString(it)) } },
-                            onShare = { shareTextFor(ayah.number)?.let(::shareText) },
+                            onCopy = { shareTextFor(ayah.number, false)?.let { clipboard.setText(AnnotatedString(it)) } },
+                            onShare = { shareTextFor(ayah.number, true)?.let(::shareText) },
                         )
                     }
                 }

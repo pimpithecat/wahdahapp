@@ -42,6 +42,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.stringResource
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.LocalReduceMotion
@@ -131,7 +132,7 @@ fun MushafAyahSheet(
                             onDragCancel = { drag = 0f },
                         )
                     }
-                    .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+                    .clip(RoundedCornerShape(topStart = WahdahRadius.sheet, topEnd = WahdahRadius.sheet))
                     .background(colors.surface)
                     .navigationBarsPadding()
                     .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 12.dp),

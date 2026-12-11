@@ -36,6 +36,7 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.about.AboutLinks
 import world.taqwa.app.crash.versionLabel
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.LocalTaqwaDark
 import world.taqwa.app.design.TaqwaText
@@ -170,7 +171,7 @@ private fun LinkCell(label: String, forward: Boolean, modifier: Modifier = Modif
 private fun AppIconTile(contentDescription: String, onClick: () -> Unit) {
     val colors = LocalTaqwaColors.current
     val dark = LocalTaqwaDark.current
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(WahdahRadius.button)
     Box(
         Modifier
             .size(40.dp)

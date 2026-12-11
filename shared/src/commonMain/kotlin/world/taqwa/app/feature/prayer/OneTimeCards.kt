@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.stringResource
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.resources.Res
@@ -104,7 +105,7 @@ internal fun OneTimeCardView(
     horizontalPadding: Dp,
 ) {
     val colors = LocalTaqwaColors.current
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(WahdahRadius.card)
     val (title, body, action) = when (card) {
         OneTimeCard.CAUTIOUS -> Triple(
             Res.string.prayer_card_cautious_title,

@@ -1,5 +1,7 @@
 package world.taqwa.app.quran
 
+import world.taqwa.app.about.AboutLinks
+
 /**
  * The one text copy and share both produce (spec 2b §2.3). The ayah number goes in ornate
  * brackets rather than as bare digits: the roundel is a font feature of ours, and bare digits
@@ -17,6 +19,8 @@ object AyahShareText {
         surahName: String,
         surah: Int,
         ayah: Int,
+        /** The localized one-line invitation, only when the text is going to the share sheet. */
+        shareCta: String? = null,
         digits: (Int) -> String,
     ): String = buildString {
         append(arabic).append(' ').append(OPEN).append(QuranText.arabicIndic(ayahNumber)).append(CLOSE)
@@ -24,5 +28,9 @@ object AyahShareText {
             append("\n\n").append(translation.first).append(" (").append(translation.second).append(')')
         }
         append("\n\n").append(surahName).append(' ').append(digits(surah)).append(':').append(digits(ayah))
+        if (shareCta != null) {
+            append("\n\n").append(shareCta).append(" · ")
+                .append("https://play.google.com/store/apps/details?id=").append(AboutLinks.PLAY_PACKAGE)
+        }
     }
 }

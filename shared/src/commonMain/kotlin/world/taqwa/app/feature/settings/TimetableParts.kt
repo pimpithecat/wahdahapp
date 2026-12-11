@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.datetime.TimeZone
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.RadioMark
@@ -254,7 +255,7 @@ internal fun CheckProgressLine(fraction: Float) {
 @Composable
 internal fun AmberBlock(outlined: Boolean, content: @Composable ColumnScope.() -> Unit) {
     val colors = LocalTaqwaColors.current
-    val shape = RoundedCornerShape(if (outlined) 16.dp else 14.dp)
+    val shape = RoundedCornerShape(WahdahRadius.card)
     Column(
         Modifier
             .padding(horizontal = SettingsGutter)

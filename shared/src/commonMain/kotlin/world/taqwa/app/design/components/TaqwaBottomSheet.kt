@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.sheet_a11y_drag_handle
@@ -49,7 +50,7 @@ fun TaqwaBottomSheet(
         containerColor = colors.background,
         contentColor = colors.textPrimary,
         tonalElevation = 0.dp,
-        shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+        shape = RoundedCornerShape(topStart = WahdahRadius.sheet, topEnd = WahdahRadius.sheet),
         dragHandle = { SheetDragHandle() },
         content = content,
     )

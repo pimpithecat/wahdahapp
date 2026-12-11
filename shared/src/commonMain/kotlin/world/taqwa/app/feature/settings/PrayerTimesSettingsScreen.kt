@@ -33,6 +33,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
@@ -390,6 +392,8 @@ internal fun <T> SegmentedControl(
     options: List<Pair<T, String>>,
     selected: T,
     onSelect: (T) -> Unit,
+    /** Optional spoken labels where the visible one is deliberately short. */
+    descriptions: Map<T, String> = emptyMap(),
 ) {
     val colors = LocalTaqwaColors.current
     Row(
@@ -411,6 +415,7 @@ internal fun <T> SegmentedControl(
                     .defaultMinSize(minHeight = 40.dp)
                     .clip(RoundedCornerShape(14.dp))
                     .background(if (isSelected) colors.accent else colors.surface)
+                    .semantics { descriptions[value]?.let { contentDescription = it } }
                     .selectable(selected = isSelected, role = Role.Tab) { onSelect(value) }
                     .padding(vertical = 10.dp),
                 contentAlignment = Alignment.Center,
