@@ -809,4 +809,7 @@
     <string name="hijri_sk_detail">%1$s · طریقہ %2$s</string>
     <string name="hijri_mode_rukyat_short">رویت</string>
     <string name="hijri_clock_behind">ڈیوائس کی گھڑی SK کے ڈیٹا سے پیچھے ہے — ابھی تازہ کریں۔</string>
+    <string name="quran_mushaf_sheet_title">سورۃ %1$s: آیت %2$s (پارہ %3$s)</string>
+    <string name="quran_action_open_translation">اس آیت کا ترجمہ کھولیں</string>
+    <string name="quran_action_pause">وقف کریں</string>
 </resources>

@@ -34,6 +34,7 @@ import world.taqwa.app.nav.LaunchRequests
 import world.taqwa.app.nav.Navigator
 import world.taqwa.app.nav.Screen
 import world.taqwa.app.quran.displayName
+import world.taqwa.app.quran.ReadingMode
 import world.taqwa.app.settings.SettingsRepository
 
 @Composable
@@ -237,6 +238,12 @@ internal fun MushafRoute(
         onChangeSettings = viewModel::updateSettings,
         onPageShown = viewModel::onPageShown,
         onToggleBookmark = viewModel::toggleBookmark,
+        onOpenTranslation = { surah, ayah ->
+            scope.launch {
+                viewModel.switchToReaderAt()
+                navigator.replace(Screen.Reader(surah, ayah, selectAyah = true))
+            }
+        },
         // As in the reader's branch: the surah's name and the reference
         // digits are the UI language's business, so this layer resolves
         // them. A page can straddle two surahs, so the name is looked up

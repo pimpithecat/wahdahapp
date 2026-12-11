@@ -7,6 +7,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
@@ -40,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -48,6 +51,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.shape.RoundedCornerShape
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -68,6 +72,7 @@ import world.taqwa.app.feature.recitation.rememberFollowing
 import world.taqwa.app.i18n.LocalPlatformFormat
 import world.taqwa.app.i18n.isRtlLocale
 import world.taqwa.app.quran.LineType
+import world.taqwa.app.quran.displayName
 import world.taqwa.app.mushaf.MushafAssetRepository
 import world.taqwa.app.mushaf.MushafAssetsState
 import world.taqwa.app.mushaf.isMeteredNetwork
@@ -84,7 +89,9 @@ import world.taqwa.app.resources.mushaf_assets_preparing
 import world.taqwa.app.resources.mushaf_assets_quota_note
 import world.taqwa.app.resources.mushaf_assets_title
 import world.taqwa.app.resources.mushaf_assets_verifying
+import world.taqwa.app.resources.quran_action_copied
 import world.taqwa.app.resources.quran_juz_page
+import world.taqwa.app.resources.quran_mushaf_sheet_title
 import world.taqwa.app.resources.recitation_retry
 import world.taqwa.app.share.shareText
 import world.taqwa.app.design.components.TaqwaBottomSheet
@@ -127,6 +134,8 @@ fun MushafScreen(
     onPageShown: (Int) -> Unit,
     onToggleBookmark: (Int, Int) -> Unit,
     shareTextFor: suspend (Int, Int) -> String?,
+    /** The selected ayah's translation, as a Reader opened with that ayah selected. */
+    onOpenTranslation: (surah: Int, ayah: Int) -> Unit = { _, _ -> },
     /** The recitation surface (spec 3a §5). */
     recitation: QuranRecitation = QuranRecitation(),
     /** Which printed page an ayah is on, for following the voice across page turns. */
@@ -143,6 +152,18 @@ fun MushafScreen(
     // The long-pressed ayah, hoisted here so the pill's three actions (spec 2b §2.5) can resolve
     // it. A second press on it clears it; turning the page clears it too (batch 4B's rule).
     var highlighted by remember { mutableStateOf(initialHighlight) }
+    // The sheet's copy and share need the ayah's text before a tap, so the selected reference is
+    // resolved once and the two rows are hidden until it exists.
+    val selectedText by produceState<String?>(null, highlighted) {
+        value = highlighted?.let { (surah, ayah) -> runCatching { shareTextFor(surah, ayah) }.getOrNull() }
+    }
+    var copiedNotice by remember { mutableStateOf(false) }
+    LaunchedEffect(copiedNotice) {
+        if (copiedNotice) {
+            delay(1_500)
+            copiedNotice = false
+        }
+    }
     // LocalClipboardManager is deprecated in Compose MP 1.12, and its replacement takes a
     // ClipEntry with no common constructor — see [ReaderScreen]'s own note; the migration is one
     // expect/actual covering both screens, tracked as the clipboard follow-up in slice 2c.
@@ -208,6 +229,7 @@ fun MushafScreen(
     // safeDrawing, not systemBars: sideways the navigation bar and the camera cutout sit on the
     // left and right edges. The pager inside pads nothing of its own, so this is the only place
     // the page is inset and there is nothing here to double up with.
+    Box(Modifier.fillMaxSize()) {
     Column(Modifier.fillMaxSize().background(colors.background).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)).padding(top = contentTop)) {
         AnimatedVisibility(
             visible = !headerHidden,
@@ -355,37 +377,13 @@ fun MushafScreen(
                                 page = it,
                                 assets = assets,
                                 highlighted = highlighted,
-                                bookmarked = selected != null && selected in ready.bookmarked,
                                 onTapAyah = { surah, ayah ->
-                                    // A second tap on the same ayah clears it (spec §2.4).
+                                    // A second press on the same ayah clears it (spec §2.4).
                                     highlighted = if (highlighted == surah to ayah) null else surah to ayah
                                 },
-                                onClearHighlight = { highlighted = null },
                                 onTapPage = { headerHidden = !headerHidden; headerInteraction++ },
-                                onBookmark = { selected?.let { (surah, ayah) -> onToggleBookmark(surah, ayah) } },
-                                onCopy = {
-                                    selected?.let { (surah, ayah) ->
-                                        scope.launch {
-                                            shareTextFor(surah, ayah)?.let { clipboard.setText(AnnotatedString(it)) }
-                                        }
-                                    }
-                                },
-                                onShare = {
-                                    selected?.let { (surah, ayah) ->
-                                        scope.launch { shareTextFor(surah, ayah)?.let(::shareText) }
-                                    }
-                                },
                                 playing = recitation.playing,
                                 playingLive = recitation.live,
-                                onPlay = {
-                                    selected?.let { (surah, ayah) ->
-                                        if (recitation.playing == surah to ayah) {
-                                            recitation.onToggle()
-                                        } else {
-                                            recitation.onPlayAyah(surah, ayah)
-                                        }
-                                    }
-                                },
                                 onPlayAyah = { surah, ayah ->
                                     if (recitation.playing == surah to ayah) recitation.onToggle() else recitation.onPlayAyah(surah, ayah)
                                 },
@@ -435,6 +433,60 @@ fun MushafScreen(
                 )
             }
         }
+    }
+
+    val selected = highlighted
+    val surah = selected?.let { ready?.surahsByNumber?.get(it.first) }
+    val sheetTitle = selected?.let { (_, ayah) ->
+        surah?.let {
+            stringResource(
+                Res.string.quran_mushaf_sheet_title,
+                it.displayName(arabic),
+                format.localizedDigits(ayah),
+                format.localizedDigits(ready?.juz ?: 1),
+            )
+        }
+    }
+    selected?.let { (surahNumber, ayah) ->
+        MushafAyahSheet(
+            title = sheetTitle.orEmpty(),
+            bookmarked = selected in (ready?.bookmarked ?: emptySet()),
+            playing = recitation.live && recitation.playing == selected,
+            shareAvailable = selectedText != null,
+            translationAvailable = surah != null,
+            onPlay = {
+                if (recitation.playing == surahNumber to ayah) recitation.onToggle() else recitation.onPlayAyah(surahNumber, ayah)
+            },
+            onShare = { selectedText?.let(::shareText) },
+            onCopy = {
+                selectedText?.let {
+                    clipboard.setText(AnnotatedString(it))
+                    copiedNotice = true
+                }
+            },
+            onBookmark = { onToggleBookmark(surahNumber, ayah) },
+            onOpenTranslation = { onOpenTranslation(surahNumber, ayah) },
+            onDismiss = { highlighted = null },
+        )
+    }
+    if (copiedNotice) {
+        Box(
+            Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding()
+                .padding(bottom = 96.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(colors.surface)
+                .border(1.dp, colors.hairline, RoundedCornerShape(12.dp))
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+        ) {
+            Text(
+                stringResource(Res.string.quran_action_copied),
+                style = TaqwaText.caption,
+                color = colors.textSecondary,
+            )
+        }
+    }
     }
 }
 

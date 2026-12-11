@@ -828,4 +828,7 @@
     <string name="hijri_sk_detail">%1$s · méthode %2$s</string>
     <string name="hijri_mode_rukyat_short">Rukyat</string>
     <string name="hijri_clock_behind">L'horloge de l'appareil précède les données du SK — actualisez.</string>
+    <string name="quran_mushaf_sheet_title">QS. %1$s : verset %2$s (juz %3$s)</string>
+    <string name="quran_action_open_translation">Ouvrir la traduction de ce verset</string>
+    <string name="quran_action_pause">Pause</string>
 </resources>

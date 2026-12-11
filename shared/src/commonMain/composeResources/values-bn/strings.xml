@@ -814,4 +814,7 @@
     <string name="hijri_sk_detail">%1$s · পদ্ধতি %2$s</string>
     <string name="hijri_mode_rukyat_short">রুকইয়াত</string>
     <string name="hijri_clock_behind">ডিভাইসের ঘড়ি SK-র তথ্যের চেয়ে পিছিয়ে — এখন হালনাগাদ করুন।</string>
+    <string name="quran_mushaf_sheet_title">সূরা %1$s: আয়াত %2$s (জুজ %3$s)</string>
+    <string name="quran_action_open_translation">এই আয়াতের অনুবাদ খুলুন</string>
+    <string name="quran_action_pause">বিরতি</string>
 </resources>

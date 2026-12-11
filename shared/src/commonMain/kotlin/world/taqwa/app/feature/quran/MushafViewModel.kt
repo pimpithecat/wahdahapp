@@ -249,10 +249,15 @@ class MushafViewModel(
      * this one never imports `nav`; App.kt, which does, builds the screen from it.
      */
     suspend fun switchToReader(): Pair<Int, Int> {
+        switchToReaderAt()
+        return firstAyahOf(page(currentPage))
+    }
+
+    /** The mode half for a chosen ayah, before the route opens that ayah in the reader. */
+    suspend fun switchToReaderAt() {
         (_state.value as? MushafUiState.Ready)?.let {
             settings.setReadingSettings(it.settings.copy(mode = ReadingMode.TRANSLATION))
         }
-        return firstAyahOf(page(currentPage))
     }
 
     /** The page's first text line's own ayah — what both the header and the last-read position

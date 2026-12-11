@@ -1,20 +1,12 @@
 package world.taqwa.app.feature.quran
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,11 +33,6 @@ import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.LocalTaqwaDark
 import world.taqwa.app.design.TaqwaText
-import world.taqwa.app.design.components.drawBookmark
-import world.taqwa.app.design.components.drawCopy
-import world.taqwa.app.design.components.drawShare
-import world.taqwa.app.design.components.drawSpeaker
-import world.taqwa.app.feature.recitation.PlayingMark
 import world.taqwa.app.i18n.LocalPlatformFormat
 import world.taqwa.app.i18n.isRtlLocale
 import world.taqwa.app.mushaf.MushafAssetRepository
@@ -54,10 +41,6 @@ import world.taqwa.app.quran.QuranText
 import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.quran_a11y_page_n
 import world.taqwa.app.resources.quran_a11y_selected
-import world.taqwa.app.resources.quran_action_bookmark
-import world.taqwa.app.resources.quran_action_bookmarked
-import world.taqwa.app.resources.quran_action_copy
-import world.taqwa.app.resources.quran_action_share
 import world.taqwa.app.resources.quran_ayah_n
 import world.taqwa.app.resources.recitation_a11y_pause
 import world.taqwa.app.resources.recitation_play
@@ -66,25 +49,20 @@ import kotlin.math.roundToInt
 private data class MushafRenderedPage(val image: ImageBitmap, val info: PageAyahInfo)
 
 /**
- * The production Mushaf page: the printed Madinah page image with the ayah-info overlay, the
- * reference pill, and the page number beneath it. Text comes from the image; the original Uthmani
- * words stay in `quran.db` for copy, share and search.
+ * The production Mushaf page: the printed Madinah page image with the ayah-info overlay and the
+ * page number beneath it. Text comes from the image; the original Uthmani words stay in
+ * `quran.db` for copy, share and search. The selected ayah's actions live in [MushafAyahSheet],
+ * which the screen overlays once a press selects an ayah.
  */
 @Composable
 fun MushafPageView(
     page: MushafPage,
     assets: MushafAssetRepository,
     highlighted: Pair<Int, Int>?,
-    bookmarked: Boolean,
     onTapAyah: (Int, Int) -> Unit,
     onTapPage: () -> Unit = {},
-    onClearHighlight: () -> Unit,
-    onBookmark: () -> Unit,
-    onCopy: () -> Unit,
-    onShare: () -> Unit,
     playing: Pair<Int, Int>? = null,
     playingLive: Boolean = false,
-    onPlay: () -> Unit = {},
     onPlayAyah: (Int, Int) -> Unit = { _, _ -> },
 ) {
     val colors = LocalTaqwaColors.current
@@ -121,19 +99,6 @@ fun MushafPageView(
                     playingLive = playingLive,
                     onTapAyah = onTapAyah,
                     onPlayAyah = onPlayAyah,
-                )
-            }
-            if (data != null && highlighted != null) {
-                ReferencePill(
-                    reference = highlighted,
-                    modifier = Modifier.align(Alignment.BottomCenter).offset(y = 16.dp),
-                    bookmarked = bookmarked,
-                    playing = playingLive && highlighted == playing,
-                    onClear = onClearHighlight,
-                    onPlay = onPlay,
-                    onBookmark = onBookmark,
-                    onCopy = onCopy,
-                    onShare = onShare,
                 )
             }
         }
@@ -222,80 +187,6 @@ private fun AyahSemanticsOverlay(
                     y = (transform.top + rect.top * transform.scale).roundToInt(),
                 )
             }
-        }
-    }
-}
-
-/**
- * The tapped ayah's reference and what can be done with it (spec 2b §2.5): the reference itself in
- * the interface's digits, a tap on which still clears the highlight, then a hairline separator and
- * bookmark, copy and share as glyph-only 44 dp buttons.
- */
-@Composable
-private fun ReferencePill(
-    reference: Pair<Int, Int>,
-    modifier: Modifier,
-    bookmarked: Boolean,
-    playing: Boolean,
-    onClear: () -> Unit,
-    onPlay: () -> Unit,
-    onBookmark: () -> Unit,
-    onCopy: () -> Unit,
-    onShare: () -> Unit,
-) {
-    val colors = LocalTaqwaColors.current
-    val format = LocalPlatformFormat.current
-    val mirrored = isRtlLocale()
-    Box(modifier, contentAlignment = Alignment.Center) {
-        Row(
-            Modifier
-                .background(colors.surface, RoundedCornerShape(12.dp))
-                .border(1.dp, colors.hairline, RoundedCornerShape(12.dp)),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                "${format.localizedDigits(reference.first)}:${format.localizedDigits(reference.second)}",
-                style = TaqwaText.caption.copy(fontSize = 12.sp),
-                color = colors.accent,
-                maxLines = 1,
-                modifier = Modifier
-                    .height(44.dp)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        onClick = onClear,
-                    )
-                    .padding(horizontal = 12.dp)
-                    .wrapContentHeight(),
-            )
-            Box(Modifier.width(1.dp).height(16.dp).background(colors.hairline))
-            AyahActionButton(
-                glyph = { tint -> if (!playing) drawSpeaker(tint, pointsForward = !mirrored) },
-                label = null,
-                onClick = onPlay,
-                contentDescription = stringResource(Res.string.recitation_play),
-                overlay = if (playing) ({ PlayingMark() }) else null,
-            )
-            AyahActionButton(
-                glyph = { tint -> drawBookmark(tint, filled = bookmarked) },
-                label = null,
-                onClick = onBookmark,
-                contentDescription = stringResource(
-                    if (bookmarked) Res.string.quran_action_bookmarked else Res.string.quran_action_bookmark,
-                ),
-            )
-            AyahActionButton(
-                glyph = { tint -> drawCopy(tint) },
-                label = null,
-                onClick = onCopy,
-                contentDescription = stringResource(Res.string.quran_action_copy),
-            )
-            AyahActionButton(
-                glyph = { tint -> drawShare(tint) },
-                label = null,
-                onClick = onShare,
-                contentDescription = stringResource(Res.string.quran_action_share),
-            )
         }
     }
 }

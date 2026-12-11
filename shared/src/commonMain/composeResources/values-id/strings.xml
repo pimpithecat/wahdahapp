@@ -803,4 +803,7 @@
     <string name="hijri_sk_detail">%1$s · metode %2$s</string>
     <string name="hijri_mode_rukyat_short">Rukyat</string>
     <string name="hijri_clock_behind">Jam perangkat lebih awal dari data SK — perbarui sekarang.</string>
+    <string name="quran_mushaf_sheet_title">QS. %1$s: Ayat %2$s (Juz %3$s)</string>
+    <string name="quran_action_open_translation">Buka terjemahan ayat ini</string>
+    <string name="quran_action_pause">Jeda</string>
 </resources>

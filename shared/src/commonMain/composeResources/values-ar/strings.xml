@@ -837,4 +837,7 @@
     <string name="hijri_sk_detail">%1$s · الطريقة %2$s</string>
     <string name="hijri_mode_rukyat_short">رؤية</string>
     <string name="hijri_clock_behind">ساعة الجهاز أسبق من بيانات القرار — حدّث الآن.</string>
+    <string name="quran_mushaf_sheet_title">سورة %1$s: الآية %2$s (الجزء %3$s)</string>
+    <string name="quran_action_open_translation">افتح ترجمة هذه الآية</string>
+    <string name="quran_action_pause">إيقاف مؤقت</string>
 </resources>

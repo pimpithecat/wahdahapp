@@ -864,4 +864,7 @@
     <string name="hijri_sk_detail">%1$s · method %2$s</string>
     <string name="hijri_mode_rukyat_short">Rukyat</string>
     <string name="hijri_clock_behind">The device clock is before the SK's data — refresh now.</string>
+    <string name="quran_mushaf_sheet_title">QS. %1$s: Ayah %2$s (Juz %3$s)</string>
+    <string name="quran_action_open_translation">Open this ayah's translation</string>
+    <string name="quran_action_pause">Pause</string>
 </resources>
