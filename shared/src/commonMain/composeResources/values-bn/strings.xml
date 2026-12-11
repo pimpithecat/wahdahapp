@@ -70,6 +70,8 @@
     <string name="prayer_whose_unchecked_body">WahdahApp %1$s-এর পদ্ধতিতে %2$s-এর সময় হিসাব করে, সঙ্গে নিরাপত্তার জন্য কিছুটা বাড়তি সময় রাখে।</string>
     <string name="prayer_whose_cautious_body">এখানকার মসজিদগুলো ভিন্ন ভিন্ন সময়সূচি মানে, তাই সবগুলোতে ওয়াক্ত শুরু হওয়ার পরই WahdahApp প্রতিটি নামাজ দেখায়।</string>
     <string name="prayer_whose_calculated_body">এখানকার কোনো স্থানীয় সময়সূচি জানা নেই, তাই WahdahApp সাবধানতার সঙ্গে এই সময়গুলো হিসাব করে।</string>
+    <string name="prayer_whose_wahdah_title">ওয়াহদাহ ইসলামিয়া শরীয়া বোর্ড পদ্ধতি</string>
+    <string name="prayer_whose_wahdah_body">ফজর 17.5° · ইশা 18° · জোহর +4′ · মাগরিব +2′ — WahdahApp-এর নিজস্ব গণনা, প্রকাশিত কোনো সারণির অনুলিপি নয়।</string>
     <string name="prayer_about_these_times">এই সময়গুলো সম্পর্কে</string>
     <string name="prayer_times_by">%1$s-এর সময়</string>
     <string name="prayer_whose_a11y">%1$s, %2$s। এই সময়গুলোর উৎস খোলে</string>
@@ -130,11 +132,11 @@
     <string name="about_tagline">বিনামূল্যে, সবার জন্য, চিরকালের জন্য।</string>
     <string name="about_privacy_label">গোপনীয়তা</string>
     <string name="about_stays_title">আপনার ফোনেই থাকে</string>
-    <string name="about_stays_body">অবস্থান, সেটিংস, বুকমার্ক ও গণনা কখনো ফোন ছেড়ে যায় না।</string>
-    <string name="about_online_title">শুধু আপনি চাইলেই অনলাইন</string>
-    <string name="about_online_body">আপনার সম্পর্কে কিছুই আপলোড হয় না। অ্যাপটি কেবল আপনার অনুরোধ করা জিনিস ডাউনলোড করতে — তিলাওয়াত ও মুসহাফের পৃষ্ঠার ছবি, উন্মুক্ত উৎস থেকে — এবং তিলাওয়াত ব্যবহারের পর দিনে একবার হালনাগাদ ক়ারি তালিকা যাচাই করতে অনলাইনে যায়।</string>
-    <string name="about_nothing_title">অ্যাকাউন্ট নেই, বিজ্ঞাপন নেই, অ্যানালিটিক্স নেই</string>
-    <string name="about_nothing_body">সাইন ইন করার কিছু নেই, বিক্রি করার মতোও কিছু নেই।</string>
+    <string name="about_stays_body">অবস্থান, সেটিংস, বুকমার্ক ও গণনা কখনও এই ডিভাইস ছেড়ে যায় না।</string>
+    <string name="about_online_title">শুধু যা আপনার প্রয়োজন</string>
+    <string name="about_online_body">অ্যাপটি শুধু সেই ফাইল ও ডেটা আনে যা আপনার ব্যবহৃত ফিচারের প্রয়োজন — কোনো বিজ্ঞাপন নেই, ট্র্যাকিং নেই, ডেটা বিক্রি নেই। বিস্তারিত গোপনীয়তা নীতিতে।</string>
+    <string name="about_nothing_title">বিজ্ঞাপন নেই, ট্র্যাকিং নেই</string>
+    <string name="about_nothing_body">বিজ্ঞাপন নেই, বিশ্লেষণ নেই, এবং আপনার ডেটা বিক্রি করা হয় না।</string>
     <string name="about_links_label">আরও</string>
     <string name="about_privacy_policy">গোপনীয়তা নীতি</string>
     <string name="about_source">সোর্স কোড</string>
@@ -239,6 +241,7 @@
     <string name="show_where_differ_detail_here">যখন এখানকার সময়সূচিগুলো কোনো নামাজ ভিন্ন সময়ে শুরু করে</string>
     <string name="prayer_times_about_row">এই সময়গুলো সম্পর্কে</string>
     <string name="timetable_auto_authority">এই স্থানের জন্য %1$s যে সময়সূচি প্রকাশ করে</string>
+    <string name="timetable_method_body">ওয়াহদাহ ইসলামিয়া শরীয়া বোর্ড (ফজর 17.5° · ইশা 18°) · আজ ফজর %1$s, মাগরিব %2$s, ইশা %3$s</string>
     <string name="timetable_auto_majority">%1$s, এখানকার বেশিরভাগ মসজিদ যা মেনে চলে</string>
     <string name="timetable_auto_cautious">সতর্কতামূলক সময়: প্রতিটি নামাজ তখন, যখন এখানকার সব সময়সূচিতে তা শুরু হয়ে গেছে</string>
     <string name="timetable_auto_calculated">WahdahAppর হিসাব: এই স্থানের কোনো সময়সূচি জানা নেই</string>
@@ -363,6 +366,7 @@
     <string name="about_stat_never_before_decider">যে সময়সূচি তা ঠিক করে, তার আগে শুরু</string>
     <string name="about_cautious_checked">এখানে অনুসৃত সময়সূচিগুলোর সঙ্গে মিলিয়ে দেখা হয়েছে।</string>
     <string name="about_calculated_body">WahdahApp %1$s-এর জন্য কোনো সরকারি সুন্নি সময়সূচি খুঁজে পায়নি, তাই সাবধানতার সঙ্গে নিজেই হিসাব করে: %2$s।</string>
+    <string name="about_wahdah_method_body">WahdahApp %1$s-এর জন্য ওয়াহদাহ ইসলামিয়া শরীয়া বোর্ডের পদ্ধতি ব্যবহার করে: %2$s।</string>
     <string name="about_asr_heading">আসর</string>
     <string name="about_asr_known">%1$s: %3$s, কারণ %2$s-এর বেশিরভাগ মসজিদ এটি মানে।</string>
     <string name="about_asr_unknown">%1$s: %3$s, অর্থাৎ পরের সময়, কারণ %2$s-এ বেশিরভাগ মানুষের মাযহাব জানা নেই। সেটিংসে এটি বদলাতে পারেন।</string>
@@ -375,6 +379,11 @@
 
     <!-- Attribution -->
     <string name="attribution_intro">WahdahApp গড়ে উঠেছে অন্যদের বিনামূল্যে দিয়ে দেওয়া কাজের উপর। তাঁদের লাইসেন্স স্বীকৃতি দাবি করে, আর তা এমনিতেও তাঁদের প্রাপ্য।</string>
+    <string name="attribution_group_quran">কুরআনের পাঠ</string>
+    <string name="attribution_group_translations">অনুবাদ</string>
+    <string name="attribution_group_transliteration">প্রতিবর্ণীকরণ</string>
+    <string name="attribution_group_reciters">ক্বারী</string>
+    <string name="attribution_group_sources">ডেটা উৎস</string>
     <string name="credit_calculation">নামাজের সময়ের হিসাব</string>
     <string name="credit_calculation_detail">WahdahAppর নিজস্ব ইঞ্জিন। কিবলার দিক হিসাব করা হয় Batoul Apps-এর Adhan লাইব্রেরি দিয়ে, MIT লাইসেন্স।</string>
     <string name="credit_cities">শহরের ডেটাবেস</string>
@@ -533,6 +542,8 @@
     <string name="quran_juz_page">পারা %1$s · পৃষ্ঠা %2$s</string>
     <string name="mushaf_assets_title">মদিনা মুসহাফ</string>
     <string name="mushaf_assets_body">মদিনা মুসহাফের মুদ্রিত পৃষ্ঠা ও আয়াতের স্থানাঙ্ক ডাউনলোডে প্রায় 83 MB (ফোনে প্রায় 77 MB)। একবার ডাউনলোড করুন, এরপর মুসহাফ ইন্টারনেট ছাড়াই খুলবে।</string>
+    <string name="mushaf_assets_body_short">মদিনার মুসহাফের পৃষ্ঠা, একবার · প্রায় 83 MB।</string>
+    <string name="mushaf_assets_quota_note">মোবাইল ডেটা · প্রায় 83 MB।</string>
     <string name="mushaf_assets_download">এখনই ডাউনলোড করুন</string>
     <string name="mushaf_assets_downloading">মুসহাফ ডাউনলোড হচ্ছে…</string>
     <string name="mushaf_assets_preparing">পৃষ্ঠাগুলো প্রস্তুত হচ্ছে…</string>
@@ -579,12 +590,14 @@
     <string name="tasbeeh_hint">গুনতে যেকোনো জায়গায় চাপ দিন</string>
     <!-- The built-in phrases' meanings, shown beside the transliteration. -->
     <string name="dhikr_meaning_subhanallah">আল্লাহ সকল ত্রুটি থেকে পবিত্র</string>
+    <string name="dhikr_meaning_selawat">হে আল্লাহ, আমাদের নবী মুহাম্মদের উপর রহমত বর্ষণ করুন</string>
     <string name="dhikr_meaning_alhamdulillah">সমস্ত প্রশংসা আল্লাহর জন্য</string>
     <string name="dhikr_meaning_allahu_akbar">আল্লাহ সবচেয়ে মহান</string>
     <string name="dhikr_meaning_astaghfirullah">আমি আল্লাহর কাছে ক্ষমা চাই</string>
     <string name="dhikr_meaning_la_ilaha_illallah">আল্লাহ ছাড়া কোনো ইলাহ নেই</string>
     <string name="dhikr_meaning_subhanallahi_wa_bihamdihi">আল্লাহর পবিত্রতা ও প্রশংসা</string>
     <string name="tasbeeh_preset_after_prayer">নামাজের পর</string>
+    <string name="tasbeeh_preset_selawat">সালাওয়াত</string>
     <string name="tasbeeh_preset_subhanallah">সুবহানাল্লাহ</string>
     <string name="tasbeeh_preset_alhamdulillah">আলহামদুলিল্লাহ</string>
     <string name="tasbeeh_preset_allahu_akbar">আল্লাহু আকবার</string>

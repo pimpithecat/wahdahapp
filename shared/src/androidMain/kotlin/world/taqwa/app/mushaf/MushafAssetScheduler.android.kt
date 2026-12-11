@@ -49,3 +49,9 @@ actual fun enqueueMushafAssetDownload(manager: MushafAssetDownloadManager, allow
 internal object MushafAssetWork {
     const val NAME = "mushaf-assets-1260"
 }
+
+actual fun isMeteredNetwork(): Boolean {
+    val connectivity = appContext.getSystemService(ConnectivityManager::class.java) ?: return false
+    val capabilities = connectivity.activeNetwork?.let(connectivity::getNetworkCapabilities) ?: return false
+    return !capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+}

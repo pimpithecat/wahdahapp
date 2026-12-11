@@ -25,6 +25,7 @@ import world.taqwa.app.i18n.PlatformFormat
 import world.taqwa.app.i18n.createPlatformFormat
 import world.taqwa.app.prayer.ClockChanges
 import world.taqwa.app.prayer.ClockWarning
+import world.taqwa.app.prayer.DuhaTimes
 import world.taqwa.app.prayer.PrayerTimesEngine
 import world.taqwa.app.prayer.engine.DayPipeline
 import world.taqwa.app.prayer.engine.EngineDay
@@ -271,9 +272,10 @@ class PrayerViewModel(
             prefs.showSunrise,
             zone,
             showDuha = prefs.showDuha,
-            // The timeline's Duha starts at that morning's sunrise, as the owner asked. The
-            // notification reminder keeps its own DuhaTimes rule (BEST/START) and is untouched.
-            duhaStart = today.time(Prayer.SUNRISE),
+            // Duha starts at DuhaTimes' own start (15 minutes after the shown sunrise, or the
+            // moment the sun reaches 3.5°, whichever is later). The same rule drives the Duha
+            // reminder; null at a high latitude leaves the row out.
+            duhaStart = DuhaTimes.forDay(location, localDate, today.time(Prayer.SUNRISE))?.start,
         )
         val whose = WhoseTimes.of(todayDay)
         // The widgets keep today's highlight until the Ramadan release (ruling R8), so their mirror

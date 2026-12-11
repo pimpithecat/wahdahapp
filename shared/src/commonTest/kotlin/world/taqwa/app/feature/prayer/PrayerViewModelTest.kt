@@ -31,6 +31,7 @@ import world.taqwa.app.domain.TimelineRowKind
 import world.taqwa.app.i18n.EnglishPlatformFormat
 import world.taqwa.app.i18n.PlatformFormat
 import world.taqwa.app.prayer.ClockIssue
+import world.taqwa.app.prayer.DuhaTimes
 import world.taqwa.app.prayer.PrayerTimesEngine
 import world.taqwa.app.prayer.engine.method.AsrSchool
 import world.taqwa.app.prayer.engine.registry.EntryClass
@@ -40,6 +41,7 @@ import world.taqwa.app.widget.KeyValueStore
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.test.fail
@@ -189,13 +191,15 @@ class PrayerViewModelTest {
     }
 
     @Test
-    fun theDuhaRowStartsAtThatMorningsSunrise() = runTest {
+    fun theDuhaRowStartsAtDuhaTimesStart() = runTest {
         val vm = prayerViewModelForLondon("ready-duha", now = Instant.parse("2026-09-06T14:30:00Z"))
         val ready = vm.state.first { it is PrayerUiState.Ready } as PrayerUiState.Ready
-        val sunrise = PrayerTimesEngine()
-            .timesFor(london, LocalDate(2026, 9, 6), PrayerSettings())
-            .time(Prayer.SUNRISE)
-        assertEquals(sunrise, ready.today.rows.single { it.kind == TimelineRowKind.DUHA }.instant)
+        val engine = PrayerTimesEngine()
+        val sunrise = engine.timesFor(london, LocalDate(2026, 9, 6), PrayerSettings()).time(Prayer.SUNRISE)
+        val start = requireNotNull(DuhaTimes.forDay(london, LocalDate(2026, 9, 6), sunrise)).start
+        val duha = ready.today.rows.single { it.kind == TimelineRowKind.DUHA }
+        assertEquals(start, duha.instant)
+        assertNotEquals(sunrise, duha.instant, "Duha is not the sunrise itself")
     }
 
     // Iteration 8: the Prayer screen shows both calendars on one line and carries a Qibla card,

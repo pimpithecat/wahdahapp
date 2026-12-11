@@ -1,7 +1,7 @@
 package world.taqwa.app.tasbeeh
 
 /**
- * The seven built-in presets of spec §2, in the order the chip row shows them, plus the lookup
+ * The eight built-in presets of spec §2, in the order the chip row shows them, plus the lookup
  * the screen and the store share. Ids are stable: they are the keys the counts are stored under.
  *
  * The transliterations and meanings are plain Kotlin rather than resources because they are data
@@ -9,7 +9,15 @@ package world.taqwa.app.tasbeeh
  * an Arabic interface hides them entirely rather than translating them.
  */
 object TasbeehPresets {
-    const val DEFAULT_ID = "after_prayer"
+    const val DEFAULT_ID = "selawat"
+
+    /** The first chip: blessings on the Prophet, the phrase the owner asked to lead the row. */
+    private val SELAWAT = Dhikr(
+        id = "selawat",
+        arabic = "اللَّهُمَّ صَلِّ عَلَى نَبِيِّنَا مُحَمَّدٍ",
+        transliteration = "Allahumma shalli 'ala nabiyyina Muhammad",
+        meaning = "O Allah, send blessings upon our Prophet Muhammad",
+    )
 
     private val SUBHANALLAH = Dhikr(
         id = "subhanallah",
@@ -64,6 +72,7 @@ object TasbeehPresets {
     private const val SINGLE_TOTAL = 100
 
     val builtIn: List<TasbeehPreset> = listOf(
+        TasbeehPreset("selawat", listOf(DhikrPart(SELAWAT, SINGLE_TOTAL))),
         TasbeehPreset("after_prayer", listOf(DhikrPart(SUBHANALLAH, 33), DhikrPart(ALHAMDULILLAH, 33), DhikrPart(ALLAHU_AKBAR, 34))),
         TasbeehPreset("subhanallah", listOf(DhikrPart(SUBHANALLAH, SINGLE_TOTAL))),
         TasbeehPreset("alhamdulillah", listOf(DhikrPart(ALHAMDULILLAH, SINGLE_TOTAL))),
@@ -73,7 +82,7 @@ object TasbeehPresets {
         TasbeehPreset("subhanallahi_wa_bihamdihi", listOf(DhikrPart(SUBHANALLAHI_WA_BIHAMDIHI, SINGLE_TOTAL))),
     )
 
-    /** The default when nothing has been selected yet, and the fallback after a delete. */
+    /** The default when nothing has been selected yet; older stored selections stay as they are. */
     val default: TasbeehPreset = builtIn.first { it.id == DEFAULT_ID }
 
     /** A user's own phrase: one part, no transliteration, no meaning, shown as typed. */

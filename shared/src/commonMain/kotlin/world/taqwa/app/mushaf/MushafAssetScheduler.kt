@@ -8,3 +8,6 @@ package world.taqwa.app.mushaf
  * is wired into the iOS screen.
  */
 expect fun enqueueMushafAssetDownload(manager: MushafAssetDownloadManager, allowMetered: Boolean = false)
+
+/** Whether the phone is on a metered connection now, for the download card's quota note. */
+expect fun isMeteredNetwork(): Boolean

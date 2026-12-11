@@ -31,6 +31,7 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
@@ -127,6 +128,8 @@ fun TaqwaRow(
      * subtitle is not null): a line that depends on a switch. Null, the row is as it always was.
      */
     revealSubtitle: Boolean? = null,
+    /** Vertical air inside the row; 12 dp by default, less on the compact About blocks. */
+    verticalPadding: Dp = 12.dp,
 ) {
     val colors = LocalTaqwaColors.current
     val clickModifier = when {
@@ -208,7 +211,7 @@ fun TaqwaRow(
             .defaultMinSize(minHeight = 48.dp)
             .then(toggleSemantics)
             .then(clickModifier)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = 16.dp, vertical = verticalPadding),
     ) { measurables, constraints ->
         val width = constraints.maxWidth
         val gap = RowGap.roundToPx()

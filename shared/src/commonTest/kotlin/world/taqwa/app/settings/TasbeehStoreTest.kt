@@ -27,9 +27,17 @@ class TasbeehStoreTest {
     @Test
     fun theSelectionStartsAtTheDefaultAndFollowsSelect() = runTest {
         val store = TasbeehStore(dataStore())
-        assertEquals("after_prayer", store.selectedId.first())
+        assertEquals("selawat", store.selectedId.first())
         store.select("astaghfirullah")
         assertEquals("astaghfirullah", store.selectedId.first())
+    }
+
+    @Test
+    fun anOlderStoredSelectionIsKept() = runTest {
+        val ds = dataStore()
+        TasbeehStore(ds).select("subhanallah")
+        // A fresh reader over the same preferences must not fall back to the new default.
+        assertEquals("subhanallah", TasbeehStore(ds).selectedId.first())
     }
 
     @Test
@@ -191,7 +199,7 @@ class TasbeehStoreTest {
         store.save(TasbeehState(mine.id, 80, 2))
         store.removeCustom(mine.id)
         assertEquals(emptyList(), store.customPresets.first())
-        assertEquals("after_prayer", store.selectedId.first())
+        assertEquals("selawat", store.selectedId.first())
         assertEquals(TasbeehState(mine.id, 0, 1), store.stateOf(mine.id).first())
     }
 

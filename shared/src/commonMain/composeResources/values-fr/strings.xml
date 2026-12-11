@@ -73,6 +73,8 @@
     <string name="prayer_whose_unchecked_body">WahdahApp calcule les horaires pour %2$s selon la méthode %1$s, avec une marge de sécurité.</string>
     <string name="prayer_whose_cautious_body">Les mosquées d’ici suivent des calendriers différents : WahdahApp affiche chaque prière une fois qu’elles l’ont toutes commencée.</string>
     <string name="prayer_whose_calculated_body">Aucun calendrier local n’est connu ici : WahdahApp calcule donc ces horaires avec prudence.</string>
+    <string name="prayer_whose_wahdah_title">Méthode du Conseil de la charia de Wahdah Islamiyah</string>
+    <string name="prayer_whose_wahdah_body">Fajr 17,5° · Isha 18° · Dhuhr +4′ · Maghrib +2′ — le calcul propre à WahdahApp, pas une copie d’une table publiée.</string>
     <string name="prayer_about_these_times">À propos de ces horaires</string>
     <string name="prayer_times_by">Horaires selon %1$s</string>
     <string name="prayer_whose_a11y">%1$s, %2$s. Ouvre la provenance de ces horaires</string>
@@ -134,11 +136,11 @@
     <string name="about_tagline">Gratuit, pour tous, pour toujours.</string>
     <string name="about_privacy_label">CONFIDENTIALITÉ</string>
     <string name="about_stays_title">Tout reste sur votre téléphone</string>
-    <string name="about_stays_body">Position, paramètres, signets et compteurs ne le quittent jamais.</string>
-    <string name="about_online_title">En ligne seulement quand vous le demandez</string>
-    <string name="about_online_body">Rien sur vous n’est envoyé. L’application se connecte uniquement pour télécharger ce que vous demandez — récitations et images des pages du Moushaf depuis des sources publiques — et, une fois la récitation utilisée, pour vérifier une fois par jour la liste des récitateurs.</string>
-    <string name="about_nothing_title">Sans compte, sans publicité, sans suivi</string>
-    <string name="about_nothing_body">Rien où se connecter, rien à vendre.</string>
+    <string name="about_stays_body">La position, les réglages, les signets et les compteurs ne quittent jamais cet appareil.</string>
+    <string name="about_online_title">Seulement ce dont vous avez besoin</string>
+    <string name="about_online_body">L’application ne récupère que les fichiers et données dont une fonction que vous utilisez a besoin — sans publicité, sans traçage et sans vente de données. Les détails sont dans la Politique de confidentialité.</string>
+    <string name="about_nothing_title">Sans publicité, sans traçage</string>
+    <string name="about_nothing_body">Sans publicité, sans analyse et vos données ne sont pas vendues.</string>
     <string name="about_links_label">PLUS</string>
     <string name="about_privacy_policy">Politique de confidentialité</string>
     <string name="about_source">Code source</string>
@@ -247,6 +249,7 @@
     <string name="show_where_differ_detail_here">Quand les calendriers d’ici font commencer une prière à des heures différentes</string>
     <string name="prayer_times_about_row">À propos de ces horaires</string>
     <string name="timetable_auto_authority">Le calendrier publié par %1$s pour ce lieu</string>
+    <string name="timetable_method_body">Conseil de la charia de Wahdah Islamiyah (Fajr 17,5° · Isha 18°) · Aujourd’hui Fajr %1$s, Maghrib %2$s, Isha %3$s</string>
     <string name="timetable_auto_majority">%1$s, suivi par la plupart des mosquées d’ici</string>
     <string name="timetable_auto_cautious">Horaires par précaution : chaque prière une fois que tous les calendriers du lieu l’ont commencée</string>
     <string name="timetable_auto_calculated">Calculé par WahdahApp : aucun calendrier n’est connu pour ce lieu</string>
@@ -371,6 +374,7 @@
     <string name="about_stat_never_before_decider">débuts avant le calendrier qui le fixe</string>
     <string name="about_cautious_checked">Vérifiés d’après les calendriers suivis ici.</string>
     <string name="about_calculated_body">Faute de calendrier sunnite officiel pour %1$s, WahdahApp en calcule un avec prudence : %2$s.</string>
+    <string name="about_wahdah_method_body">WahdahApp utilise la méthode du Conseil de la charia de Wahdah Islamiyah pour %1$s : %2$s.</string>
     <string name="about_asr_heading">Asr</string>
     <string name="about_asr_known">%1$s : %3$s, car c’est l’heure que suivent la plupart des mosquées à %2$s.</string>
     <string name="about_asr_unknown">%1$s : %3$s, l’heure la plus tardive, car l’école majoritaire à %2$s n’est pas connue. Vous pouvez la changer dans les Paramètres.</string>
@@ -383,6 +387,11 @@
 
     <!-- Attribution -->
     <string name="attribution_intro">WahdahApp repose sur le travail que d’autres ont offert. Leurs licences imposent de les citer, et cela leur est dû de toute façon.</string>
+    <string name="attribution_group_quran">Texte du Coran</string>
+    <string name="attribution_group_translations">Traductions</string>
+    <string name="attribution_group_transliteration">Translittération</string>
+    <string name="attribution_group_reciters">Récitateurs</string>
+    <string name="attribution_group_sources">Sources de données</string>
     <string name="credit_calculation">Calcul des horaires de prière</string>
     <string name="credit_calculation_detail">Le moteur propre à WahdahApp. La direction de la qibla est calculée avec Adhan de Batoul Apps, licence MIT.</string>
     <string name="credit_cities">Base de données des villes</string>
@@ -546,6 +555,8 @@
     <string name="quran_juz_page">Juz %1$s · page %2$s</string>
     <string name="mushaf_assets_title">Moushaf de Médine</string>
     <string name="mushaf_assets_body">Les pages imprimées du Moushaf de Médine et les coordonnées des versets font environ 83 Mo à télécharger (environ 77 Mo sur le téléphone). Téléchargez-les une fois, puis le Moushaf s’ouvre hors ligne.</string>
+    <string name="mushaf_assets_body_short">Pages du Mushaf de Médine, une fois · environ 83 Mo.</string>
+    <string name="mushaf_assets_quota_note">Données mobiles · environ 83 Mo.</string>
     <string name="mushaf_assets_download">Télécharger maintenant</string>
     <string name="mushaf_assets_downloading">Téléchargement du Moushaf…</string>
     <string name="mushaf_assets_preparing">Préparation des pages…</string>
@@ -593,12 +604,14 @@
     <!-- The built-in phrases' meanings, shown under a Latin-script interface beside the
          transliteration; Arabic-script interfaces show the phrase itself. -->
     <string name="dhikr_meaning_subhanallah">Gloire à Allah</string>
+    <string name="dhikr_meaning_selawat">Ô Allah, répands Tes bénédictions sur notre Prophète Muhammad</string>
     <string name="dhikr_meaning_alhamdulillah">Toute louange revient à Allah</string>
     <string name="dhikr_meaning_allahu_akbar">Allah est le plus grand</string>
     <string name="dhikr_meaning_astaghfirullah">Je demande pardon à Allah</string>
     <string name="dhikr_meaning_la_ilaha_illallah">Il n’y a de dieu qu’Allah</string>
     <string name="dhikr_meaning_subhanallahi_wa_bihamdihi">Gloire et louange à Allah</string>
     <string name="tasbeeh_preset_after_prayer">Après la prière</string>
+    <string name="tasbeeh_preset_selawat">Salawat</string>
     <string name="tasbeeh_preset_subhanallah">SoubhanAllah</string>
     <string name="tasbeeh_preset_alhamdulillah">Alhamdoulillah</string>
     <string name="tasbeeh_preset_allahu_akbar">Allahou Akbar</string>

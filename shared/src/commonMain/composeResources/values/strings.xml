@@ -81,6 +81,8 @@
     <string name="prayer_whose_unchecked_body">WahdahApp calculates the times for %2$s by the %1$s method, with a safety margin.</string>
     <string name="prayer_whose_cautious_body">Mosques here follow different timetables, so WahdahApp shows each prayer once they have all begun it.</string>
     <string name="prayer_whose_calculated_body">No local timetable is known here, so WahdahApp calculates these times on the safe side.</string>
+    <string name="prayer_whose_wahdah_title">Wahdah Islamiyah Sharia Board method</string>
+    <string name="prayer_whose_wahdah_body">Fajr 17.5° · Isha 18° · Dhuhr +4′ · Maghrib +2′ — WahdahApp’s own calculation, not a copy of a published table.</string>
     <!-- The link to About these times; the screen adds the chevron. -->
     <string name="prayer_about_these_times">About these times</string>
     <string name="prayer_download_pdf">Download PDF schedule</string>
@@ -183,10 +185,10 @@
     <string name="about_privacy_label">PRIVACY</string>
     <string name="about_stays_title">Stays on your phone</string>
     <string name="about_stays_body">Location, settings, bookmarks and counts never leave it.</string>
-    <string name="about_online_title">Online only when you ask</string>
-    <string name="about_online_body">Nothing about you is uploaded. The app goes online only to download what you ask for — recitations and Mushaf page images from public sources — and, once you have used recitation, to check once a day for an updated reciter list.</string>
-    <string name="about_nothing_title">No account, no ads, no analytics</string>
-    <string name="about_nothing_body">Nothing to sign into, nothing to sell.</string>
+    <string name="about_online_title">Only what you need</string>
+    <string name="about_online_body">The app fetches only the files and data a feature you use needs — no ads, no tracking, no selling data. The details are in the Privacy Policy.</string>
+    <string name="about_nothing_title">No ads, no tracking</string>
+    <string name="about_nothing_body">No ads, no analytics, and your data is not sold.</string>
     <string name="about_links_label">MORE</string>
     <string name="about_privacy_policy">Privacy policy</string>
     <string name="about_source">Source code</string>
@@ -299,6 +301,7 @@
     <string name="show_where_differ_detail_here">When the timetables here begin a prayer at different times</string>
     <string name="prayer_times_about_row">About these times</string>
     <string name="timetable_auto_authority">The timetable %1$s publishes for this place</string>
+    <string name="timetable_method_body">Wahdah Islamiyah Sharia Board (Fajr 17.5° · Isha 18°) · Today Fajr %1$s, Maghrib %2$s, Isha %3$s</string>
     <!-- Under Automatic when it follows the timetable most local mosques follow, not an authority’s (London Unified, the ISNA and Karachi conventions): %1$s is its name. -->
     <string name="timetable_auto_majority">%1$s, followed by most mosques here</string>
     <string name="timetable_auto_cautious">Cautious times: each prayer once this place’s timetables have all begun it</string>
@@ -431,6 +434,7 @@
     <string name="about_stat_never_before_decider">starts before the timetable that decides it</string>
     <string name="about_cautious_checked">Checked against the timetables followed here.</string>
     <string name="about_calculated_body">WahdahApp found no official Sunni timetable for %1$s, so it calculates one on the safe side: %2$s.</string>
+    <string name="about_wahdah_method_body">WahdahApp uses the Wahdah Islamiyah Sharia Board method for %1$s: %2$s.</string>
     <string name="about_asr_heading">Asr</string>
     <string name="about_asr_known">%1$s: %3$s, because most mosques in %2$s follow it.</string>
     <string name="about_asr_unknown">%1$s: %3$s, the later time, because %2$s’s majority school is not known. You can change it in Settings.</string>
@@ -443,6 +447,11 @@
 
     <!-- Attribution -->
     <string name="attribution_intro">WahdahApp is built on work other people gave away. Their licences require credit, and it is owed regardless.</string>
+    <string name="attribution_group_quran">Quran text</string>
+    <string name="attribution_group_translations">Translations</string>
+    <string name="attribution_group_transliteration">Transliteration</string>
+    <string name="attribution_group_reciters">Reciters</string>
+    <string name="attribution_group_sources">Data sources</string>
 
     <string name="attribution_origin_title">WahdahApp</string>
     <string name="attribution_origin_body">WahdahApp is developed from the open-source Taqwa project (by Mohamed Abulgasem) with modifications to prayer-time calculation, the visual theme, and local feature integration.</string>
@@ -614,6 +623,8 @@
     <string name="quran_juz_page">Juz %1$s · Page %2$s</string>
     <string name="mushaf_assets_title">Mushaf Madinah</string>
     <string name="mushaf_assets_body">The printed Madinah Mushaf pages and ayah coordinates are about 83 MB to download (about 77 MB on the phone). Download them once, then the Mushaf opens offline.</string>
+    <string name="mushaf_assets_body_short">Madinah Mushaf pages, once · about 83 MB.</string>
+    <string name="mushaf_assets_quota_note">Mobile data · about 83 MB.</string>
     <string name="mushaf_assets_download">Download now</string>
     <string name="mushaf_assets_download_mobile">Download using mobile data</string>
     <string name="mushaf_assets_needs_wifi">You're on mobile data. This download is about 83 MB.</string>
@@ -667,12 +678,14 @@
     <!-- The built-in phrases' meanings, shown under a Latin-script interface beside the
          transliteration; Arabic-script interfaces show the phrase itself. -->
     <string name="dhikr_meaning_subhanallah">Glory be to Allah</string>
+    <string name="dhikr_meaning_selawat">O Allah, send blessings upon our Prophet Muhammad</string>
     <string name="dhikr_meaning_alhamdulillah">All praise is due to Allah</string>
     <string name="dhikr_meaning_allahu_akbar">Allah is the Greatest</string>
     <string name="dhikr_meaning_astaghfirullah">I seek Allah’s forgiveness</string>
     <string name="dhikr_meaning_la_ilaha_illallah">There is no god but Allah</string>
     <string name="dhikr_meaning_subhanallahi_wa_bihamdihi">Glory and praise be to Allah</string>
     <string name="tasbeeh_preset_after_prayer">After prayer</string>
+    <string name="tasbeeh_preset_selawat">Salawat</string>
     <string name="tasbeeh_preset_subhanallah">SubhanAllah</string>
     <string name="tasbeeh_preset_alhamdulillah">Alhamdulillah</string>
     <string name="tasbeeh_preset_allahu_akbar">Allahu Akbar</string>

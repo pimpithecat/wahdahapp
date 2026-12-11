@@ -69,8 +69,24 @@ class TasbeehViewModelTest {
      * The view model's scope is the test's, so the 300 ms debounce runs on virtual time:
      * `advanceTimeBy` is the clock, and no test has to sleep for a third of a second.
      */
-    private fun TestScope.viewModel(store: TasbeehStore, haptics: Haptics = FakeHaptics()) =
-        TasbeehViewModel(store, haptics, backgroundScope)
+    private suspend fun TestScope.viewModel(
+        store: TasbeehStore,
+        haptics: Haptics = FakeHaptics(),
+        preset: String? = "after_prayer",
+    ): TasbeehViewModel {
+        // Most cases here are about the post-prayer set's 33 · 33 · 34, so they ask for it
+        // explicitly now that a fresh install opens on the salawat chip.
+        preset?.let { store.select(it) }
+        return TasbeehViewModel(store, haptics, backgroundScope)
+    }
+
+    @Test
+    fun aFreshInstallOpensOnTheSalawatChip() = runTest {
+        val vm = TasbeehViewModel(TasbeehStore(dataStore()), FakeHaptics(), backgroundScope)
+        runCurrent()
+        assertEquals("selawat", vm.state.value.preset.id)
+        assertEquals(100, vm.state.value.preset.total)
+    }
 
     @Test
     fun eachTapEventFiresItsOwnHaptic() = runTest {
@@ -211,7 +227,7 @@ class TasbeehViewModelTest {
         vm.removeCustom("custom_4242")
         val after = vm.state.first { !it.preset.custom }
         // Deleting the phrase on screen falls back to the default preset, and its count goes too.
-        assertEquals("after_prayer", after.preset.id)
+        assertEquals("selawat", after.preset.id)
         assertEquals(emptyList(), after.custom)
         assertEquals(emptyList(), store.customPresets.first())
         assertEquals(TasbeehState("custom_4242", 0, 1), store.stateOf("custom_4242").first())
@@ -345,7 +361,7 @@ class TasbeehViewModelTest {
         store.select("subhanallah")
         store.save(TasbeehState("subhanallah", 20, 1))
 
-        val vm = viewModel(store)
+        val vm = viewModel(store, preset = null)
         runCurrent()
 
         val opened = vm.state.first { it.preset.id == "subhanallah" }
@@ -375,14 +391,14 @@ class TasbeehViewModelTest {
     fun aStoredSelectionOfAMissingCustomFallsBackToTheDefault() = runTest {
         val store = TasbeehStore(dataStore())
         store.select("custom_9999")
-        store.save(TasbeehState("after_prayer", 7, 1))
+        store.save(TasbeehState("selawat", 7, 1))
 
-        val vm = viewModel(store)
+        val vm = viewModel(store, preset = null)
         runCurrent()
 
         // The fallback brings its own stored count with it, so the read plainly completed.
-        assertEquals(TasbeehState("after_prayer", 7, 1), vm.state.first { it.state.count == 7 }.state)
-        assertEquals("after_prayer", vm.state.value.preset.id)
+        assertEquals(TasbeehState("selawat", 7, 1), vm.state.first { it.state.count == 7 }.state)
+        assertEquals("selawat", vm.state.value.preset.id)
         assertTrue(vm.state.value.custom.isEmpty())
     }
 

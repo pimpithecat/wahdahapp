@@ -13,9 +13,10 @@ class TasbeehPresetsTest {
      * and 33 is a third of a set rather than a count anything is said on its own.
      */
     @Test
-    fun theSevenBuiltInsAreInSpecOrderAndEveryOneOfThemCountsToAHundred() {
+    fun theEightBuiltInsAreInSpecOrderAndEveryOneOfThemCountsToAHundred() {
         assertEquals(
             listOf(
+                "selawat" to 100,
                 "after_prayer" to 100,
                 "subhanallah" to 100,
                 "alhamdulillah" to 100,
@@ -36,17 +37,18 @@ class TasbeehPresetsTest {
             TasbeehPresets.builtIn.map { preset -> preset.parts.map { it.count } }.filter { it.size > 1 },
         )
         assertEquals(
-            listOf(100, 100, 100, 100, 100, 100),
+            listOf(100, 100, 100, 100, 100, 100, 100),
             TasbeehPresets.builtIn.filter { it.parts.size == 1 }.map { it.total },
         )
     }
 
     @Test
-    fun theDefaultIsThePostPrayerSetOfThreeParts() {
-        assertEquals("after_prayer", TasbeehPresets.DEFAULT_ID)
+    fun theDefaultIsTheSalawatChip() {
+        assertEquals("selawat", TasbeehPresets.DEFAULT_ID)
         val parts = TasbeehPresets.default.parts
-        assertEquals(listOf(33, 33, 34), parts.map { it.count })
-        assertEquals(listOf("subhanallah", "alhamdulillah", "allahu_akbar"), parts.map { it.dhikr.id })
+        assertEquals(listOf(100), parts.map { it.count })
+        assertEquals(listOf("selawat"), parts.map { it.dhikr.id })
+        assertEquals("اللَّهُمَّ صَلِّ عَلَى نَبِيِّنَا مُحَمَّدٍ", parts.single().dhikr.arabic)
     }
 
     @Test

@@ -61,6 +61,8 @@ import world.taqwa.app.resources.prayer_about_these_times
 import world.taqwa.app.resources.prayer_times_by
 import world.taqwa.app.resources.prayer_whose_a11y
 import world.taqwa.app.resources.prayer_whose_calculated_body
+import world.taqwa.app.resources.prayer_whose_wahdah_body
+import world.taqwa.app.resources.prayer_whose_wahdah_title
 import world.taqwa.app.resources.prayer_whose_cautious_body
 import world.taqwa.app.resources.prayer_whose_checked_body
 import world.taqwa.app.resources.prayer_whose_checked_title
@@ -91,7 +93,11 @@ private fun whoseTitle(whose: WhoseTimes): String {
         EntryClass.A, EntryClass.B -> stringResource(Res.string.prayer_whose_checked_title, name)
         EntryClass.C -> stringResource(Res.string.timetable_cautious)
         EntryClass.D_AUTHORITY -> stringResource(Res.string.prayer_whose_unchecked_title, name)
-        EntryClass.D_NONE -> stringResource(Res.string.timetable_calculated)
+        EntryClass.D_NONE -> if (whose.shortNameKey == "method_wahdah_islamiyah") {
+            stringResource(Res.string.prayer_whose_wahdah_title)
+        } else {
+            stringResource(Res.string.timetable_calculated)
+        }
     }
 }
 
@@ -103,7 +109,11 @@ private fun whoseSentence(whose: WhoseTimes, place: String): String {
         EntryClass.A, EntryClass.B -> stringResource(Res.string.prayer_whose_checked_body, name, isolated(place))
         EntryClass.C -> stringResource(Res.string.prayer_whose_cautious_body)
         EntryClass.D_AUTHORITY -> stringResource(Res.string.prayer_whose_unchecked_body, name, isolated(place))
-        EntryClass.D_NONE -> stringResource(Res.string.prayer_whose_calculated_body)
+        EntryClass.D_NONE -> if (whose.shortNameKey == "method_wahdah_islamiyah") {
+            stringResource(Res.string.prayer_whose_wahdah_body)
+        } else {
+            stringResource(Res.string.prayer_whose_calculated_body)
+        }
     }
 }
 

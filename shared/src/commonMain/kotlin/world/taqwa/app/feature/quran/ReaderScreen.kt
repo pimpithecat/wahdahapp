@@ -153,6 +153,8 @@ fun ReaderScreen(
     // answered it (spec §15.5). This reader answers a request made while it is open, not the last
     // one made anywhere: remembered before the surah loads, so a bump while it loads still counts.
     var answeredJump by remember { mutableStateOf(recitation.jumpToken) }
+    val listState = rememberLazyListState()
+    val headerCollapsed = rememberReaderHeaderCollapsed(listState)
 
     // safeDrawing, not systemBars: held sideways the navigation bar and the camera cutout move
     // to the left and right edges, and only safeDrawing reports those.
@@ -172,12 +174,12 @@ fun ReaderScreen(
             onOpenSheet = { showSheet = true },
             recitation = recitation.header,
             onRecitation = { ready?.let { recitation.onHeader(it.surah.number, headerAyah) } },
+            collapsed = headerCollapsed,
         )
 
         if (ready == null) return@Column
 
         val hasBasmala = ready.basmala != null
-        val listState = rememberLazyListState()
         val jumpOffsetPx = with(LocalDensity.current) { 8.dp.roundToPx() }
         var selectedAyah by remember(ready.surah.number) {
             mutableStateOf(initialAyah.takeIf { selectInitialAyah })

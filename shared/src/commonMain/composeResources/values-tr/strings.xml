@@ -75,6 +75,8 @@
     <string name="prayer_whose_unchecked_body">WahdahApp, %2$s vakitlerini %1$s yöntemiyle, bir güvenlik payı ekleyerek hesaplar.</string>
     <string name="prayer_whose_cautious_body">Buradaki camiler farklı takvimlere uyuyor; WahdahApp her namazı, hepsinde vakit girdikten sonra gösterir.</string>
     <string name="prayer_whose_calculated_body">Burada bilinen yerel bir takvim yok; WahdahApp bu vakitleri ihtiyatlı biçimde hesaplar.</string>
+    <string name="prayer_whose_wahdah_title">Wahdah İslamiyye Şeri Kurulu yöntemi</string>
+    <string name="prayer_whose_wahdah_body">Fecr 17,5° · Yatsı 18° · Öğle +4′ · Akşam +2′ — WahdahApp’in kendi hesabı, yayımlanmış bir tablonun kopyası değil.</string>
     <string name="prayer_about_these_times">Bu vakitler hakkında</string>
     <string name="prayer_times_by">%1$s vakitleri</string>
     <string name="prayer_whose_a11y">%1$s, %2$s. Vakitlerin kaynağını açar</string>
@@ -135,11 +137,11 @@
     <string name="about_tagline">Ücretsiz, herkes için, kalıcı olarak.</string>
     <string name="about_privacy_label">GİZLİLİK</string>
     <string name="about_stays_title">Telefonunuzda kalır</string>
-    <string name="about_stays_body">Konum, ayarlar, yer imleri ve sayaçlar telefonunuzdan çıkmaz.</string>
-    <string name="about_online_title">Yalnızca siz isteyince çevrimiçi</string>
-    <string name="about_online_body">Sizinle ilgili hiçbir şey yüklenmez. Uygulama yalnızca istediğiniz şeyleri indirmek için — tilavetler ve Mushaf sayfa görüntüleri, herkese açık kaynaklardan — ve tilaveti kullandıktan sonra günde bir kez güncel kâri listesini denetlemek için çevrimiçi olur.</string>
-    <string name="about_nothing_title">Hesap yok, reklam yok, analiz yok</string>
-    <string name="about_nothing_body">Giriş yapılacak bir şey yok, satılacak bir şey yok.</string>
+    <string name="about_stays_body">Konum, ayarlar, yer imleri ve sayımlar bu cihazdan asla çıkmaz.</string>
+    <string name="about_online_title">Yalnızca ihtiyacınız olan</string>
+    <string name="about_online_body">Uygulama yalnızca kullandığınız bir özelliğin ihtiyaç duyduğu dosya ve verileri alır — reklam yok, izleme yok, veri satışı yok. Ayrıntılar Gizlilik Politikası’ndadır.</string>
+    <string name="about_nothing_title">Reklam yok, izleme yok</string>
+    <string name="about_nothing_body">Reklam yok, analiz yok ve verileriniz satılmaz.</string>
     <string name="about_links_label">DAHA FAZLASI</string>
     <string name="about_privacy_policy">Gizlilik politikası</string>
     <string name="about_source">Kaynak kodu</string>
@@ -248,6 +250,7 @@
     <string name="show_where_differ_detail_here">Buradaki takvimler bir namazı farklı saatlerde başlattığında</string>
     <string name="prayer_times_about_row">Bu vakitler hakkında</string>
     <string name="timetable_auto_authority">%1$s tarafından bu yer için yayımlanan takvim</string>
+    <string name="timetable_method_body">Wahdah İslamiyye Şeri Kurulu (Fecr 17,5° · Yatsı 18°) · Bugün Fecr %1$s, Akşam %2$s, Yatsı %3$s</string>
     <string name="timetable_auto_majority">%1$s; buradaki camilerin çoğu buna uyuyor</string>
     <string name="timetable_auto_cautious">İhtiyatlı vakitler: her namaz, buradaki takvimlerin hepsinde başladıktan sonra</string>
     <string name="timetable_auto_calculated">WahdahApp hesabı: bu yer için bilinen bir takvim yok</string>
@@ -372,6 +375,7 @@
     <string name="about_stat_never_before_decider">onu belirleyen takvimin vaktinden önce başlangıç</string>
     <string name="about_cautious_checked">Burada uyulan takvimlerle karşılaştırıldı.</string>
     <string name="about_calculated_body">WahdahApp, %1$s için resmî bir Sünni takvim bulamadı; bu yüzden ihtiyatlı biçimde hesaplıyor: %2$s.</string>
+    <string name="about_wahdah_method_body">WahdahApp, %1$s için Wahdah İslamiyye Şeri Kurulu yöntemini kullanır: %2$s.</string>
     <string name="about_asr_heading">İkindi</string>
     <string name="about_asr_known">%1$s: %3$s; çünkü %2$s camilerinin çoğu buna uyuyor.</string>
     <string name="about_asr_unknown">%1$s: %3$s, yani daha geç vakit; çünkü %2$s için çoğunluğun mezhebi bilinmiyor. Bunu Ayarlar’dan değiştirebilirsiniz.</string>
@@ -384,6 +388,11 @@
 
     <!-- Kaynaklar -->
     <string name="attribution_intro">WahdahApp, başkalarının karşılıksız verdiği emeğin üzerine kuruldu. Lisansları anılmalarını gerektiriyor; zaten hakları da bu.</string>
+    <string name="attribution_group_quran">Kur’an metni</string>
+    <string name="attribution_group_translations">Çeviriler</string>
+    <string name="attribution_group_transliteration">Translitasyon</string>
+    <string name="attribution_group_reciters">Kâriler</string>
+    <string name="attribution_group_sources">Veri kaynakları</string>
     <string name="credit_calculation">Namaz vakti hesaplaması</string>
     <string name="credit_calculation_detail">WahdahApp’nın kendi motoru. Kıble yönü, Batoul Apps’in Adhan kütüphanesiyle hesaplanır (MIT lisansı).</string>
     <string name="credit_cities">Şehir veritabanı</string>
@@ -546,6 +555,8 @@
     <string name="quran_juz_page">%1$s. cüz · %2$s. sayfa</string>
     <string name="mushaf_assets_title">Medine Mushafı</string>
     <string name="mushaf_assets_body">Basılı Medine Mushafı sayfaları ve ayet koordinatları indirmek için yaklaşık 83 MB’tır (telefonda yaklaşık 77 MB). Bir kez indirin, ardından Mushaf çevrimdışı açılır.</string>
+    <string name="mushaf_assets_body_short">Medine Mushaf sayfaları, bir kez · yaklaşık 83 MB.</string>
+    <string name="mushaf_assets_quota_note">Mobil veri · yaklaşık 83 MB.</string>
     <string name="mushaf_assets_download">Şimdi indir</string>
     <string name="mushaf_assets_downloading">Mushaf indiriliyor…</string>
     <string name="mushaf_assets_preparing">Sayfalar hazırlanıyor…</string>
@@ -593,12 +604,14 @@
     <!-- Hazır zikirlerin anlamları; Latin harfli arayüzde okunuşun altında görünür, Arap harfli
          arayüzde ise zikrin kendisi gösterilir. -->
     <string name="dhikr_meaning_subhanallah">Allah’ı her türlü eksiklikten tenzih ederim</string>
+    <string name="dhikr_meaning_selawat">Allah’ım, Peygamberimiz Muhammed’e rahmet eyle</string>
     <string name="dhikr_meaning_alhamdulillah">Hamd yalnızca Allah’a mahsustur</string>
     <string name="dhikr_meaning_allahu_akbar">Allah her şeyden yücedir</string>
     <string name="dhikr_meaning_astaghfirullah">Allah’tan bağışlanma dilerim</string>
     <string name="dhikr_meaning_la_ilaha_illallah">Allah’tan başka ilah yoktur</string>
     <string name="dhikr_meaning_subhanallahi_wa_bihamdihi">Allah’ı hamd ile tenzih ederim</string>
     <string name="tasbeeh_preset_after_prayer">Namaz sonrası</string>
+    <string name="tasbeeh_preset_selawat">Salavat</string>
     <string name="tasbeeh_preset_subhanallah">Sübhanallah</string>
     <string name="tasbeeh_preset_alhamdulillah">Elhamdülillah</string>
     <string name="tasbeeh_preset_allahu_akbar">Allahu ekber</string>

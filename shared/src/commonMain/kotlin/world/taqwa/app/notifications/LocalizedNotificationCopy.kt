@@ -241,8 +241,8 @@ class LocalizedNotificationCopy(private val format: PlatformFormat) : Notificati
                 duha = "Duha",
                 duhaBestBody = "Waktu terbaik untuk salat Duha · hingga pukul {time}",
                 duhaStartBody = "Telah masuk waktu Duha · hingga pukul {time}",
-                iqamaBody = "Pengingat iqamah · {minutes} menit setelah azan",
-                iqamaChannel = "Pengingat iqamah",
+                iqamaBody = "Pengingat ikamah · {minutes} menit setelah azan",
+                iqamaChannel = "Pengingat ikamah",
                 silent = "Senyap", notification = "Nada notifikasi", takbir = "Takbir", adhan = "Azan",
             ),
             UiLanguage.URDU to Words(

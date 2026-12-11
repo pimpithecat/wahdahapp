@@ -68,6 +68,8 @@
     <string name="prayer_whose_unchecked_body">WahdahApp menghitung waktu untuk %2$s dengan metode %1$s, ditambah margin pengaman.</string>
     <string name="prayer_whose_cautious_body">Masjid di sini mengikuti jadwal yang berbeda, jadi WahdahApp menampilkan setiap salat setelah waktunya masuk di semua jadwal itu.</string>
     <string name="prayer_whose_calculated_body">Belum ada jadwal setempat yang diketahui di sini, jadi WahdahApp menghitung waktu ini dengan memilih yang lebih aman.</string>
+    <string name="prayer_whose_wahdah_title">Metode Dewan Syariah WI</string>
+    <string name="prayer_whose_wahdah_body">Subuh 17,5° · Isya 18° · Dzuhur +4′ · Maghrib +2′ — metode perhitungan WahdahApp, bukan salinan jadwal terbitan.</string>
     <string name="prayer_about_these_times">Tentang waktu ini</string>
     <string name="prayer_download_pdf">Unduh Jadwal PDF</string>
     <string name="prayer_pdf_title">Jadwal Salat PDF</string>
@@ -134,11 +136,11 @@
     <string name="about_tagline">Gratis, untuk semua, selamanya.</string>
     <string name="about_privacy_label">PRIVASI</string>
     <string name="about_stays_title">Tetap di ponsel Anda</string>
-    <string name="about_stays_body">Lokasi, pengaturan, penanda, dan hitungan tidak pernah keluar dari ponsel.</string>
-    <string name="about_online_title">Online hanya bila Anda minta</string>
-    <string name="about_online_body">Tidak ada data tentang Anda yang diunggah. Aplikasi hanya online untuk mengunduh yang Anda minta — tilawah dan gambar halaman Mushaf dari sumber publik — dan, setelah Anda memakai tilawah, untuk memeriksa sekali sehari daftar qari terbaru.</string>
-    <string name="about_nothing_title">Tanpa akun, tanpa iklan, tanpa analitik</string>
-    <string name="about_nothing_body">Tidak ada akun untuk masuk, tidak ada data untuk dijual.</string>
+    <string name="about_stays_body">Lokasi, pengaturan, penanda, dan hitungan tidak pernah meninggalkan perangkat ini.</string>
+    <string name="about_online_title">Hanya yang Anda butuhkan</string>
+    <string name="about_online_body">Aplikasi hanya mengambil berkas dan data yang diperlukan fitur yang Anda pakai — tanpa iklan, tanpa pelacakan, tanpa menjual data. Rinciannya ada di Kebijakan Privasi.</string>
+    <string name="about_nothing_title">Tanpa iklan, tanpa pelacakan</string>
+    <string name="about_nothing_body">Tanpa iklan, tanpa analitik, dan data Anda tidak dijual.</string>
     <string name="about_links_label">LAINNYA</string>
     <string name="about_privacy_policy">Kebijakan privasi</string>
     <string name="about_source">Kode sumber</string>
@@ -241,6 +243,7 @@
     <string name="show_where_differ_detail_here">Saat jadwal-jadwal di sini memulai salat pada waktu yang berbeda</string>
     <string name="prayer_times_about_row">Tentang waktu ini</string>
     <string name="timetable_auto_authority">Jadwal yang diterbitkan %1$s untuk tempat ini</string>
+    <string name="timetable_method_body">Dewan Syariah WI (Subuh 17,5° · Isya 18°) · Hari ini Subuh %1$s, Maghrib %2$s, Isya %3$s</string>
     <string name="timetable_auto_majority">%1$s, diikuti kebanyakan masjid di sini</string>
     <string name="timetable_auto_cautious">Waktu ihtiyat: setiap salat setelah semua jadwal di tempat ini memulainya</string>
     <string name="timetable_auto_calculated">Dihitung oleh WahdahApp: tidak ada jadwal yang diketahui untuk tempat ini</string>
@@ -364,6 +367,7 @@
     <string name="about_stat_never_before_decider">awal waktu sebelum jadwal yang menentukannya</string>
     <string name="about_cautious_checked">Dicocokkan dengan jadwal-jadwal yang diikuti di sini.</string>
     <string name="about_calculated_body">WahdahApp tidak menemukan jadwal Sunni resmi untuk %1$s, jadi WahdahApp menghitungnya dengan memilih yang lebih aman: %2$s.</string>
+    <string name="about_wahdah_method_body">WahdahApp memakai metode Dewan Syariah Wahdah Islamiyah untuk %1$s: %2$s.</string>
     <string name="about_asr_heading">Ashar</string>
     <string name="about_asr_known">%1$s: %3$s, karena kebanyakan masjid di %2$s mengikutinya.</string>
     <string name="about_asr_unknown">%1$s: %3$s, waktu yang lebih akhir, karena mazhab mayoritas di %2$s tidak diketahui. Anda dapat mengubahnya di Pengaturan.</string>
@@ -376,6 +380,11 @@
 
     <!-- Attribution -->
     <string name="attribution_intro">WahdahApp dibangun di atas karya yang dibagikan cuma-cuma oleh orang lain. Lisensi mereka mewajibkan penyebutan, dan itu memang hak mereka.</string>
+    <string name="attribution_group_quran">Teks Al-Qur'an</string>
+    <string name="attribution_group_translations">Terjemahan</string>
+    <string name="attribution_group_transliteration">Transliterasi</string>
+    <string name="attribution_group_reciters">Qari</string>
+    <string name="attribution_group_sources">Sumber data</string>
 
     <string name="attribution_origin_title">WahdahApp</string>
     <string name="attribution_origin_body">WahdahApp dikembangkan berdasarkan proyek open-source Taqwa (karya Mohamed Abulgasem) dengan modifikasi kalkulasi waktu salat, tema visual, dan integrasi fitur lokal.</string>
@@ -536,6 +545,8 @@
     <string name="quran_juz_page">Juz %1$s · Halaman %2$s</string>
     <string name="mushaf_assets_title">Mushaf Madinah</string>
     <string name="mushaf_assets_body">Halaman Mushaf Madinah dan koordinat ayat berukuran sekitar 83 MB untuk diunduh (sekitar 77 MB di ponsel). Unduh sekali, lalu Mushaf bisa dibuka tanpa internet.</string>
+    <string name="mushaf_assets_body_short">Halaman Mushaf Madinah, sekali · sekitar 83 MB.</string>
+    <string name="mushaf_assets_quota_note">Data seluler · sekitar 83 MB.</string>
     <string name="mushaf_assets_download">Unduh sekarang</string>
     <string name="mushaf_assets_downloading">Mengunduh Mushaf…</string>
     <string name="mushaf_assets_preparing">Menyiapkan halaman…</string>
@@ -580,12 +591,14 @@
     <string name="tasbeeh_of">dari %1$s</string>
     <string name="tasbeeh_hint">Ketuk di mana saja untuk menghitung</string>
     <string name="dhikr_meaning_subhanallah">Mahasuci Allah</string>
+    <string name="dhikr_meaning_selawat">Ya Allah, limpahkan salawat kepada Nabi kami Muhammad</string>
     <string name="dhikr_meaning_alhamdulillah">Segala puji bagi Allah</string>
     <string name="dhikr_meaning_allahu_akbar">Allah Mahabesar</string>
     <string name="dhikr_meaning_astaghfirullah">Aku memohon ampun kepada Allah</string>
     <string name="dhikr_meaning_la_ilaha_illallah">Tiada tuhan selain Allah</string>
     <string name="dhikr_meaning_subhanallahi_wa_bihamdihi">Mahasuci Allah dan segala puji bagi-Nya</string>
     <string name="tasbeeh_preset_after_prayer">Setelah salat</string>
+    <string name="tasbeeh_preset_selawat">اللهم صل على نبينا محمد</string>
     <string name="tasbeeh_preset_subhanallah">Subhanallah</string>
     <string name="tasbeeh_preset_alhamdulillah">Alhamdulillah</string>
     <string name="tasbeeh_preset_allahu_akbar">Allahu Akbar</string>
@@ -721,16 +734,16 @@
     <string name="notifications_duha_best_detail">Pertengahan antara terbit dan Dzuhur</string>
     <string name="notifications_duha_start">Begitu waktunya masuk</string>
     <string name="notifications_duha_start_detail">%1$s menit atau lebih setelah terbit</string>
-    <string name="notifications_iqama">Pengingat iqamah</string>
+    <string name="notifications_iqama">Pengingat ikamah</string>
     <string name="notifications_iqama_subtitle">Beberapa menit setelah azan, bukan jadwal masjid Anda</string>
     <string name="notifications_iqama_note">Atur menit tiap salat di barisnya di bawah Salat.</string>
     <plurals name="notifications_iqama_after">
-        <item quantity="other">Iqamah %1$s menit setelah azan</item>
+        <item quantity="other">Ikamah %1$s menit setelah azan</item>
     </plurals>
     <string name="notifications_iqama_off">Nonaktif</string>
     <string name="notifications_section_sound">SUARA</string>
-    <string name="notifications_section_iqama">PENGINGAT IQAMAH</string>
-    <string name="notifications_iqama_not_friday">Tidak ada pengingat iqamah pada hari Jumat: khotbah lebih dulu.</string>
+    <string name="notifications_section_iqama">PENGINGAT IKAMAH</string>
+    <string name="notifications_iqama_not_friday">Tidak ada pengingat ikamah pada hari Jumat: khotbah lebih dulu.</string>
     <string name="prayer_pdf_saved">PDF tersimpan di Downloads: %1$s</string>
     <string name="prayer_pdf_failed">PDF tidak dapat disimpan. Periksa ruang penyimpanan, lalu coba lagi.</string>
     <string name="prayer_pdf_unsupported">Ekspor PDF memerlukan Android 10 atau lebih baru.</string>

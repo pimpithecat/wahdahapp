@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
@@ -39,17 +40,14 @@ import world.taqwa.app.design.LocalTaqwaDark
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.CardDivider
 import world.taqwa.app.design.components.TaqwaRow
+import world.taqwa.app.design.components.drawExternalLink
 import world.taqwa.app.i18n.uiLanguage
 import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.about_icon_open_website
 import world.taqwa.app.resources.about_licence
 import world.taqwa.app.resources.about_licence_value
-import world.taqwa.app.resources.about_links_label
-import world.taqwa.app.resources.about_nothing_body
-import world.taqwa.app.resources.about_nothing_title
 import world.taqwa.app.resources.about_online_body
 import world.taqwa.app.resources.about_online_title
-import world.taqwa.app.resources.about_privacy_label
 import world.taqwa.app.resources.about_privacy_policy
 import world.taqwa.app.resources.about_source
 import world.taqwa.app.resources.about_source_value
@@ -85,19 +83,19 @@ fun AboutScreen(onBack: () -> Unit) {
     SettingsScaffold(stringResource(Res.string.settings_about), onBack) {
         SettingsCard {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp),
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
                     // The product name, in Latin script in both locales, as on the icon.
                     Text("WahdahApp", style = TaqwaText.screenTitle, color = colors.textPrimary)
-                    Spacer(Modifier.height(6.dp))
+                    Spacer(Modifier.height(2.dp))
                     Text(
                         version,
                         style = TaqwaText.caption,
                         color = colors.textSecondary,
                     )
-                    Spacer(Modifier.height(12.dp))
+                    Spacer(Modifier.height(4.dp))
                     Text(stringResource(Res.string.about_tagline), style = TaqwaText.rowLabel, color = colors.textPrimary)
                 }
                 Spacer(Modifier.width(16.dp))
@@ -106,33 +104,54 @@ fun AboutScreen(onBack: () -> Unit) {
             }
         }
 
-        Spacer(Modifier.height(28.dp))
-        SectionLabel(stringResource(Res.string.about_privacy_label))
+        Spacer(Modifier.height(4.dp))
         SettingsCard {
-            TaqwaRow(stringResource(Res.string.about_stays_title), subtitle = stringResource(Res.string.about_stays_body))
+            TaqwaRow(stringResource(Res.string.about_stays_title), subtitle = stringResource(Res.string.about_stays_body), verticalPadding = 4.dp)
             CardDivider()
-            TaqwaRow(stringResource(Res.string.about_online_title), subtitle = stringResource(Res.string.about_online_body))
-            CardDivider()
-            TaqwaRow(stringResource(Res.string.about_nothing_title), subtitle = stringResource(Res.string.about_nothing_body))
+            TaqwaRow(stringResource(Res.string.about_online_title), subtitle = stringResource(Res.string.about_online_body), verticalPadding = 4.dp)
         }
+        Spacer(Modifier.height(4.dp))
+        SettingsCard {
+            // Two columns, two rows: the same four links in one card, without a 4-row list that
+            // made About taller than the rest of Settings together.
+            Column {
+                Row(Modifier.fillMaxWidth()) {
+                    LinkCell(stringResource(Res.string.about_website), forward, Modifier.weight(1f)) { open(website) }
+                    Box(Modifier.width(1.dp).height(48.dp).background(LocalTaqwaColors.current.hairline))
+                    LinkCell(stringResource(Res.string.about_privacy_policy), forward, Modifier.weight(1f)) { open(policy) }
+                }
+                CardDivider()
+                Row(Modifier.fillMaxWidth()) {
+                    LinkCell(stringResource(Res.string.about_source), forward, Modifier.weight(1f)) { open(AboutLinks.SOURCE) }
+                    Box(Modifier.width(1.dp).height(48.dp).background(LocalTaqwaColors.current.hairline))
+                    LinkCell(stringResource(Res.string.about_licence), forward, Modifier.weight(1f)) { open(AboutLinks.LICENCE) }
+                }
+            }
+        }
+    }
+}
 
-        Spacer(Modifier.height(28.dp))
-        SectionLabel(stringResource(Res.string.about_links_label))
-        SettingsCard {
-            LinkRow(stringResource(Res.string.about_website), stringResource(Res.string.about_website_value), forward) {
-                open(website)
-            }
-            CardDivider()
-            LinkRow(stringResource(Res.string.about_privacy_policy), null, forward) { open(policy) }
-            CardDivider()
-            LinkRow(stringResource(Res.string.about_source), stringResource(Res.string.about_source_value), forward) {
-                open(AboutLinks.SOURCE)
-            }
-            CardDivider()
-            LinkRow(stringResource(Res.string.about_licence), stringResource(Res.string.about_licence_value), forward) {
-                open(AboutLinks.LICENCE)
-            }
-        }
+/** One compact half-width link in About's four-link card. */
+@Composable
+private fun LinkCell(label: String, forward: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val colors = LocalTaqwaColors.current
+    Row(
+        modifier
+            .height(48.dp)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            label,
+            style = TaqwaText.rowLabel,
+            color = colors.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Spacer(Modifier.width(8.dp))
+        Canvas(Modifier.size(16.dp)) { drawExternalLink(colors.textTertiary, forward) }
     }
 }
 
@@ -150,7 +169,7 @@ private fun AppIconTile(contentDescription: String, onClick: () -> Unit) {
     val shape = RoundedCornerShape(14.dp)
     Box(
         Modifier
-            .size(56.dp)
+            .size(40.dp)
             .clip(shape)
             .background(colors.surface)
             .border(1.dp, colors.hairline, shape)
@@ -160,7 +179,7 @@ private fun AppIconTile(contentDescription: String, onClick: () -> Unit) {
         Image(
             painter = painterResource(if (dark) Res.drawable.wahdah_mark_dark else Res.drawable.wahdah_mark),
             contentDescription = null,
-            modifier = Modifier.fillMaxSize().padding(5.dp),
+            modifier = Modifier.fillMaxSize().padding(3.dp),
             contentScale = ContentScale.Fit,
         )
     }

@@ -7,13 +7,19 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.LayoutDirection
@@ -22,10 +28,17 @@ import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.CardDivider
+import world.taqwa.app.design.components.SettingsReveal
+import world.taqwa.app.design.components.drawChevron
 import world.taqwa.app.design.components.drawExternalLink
 import world.taqwa.app.quran.TextKind
 import world.taqwa.app.quran.TranslationInfo
 import world.taqwa.app.resources.Res
+import world.taqwa.app.resources.attribution_group_quran
+import world.taqwa.app.resources.attribution_group_reciters
+import world.taqwa.app.resources.attribution_group_sources
+import world.taqwa.app.resources.attribution_group_transliteration
+import world.taqwa.app.resources.attribution_group_translations
 import world.taqwa.app.resources.attribution_intro
 import world.taqwa.app.resources.attribution_origin_body
 import world.taqwa.app.resources.attribution_origin_title
@@ -58,9 +71,12 @@ import world.taqwa.app.resources.credit_typeface_detail
 import world.taqwa.app.resources.quran_sheet_transliteration
 import world.taqwa.app.resources.settings_attribution
 
+private enum class CreditCategory { QURAN_TEXT, TRANSLATIONS, TRANSLITERATION, RECITERS, SOURCES }
+
 private data class Credit(
     val what: String,
     val detail: String,
+    val category: CreditCategory,
     /** Where the work comes from, shown bare; tapping the credit opens it (see [sourceUrl]). */
     val source: String? = null,
     /** A second paragraph under the detail, in the same tint: the ten reciters, named. */
@@ -79,59 +95,71 @@ internal fun sourceUrl(source: String): String = "https://$source"
 private fun credits(translations: List<TranslationInfo>, reciters: List<Reciter>): List<Credit> = listOf(
     Credit(
         what = stringResource(Res.string.attribution_origin_title),
+        category = CreditCategory.SOURCES,
         detail = stringResource(Res.string.attribution_origin_body),
         source = "salat.markazsunnah.com",
     ),
     Credit(
         what = stringResource(Res.string.attribution_taqwa_title),
+        category = CreditCategory.SOURCES,
         detail = stringResource(Res.string.attribution_taqwa_body),
         source = "github.com/MohamedAbulgasem/Taqwa",
     ),
     Credit(
         what = stringResource(Res.string.credit_calculation),
+        category = CreditCategory.SOURCES,
         detail = stringResource(Res.string.credit_calculation_detail),
         source = "github.com/batoulapps/adhan-kotlin",
     ),
     Credit(
         what = stringResource(Res.string.credit_cities),
+        category = CreditCategory.SOURCES,
         detail = stringResource(Res.string.credit_cities_detail),
         source = "geonames.org",
     ),
     Credit(
         what = stringResource(Res.string.credit_typeface),
+        category = CreditCategory.SOURCES,
         detail = stringResource(Res.string.credit_typeface_detail),
     ),
     Credit(
         what = stringResource(Res.string.credit_audio),
+        category = CreditCategory.SOURCES,
         detail = stringResource(Res.string.credit_audio_detail),
     ),
     Credit(
         what = stringResource(Res.string.credit_chime),
+        category = CreditCategory.SOURCES,
         detail = stringResource(Res.string.credit_chime_detail),
         source = "mixkit.co",
     ),
     Credit(
         what = stringResource(Res.string.credit_quran_text),
+        category = CreditCategory.QURAN_TEXT,
         detail = stringResource(Res.string.credit_quran_text_detail),
         source = "tanzil.net",
     ),
     Credit(
         what = stringResource(Res.string.credit_quran_font),
+        category = CreditCategory.QURAN_TEXT,
         detail = stringResource(Res.string.credit_quran_font_detail),
         source = "qurancomplex.gov.sa",
     ),
     Credit(
         what = stringResource(Res.string.credit_quran_layout),
+        category = CreditCategory.QURAN_TEXT,
         detail = stringResource(Res.string.credit_quran_layout_detail),
         source = "github.com/zonetecde/mushaf-layout",
     ),
     Credit(
         what = stringResource(Res.string.credit_translations),
+        category = CreditCategory.TRANSLATIONS,
         detail = stringResource(Res.string.credit_translations_detail),
         source = "tanzil.net/trans",
     ),
     Credit(
         what = stringResource(Res.string.credit_recitations),
+        category = CreditCategory.RECITERS,
         detail = stringResource(Res.string.credit_recitations_detail),
         source = "alquran.cloud",
         // Read from the catalogue in force, never written down here, for the same reason the
@@ -146,6 +174,7 @@ private fun credits(translations: List<TranslationInfo>, reciters: List<Reciter>
     // dataset, whose CC BY 4.0 asks for exactly this — the collection, the dataset and its licence.
     Credit(
         what = stringResource(Res.string.credit_adhkar),
+        category = CreditCategory.SOURCES,
         detail = stringResource(Res.string.credit_adhkar_detail),
         source = "opendua.org",
     ),
@@ -160,7 +189,15 @@ private fun credits(translations: List<TranslationInfo>, reciters: List<Reciter>
     } else {
         translation.name
     }
-    Credit(what = what, detail = translation.translator)
+    Credit(
+        what = what,
+        detail = translation.translator,
+        category = if (translation.kind == TextKind.TRANSLITERATION) {
+            CreditCategory.TRANSLITERATION
+        } else {
+            CreditCategory.TRANSLATIONS
+        },
+    )
 }
 
 @Composable
@@ -180,34 +217,80 @@ fun AttributionScreen(
     SettingsScaffold(stringResource(Res.string.settings_attribution), onBack) {
         SettingsNote(stringResource(Res.string.attribution_intro))
         Spacer(Modifier.height(16.dp))
-        SettingsCard {
-            credits.forEachIndexed { i, credit ->
-                if (i > 0) CardDivider()
-                // A credit with a source leaves the app for it, as About's links do: the whole credit
-                // is the target, and the external-link glyph by its name says so before the tap.
-                // Tanzil's terms ask for this link, so readers can follow changes to the text.
-                val source = credit.source
-                val click = if (source != null) Modifier.clickable { open(sourceUrl(source)) } else Modifier
-                Column(Modifier.fillMaxWidth().then(click).padding(horizontal = 16.dp, vertical = 14.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(credit.what, style = TaqwaText.rowLabel, color = colors.textPrimary, modifier = Modifier.weight(1f))
-                        if (source != null) {
-                            Spacer(Modifier.width(12.dp))
-                            Canvas(Modifier.size(16.dp)) { drawExternalLink(colors.textTertiary, forward) }
+        // Five collapsed categories first; a category's own rows appear only when it is opened.
+        CreditCategory.entries.forEachIndexed { index, category ->
+            val items = credits.filter { it.category == category }
+            if (items.isEmpty()) return@forEachIndexed
+            // Remembered across leaving the app for a source link and coming back.
+            var expanded by rememberSaveable(category) { mutableStateOf(false) }
+            // One row per category, not a SectionLabel plus a second header row: five closed
+            // rows on first open. Tapping the label is what opens its card; the label itself does
+            // not move as the card grows beneath it.
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 44.dp)
+                    .clickable { expanded = !expanded },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SectionLabel(categoryLabel(category))
+                Spacer(Modifier.weight(1f))
+                Canvas(
+                    Modifier
+                        .padding(end = SettingsGutter)
+                        .size(14.dp)
+                        .rotate(if (expanded) (if (forward) 90f else -90f) else 0f),
+                ) { drawChevron(colors.textTertiary, forward) }
+            }
+            SettingsReveal(visible = expanded) {
+                SettingsCard {
+                    Column {
+                        items.forEachIndexed { creditIndex, credit ->
+                            if (creditIndex > 0) CardDivider()
+                            CreditRow(credit, ::open)
                         }
-                    }
-                    Spacer(Modifier.height(2.dp))
-                    Text(credit.detail, style = TaqwaText.caption, color = colors.textSecondary)
-                    if (credit.extra != null) {
-                        Spacer(Modifier.height(6.dp))
-                        Text(credit.extra, style = TaqwaText.caption, color = colors.textSecondary)
-                    }
-                    if (source != null) {
-                        Spacer(Modifier.height(2.dp))
-                        Text(source, style = TaqwaText.caption, color = colors.textTertiary)
                     }
                 }
             }
+            if (index < CreditCategory.entries.lastIndex) Spacer(Modifier.height(16.dp))
         }
     }
 }
+
+@Composable
+private fun CreditRow(credit: Credit, open: (String) -> Unit) {
+    val colors = LocalTaqwaColors.current
+    val forward = LocalLayoutDirection.current == LayoutDirection.Ltr
+    val source = credit.source
+    val click = if (source != null) Modifier.clickable { open(sourceUrl(source)) } else Modifier
+    Column(Modifier.fillMaxWidth().then(click).padding(horizontal = 16.dp, vertical = 14.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(credit.what, style = TaqwaText.rowLabel, color = colors.textPrimary, modifier = Modifier.weight(1f))
+            if (source != null) {
+                Spacer(Modifier.width(12.dp))
+                Canvas(Modifier.size(16.dp)) { drawExternalLink(colors.textTertiary, forward) }
+            }
+        }
+        Spacer(Modifier.height(2.dp))
+        Text(credit.detail, style = TaqwaText.caption, color = colors.textSecondary)
+        if (credit.extra != null) {
+            Spacer(Modifier.height(6.dp))
+            Text(credit.extra, style = TaqwaText.caption, color = colors.textSecondary)
+        }
+        if (source != null) {
+            Spacer(Modifier.height(2.dp))
+            Text(source, style = TaqwaText.caption, color = colors.textTertiary)
+        }
+    }
+}
+
+@Composable
+private fun categoryLabel(category: CreditCategory): String = stringResource(
+    when (category) {
+        CreditCategory.QURAN_TEXT -> Res.string.attribution_group_quran
+        CreditCategory.TRANSLATIONS -> Res.string.attribution_group_translations
+        CreditCategory.TRANSLITERATION -> Res.string.attribution_group_transliteration
+        CreditCategory.RECITERS -> Res.string.attribution_group_reciters
+        CreditCategory.SOURCES -> Res.string.attribution_group_sources
+    },
+)

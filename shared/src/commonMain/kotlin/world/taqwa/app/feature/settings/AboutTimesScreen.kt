@@ -66,6 +66,7 @@ import world.taqwa.app.resources.about_asr_unknown
 import world.taqwa.app.resources.about_authority_method_title
 import world.taqwa.app.resources.about_authority_unchecked_body
 import world.taqwa.app.resources.about_calculated_body
+import world.taqwa.app.resources.about_wahdah_method_body
 import world.taqwa.app.resources.about_cautious_body
 import world.taqwa.app.resources.about_cautious_checked
 import world.taqwa.app.resources.about_cautious_maghrib_guard
@@ -111,9 +112,12 @@ import world.taqwa.app.resources.asr_note_standard
 import world.taqwa.app.resources.asr_shadow_hanafi
 import world.taqwa.app.resources.asr_shadow_standard
 import world.taqwa.app.resources.timetable_calculated
+import world.taqwa.app.resources.prayer_whose_wahdah_title
 import world.taqwa.app.resources.timetable_cautious
 import world.taqwa.app.resources.timetable_match_mosque
 import world.taqwa.app.resources.prayer_whose_unchecked_body
+import world.taqwa.app.domain.WAHDAH_ISLAMIYAH_TIMETABLE
+import world.taqwa.app.recitation.NumberStyle
 import kotlin.time.Instant
 
 /**
@@ -496,9 +500,18 @@ internal fun decidingRow(state: AboutTimesUiState.Cautious, prayer: Prayer): Dec
 @Composable
 private fun CalculatedContent(state: AboutTimesUiState.Calculated, cityLabel: String, format: PlatformFormat) {
     val method = state.resolution.method
-    SectionHeading(stringResource(Res.string.timetable_calculated))
+    val wahdah = state.resolution.entry.id == WAHDAH_ISLAMIYAH_TIMETABLE
+    SectionHeading(
+        if (wahdah) stringResource(Res.string.prayer_whose_wahdah_title) else stringResource(Res.string.timetable_calculated),
+    )
     val description = if (method != null) methodDescription(method, format) else ""
-    SectionBody(stringResource(Res.string.about_calculated_body, cityLabel, description))
+    SectionBody(
+        if (wahdah) {
+            stringResource(Res.string.about_wahdah_method_body, cityLabel, description)
+        } else {
+            stringResource(Res.string.about_calculated_body, cityLabel, description)
+        },
+    )
 }
 
 /**
@@ -804,8 +817,14 @@ internal fun formatAngle(value: Double, format: PlatformFormat): String {
     val tenths = kotlin.math.round(abs * 10).toInt()
     val whole = tenths / 10
     val fraction = tenths % 10
-    val digits = if (fraction == 0) format.localizedDigits(whole) else "${format.localizedDigits(whole)}.${format.localizedDigits(fraction)}"
-    return "$sign$digits"
+    val text = if (fraction == 0) {
+        format.localizedDigits(whole)
+    } else {
+        "${format.localizedDigits(whole)}.${format.localizedDigits(fraction)}"
+    }
+    // The decimal mark follows the locale: 17,5° in Indonesian, 17.5° in English, ١٧٫٥° in Arabic.
+    val style = NumberStyle.of(format.languageTag(), format.localizedDigits(0))
+    return sign + style.apply(text)
 }
 
 /**

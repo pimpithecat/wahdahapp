@@ -95,6 +95,7 @@ import world.taqwa.app.resources.dhikr_meaning_alhamdulillah
 import world.taqwa.app.resources.dhikr_meaning_allahu_akbar
 import world.taqwa.app.resources.dhikr_meaning_astaghfirullah
 import world.taqwa.app.resources.dhikr_meaning_la_ilaha_illallah
+import world.taqwa.app.resources.dhikr_meaning_selawat
 import world.taqwa.app.resources.dhikr_meaning_subhanallah
 import world.taqwa.app.resources.dhikr_meaning_subhanallahi_wa_bihamdihi
 import world.taqwa.app.resources.tasbeeh_add_custom
@@ -108,6 +109,7 @@ import world.taqwa.app.resources.tasbeeh_custom_title
 import world.taqwa.app.resources.tasbeeh_hint
 import world.taqwa.app.resources.tasbeeh_of
 import world.taqwa.app.resources.tasbeeh_preset_after_prayer
+import world.taqwa.app.resources.tasbeeh_preset_selawat
 import world.taqwa.app.resources.tasbeeh_preset_alhamdulillah
 import world.taqwa.app.resources.tasbeeh_preset_allahu_akbar
 import world.taqwa.app.resources.tasbeeh_preset_astaghfirullah
@@ -530,6 +532,10 @@ private fun DhikrBlock(dhikr: Dhikr, modifier: Modifier = Modifier) {
             ),
             color = colors.textPrimary,
             textAlign = TextAlign.Center,
+            // The salawat is a long phrase; two lines keep it whole at upright size without
+            // letting a larger font push the ring and the target off the screen.
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
         // Under a Latin-script interface the phrase gets its transliteration and its meaning in
         // the interface's language; an Arabic-script or Bengali interface shows the phrase alone,
@@ -910,6 +916,7 @@ private fun dhikrLabel(dhikr: Dhikr): String = if (isLatinScriptUi()) {
 /** A built-in phrase's meaning in the interface language; a phrase of the reader's own has none. */
 @Composable
 private fun dhikrMeaning(dhikr: Dhikr): String? = when (dhikr.id) {
+    "selawat" -> stringResource(Res.string.dhikr_meaning_selawat)
     "subhanallah" -> stringResource(Res.string.dhikr_meaning_subhanallah)
     "alhamdulillah" -> stringResource(Res.string.dhikr_meaning_alhamdulillah)
     "allahu_akbar" -> stringResource(Res.string.dhikr_meaning_allahu_akbar)
@@ -920,6 +927,7 @@ private fun dhikrMeaning(dhikr: Dhikr): String? = when (dhikr.id) {
 }
 
 private fun presetLabelRes(id: String): StringResource? = when (id) {
+    "selawat" -> Res.string.tasbeeh_preset_selawat
     "after_prayer" -> Res.string.tasbeeh_preset_after_prayer
     "subhanallah" -> Res.string.tasbeeh_preset_subhanallah
     "alhamdulillah" -> Res.string.tasbeeh_preset_alhamdulillah

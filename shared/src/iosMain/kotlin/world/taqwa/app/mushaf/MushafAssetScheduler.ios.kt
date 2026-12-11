@@ -12,3 +12,5 @@ actual fun enqueueMushafAssetDownload(manager: MushafAssetDownloadManager, allow
     // background NSURLSession is the next iOS slice.
     scope.launch { manager.download() }
 }
+
+actual fun isMeteredNetwork(): Boolean = false

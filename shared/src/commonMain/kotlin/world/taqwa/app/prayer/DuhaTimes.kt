@@ -27,27 +27,28 @@ data class Duha(val start: Instant, val best: Instant, val end: Instant)
  */
 object DuhaTimes {
 
-    /** Duha begins this long after sunrise at the earliest: Diyanet's 40–50 minutes at their latest. */
-    val AFTER_SUNRISE = 50.minutes
+    /** Duha begins this long after sunrise at the earliest: MUI and Al-Lajnah's 15 minutes. */
+    val AFTER_SUNRISE = 15.minutes
 
-    /** And not before the sun is this high, so a far-north morning's slow sun is waited for. */
-    const val START_ALTITUDE_DEG = 6.5
+    /** And not before the sun is this high; 3.5° is about 14 minutes after sunrise. */
+    const val START_ALTITUDE_DEG = 3.5
 
     /** Duha ends this long before solar noon, never later than any authority's own end. */
     val BEFORE_NOON = 10.minutes
 
     /**
      * Duha on a morning whose sun rose at [trueSunrise], whose authority shows sunrise at
-     * [shownSunrise], whose sun reached 6.5° at [sunAt6_5] and crossed the meridian at
-     * [solarNoon]. The later of the two sunrises counts, so an authority's margin can never pull
-     * Duha earlier. Null where the sun does not rise, never reaches 6.5° on its way up, or where
-     * Duha's start would not be before its end.
+     * [shownSunrise], whose sun reached [START_ALTITUDE_DEG] at [sunAtAltitude] and crossed the
+     * meridian at [solarNoon]. The start counts from the *shown* sunrise (the Syuruq on screen), so
+     * Duha is always 15 minutes or more after the time the reader sees; [trueSunrise] still decides
+     * whether there is a Duha and anchors the best time. Null where the sun does not rise, never
+     * reaches the altitude on its way up, or where Duha's start would not be before its end.
      */
-    fun of(trueSunrise: Instant?, shownSunrise: Instant, sunAt6_5: Instant?, solarNoon: Instant): Duha? {
-        if (trueSunrise == null || sunAt6_5 == null) return null
-        val sunrise = maxOf(trueSunrise, shownSunrise)
-        val start = ceilToMinute(maxOf(sunrise + AFTER_SUNRISE, sunAt6_5))
-        val best = maxOf(ceilToMinute(sunrise + (solarNoon - sunrise) / 2), start)
+    fun of(trueSunrise: Instant?, shownSunrise: Instant, sunAtAltitude: Instant?, solarNoon: Instant): Duha? {
+        if (trueSunrise == null || sunAtAltitude == null) return null
+        val start = ceilToMinute(maxOf(shownSunrise + AFTER_SUNRISE, sunAtAltitude))
+        val bestSunrise = maxOf(trueSunrise, shownSunrise)
+        val best = maxOf(ceilToMinute(bestSunrise + (solarNoon - bestSunrise) / 2), start)
         val end = floorToMinute(solarNoon - BEFORE_NOON)
         if (start >= end || best >= end) return null
         return Duha(start, best, end)
@@ -65,7 +66,11 @@ object DuhaTimes {
         return of(
             trueSunrise = sun.altitudeTime(DayPipeline.REAL_HORIZON_DEG, morning = true)?.let(::instantOf),
             shownSunrise = shownSunrise,
-            sunAt6_5 = sun.altitudeTime(START_ALTITUDE_DEG, morning = true)?.let(::instantOf),
+            // The 3.5° is measured from the same apparent horizon that defines Syuruq
+            // (DayPipeline.REAL_HORIZON_DEG), which is what "15 minutes after sunrise" means in
+            // the fiqh references; a purely geometric 3.5° would run several minutes later at
+            // low latitudes and make the altitude guard override the 15-minute rule.
+            sunAtAltitude = sun.altitudeTime(DayPipeline.REAL_HORIZON_DEG + START_ALTITUDE_DEG, morning = true)?.let(::instantOf),
             solarNoon = instantOf(sun.transit()),
         )
     }

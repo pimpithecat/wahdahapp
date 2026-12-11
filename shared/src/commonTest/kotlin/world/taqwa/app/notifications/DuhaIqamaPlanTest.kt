@@ -100,11 +100,13 @@ class DuhaIqamaPlanTest {
     }
 
     @Test
-    fun `Tromso gets no Duha in its dark winter or under the midnight sun`() {
-        // 5 February: the sun rises but never climbs to 6.5°. 21 December: the polar night.
-        // 21 June: the midnight sun, which climbs well past 6.5° but never rises, so only the
-        // missing true sunrise keeps Duha away, whatever sunrise the timetable shows (spec §1).
-        for (date in listOf(LocalDate(2026, 2, 5), LocalDate(2026, 12, 21), LocalDate(2026, 6, 21))) {
+    fun `Tromso gets Duha once the sun clears three and a half degrees and none in polar night or midnight sun`() {
+        // 5 February: the sun now climbs past the lower 3.5° threshold, so Duha exists.
+        // 21 December: the polar night. 21 June: the midnight sun, which climbs well past the
+        // threshold but never rises, so only the missing true sunrise keeps Duha away (spec §1).
+        val february = planFor(defaults.copy(duha = true), tromso, startOf(tromso, LocalDate(2026, 2, 5)))
+        assertTrue(february.any { it.kind.isDuha }, "5 February: ${february.map { it.id }}")
+        for (date in listOf(LocalDate(2026, 12, 21), LocalDate(2026, 6, 21))) {
             val plan = planFor(defaults.copy(duha = true), tromso, startOf(tromso, date))
             assertTrue(plan.none { it.kind.isDuha }, "$date: ${plan.map { it.id }}")
             assertTrue(plan.any { it.id == "DHUHR-PRAYER-$date" }, "$date: the prayers are still planned")

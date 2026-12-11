@@ -299,7 +299,7 @@ class LocalizedNotificationCopyTest {
         "ar-LY" to ("تذكير الإقامة · مضت 10 دقائق على الأذان" to "تذكير الإقامة"),
         "fr-FR" to ("Rappel de l’iqama · 10 minutes après l’adhan" to "Rappel de l’iqama"),
         "tr-TR" to ("Kamet hatırlatması · ezandan 10 dakika sonra" to "Kamet hatırlatması"),
-        "id-ID" to ("Pengingat iqamah · 10 menit setelah azan" to "Pengingat iqamah"),
+        "id-ID" to ("Pengingat ikamah · 10 menit setelah azan" to "Pengingat ikamah"),
         "ur-PK" to ("اقامت کی یاد دہانی · اذان کے 10 منٹ بعد" to "اقامت کی یاد دہانی"),
         "bn-BD" to ("ইকামতের রিমাইন্ডার · আযানের 10 মিনিট পর" to "ইকামতের রিমাইন্ডার"),
     )

@@ -35,6 +35,7 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -46,7 +47,6 @@ import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.TaqwaCard
 import world.taqwa.app.design.components.TaqwaPrimaryButton
-import world.taqwa.app.design.components.TaqwaTextLink
 import world.taqwa.app.feature.recitation.BackToAyahPill
 import world.taqwa.app.feature.recitation.Follow
 import world.taqwa.app.feature.recitation.HeaderState
@@ -59,18 +59,18 @@ import world.taqwa.app.i18n.isRtlLocale
 import world.taqwa.app.quran.LineType
 import world.taqwa.app.mushaf.MushafAssetRepository
 import world.taqwa.app.mushaf.MushafAssetsState
+import world.taqwa.app.mushaf.isMeteredNetwork
 import world.taqwa.app.quran.MushafPage
 import world.taqwa.app.quran.ReadingMode
 import world.taqwa.app.quran.ReadingSettings
 import world.taqwa.app.resources.Res
-import world.taqwa.app.resources.mushaf_assets_body
+import world.taqwa.app.resources.mushaf_assets_body_short
 import world.taqwa.app.resources.mushaf_assets_download
-import world.taqwa.app.resources.mushaf_assets_download_mobile
 import world.taqwa.app.resources.mushaf_assets_downloading
 import world.taqwa.app.resources.mushaf_assets_failed
-import world.taqwa.app.resources.mushaf_assets_needs_wifi
 import world.taqwa.app.resources.mushaf_assets_no_connection
 import world.taqwa.app.resources.mushaf_assets_preparing
+import world.taqwa.app.resources.mushaf_assets_quota_note
 import world.taqwa.app.resources.mushaf_assets_title
 import world.taqwa.app.resources.mushaf_assets_verifying
 import world.taqwa.app.resources.quran_juz_page
@@ -177,6 +177,11 @@ fun MushafScreen(
         recitation.header
     }
 
+    val pagerState = rememberPagerState(initialPage = (startPage - 1).coerceIn(0, MUSHAF_PAGES - 1)) {
+        MUSHAF_PAGES
+    }
+    val headerCollapsed = rememberMushafHeaderCollapsed(pagerState)
+
     // safeDrawing, not systemBars: sideways the navigation bar and the camera cutout sit on the
     // left and right edges. The pager inside pads nothing of its own, so this is the only place
     // the page is inset and there is nothing here to double up with.
@@ -217,13 +222,11 @@ fun MushafScreen(
                     recitation.onHeader(start.first, start.second)
                 }
             },
+            collapsed = headerCollapsed,
         )
 
         if (ready == null) return@Column
 
-        val pagerState = rememberPagerState(initialPage = (startPage - 1).coerceIn(0, MUSHAF_PAGES - 1)) {
-            MUSHAF_PAGES
-        }
         LaunchedEffect(pagerState) {
             // settledPage, not currentPage: mid-swipe the header must not flicker between two
             // surahs, and the last-read position must only follow a page the reader stopped on.
@@ -298,7 +301,8 @@ fun MushafScreen(
         Box(Modifier.weight(1f).padding(bottom = recitation.barSpace)) {
             val gate = assetsState
             if (gate != null && gate != MushafAssetsState.Ready) {
-                MushafAssetsDownloadCard(state = gate, onDownload = onDownloadAssets)
+                val metered = produceState(initialValue = isMeteredNetwork(), gate) { value = isMeteredNetwork() }.value
+                MushafAssetsDownloadCard(state = gate, onDownload = onDownloadAssets, metered = metered)
             } else {
                 CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                     HorizontalPager(
@@ -401,13 +405,13 @@ fun MushafScreen(
 }
 
 @Composable
-private fun MushafAssetsDownloadCard(state: MushafAssetsState, onDownload: (Boolean) -> Unit) {
+private fun MushafAssetsDownloadCard(state: MushafAssetsState, onDownload: (Boolean) -> Unit, metered: Boolean) {
     val colors = LocalTaqwaColors.current
     Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
         Box(Modifier.widthIn(max = 420.dp)) {
             TaqwaCard {
                 Column(
-                    Modifier.padding(20.dp),
+                    Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Text(
@@ -415,15 +419,19 @@ private fun MushafAssetsDownloadCard(state: MushafAssetsState, onDownload: (Bool
                         style = TaqwaText.screenTitle,
                         color = colors.textPrimary,
                         textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(4.dp))
                     Text(
-                        stringResource(Res.string.mushaf_assets_body),
+                        stringResource(Res.string.mushaf_assets_body_short),
                         style = TaqwaText.caption,
                         color = colors.textSecondary,
                         textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
-                    Spacer(Modifier.height(16.dp))
+                    Spacer(Modifier.height(12.dp))
                     when (state) {
                         is MushafAssetsState.Downloading -> {
                             val fraction = state.fraction
@@ -432,7 +440,7 @@ private fun MushafAssetsDownloadCard(state: MushafAssetsState, onDownload: (Bool
                             } else {
                                 LinearProgressIndicator(Modifier.fillMaxWidth())
                             }
-                            Spacer(Modifier.height(8.dp))
+                            Spacer(Modifier.height(6.dp))
                             val label = stringResource(Res.string.mushaf_assets_downloading)
                             Text(
                                 if (fraction == null) label else "$label ${(fraction * 100).roundToInt()}%",
@@ -447,7 +455,7 @@ private fun MushafAssetsDownloadCard(state: MushafAssetsState, onDownload: (Bool
                             } else {
                                 LinearProgressIndicator(Modifier.fillMaxWidth())
                             }
-                            Spacer(Modifier.height(8.dp))
+                            Spacer(Modifier.height(6.dp))
                             val label = stringResource(Res.string.mushaf_assets_preparing)
                             Text(
                                 if (fraction == null) label else "$label ${(fraction * 100).roundToInt()}%",
@@ -457,7 +465,7 @@ private fun MushafAssetsDownloadCard(state: MushafAssetsState, onDownload: (Bool
                         }
                         MushafAssetsState.Verifying -> {
                             LinearProgressIndicator(Modifier.fillMaxWidth())
-                            Spacer(Modifier.height(8.dp))
+                            Spacer(Modifier.height(6.dp))
                             Text(
                                 stringResource(Res.string.mushaf_assets_verifying),
                                 style = TaqwaText.caption,
@@ -471,21 +479,15 @@ private fun MushafAssetsDownloadCard(state: MushafAssetsState, onDownload: (Bool
                                 color = colors.textSecondary,
                                 textAlign = TextAlign.Center,
                             )
-                            Spacer(Modifier.height(12.dp))
-                            TaqwaPrimaryButton(stringResource(Res.string.recitation_retry), onClick = { onDownload(false) })
-                            TaqwaTextLink(stringResource(Res.string.mushaf_assets_download_mobile), onClick = { onDownload(true) })
+                            Spacer(Modifier.height(10.dp))
+                            TaqwaPrimaryButton(stringResource(Res.string.recitation_retry), onClick = { onDownload(metered) })
+                            if (metered) QuotaNote()
                         }
                         MushafAssetsState.NeedsWifi -> {
-                            // The first tap on mobile data used to be swallowed by WorkManager's
-                            // UNMETERED constraint. It is answered here with the choice instead.
-                            Text(
-                                stringResource(Res.string.mushaf_assets_needs_wifi),
-                                style = TaqwaText.caption,
-                                color = colors.textSecondary,
-                                textAlign = TextAlign.Center,
-                            )
-                            Spacer(Modifier.height(12.dp))
-                            TaqwaPrimaryButton(stringResource(Res.string.mushaf_assets_download_mobile), onClick = { onDownload(true) })
+                            // One tap on the main button starts on mobile data; the note sits under
+                            // it rather than behind a second "use mobile data" step.
+                            TaqwaPrimaryButton(stringResource(Res.string.mushaf_assets_download), onClick = { onDownload(true) })
+                            QuotaNote()
                         }
                         MushafAssetsState.NoConnection -> {
                             Text(
@@ -494,16 +496,30 @@ private fun MushafAssetsDownloadCard(state: MushafAssetsState, onDownload: (Bool
                                 color = colors.textSecondary,
                                 textAlign = TextAlign.Center,
                             )
-                            Spacer(Modifier.height(12.dp))
+                            Spacer(Modifier.height(10.dp))
                             TaqwaPrimaryButton(stringResource(Res.string.recitation_retry), onClick = { onDownload(false) })
                         }
                         else -> {
-                            TaqwaPrimaryButton(stringResource(Res.string.mushaf_assets_download), onClick = { onDownload(false) })
-                            TaqwaTextLink(stringResource(Res.string.mushaf_assets_download_mobile), onClick = { onDownload(true) })
+                            TaqwaPrimaryButton(stringResource(Res.string.mushaf_assets_download), onClick = { onDownload(metered) })
+                            if (metered) QuotaNote()
                         }
                     }
                 }
             }
         }
     }
+}
+
+/** The quota line under the main button, shown only on a metered connection. */
+@Composable
+private fun QuotaNote() {
+    Spacer(Modifier.height(4.dp))
+    Text(
+        stringResource(Res.string.mushaf_assets_quota_note),
+        style = TaqwaText.caption,
+        color = LocalTaqwaColors.current.textSecondary,
+        textAlign = TextAlign.Center,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+    )
 }

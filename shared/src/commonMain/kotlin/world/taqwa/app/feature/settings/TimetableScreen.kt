@@ -21,6 +21,8 @@ import world.taqwa.app.design.components.CardDivider
 import world.taqwa.app.design.components.glyphStroke
 import world.taqwa.app.domain.WAHDAH_ISLAMIYAH_TIMETABLE
 import world.taqwa.app.feature.common.authorityShortName
+import world.taqwa.app.feature.prayer.formatClock
+import world.taqwa.app.i18n.LocalPlatformFormat
 import world.taqwa.app.prayer.engine.registry.AboutTemplate
 import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.method_picker_note
@@ -31,6 +33,7 @@ import world.taqwa.app.resources.timetable_auto_calculated
 import world.taqwa.app.resources.timetable_auto_cautious
 import world.taqwa.app.resources.timetable_auto_majority
 import world.taqwa.app.resources.timetable_keep_current
+import world.taqwa.app.resources.timetable_method_body
 import world.taqwa.app.resources.timetable_match_mosque
 import world.taqwa.app.resources.timetable_nearby_label
 import world.taqwa.app.resources.timetable_other_examples
@@ -79,22 +82,42 @@ fun TimetableScreen(
             Spacer(Modifier.height(14.dp))
         }
         SettingsCard(Modifier.selectableGroup()) {
-            val explanation = when (automaticAbout) {
-                AboutTemplate.AUTHORITY_CHECKED, AboutTemplate.AUTHORITY_UNCHECKED -> stringResource(
-                    // "London Unified, followed by most mosques here" (mockup section 3); an
-                    // authority's: "The timetable Diyanet publishes for this place".
-                    if (status.automaticKind == TimetableKind.MAJORITY) Res.string.timetable_auto_majority else Res.string.timetable_auto_authority,
-                    timetableNameText(status.automatic),
-                )
-                AboutTemplate.CAUTIOUS -> stringResource(Res.string.timetable_auto_cautious)
-                AboutTemplate.CALCULATED -> stringResource(Res.string.timetable_auto_calculated)
-            }
             // One top row, named for what applies here — "Wahdah Islamiyah" in Makassar, "JAKIM"
             // in Kuala Lumpur, "Umm al-Qura" in Riyadh. There is no second "Automatic" row: the
             // word belongs to the stored setting, not to the place's answer.
+            val explanation = when {
+                status.automaticId == WAHDAH_ISLAMIYAH_TIMETABLE -> {
+                    val today = automatic.today
+                    if (today == null) {
+                        stringResource(Res.string.timetable_method_body, "…", "…", "…")
+                    } else {
+                        val format = LocalPlatformFormat.current
+                        stringResource(
+                            Res.string.timetable_method_body,
+                            formatClock(today.fajr, zone, format),
+                            formatClock(today.maghrib, zone, format),
+                            formatClock(today.isha, zone, format),
+                        )
+                    }
+                }
+                else -> when (automaticAbout) {
+                    AboutTemplate.AUTHORITY_CHECKED, AboutTemplate.AUTHORITY_UNCHECKED -> stringResource(
+                        // "London Unified, followed by most mosques here" (mockup section 3); an
+                        // authority's: "The timetable Diyanet publishes for this place".
+                        if (status.automaticKind == TimetableKind.MAJORITY) Res.string.timetable_auto_majority else Res.string.timetable_auto_authority,
+                        timetableNameText(status.automatic),
+                    )
+                    AboutTemplate.CAUTIOUS -> stringResource(Res.string.timetable_auto_cautious)
+                    AboutTemplate.CALCULATED -> stringResource(Res.string.timetable_auto_calculated)
+                }
+            }
             TimetableChoiceRow(
                 label = timetableNameText(status.automatic),
-                detail = listOfNotNull(explanation, automatic.today?.let { timesToday(it, zone) }).joinToString(" · "),
+                detail = if (status.automaticId == WAHDAH_ISLAMIYAH_TIMETABLE) {
+                    explanation
+                } else {
+                    listOfNotNull(explanation, automatic.today?.let { timesToday(it, zone) }).joinToString(" · ")
+                },
                 selected = defaultSelected,
                 checking = null,
                 onClick = { onChoose(AUTOMATIC_TIMETABLE) },

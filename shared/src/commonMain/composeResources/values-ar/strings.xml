@@ -78,6 +78,8 @@
     <string name="prayer_whose_unchecked_body">يحسب WahdahApp مواقيت %2$s بطريقة %1$s، مع هامش احتياط.</string>
     <string name="prayer_whose_cautious_body">تتبع المساجد هنا جداول مختلفة، لذا يعرض WahdahApp كل صلاة بعد دخول وقتها فيها جميعًا.</string>
     <string name="prayer_whose_calculated_body">لا يُعرف هنا جدول محلي، لذا يحسب WahdahApp هذه المواقيت احتياطًا.</string>
+    <string name="prayer_whose_wahdah_title">منهج المجلس الشرعي للوحدة الإسلامية</string>
+    <string name="prayer_whose_wahdah_body">الفجر 17٫5° · العشاء 18° · الظهر +4′ · المغرب +2′ — حساب WahdahApp الخاص، وليس نسخة من جدول منشور.</string>
     <string name="prayer_about_these_times">عن هذه المواقيت</string>
     <string name="prayer_times_by">مواقيت %1$s</string>
     <string name="prayer_whose_a11y">%1$s، %2$s. يفتح مصدر هذه المواقيت</string>
@@ -138,11 +140,11 @@
     <string name="about_tagline">مجاني، للجميع، دائمًا.</string>
     <string name="about_privacy_label">الخصوصية</string>
     <string name="about_stays_title">يبقى على هاتفك</string>
-    <string name="about_stays_body">الموقع والإعدادات والعلامات والعدّاد لا تغادره.</string>
-    <string name="about_online_title">متصل فقط عندما تطلب</string>
-    <string name="about_online_body">لا يُرفع أي شيء عنك. يتصل التطبيق بالإنترنت فقط لتنزيل ما تطلبه — التلاوات وصور صفحات المصحف من مصادر عامة — ولمرة واحدة يوميًا، بعد أن تستخدم التلاوة، للتحقق من قائمة القرّاء المحدَّثة.</string>
-    <string name="about_nothing_title">بلا حساب، بلا إعلانات، بلا تحليلات</string>
-    <string name="about_nothing_body">لا شيء لتسجيل الدخول إليه، ولا شيء للبيع.</string>
+    <string name="about_stays_body">الموقع والإعدادات والعلامات والعدادات لا تغادر هذا الجهاز أبدًا.</string>
+    <string name="about_online_title">فقط ما تحتاجه</string>
+    <string name="about_online_body">لا يجلب التطبيق إلا الملفات والبيانات التي تحتاجها ميزة تستخدمها — بلا إعلانات، بلا تتبع، وبلا بيع للبيانات. التفاصيل في سياسة الخصوصية.</string>
+    <string name="about_nothing_title">بلا إعلانات، بلا تتبع</string>
+    <string name="about_nothing_body">بلا إعلانات، بلا تحليلات، وبياناتك لا تُباع.</string>
     <string name="about_links_label">المزيد</string>
     <string name="about_privacy_policy">سياسة الخصوصية</string>
     <string name="about_source">الشفرة المصدرية</string>
@@ -250,6 +252,7 @@
     <string name="show_where_differ_detail_here">حين تختلف الجداول هنا في وقت بدء صلاة</string>
     <string name="prayer_times_about_row">عن هذه المواقيت</string>
     <string name="timetable_auto_authority">الجدول الصادر عن %1$s لهذا المكان</string>
+    <string name="timetable_method_body">المجلس الشرعي للوحدة الإسلامية (الفجر 17.5° · العشاء 18°) · اليوم الفجر %1$s، المغرب %2$s، العشاء %3$s</string>
     <string name="timetable_auto_majority">%1$s، وتتبعه أغلب المساجد هنا</string>
     <string name="timetable_auto_cautious">الأوقات الأحوط: كل صلاة بعد أن تبدأها جداول المكان كلها</string>
     <string name="timetable_auto_calculated">حساب WahdahApp: لا يُعرف جدول لهذا المكان</string>
@@ -378,6 +381,7 @@
     <string name="about_stat_never_before_decider">بداية قبل وقت الجدول الذي يحدّده</string>
     <string name="about_cautious_checked">قورنت بالجداول المتّبعة هنا.</string>
     <string name="about_calculated_body">لم يجد WahdahApp جدولًا سنيًا رسميًا في %1$s، لذا يحسب مواقيته احتياطًا: %2$s.</string>
+    <string name="about_wahdah_method_body">يستخدم WahdahApp منهج المجلس الشرعي للوحدة الإسلامية لـ %1$s: %2$s.</string>
     <string name="about_asr_heading">العصر</string>
     <string name="about_asr_known">%1$s: %3$s، لأن أغلب المساجد في %2$s تعمل به.</string>
     <string name="about_asr_unknown">%1$s: %3$s، وهو الأخير من الوقتين، لأن مذهب الأغلبية في %2$s غير معروف. يمكنك تغييره من الإعدادات.</string>
@@ -390,6 +394,11 @@
 
     <!-- Attribution -->
     <string name="attribution_intro">بُني WahdahApp على عمل تبرّع به آخرون. تراخيصهم توجب ذكرهم، وهو حقّهم على أي حال.</string>
+    <string name="attribution_group_quran">نص القرآن</string>
+    <string name="attribution_group_translations">الترجمات</string>
+    <string name="attribution_group_transliteration">النقل الحرفي</string>
+    <string name="attribution_group_reciters">القراء</string>
+    <string name="attribution_group_sources">مصادر البيانات</string>
     <string name="credit_calculation">حساب مواقيت الصلاة</string>
     <string name="credit_calculation_detail">محرّك WahdahApp الخاص. ويُحسب اتجاه القبلة بمكتبة Adhan من Batoul Apps، رخصة MIT.</string>
     <string name="credit_cities">قاعدة بيانات المدن</string>
@@ -545,6 +554,8 @@
     <string name="quran_juz_page">الجزء %1$s · صفحة %2$s</string>
     <string name="mushaf_assets_title">مصحف المدينة</string>
     <string name="mushaf_assets_body">تحتاج صفحات مصحف المدينة المطبوعة وإحداثيات الآيات إلى نحو 83 ميغابايت للتنزيل (نحو 77 ميغابايت على الهاتف). نزّلها مرة واحدة، ثم يُفتح المصحف دون إنترنت.</string>
+    <string name="mushaf_assets_body_short">صفحات مصحف المدينة، مرة واحدة · نحو 83 ميغابايت.</string>
+    <string name="mushaf_assets_quota_note">بيانات الجوال · نحو 83 ميغابايت.</string>
     <string name="mushaf_assets_download">نزّل الآن</string>
     <string name="mushaf_assets_downloading">جارٍ تنزيل المصحف…</string>
     <string name="mushaf_assets_preparing">جارٍ تجهيز الصفحات…</string>
@@ -594,12 +605,14 @@
     <string name="tasbeeh_of">من %1$s</string>
     <string name="tasbeeh_hint">اضغط في أي مكان للعدّ</string>
     <string name="dhikr_meaning_subhanallah">تنزيه الله عن كل نقص</string>
+    <string name="dhikr_meaning_selawat">اللهم صل على نبينا محمد</string>
     <string name="dhikr_meaning_alhamdulillah">الثناء كله لله</string>
     <string name="dhikr_meaning_allahu_akbar">الله أعظم من كل شيء</string>
     <string name="dhikr_meaning_astaghfirullah">أطلب المغفرة من الله</string>
     <string name="dhikr_meaning_la_ilaha_illallah">لا معبود بحق إلا الله</string>
     <string name="dhikr_meaning_subhanallahi_wa_bihamdihi">تنزيه لله مقرون بحمده</string>
     <string name="tasbeeh_preset_after_prayer">بعد الصلاة</string>
+    <string name="tasbeeh_preset_selawat">الصلاة على النبي</string>
     <string name="tasbeeh_preset_subhanallah">سبحان الله</string>
     <string name="tasbeeh_preset_alhamdulillah">الحمد لله</string>
     <string name="tasbeeh_preset_allahu_akbar">الله أكبر</string>

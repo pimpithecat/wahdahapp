@@ -70,6 +70,8 @@
     <string name="prayer_whose_unchecked_body">WahdahApp %2$s کے اوقات %1$s کے طریقے سے نکالتا ہے، اور احتیاط کی کچھ گنجائش رکھتا ہے۔</string>
     <string name="prayer_whose_cautious_body">یہاں کی مساجد کے نقشۂ اوقات مختلف ہیں، اس لیے WahdahApp ہر نماز تب دکھاتا ہے جب سب کے ہاں اس کا وقت شروع ہو چکا ہو۔</string>
     <string name="prayer_whose_calculated_body">یہاں کا کوئی مقامی نقشۂ اوقات معلوم نہیں، اس لیے WahdahApp یہ اوقات احتیاط کے ساتھ نکالتا ہے۔</string>
+    <string name="prayer_whose_wahdah_title">وحدہ اسلامیہ شرعی بورڈ کا طریقہ</string>
+    <string name="prayer_whose_wahdah_body">فجر 17.5° · عشاء 18° · ظہر +4′ · مغرب +2′ — WahdahApp کا اپنا حساب، کسی شائع شدہ جدول کی نقل نہیں۔</string>
     <string name="prayer_about_these_times">ان اوقات کے بارے میں</string>
     <string name="prayer_times_by">%1$s کے اوقات</string>
     <string name="prayer_whose_a11y">%1$s، %2$s۔ اوقات کا ماخذ کھولتا ہے</string>
@@ -130,11 +132,11 @@
     <string name="about_tagline">مفت، سب کے لیے، ہمیشہ کے لیے۔</string>
     <string name="about_privacy_label">رازداری</string>
     <string name="about_stays_title">آپ کے فون پر رہتا ہے</string>
-    <string name="about_stays_body">مقام، ترتیبات، محفوظ آیات اور گنتی کبھی فون سے باہر نہیں جاتیں۔</string>
-    <string name="about_online_title">آن لائن صرف جب آپ کہیں</string>
-    <string name="about_online_body">آپ کے بارے میں کچھ بھی اپ لوڈ نہیں ہوتا۔ ایپ صرف وہی ڈاؤن لوڈ کرنے کے لیے آن لائن ہوتی ہے جو آپ مانگیں — تلاوتیں اور مصحف کے صفحات کی تصاویر، عوامی ذرائع سے — اور تلاوت استعمال کرنے کے بعد دن میں ایک بار قاریوں کی تازہ فہرست جانچنے کے لیے۔</string>
-    <string name="about_nothing_title">نہ اکاؤنٹ، نہ اشتہار، نہ تجزیات</string>
-    <string name="about_nothing_body">نہ کہیں سائن اِن کرنا ہے، نہ کچھ بیچنا ہے۔</string>
+    <string name="about_stays_body">مقام، ترتیبات، بک مارکس اور گنتیاں کبھی اس ڈیوائس سے باہر نہیں جاتیں۔</string>
+    <string name="about_online_title">صرف وہی جو آپ کو درکار ہو</string>
+    <string name="about_online_body">ایپ صرف وہی فائلیں اور ڈیٹا لاتی ہے جو آپ کی استعمال کردہ خصوصیت کو درکار ہوں — نہ اشتہارات، نہ ٹریکنگ، اور نہ ڈیٹا کی فروخت۔ تفصیلات رازداری کی پالیسی میں ہیں۔</string>
+    <string name="about_nothing_title">نہ اشتہارات، نہ ٹریکنگ</string>
+    <string name="about_nothing_body">نہ اشتہارات، نہ تجزیات، اور آپ کا ڈیٹا فروخت نہیں کیا جاتا۔</string>
     <string name="about_links_label">مزید</string>
     <string name="about_privacy_policy">رازداری کی پالیسی</string>
     <string name="about_source">سورس کوڈ</string>
@@ -238,6 +240,7 @@
     <string name="show_where_differ_detail_here">جب یہاں کے نقشۂ اوقات میں کسی نماز کا آغاز الگ الگ ہو</string>
     <string name="prayer_times_about_row">ان اوقات کے بارے میں</string>
     <string name="timetable_auto_authority">وہ نقشۂ اوقات جو %1$s اس جگہ کے لیے جاری کرتا ہے</string>
+    <string name="timetable_method_body">وحدہ اسلامیہ شرعی بورڈ (فجر 17.5° · عشاء 18°) · آج فجر %1$s، مغرب %2$s، عشاء %3$s</string>
     <string name="timetable_auto_majority">%1$s، جس پر یہاں کی اکثر مساجد چلتی ہیں</string>
     <string name="timetable_auto_cautious">احتیاطی اوقات: ہر نماز تب، جب اس جگہ کے تمام نقشۂ اوقات میں اس کا وقت شروع ہو چکا ہو</string>
     <string name="timetable_auto_calculated">WahdahApp کا حساب: اس جگہ کا کوئی نقشۂ اوقات معلوم نہیں</string>
@@ -362,6 +365,7 @@
     <string name="about_stat_never_before_decider">اسے طے کرنے والے نقشۂ اوقات کے وقت سے پہلے آغاز</string>
     <string name="about_cautious_checked">یہاں رائج نقشۂ اوقات سے ملا کر جانچا گیا۔</string>
     <string name="about_calculated_body">WahdahApp کو %1$s کے لیے کوئی سرکاری سنی نقشۂ اوقات نہیں ملا، اس لیے وہ احتیاط کے ساتھ خود حساب کرتا ہے: %2$s۔</string>
+    <string name="about_wahdah_method_body">WahdahApp %1$s کے لیے وحدہ اسلامیہ شرعی بورڈ کا طریقہ استعمال کرتا ہے: %2$s۔</string>
     <string name="about_asr_heading">عصر</string>
     <string name="about_asr_known">%1$s: %3$s، کیونکہ %2$s کی اکثر مساجد اسی پر چلتی ہیں۔</string>
     <string name="about_asr_unknown">%1$s: %3$s، یعنی بعد والا وقت، کیونکہ %2$s میں اکثریت کا مسلک معلوم نہیں۔ آپ اسے ترتیبات میں بدل سکتے ہیں۔</string>
@@ -374,6 +378,11 @@
 
     <!-- Attribution -->
     <string name="attribution_intro">WahdahApp اُس کام پر کھڑا ہے جو دوسروں نے بلا معاوضہ دیا۔ اُن کے لائسنس اعتراف کا تقاضا کرتے ہیں، اور یہ ویسے بھی اُن کا حق ہے۔</string>
+    <string name="attribution_group_quran">قرآنی متن</string>
+    <string name="attribution_group_translations">تراجم</string>
+    <string name="attribution_group_transliteration">نقلِ حروف</string>
+    <string name="attribution_group_reciters">قاری</string>
+    <string name="attribution_group_sources">ڈیٹا کے ذرائع</string>
     <string name="credit_calculation">نماز کے اوقات کا حساب</string>
     <string name="credit_calculation_detail">WahdahApp کا اپنا انجن۔ قبلے کی سمت Batoul Apps کی Adhan لائبریری سے نکالی جاتی ہے، MIT لائسنس۔</string>
     <string name="credit_cities">شہروں کا ڈیٹابیس</string>
@@ -529,6 +538,8 @@
     <string name="quran_juz_page">پارہ %1$s · صفحہ %2$s</string>
     <string name="mushaf_assets_title">مدینہ مصحف</string>
     <string name="mushaf_assets_body">مدینہ مصحف کے چھپے ہوئے صفحات اور آیات کے نقاط ڈاؤن لوڈ کے لیے تقریباً 83 MB ہیں (فون پر تقریباً 77 MB)۔ ایک بار ڈاؤن لوڈ کریں، پھر مصحف بغیر انٹرنیٹ کھل جائے گا۔</string>
+    <string name="mushaf_assets_body_short">مدینہ مصحف کے صفحات، ایک بار · تقریباً 83 MB۔</string>
+    <string name="mushaf_assets_quota_note">موبائل ڈیٹا · تقریباً 83 MB۔</string>
     <string name="mushaf_assets_download">ابھی ڈاؤن لوڈ کریں</string>
     <string name="mushaf_assets_downloading">مصحف ڈاؤن لوڈ ہو رہا ہے…</string>
     <string name="mushaf_assets_preparing">صفحات تیار کیے جا رہے ہیں…</string>
@@ -574,12 +585,14 @@
     <string name="tasbeeh_of">از %1$s</string>
     <string name="tasbeeh_hint">گننے کے لیے کہیں بھی ٹیپ کریں</string>
     <string name="dhikr_meaning_subhanallah">اللہ ہر عیب سے پاک ہے</string>
+    <string name="dhikr_meaning_selawat">اے اللہ، ہمارے نبی محمد پر رحمت نازل فرما</string>
     <string name="dhikr_meaning_alhamdulillah">سب تعریف اللہ ہی کے لیے ہے</string>
     <string name="dhikr_meaning_allahu_akbar">اللہ سب سے بڑا ہے</string>
     <string name="dhikr_meaning_astaghfirullah">میں اللہ سے مغفرت مانگتا ہوں</string>
     <string name="dhikr_meaning_la_ilaha_illallah">اللہ کے سوا کوئی معبود نہیں</string>
     <string name="dhikr_meaning_subhanallahi_wa_bihamdihi">اللہ پاک ہے اور اسی کی تعریف ہے</string>
     <string name="tasbeeh_preset_after_prayer">نماز کے بعد</string>
+    <string name="tasbeeh_preset_selawat">درود شریف</string>
     <string name="tasbeeh_preset_subhanallah">سبحان اللہ</string>
     <string name="tasbeeh_preset_alhamdulillah">الحمد للہ</string>
     <string name="tasbeeh_preset_allahu_akbar">اللہ اکبر</string>

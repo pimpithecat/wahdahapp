@@ -133,6 +133,10 @@ internal fun PushedTopBar(
     title: String,
     onBack: () -> Unit,
     titleStyle: TextStyle = TaqwaText.Latin.rowLabel.copy(fontWeight = FontWeight.SemiBold, fontSize = 18.sp),
+    /** The visible bar's height; the reader animates this to 44 dp on a downward scroll. */
+    barHeight: Dp = 56.dp,
+    /** Shrinks the chevron glyph when the reader's bar is compact. */
+    compact: Boolean = false,
     trailing: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = LocalTaqwaColors.current
@@ -144,25 +148,35 @@ internal fun PushedTopBar(
                 WindowInsets.statusBarsIgnoringVisibility.only(WindowInsetsSides.Top),
             ),
     ) {
-        Row(
-            Modifier.contentWidth().height(56.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            BackChevron(onBack, topPadding = 0.dp)
-            Text(
-                title,
-                style = titleStyle,
-                color = colors.textPrimary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(start = 4.dp, end = 12.dp)
-                    .semantics { heading() },
-            )
-            trailing()
+        // A fixed slot, so a shrinking bar never moves the page under it. The surface is painted
+        // only as tall as the bar; the 12 dp the reader gives back is page background.
+        Box(Modifier.fillMaxWidth().height(57.5.dp).background(colors.background)) {
+            Column(Modifier.fillMaxWidth().align(Alignment.TopCenter)) {
+                Row(
+                    Modifier.contentWidth().height(barHeight),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    BackChevron(
+                        onBack,
+                        topPadding = 0.dp,
+                        iconSize = if (compact) 20.dp else 24.dp,
+                    )
+                    Text(
+                        title,
+                        style = titleStyle,
+                        color = colors.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(start = 4.dp, end = 12.dp)
+                            .semantics { heading() },
+                    )
+                    trailing()
+                }
+                Box(Modifier.fillMaxWidth().height(1.5.dp).background(colors.hairline))
+            }
         }
-        Box(Modifier.fillMaxWidth().height(1.5.dp).background(colors.hairline))
     }
 }
 
@@ -249,7 +263,7 @@ internal fun SettingsScaffold(
  * in its own 56 dp row and so asks for no top padding.
  */
 @Composable
-internal fun BackChevron(onBack: () -> Unit, topPadding: Dp = 8.dp) {
+internal fun BackChevron(onBack: () -> Unit, topPadding: Dp = 8.dp, iconSize: Dp = 24.dp) {
     val colors = LocalTaqwaColors.current
     val back = stringResource(Res.string.nav_a11y_back)
     // The arrow is mirrored by hand, as the drawn chevron was: under Arabic "back" is to the
@@ -266,7 +280,7 @@ internal fun BackChevron(onBack: () -> Unit, topPadding: Dp = 8.dp) {
             .semantics { contentDescription = back },
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(Modifier.size(24.dp)) {
+        Canvas(Modifier.size(iconSize)) {
             drawMaterialSymbol(MaterialSymbols.ARROW_BACK, colors.textPrimary, mirror = !pointsLeft)
         }
     }
