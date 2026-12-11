@@ -25,6 +25,7 @@ import world.taqwa.app.city.CityRepository
 import world.taqwa.app.domain.GeoLocation
 import world.taqwa.app.domain.HighLatitudePreference
 import world.taqwa.app.domain.Prayer
+import world.taqwa.app.domain.TimelineRowKind
 import world.taqwa.app.i18n.EnglishPlatformFormat
 import world.taqwa.app.i18n.PlatformFormat
 import world.taqwa.app.prayer.ClockIssue
@@ -179,7 +180,9 @@ class PrayerViewModelTest {
     fun withALocationTheScreenIsReadyAndNamesTheNextPrayer() = runTest {
         val vm = prayerViewModelForLondon("ready", now = Instant.parse("2026-09-06T14:30:00Z"))
         val ready = vm.state.first { it is PrayerUiState.Ready } as PrayerUiState.Ready
-        assertEquals(5, ready.today.rows.size)
+        // Five obligatory rows plus the derived Duha row, which is on by default.
+        assertEquals(6, ready.today.rows.size)
+        assertTrue(ready.today.rows.any { it.kind == TimelineRowKind.DUHA })
         assertTrue(ready.hijri.isNotBlank())
     }
 

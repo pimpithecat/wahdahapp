@@ -1,6 +1,7 @@
 package world.taqwa.app.design.components
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -24,6 +25,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -34,6 +36,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
@@ -43,6 +46,7 @@ import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.tab_prayer
 import world.taqwa.app.resources.tab_quran
 import world.taqwa.app.resources.tab_settings
+import world.taqwa.app.resources.wahdah_tab_prayer
 
 /**
  * [content] with the tab bar beneath it when [current] names a tab root, and [content] alone —
@@ -188,11 +192,20 @@ private fun RowScope.TabItem(tab: Tab, selected: Boolean, onSelect: () -> Unit) 
                 ),
             contentAlignment = Alignment.Center,
         ) {
-            Canvas(Modifier.size(IconSize)) {
-                when (tab) {
-                    Tab.PRAYER -> drawMaterialSymbol(MaterialSymbols.MOSQUE, tint)
-                    Tab.QURAN -> drawMaterialSymbol(MaterialSymbols.MENU_BOOK, tint)
-                    Tab.SETTINGS -> drawMaterialSymbol(MaterialSymbols.TUNE, tint)
+            when (tab) {
+                // The Prayer tab is the Wahdah mark itself: the same minaret-and-globe silhouette
+                // the notification uses, tinted with the tab's active/inactive colour.
+                Tab.PRAYER -> Icon(
+                    painter = painterResource(Res.drawable.wahdah_tab_prayer),
+                    contentDescription = null,
+                    modifier = Modifier.size(IconSize),
+                    tint = tint,
+                )
+                Tab.QURAN -> Canvas(Modifier.size(IconSize)) {
+                    drawMaterialSymbol(MaterialSymbols.MENU_BOOK, tint)
+                }
+                Tab.SETTINGS -> Canvas(Modifier.size(IconSize)) {
+                    drawMaterialSymbol(MaterialSymbols.TUNE, tint)
                 }
             }
         }

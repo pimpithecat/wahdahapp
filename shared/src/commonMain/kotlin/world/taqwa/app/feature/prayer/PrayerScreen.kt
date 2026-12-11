@@ -97,6 +97,7 @@ import world.taqwa.app.design.components.TaqwaPrimaryButton
 import world.taqwa.app.design.components.TaqwaTextLink
 import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.TimelineRow
+import world.taqwa.app.domain.TimelineRowKind
 import world.taqwa.app.feature.common.authorityShortName
 import world.taqwa.app.prayer.engine.method.AsrSchool
 import world.taqwa.app.feature.qibla.QiblaMiniDial
@@ -111,6 +112,7 @@ import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.a11y_hours
 import world.taqwa.app.resources.a11y_minutes
 import world.taqwa.app.resources.duration_hours_minutes
+import world.taqwa.app.resources.duha_until_dhuhr
 import world.taqwa.app.resources.notifications_allow_exact_alarms
 import world.taqwa.app.resources.onboarding_location_body
 import world.taqwa.app.resources.qibla_title
@@ -760,14 +762,19 @@ private fun PdfDownloadButton(modifier: Modifier = Modifier, onClick: () -> Unit
  * its own direction inside the other script's sentence.
  */
 @Composable
-private fun subLines(state: PrayerUiState.Ready, zone: TimeZone, format: PlatformFormat): Map<Prayer, List<String>> {
-    val lines = mutableMapOf<Prayer, MutableList<String>>()
+private fun subLines(state: PrayerUiState.Ready, zone: TimeZone, format: PlatformFormat): Map<TimelineRow, List<String>> {
+    val lines = mutableMapOf<TimelineRow, MutableList<String>>()
+    val rows = state.today.rows
+    fun prayerRow(prayer: Prayer): TimelineRow? =
+        rows.firstOrNull { it.kind == TimelineRowKind.PRAYER && it.prayer == prayer }
     state.otherAsr?.let { other ->
         val school = stringResource(
             if (other.school == AsrSchool.HANAFI) Res.string.madhab_hanafi else Res.string.madhab_standard,
         )
-        lines.getOrPut(Prayer.ASR) { mutableListOf() } +=
-            stringResource(Res.string.prayer_other_asr, school, isolated(formatClock(other.instant, zone, format)))
+        prayerRow(Prayer.ASR)?.let { row ->
+            lines.getOrPut(row) { mutableListOf() } +=
+                stringResource(Res.string.prayer_other_asr, school, isolated(formatClock(other.instant, zone, format)))
+        }
     }
     state.differ?.let { d ->
         val member = isolated(authorityShortName(d.memberNameKey))
@@ -777,7 +784,16 @@ private fun subLines(state: PrayerUiState.Ready, zone: TimeZone, format: Platfor
         } else {
             stringResource(Res.string.prayer_differ_before, member, prayer, isolated(formatClock(d.memberStart, zone, format)))
         }
-        lines.getOrPut(d.under) { mutableListOf() } += line
+        prayerRow(d.under)?.let { row ->
+            lines.getOrPut(row) { mutableListOf() } += line
+        }
+    }
+    // Duha ends at Dhuhr; the row says so in the same quiet line the other notes use.
+    rows.firstOrNull { it.kind == TimelineRowKind.DUHA }?.let { duha ->
+        prayerRow(Prayer.DHUHR)?.let { dhuhr ->
+            lines.getOrPut(duha) { mutableListOf() } +=
+                stringResource(Res.string.duha_until_dhuhr, isolated(formatClock(dhuhr.instant, zone, format)))
+        }
     }
     return lines
 }

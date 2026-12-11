@@ -306,6 +306,8 @@
     <string name="hijri_day_after">Un jour après</string>
     <string name="hijri_method_note">Un calendrier arithmétique, non fondé sur l’observation. Il peut différer d’un jour de celui d’Oumm al-Qoura et de l’observation locale du croissant ; utilisez l’ajustement pour suivre votre communauté.</string>
     <string name="prayer_times_show_sunrise">Afficher le lever du soleil</string>
+    <string name="prayer_times_show_duha">Afficher le Duha</string>
+    <string name="duha_until_dhuhr">Jusqu’au Dhuhr · %1$s</string>
     <string name="adjustments_none">Aucun</string>
     <string name="adjustments_one">1 prière</string>
     <string name="adjustments_many">%1$s prières</string>

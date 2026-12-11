@@ -43,7 +43,7 @@ fun CountdownRing(
             .then(if (description == null) Modifier else Modifier.clearAndSetSemantics { contentDescription = description }),
         contentAlignment = Alignment.Center,
     ) {
-        RingArc(progress = progress, diameter = diameter)
+        RingArc(progress = progress, diameter = diameter, remaining = true)
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 text = label.uppercaseIn(uiLanguage()),

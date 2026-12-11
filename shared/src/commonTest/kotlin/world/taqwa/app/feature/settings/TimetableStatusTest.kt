@@ -156,9 +156,30 @@ class TimetableStatusTest {
     }
 
     @Test
+    fun theDefaultRowIsNamedForThePlaceNotForTheSetting() {
+        // The top row's label is the resolved timetable's own name — never the word "Automatic".
+        assertEquals("method_wahdah_islamiyah", status(Place(-5.1477, 119.4327, "Asia/Makassar", "ID")).automatic.nameKey)
+        assertEquals("authority_jakim", status(Place(3.1390, 101.6869, "Asia/Kuala_Lumpur", "MY")).automatic.nameKey)
+        assertEquals("authority_umm_al_qura", status(riyadh).automatic.nameKey)
+        assertEquals("authority_diyanet", status(Place(41.0082, 28.9784, "Europe/Istanbul", "TR")).automatic.nameKey)
+    }
+
+    @Test
+    fun aStoredAutomaticSettingIsStillValidAndResolvesToWahdahInIndonesia() {
+        val location = GeoLocation(-5.1477, 119.4327, "Asia/Makassar", "Makassar", "ID")
+        val engine = PrayerTimesEngine()
+        val automatic = PrayerSettings(timetable = AUTOMATIC_TIMETABLE)
+        val day = engine.dayFor(location, date, automatic)
+        assertEquals(WAHDAH_ISLAMIYAH_TIMETABLE, day.effective.entry.id)
+        val status = TimetableStatus.of(automatic, day)
+        assertEquals(AUTOMATIC_TIMETABLE, status.selectedId)
+        assertEquals("method_wahdah_islamiyah", status.automatic.nameKey)
+    }
+
+    @Test
     fun nearbyListsOnlyTimetablesThatApplyHere() {
         val automatic = Registry.automaticEntry(jakarta)
-        assertEquals(listOf("id.muhammadiyah"), nearbyEntries(automatic, jakarta).map { it.id })
+        assertEquals(listOf("id.kemenag", "id.muhammadiyah"), nearbyEntries(automatic, jakarta).map { it.id })
         // London lists none; Toronto lists its three named members.
         assertEquals(emptyList(), nearbyEntries(Registry.automaticEntry(london), london).map { it.id })
         assertEquals(3, nearbyEntries(Registry.automaticEntry(toronto), toronto).size)

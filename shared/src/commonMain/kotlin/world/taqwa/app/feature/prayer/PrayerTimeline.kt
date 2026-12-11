@@ -26,6 +26,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -39,15 +43,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.design.LocalTaqwaColors
+import world.taqwa.app.design.LocalTaqwaDark
 import world.taqwa.app.design.TaqwaText
+import world.taqwa.app.design.components.SettingsReveal
 import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.PrayerStatus
 import world.taqwa.app.domain.PrayerTime
 import world.taqwa.app.domain.TimelineRow
+import world.taqwa.app.domain.TimelineRowKind
 import world.taqwa.app.i18n.PrayerNaming
 import world.taqwa.app.i18n.uiLanguage
 import world.taqwa.app.i18n.localizedPrayerName
 import world.taqwa.app.resources.Res
+import world.taqwa.app.resources.notifications_duha
 import world.taqwa.app.resources.prayer_a11y_prayer_current
 import world.taqwa.app.resources.prayer_a11y_prayer_next
 import world.taqwa.app.resources.prayer_a11y_prayer_passed
@@ -90,21 +98,22 @@ fun PrayerTimeline(
     // card's own inset, and the card already carries the gutter.
     horizontalPadding: Dp = 24.dp,
     setByRule: Set<Prayer> = emptySet(),
-    subLines: Map<Prayer, List<String>> = emptyMap(),
+    subLines: Map<TimelineRow, List<String>> = emptyMap(),
     /**
-     * The countdown's start, so its row can say "Next prayer". Matched by prayer and instant, not
-     * prayer alone: before today's Fajr it can be yesterday's Isha or Maghrib (TimelineBuilder.build),
-     * which is no row of today's, while today's own Isha is still upcoming. Its instant is always
-     * ahead, so a passed or current row never matches.
+     * The countdown's start, so its row can say "Next prayer". Matched by prayer, kind and instant,
+     * not prayer alone: before today's Fajr it can be yesterday's Isha or Maghrib
+     * (TimelineBuilder.build), which is no row of today's, while today's own Isha is still upcoming.
+     * Its instant is always ahead, so a passed or current row never matches.
      */
     next: PrayerTime? = null,
     formatTime: (TimelineRow) -> String,
 ) {
     val colors = LocalTaqwaColors.current
+    val dark = LocalTaqwaDark.current
     val arabicAlone = uiLanguage().arabicScript
     // The last row's lines under it, so the rail still ends on the last pip's centre.
     var lastRowExtra by remember { mutableIntStateOf(0) }
-    val lastHasLines = subLines[rows.lastOrNull()?.prayer].orEmpty().isNotEmpty()
+    val lastHasLines = subLines[rows.lastOrNull()].orEmpty().isNotEmpty()
     val lastRowExtraDp = if (lastHasLines) with(LocalDensity.current) { lastRowExtra.toDp() } else 0.dp
     Box(Modifier.fillMaxWidth().padding(horizontal = horizontalPadding)) {
         // The rail is drawn behind the pips. matchParentSize takes its height from the column of
@@ -118,42 +127,52 @@ fun PrayerTimeline(
         }
         Column(Modifier.fillMaxWidth()) {
             rows.forEachIndexed { index, row ->
-                val lines = subLines[row.prayer].orEmpty()
+                val lines = subLines[row].orEmpty()
                 val last = index == rows.lastIndex
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .then(
-                            if (row.status == PrayerStatus.CURRENT) {
-                                Modifier.background(colors.primaryContainer)
-                            } else {
-                                Modifier
-                            },
-                        )
-                        .padding(vertical = 10.dp)
-                        .alpha(if (row.status == PrayerStatus.PASSED) 0.44f else 1f),
-                ) {
-                    PrayerRow(
-                        row,
-                        arabicAlone,
-                        row.prayer in setByRule,
-                        formatTime,
-                        isNext = next != null && row.prayer == next.prayer && row.instant == next.instant,
-                    )
-                    if (lines.isNotEmpty()) {
-                        Column(
-                            Modifier
-                                .padding(start = GutterWidth + PipNameGap)
-                                .then(if (last) Modifier.onSizeChanged { lastRowExtra = it.height } else Modifier),
-                        ) {
-                            lines.forEach { line ->
-                                Spacer(Modifier.height(3.dp))
-                                Text(
-                                    line,
-                                    style = TaqwaText.caption.copy(fontSize = 13.sp, lineHeight = 18.sp),
-                                    color = colors.textSecondary,
+                val isNext = next != null && row.kind == TimelineRowKind.PRAYER &&
+                    row.prayer == next.prayer && row.instant == next.instant
+                SettingsReveal(visible = row.visible) {
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .drawBehind {
+                                if (!isNext) return@drawBehind
+                                // The next prayer's row is painted behind its content, inset from
+                                // the card's own padding, so nothing shifts when the highlight
+                                // moves and the time keeps its column.
+                                val start = 8.dp.toPx()
+                                val background = if (dark) colors.primary.copy(alpha = 0.15f) else colors.primaryContainer
+                                drawRoundRect(
+                                    color = background,
+                                    topLeft = Offset(start, 0f),
+                                    size = Size(size.width - start, size.height),
+                                    cornerRadius = CornerRadius(12.dp.toPx()),
                                 )
+                            }
+                            .padding(vertical = 8.dp)
+                            .alpha(if (row.status == PrayerStatus.PASSED) 0.44f else 1f),
+                    ) {
+                        PrayerRow(
+                            row,
+                            arabicAlone,
+                            row.prayer in setByRule,
+                            formatTime,
+                            isNext = isNext,
+                        )
+                        if (lines.isNotEmpty()) {
+                            Column(
+                                Modifier
+                                    .padding(start = GutterWidth + PipNameGap)
+                                    .then(if (last) Modifier.onSizeChanged { lastRowExtra = it.height } else Modifier),
+                            ) {
+                                lines.forEach { line ->
+                                    Spacer(Modifier.height(3.dp))
+                                    Text(
+                                        line,
+                                        style = TaqwaText.caption.copy(fontSize = 13.sp, lineHeight = 18.sp),
+                                        color = colors.textSecondary,
+                                    )
+                                }
                             }
                         }
                     }
@@ -173,6 +192,8 @@ private fun PrayerRow(
     isNext: Boolean,
 ) {
     val colors = LocalTaqwaColors.current
+    val isDuha = row.kind == TimelineRowKind.DUHA
+    val name = if (isDuha) stringResource(Res.string.notifications_duha) else localizedPrayerName(row.prayer)
     // One stop per prayer: name, pills, time, then its state — where a screen reader used to
     // walk three nodes per prayer and hear which was next from nothing (audit sr-prayer-rows).
     // The Arabic name beside the Latin one is decoration for the eye and is not spoken.
@@ -180,7 +201,7 @@ private fun PrayerRow(
         if (row.isJumuah) stringResource(Res.string.prayer_jumuah) else null,
         if (setByRule) stringResource(Res.string.prayer_set_by_rule) else null,
     )
-    val description = prayerRowDescription(localizedPrayerName(row.prayer), pills, formatTime(row))
+    val description = prayerRowDescription(name, pills, formatTime(row))
     val state = when {
         row.status == PrayerStatus.CURRENT -> stringResource(Res.string.prayer_a11y_prayer_current)
         row.status == PrayerStatus.PASSED -> stringResource(Res.string.prayer_a11y_prayer_passed)
@@ -197,23 +218,16 @@ private fun PrayerRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.width(GutterWidth), contentAlignment = Alignment.Center) {
-            when (row.status) {
-                // The halo is a translucent accent disc behind the larger pip, so the
-                // current prayer reads at a glance without adding a second colour.
-                PrayerStatus.CURRENT -> Box(
-                    Modifier.size(24.dp).clip(CircleShape)
-                        .background(colors.accent.copy(alpha = 0.18f)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Box(
-                        Modifier.size(14.dp).clip(CircleShape).background(colors.accent),
-                    )
-                }
-                PrayerStatus.PASSED -> Box(
-                    Modifier.size(10.dp).clip(CircleShape)
-                        .background(colors.textTertiary),
+            when {
+                // The next prayer is the one the eye should find: a pip filled with the brand's
+                // primary, no halo. It replaces the old "currently ongoing" marker entirely.
+                isNext -> Box(
+                    Modifier.size(10.dp).clip(CircleShape).background(colors.primary),
                 )
-                PrayerStatus.UPCOMING -> Box(
+                row.status == PrayerStatus.PASSED || row.status == PrayerStatus.CURRENT -> Box(
+                    Modifier.size(10.dp).clip(CircleShape).background(colors.textTertiary),
+                )
+                else -> Box(
                     Modifier.size(10.dp).clip(CircleShape)
                         .background(colors.background)
                         .border(1.5.dp, colors.hairline, CircleShape),
@@ -222,7 +236,9 @@ private fun PrayerRow(
         }
         Spacer(Modifier.width(PipNameGap))
         Row(
-            Modifier.weight(1f),
+            // The 12 dp end padding is what keeps the time this far from the highlight's edge;
+            // it is constant, so the time's column never moves when the highlight does.
+            Modifier.weight(1f).padding(end = 12.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -239,53 +255,22 @@ private fun PrayerRow(
                 verticalArrangement = Arrangement.spacedBy(2.dp),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
-                if (arabicAlone) {
-                    // The spec's naming rule: in an Arabic-script interface the
-                    // interface's own name stands alone — الفجر in Arabic, فجر in
-                    // Urdu — never doubled beside a second Arabic-script name. It
-                    // takes the row's full weight and size here — it is the name,
-                    // not a secondary label.
-                    Text(
-                        localizedPrayerName(row.prayer),
-                        fontFamily = FontFamily.Default,
-                        style = TaqwaText.rowLabel,
-                        color = if (row.status == PrayerStatus.CURRENT) {
-                            colors.onPrimaryContainer
-                        } else {
-                            colors.textPrimary
-                        },
-                        fontWeight = if (row.status == PrayerStatus.CURRENT) {
-                            FontWeight.ExtraBold
-                        } else {
-                            FontWeight.SemiBold
-                        },
-                    )
-                } else {
-                    Text(
-                        localizedPrayerName(row.prayer),
-                        style = TaqwaText.rowLabel,
-                        color = if (row.status == PrayerStatus.CURRENT) {
-                            colors.onPrimaryContainer
-                        } else {
-                            colors.textPrimary
-                        },
-                        fontWeight = if (row.status == PrayerStatus.CURRENT) {
-                            FontWeight.ExtraBold
-                        } else {
-                            FontWeight.SemiBold
-                        },
-                    )
+                Text(
+                    name,
+                    // Arabic always uses the OS face in the pair below; the name itself takes
+                    // the interface face, as the rest of the row does.
+                    style = TaqwaText.rowLabel,
+                    color = colors.textPrimary,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                if (!arabicAlone && !isDuha) {
                     Text(
                         PrayerNaming.arabicName(row.prayer),
                         // Arabic always uses the OS face, never Manrope — Manrope
                         // ships no Arabic glyphs, so forcing it produces tofu.
                         fontFamily = FontFamily.Default,
                         fontSize = 14.sp,
-                        color = if (row.status == PrayerStatus.CURRENT) {
-                            colors.onPrimaryContainer.copy(alpha = 0.72f)
-                        } else {
-                            colors.textTertiary
-                        },
+                        color = colors.textTertiary,
                     )
                 }
                 if (row.isJumuah) OutlinedPill(stringResource(Res.string.prayer_jumuah))
@@ -294,16 +279,8 @@ private fun PrayerRow(
             Text(
                 formatTime(row),
                 style = TaqwaText.rowTime,
-                color = if (row.status == PrayerStatus.CURRENT) {
-                    colors.onPrimaryContainer
-                } else {
-                    colors.textSecondary
-                },
-                fontWeight = if (row.status == PrayerStatus.CURRENT) {
-                    FontWeight.ExtraBold
-                } else {
-                    FontWeight.Normal
-                },
+                color = colors.textSecondary,
+                fontWeight = FontWeight.Normal,
             )
         }
     }

@@ -221,7 +221,7 @@
     <string name="timetable_automatic">Otomatis</string>
     <string name="timetable_automatic_named">Otomatis · %1$s</string>
     <string name="prayer_times_paused_value">%1$s · dijeda</string>
-    <string name="timetable_out_of_scope">%1$s tidak berlaku di sini, jadi Otomatis dipakai sampai Anda kembali.</string>
+    <string name="timetable_out_of_scope">%1$s tidak berlaku di sini, jadi jadwal bawaan tempat ini dipakai sampai Anda kembali.</string>
     <string name="timetable_paused_note">%1$s dijeda: tidak ada salat yang ditampilkan sebelum waktu Otomatis sampai Anda mengonfirmasinya di Jadwal salat.</string>
     <string name="saudi_fajr_later">Subuh 5 menit lebih lambat</string>
     <string name="saudi_fajr_later_detail">Sebagian ulama menganjurkan menunggu beberapa menit setelah Subuh Ummul Qura. Waktu Subuh yang ditampilkan dan pengingatnya ikut bergeser; berhentilah makan pada Subuh Ummul Qura, 5 menit sebelumnya.</string>
@@ -299,6 +299,8 @@
     <string name="hijri_day_after">Sehari sesudahnya</string>
     <string name="hijri_method_note">Kalender hisab, bukan rukyat. Bisa berbeda sehari dari Ummul Qura dan dari rukyat setempat; gunakan penyesuaian agar cocok dengan yang dipakai di lingkungan Anda.</string>
     <string name="prayer_times_show_sunrise">Tampilkan waktu terbit</string>
+    <string name="prayer_times_show_duha">Tampilkan Dhuha</string>
+    <string name="duha_until_dhuhr">Hingga Zuhur · %1$s</string>
     <string name="adjustments_none">Tidak ada</string>
     <string name="adjustments_one">1 salat</string>
     <string name="adjustments_many">%1$s salat</string>

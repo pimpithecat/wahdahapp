@@ -2,6 +2,7 @@ package world.taqwa.app.design.components
 
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.defaultMinSize
@@ -17,7 +18,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
 import world.taqwa.app.design.LocalTaqwaColors
+import world.taqwa.app.design.LocalTaqwaDark
 
 /**
  * A switch drawn at the end of a [TaqwaRow], spoken as the row itself: the row becomes one switch
@@ -36,7 +39,12 @@ class RowToggle(val checked: Boolean, val onCheckedChange: (Boolean) -> Unit)
 @Composable
 fun TaqwaToggle(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
     val colors = LocalTaqwaColors.current
+    val dark = LocalTaqwaDark.current
     val knobStart by animateDpAsState(if (checked) 22.dp else 3.dp, label = "knob")
+    // Off, the track must read as a track on the page and on a card: #EEF4F6 with a visible
+    // hairline in light, #183540 with the same hairline in dark. brandSoft was nearly invisible
+    // on white.
+    val offTrack = if (dark) Color(0xFF183540) else Color(0xFFEEF4F6)
     // Spec §92: 44 pt minimum. The switch is still drawn 48×28 — the outer box only widens what
     // a finger has to hit, so nothing on the screen moves or changes shape.
     Box(
@@ -57,7 +65,8 @@ fun TaqwaToggle(checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
             Modifier
                 .size(width = 48.dp, height = 28.dp)
                 .clip(CircleShape)
-                .background(if (checked) colors.accent else colors.hairline),
+                .background(if (checked) colors.accent else offTrack)
+                .then(if (checked) Modifier else Modifier.border(1.dp, colors.hairline, CircleShape)),
             contentAlignment = Alignment.CenterStart,
         ) {
             Box(

@@ -86,7 +86,7 @@ private fun PrayerTimes(settings: PrayerSettings, status: TimetableStatus?, plac
     PrayerTimesSettingsScreen(
         settings = settings, status = status, adjustmentsPaused = adjustmentsPaused, placeName = placeName, today = day,
         clockFormat = ClockFormat.TWENTY_FOUR_HOUR, onClockFormat = {},
-        onSchool = {}, onHijriOffset = {}, onShowSunrise = {}, onShowBothAsr = {}, onShowWhereDiffer = {}, onSaudiFajrLater = {},
+        onSchool = {}, onHijriOffset = {}, onShowSunrise = {}, onShowDuha = {}, onShowBothAsr = {}, onShowWhereDiffer = {}, onSaudiFajrLater = {},
         onBack = {}, onOpenTimetable = {}, onOpenHighLatitudePicker = {}, onOpenManualAdjustments = {}, onOpenAboutTimes = {},
     )
 
@@ -132,7 +132,6 @@ private fun Timetable(status: TimetableStatus, about: AboutTemplate, automatic: 
     TimetableScreen(
         status = status, automaticAbout = about, automatic = automatic, nearby = nearby, zone = londonZone, checking = checking,
         warning = null, onChoose = {}, onKeepAutomatic = {}, onFollow = {}, onOpenOtherMethods = {}, onOpenMatch = {}, onBack = {},
-        wahdah = luptToday.copy(id = "other.wahdah", nameKey = "method_wahdah_islamiyah"),
     )
 
 @Preview

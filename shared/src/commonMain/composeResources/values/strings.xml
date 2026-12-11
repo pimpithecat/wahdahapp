@@ -279,7 +279,7 @@
     <string name="timetable_automatic">Automatic</string>
     <string name="timetable_automatic_named">Automatic · %1$s</string>
     <string name="prayer_times_paused_value">%1$s · paused</string>
-    <string name="timetable_out_of_scope">%1$s isn’t used here, so Automatic applies until you return.</string>
+    <string name="timetable_out_of_scope">%1$s isn’t used here, so the place’s default timetable applies until you return.</string>
     <string name="timetable_paused_note">%1$s is paused: no prayer is shown before Automatic’s time until you confirm it in Timetable.</string>
     <string name="saudi_fajr_later">Pray Fajr 5 minutes later</string>
     <string name="saudi_fajr_later_detail">Some scholars advise waiting a few minutes after Umm al-Qura’s Fajr. The Fajr shown and its alert move; stop eating at Umm al-Qura’s Fajr, 5 minutes before.</string>
@@ -360,6 +360,8 @@
     <string name="hijri_day_after">A day later</string>
     <string name="hijri_method_note">An arithmetic calendar, not a sighting. It can differ by a day from Umm al-Qura and from your local moonsighting; use the adjustment to match your community.</string>
     <string name="prayer_times_show_sunrise">Show sunrise</string>
+    <string name="prayer_times_show_duha">Show Duha</string>
+    <string name="duha_until_dhuhr">Until Dhuhr · %1$s</string>
     <string name="adjustments_none">None</string>
     <string name="adjustments_one">1 prayer</string>
     <string name="adjustments_many">%1$s prayers</string>

@@ -347,6 +347,7 @@ internal fun PrayerTimesSettingsRoute(
         onSchool = { write { settings.setSchool(it) } },
         onHijriOffset = { write { settings.setHijriOffsetDays(it) } },
         onShowSunrise = { write { settings.setShowSunrise(it) } },
+        onShowDuha = { write { settings.setShowDuha(it) } },
         onShowBothAsr = { write { settings.setShowBothAsr(it) } },
         onShowWhereDiffer = { write { settings.setShowWhereDiffer(it) } },
         onSaudiFajrLater = { write { settings.setSaudiFajrLater(it) } },

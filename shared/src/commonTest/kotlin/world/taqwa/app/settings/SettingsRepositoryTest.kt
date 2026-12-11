@@ -471,6 +471,9 @@ class SettingsRepositoryTest {
         assertEquals(false, s.saudiFajrLater)
         assertEquals(emptyMap(), s.confirmedAdjustments)
         assertEquals(HighLatitudePreference.AUTOMATIC, s.legacyHighLatitude)
+        // Sunrise stays off; the new derived Duha row is on for a fresh install.
+        assertEquals(false, s.showSunrise)
+        assertEquals(true, s.showDuha)
     }
 
     @Test
@@ -481,12 +484,16 @@ class SettingsRepositoryTest {
         r.setShowBothAsr(true)
         r.setShowWhereDiffer(true)
         r.setSaudiFajrLater(true)
+        r.setShowSunrise(true)
+        r.setShowDuha(false)
         val s = r.prayerSettings.first()
         assertEquals("other.mwl", s.timetable)
         assertEquals("hanafi", s.school)
         assertEquals(true, s.showBothAsr)
         assertEquals(true, s.showWhereDiffer)
         assertEquals(true, s.saudiFajrLater)
+        assertEquals(true, s.showSunrise)
+        assertEquals(false, s.showDuha)
     }
 
     @Test

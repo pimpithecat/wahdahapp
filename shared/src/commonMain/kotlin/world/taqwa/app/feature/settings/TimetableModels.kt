@@ -107,6 +107,8 @@ data class TimetableStatus(
     val school: AsrSchool,
     val schoolKnown: Boolean,
     val automaticKind: TimetableKind = TimetableKind.AUTHORITY,
+    /** The registry id Automatic resolves to here; the default row is selected for it too. */
+    val automaticId: String = "",
 ) {
     /** The selected row on the Timetable screen: the stored entry where it applies, else Automatic. */
     val selectedId: String get() = if (chosenId != null && !outOfScope) chosenId else AUTOMATIC_TIMETABLE
@@ -132,6 +134,7 @@ data class TimetableStatus(
                 school = automatic.entry.school,
                 schoolKnown = automatic.entry.schoolKnown,
                 automaticKind = TimetableKind.of(automatic.entry),
+                automaticId = automatic.entry.id,
             )
         }
 

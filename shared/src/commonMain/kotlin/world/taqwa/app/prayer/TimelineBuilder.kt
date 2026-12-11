@@ -9,6 +9,7 @@ import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.PrayerStatus
 import world.taqwa.app.domain.PrayerTime
 import world.taqwa.app.domain.TimelineRow
+import world.taqwa.app.domain.TimelineRowKind
 import world.taqwa.app.domain.TodayState
 import kotlin.time.Instant
 
@@ -45,6 +46,14 @@ object TimelineBuilder {
         now: Instant,
         showSunrise: Boolean,
         zone: TimeZone,
+        /**
+         * Whether the derived Duha row is shown. It stays in [TodayState.rows] even when false,
+         * with [TimelineRow.visible] false, so the timeline can reveal and hide it in place; the
+         * countdown, the next prayer and the ring ignore it either way.
+         */
+        showDuha: Boolean = true,
+        /** The morning's Duha start, when there is one; null in a polar morning with no Duha. */
+        duhaStart: Instant? = null,
     ): TodayState {
         val todays = ObligatoryPrayers.map { PrayerTime(it, today.time(it)) }
         val yesterdays = yesterdaysStarts(yesterday, today)
@@ -58,7 +67,7 @@ object TimelineBuilder {
             ?.takeIf { !hasEndedForTheHighlight(it.prayer, today, now) }
             ?.prayer
 
-        val rows = today.times.filter { showSunrise || it.prayer != Prayer.SUNRISE }.map { pt ->
+        var rows = today.times.filter { showSunrise || it.prayer != Prayer.SUNRISE }.map { pt ->
             TimelineRow(
                 prayer = pt.prayer,
                 instant = pt.instant,
@@ -70,6 +79,18 @@ object TimelineBuilder {
                 isJumuah = isJumuah(pt.prayer, pt.instant, zone),
             )
         }
+        // Duha sits between sunrise and Dhuhr. It is a derived row, not a Prayer, so it can never
+        // be a start for the countdown, a notification or an obligatory prayer.
+        duhaStart?.let { start ->
+            rows = rows + TimelineRow(
+                prayer = Prayer.SUNRISE,
+                instant = start,
+                status = if (start <= now) PrayerStatus.PASSED else PrayerStatus.UPCOMING,
+                kind = TimelineRowKind.DUHA,
+                visible = showDuha,
+            )
+        }
+        rows = rows.sortedBy { it.instant }
 
         val next = (yesterdays + todays).filter { it.instant > now }.minByOrNull { it.instant }
             ?: firstOfTomorrowAfter(tomorrow, now)

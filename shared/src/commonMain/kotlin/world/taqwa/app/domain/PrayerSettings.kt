@@ -48,6 +48,8 @@ const val WAHDAH_ISLAMIYAH_TIMETABLE = "other.wahdah"
 data class PrayerSettings(
     val hijriOffsetDays: Int = 0,
     val showSunrise: Boolean = false,
+    /** The derived Duha row on the timeline; on by default, unlike sunrise. */
+    val showDuha: Boolean = true,
     val minuteAdjustments: Map<Prayer, Int> = emptyMap(),
     val timetable: String = "automatic",
     val timetableConfirmed: Boolean = false,

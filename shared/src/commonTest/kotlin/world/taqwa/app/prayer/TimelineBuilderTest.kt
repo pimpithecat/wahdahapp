@@ -8,6 +8,7 @@ import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.PrayerSettings
 import world.taqwa.app.domain.PrayerStatus
 import world.taqwa.app.domain.PrayerTime
+import world.taqwa.app.domain.TimelineRowKind
 import world.taqwa.app.domain.TodayState
 import world.taqwa.app.prayer.engine.registry.EntryClass
 import kotlin.test.Test
@@ -80,6 +81,45 @@ class TimelineBuilderTest {
     @Test
     fun sunriseAppearsWhenRequested() = forBoth { name, b ->
         assertEquals(6, b.at(1_000_100, showSunrise = true).rows.size, name)
+    }
+
+    @Test
+    fun duhaIsADerivedRowThatIsNeverTheNextPrayer() {
+        val start = Instant.fromEpochSeconds(1_000_000 + 5_400)
+        val s = TimelineBuilder.build(
+            yesterday,
+            today,
+            tomorrow,
+            Instant.fromEpochSeconds(1_000_100),
+            showSunrise = false,
+            zone = TimeZone.UTC,
+            showDuha = true,
+            duhaStart = start,
+        )
+        val duha = s.rows.single { it.kind == TimelineRowKind.DUHA }
+        assertEquals(start, duha.instant)
+        assertEquals(PrayerStatus.UPCOMING, duha.status)
+        // It is not a prayer: the five obligatory rows are still the only PRAYER rows, and the
+        // next start and countdown ignore it.
+        assertEquals(5, s.rows.count { it.kind == TimelineRowKind.PRAYER })
+        assertEquals(Prayer.DHUHR, s.next.prayer)
+        assertTrue(s.rows.none { it.prayer == Prayer.SUNRISE && it.kind == TimelineRowKind.PRAYER })
+    }
+
+    @Test
+    fun duhaCanBePutAwayWithoutLeavingTheRowsForItsReveal() {
+        val s = TimelineBuilder.build(
+            yesterday,
+            today,
+            tomorrow,
+            Instant.fromEpochSeconds(1_000_100),
+            showSunrise = false,
+            zone = TimeZone.UTC,
+            showDuha = false,
+            duhaStart = Instant.fromEpochSeconds(1_000_000 + 5_400),
+        )
+        assertFalse(s.rows.single { it.kind == TimelineRowKind.DUHA }.visible)
+        assertEquals(6, s.rows.size)
     }
 
     @Test

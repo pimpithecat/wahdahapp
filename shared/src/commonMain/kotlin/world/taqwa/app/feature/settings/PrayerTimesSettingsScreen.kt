@@ -78,6 +78,7 @@ import world.taqwa.app.resources.prayer_times_high_latitude
 import world.taqwa.app.resources.prayer_times_manual
 import world.taqwa.app.resources.prayer_times_paused_value
 import world.taqwa.app.resources.prayer_times_show_sunrise
+import world.taqwa.app.resources.prayer_times_show_duha
 import world.taqwa.app.resources.prayer_times_time_format
 import world.taqwa.app.resources.prayer_times_timetable
 import world.taqwa.app.resources.saudi_fajr_later
@@ -129,6 +130,7 @@ fun PrayerTimesSettingsScreen(
     onSchool: (String) -> Unit,
     onHijriOffset: (Int) -> Unit,
     onShowSunrise: (Boolean) -> Unit,
+    onShowDuha: (Boolean) -> Unit,
     onShowBothAsr: (Boolean) -> Unit,
     onShowWhereDiffer: (Boolean) -> Unit,
     onSaudiFajrLater: (Boolean) -> Unit,
@@ -243,6 +245,11 @@ fun PrayerTimesSettingsScreen(
             TaqwaRow(
                 stringResource(Res.string.prayer_times_show_sunrise),
                 toggle = RowToggle(settings.showSunrise, onShowSunrise),
+            )
+            CardDivider()
+            TaqwaRow(
+                stringResource(Res.string.prayer_times_show_duha),
+                toggle = RowToggle(settings.showDuha, onShowDuha),
             )
             CardDivider()
             // The screen's other display preference sits with "Show sunrise": both say how the

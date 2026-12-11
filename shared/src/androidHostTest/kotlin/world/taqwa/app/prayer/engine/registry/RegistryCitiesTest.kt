@@ -224,20 +224,23 @@ class RegistryCitiesTest {
         val units = Units.of("id.kemenag")!!.units
         assertEquals(18, units.size)
         val date = LocalDate(2026, 3, 20)
+        // ID's Automatic now follows Wahdah Islamiyah; this test is about Kemenag's own units,
+        // so it asks for Kemenag explicitly.
+        val kemenag = EngineSettings(timetable = TimetableChoice.Entry("id.kemenag"), timetableConfirmed = true)
         for (unit in units) {
             val zone = when {
                 unit.point.lon > 130.0 -> "Asia/Jayapura"
                 unit.point.lon > 114.0 -> "Asia/Makassar"
                 else -> "Asia/Jakarta"
             }
-            val ownPoint = PrayerEngine.dayTimes(Place(unit.point.lat, unit.point.lon, zone, "ID"), date, EngineSettings())
-            assertEquals(unit.name, ownPoint.resolution.unitName, "${unit.id} at its own point through the app's engine")
+            val ownPoint = PrayerEngine.dayTimes(Place(unit.point.lat, unit.point.lon, zone, "ID"), date, kemenag)
+            assertEquals(unit.name, ownPoint.effective.unitName, "${unit.id} at its own point through the app's engine")
             val entries = cities.filter { it.countryCode == "ID" && distanceKm(GeoPoint(it.lat, it.lon), unit.point) < 0.1 }
             assertTrue(entries.isNotEmpty(), "${unit.id} ${unit.name}: no city entry at its point")
             for (city in entries) {
-                val viaApp = PrayerEngine.dayTimes(city.place, date, EngineSettings())
-                assertEquals(unit.name, viaApp.resolution.unitName, "${city.name} (${city.region}) through the app's engine")
-                assertTrue(viaApp.resolution.measured, city.name)
+                val viaApp = PrayerEngine.dayTimes(city.place, date, kemenag)
+                assertEquals(unit.name, viaApp.effective.unitName, "${city.name} (${city.region}) through the app's engine")
+                assertTrue(viaApp.effective.measured, city.name)
             }
         }
     }

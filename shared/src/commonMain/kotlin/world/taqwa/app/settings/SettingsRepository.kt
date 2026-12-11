@@ -148,6 +148,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             // a preferences file from elsewhere must not be able to shift the date by a year.
             hijriOffsetDays = (migrated[SettingsKeys.HIJRI_OFFSET] ?: 0).coerceIn(-1, 1),
             showSunrise = migrated[SettingsKeys.SHOW_SUNRISE] ?: false,
+            showDuha = migrated[SettingsKeys.SHOW_DUHA] ?: true,
             minuteAdjustments = decodeMinuteAdjustments(migrated[SettingsKeys.MINUTE_ADJUSTMENTS]),
             timetable = timetable,
             timetableConfirmed = confirmedUnder != null,
@@ -379,6 +380,14 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         store.edit {
             it.migratePrayerSettingsIfNeeded()
             it[SettingsKeys.SHOW_SUNRISE] = value
+        }
+    }
+
+    /** The derived Duha timeline row alone; the Duha reminder has its own notification settings. */
+    suspend fun setShowDuha(value: Boolean) {
+        store.edit {
+            it.migratePrayerSettingsIfNeeded()
+            it[SettingsKeys.SHOW_DUHA] = value
         }
     }
 

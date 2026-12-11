@@ -42,7 +42,16 @@ private const val EMB_FAJR_FLOOR_UTC_MINUTES = 84
 class RegistryTest {
 
     private fun resolve(lat: Double, lon: Double, zone: String, country: String) =
-        Registry.resolve(Place(lat, lon, zone, country))
+        // ID's Automatic follows Wahdah Islamiyah now. These registry tests are about Kemenag's
+        // own point tables, so an Indonesian place asks for Kemenag explicitly.
+        if (country == "ID") {
+            Registry.resolveEntry(
+                requireNotNull(Registry.byId("id.kemenag")) { "missing id.kemenag" },
+                Place(lat, lon, zone, country),
+            )
+        } else {
+            Registry.resolve(Place(lat, lon, zone, country))
+        }
 
     private fun TimetableMethod.ishaDegrees(): Double = (isha as IshaRule.Angle).degrees
 
@@ -1201,6 +1210,23 @@ class RegistryTest {
         assertFalse(calendar.isRamadan(first.plus(-2, DateTimeUnit.DAY)))
         val shifted = Registry.ramadanCalendar(hijriOffsetDays = 1)
         assertTrue(shifted.isRamadan(first.plus(-2, DateTimeUnit.DAY)))
+    }
+
+    @Test
+    fun `the country default follows the owner's decision and leaves every other country alone`() {
+        fun automatic(lat: Double, lon: Double, zone: String, cc: String): String =
+            Registry.automaticEntry(Place(lat, lon, zone, cc)).id
+
+        // Indonesia and South Sulawesi now resolve to Wahdah Islamiyah; its stored id is unchanged.
+        assertEquals("other.wahdah", automatic(-5.1477, 119.4327, "Asia/Makassar", "ID"))
+        assertEquals("other.wahdah", automatic(-6.21462, 106.84513, "Asia/Jakarta", "ID"))
+        // The rest of the world is untouched.
+        assertEquals("my.jakim", automatic(3.1390, 101.6869, "Asia/Kuala_Lumpur", "MY"))
+        assertEquals("sa.ummalqura", automatic(24.7136, 46.6753, "Asia/Riyadh", "SA"))
+        assertEquals("tr.diyanet", automatic(41.0082, 28.9784, "Europe/Istanbul", "TR"))
+        // Kemenag's entry still exists and is offered beside Wahdah, not removed.
+        assertEquals("id.kemenag", Registry.byId("id.kemenag")?.id)
+        assertTrue(Registry.byId("other.wahdah")!!.nearby.contains("id.kemenag"))
     }
 
     @Test

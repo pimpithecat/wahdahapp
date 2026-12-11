@@ -23,7 +23,6 @@ import world.taqwa.app.domain.WAHDAH_ISLAMIYAH_TIMETABLE
 import world.taqwa.app.feature.common.authorityShortName
 import world.taqwa.app.prayer.engine.registry.AboutTemplate
 import world.taqwa.app.resources.Res
-import world.taqwa.app.resources.method_wahdah_islamiyah
 import world.taqwa.app.resources.method_picker_note
 import world.taqwa.app.resources.prayer_times_paused_value
 import world.taqwa.app.resources.prayer_times_timetable
@@ -31,8 +30,6 @@ import world.taqwa.app.resources.timetable_auto_authority
 import world.taqwa.app.resources.timetable_auto_calculated
 import world.taqwa.app.resources.timetable_auto_cautious
 import world.taqwa.app.resources.timetable_auto_majority
-import world.taqwa.app.resources.timetable_automatic
-import world.taqwa.app.resources.timetable_keep_automatic
 import world.taqwa.app.resources.timetable_keep_current
 import world.taqwa.app.resources.timetable_match_mosque
 import world.taqwa.app.resources.timetable_nearby_label
@@ -70,34 +67,16 @@ fun TimetableScreen(
     onOpenOtherMethods: () -> Unit,
     onOpenMatch: () -> Unit,
     onBack: () -> Unit,
-    /** Wahdah Islamiyah, the app's default, with today's times. Null only in previews. */
-    wahdah: TimetableOption? = null,
 ) {
     val colors = LocalTaqwaColors.current
     val selected = status.selectedId
+    // The stored default is `other.wahdah` on a fresh install, not the literal "automatic", so the
+    // default row is selected when either names the place's automatic answer.
+    val defaultSelected = selected == AUTOMATIC_TIMETABLE || selected == status.automaticId
     SettingsScaffold(stringResource(Res.string.prayer_times_timetable), onBack) {
         if (status.outOfScope) {
             SettingsNote(stringResource(Res.string.timetable_out_of_scope, chosenName(status)))
             Spacer(Modifier.height(14.dp))
-        }
-        if (wahdah != null) {
-            // Wahdah Islamiyah is the app's own default, so it gets the first row rather than a
-            // place among "Other methods". Automatic follows it by itself in Indonesia; elsewhere
-            // this is the explicit choice.
-            SettingsCard(Modifier.selectableGroup()) {
-                TimetableChoiceRow(
-                    label = stringResource(Res.string.method_wahdah_islamiyah),
-                    detail = if (selected == WAHDAH_ISLAMIYAH_TIMETABLE && status.paused) {
-                        stringResource(Res.string.timetable_paused_row)
-                    } else {
-                        wahdah.today?.let { timesToday(it, zone) }
-                    },
-                    selected = selected == WAHDAH_ISLAMIYAH_TIMETABLE,
-                    checking = checking?.takeIf { it.id == WAHDAH_ISLAMIYAH_TIMETABLE }?.progress,
-                    onClick = { onChoose(WAHDAH_ISLAMIYAH_TIMETABLE) },
-                )
-            }
-            Spacer(Modifier.height(12.dp))
         }
         SettingsCard(Modifier.selectableGroup()) {
             val explanation = when (automaticAbout) {
@@ -110,10 +89,13 @@ fun TimetableScreen(
                 AboutTemplate.CAUTIOUS -> stringResource(Res.string.timetable_auto_cautious)
                 AboutTemplate.CALCULATED -> stringResource(Res.string.timetable_auto_calculated)
             }
+            // One top row, named for what applies here — "Wahdah Islamiyah" in Makassar, "JAKIM"
+            // in Kuala Lumpur, "Umm al-Qura" in Riyadh. There is no second "Automatic" row: the
+            // word belongs to the stored setting, not to the place's answer.
             TimetableChoiceRow(
-                label = stringResource(Res.string.timetable_automatic),
+                label = timetableNameText(status.automatic),
                 detail = listOfNotNull(explanation, automatic.today?.let { timesToday(it, zone) }).joinToString(" · "),
-                selected = selected == AUTOMATIC_TIMETABLE,
+                selected = defaultSelected,
                 checking = null,
                 onClick = { onChoose(AUTOMATIC_TIMETABLE) },
             )
@@ -126,7 +108,7 @@ fun TimetableScreen(
                 TimetableChoiceRow(
                     label = authorityShortName(option.nameKey),
                     detail = if (option.id == selected && status.paused) {
-                        stringResource(Res.string.timetable_paused_row)
+                        stringResource(Res.string.prayer_times_paused_value, authorityShortName(option.nameKey))
                     } else {
                         option.today?.let { timesToday(it, zone) }
                     },
@@ -225,16 +207,15 @@ private fun OtherMethodsRow(selected: Boolean, detail: String, onClick: () -> Un
 }
 
 /**
- * The warning's button, which keeps what is followed now and names it (ruling on M2): "Keep
- * Automatic" while Automatic applies, else "Keep {the current timetable}".
+ * The warning's button, which keeps what is followed now and names it (ruling on M2): the
+ * place's default timetable by its own name — "Keep Wahdah Islamiyah", "Keep JAKIM" — or the
+ * current chosen timetable's.
  */
 @Composable
-internal fun keepLabel(status: TimetableStatus): String =
-    if (status.selectedId == AUTOMATIC_TIMETABLE) {
-        stringResource(Res.string.timetable_keep_automatic)
-    } else {
-        stringResource(Res.string.timetable_keep_current, chosenName(status))
-    }
+internal fun keepLabel(status: TimetableStatus): String {
+    val name = if (status.selectedId == AUTOMATIC_TIMETABLE) timetableNameText(status.automatic) else chosenName(status)
+    return stringResource(Res.string.timetable_keep_current, name)
+}
 
 /** The stored timetable's name, or its id where the registry no longer has it. */
 @Composable

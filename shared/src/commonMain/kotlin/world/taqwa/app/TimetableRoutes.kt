@@ -168,7 +168,7 @@ internal fun TimetableRoute(
         location,
         prayerSettings,
         today,
-        listOf(AUTOMATIC_TIMETABLE, WAHDAH_ISLAMIYAH_TIMETABLE) + nearby,
+        listOf(AUTOMATIC_TIMETABLE) + nearby,
         day.resolution.entry.shortNameKey,
     )
     val chooser = rememberTimetableChooser(location, prayerSettings, today, scope, settings, container) { navigator.pop() }
@@ -189,8 +189,6 @@ internal fun TimetableRoute(
         onOpenOtherMethods = { navigator.push(Screen.OtherMethods) },
         onOpenMatch = { navigator.push(Screen.MatchMyMosque) },
         onBack = { navigator.pop() },
-        wahdah = times[WAHDAH_ISLAMIYAH_TIMETABLE]
-            ?: TimetableOption(WAHDAH_ISLAMIYAH_TIMETABLE, "method_wahdah_islamiyah"),
     )
 }
 

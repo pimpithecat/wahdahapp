@@ -44,12 +44,18 @@ fun RingArc(
     diameter: Dp,
     modifier: Modifier = Modifier,
     ticks: List<Float> = emptyList(),
+    /**
+     * True for a countdown, whose arc is the time *left*: full just after a prayer and shrinking
+     * to nothing at the next. False (the tasbeeh's counter) fills as the count moves forward.
+     */
+    remaining: Boolean = false,
 ) {
     val colors = LocalTaqwaColors.current
     // `drawArc` takes literal angles, so this is one of the few things in the app that does not
     // mirror itself with the layout direction. Time is read the way text is read: an Arabic
     // reader's clock hand sweeps from the top towards the left, so the arc fills anticlockwise.
     val sweepSign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
+    val sweepFraction = ringSweepFraction(progress, remaining)
     Canvas(modifier.requiredSize(diameter)) {
         val stroke = (diameter * (9f / 196f)).toPx()
         val inset = stroke / 2f
@@ -66,7 +72,7 @@ fun RingArc(
         drawArc(
             color = colors.ring,
             startAngle = -90f,
-            sweepAngle = sweepSign * 360f * progress.coerceIn(0f, 1f),
+            sweepAngle = sweepSign * 360f * sweepFraction,
             useCenter = false,
             topLeft = Offset(inset, inset),
             size = arcSize,
@@ -91,4 +97,10 @@ fun RingArc(
             )
         }
     }
+}
+
+/** The arc's visible fraction: elapsed for a counter, remaining for the countdown. */
+internal fun ringSweepFraction(progress: Float, remaining: Boolean): Float {
+    val clamped = progress.coerceIn(0f, 1f)
+    return if (remaining) 1f - clamped else clamped
 }

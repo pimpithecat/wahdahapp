@@ -286,7 +286,7 @@ object Registry {
             all("sg.muis", "SG")
             all("bn.mora", "BN")
             all("my.jakim", "MY")
-            all("id.kemenag", "ID")
+            all("other.wahdah", "ID")
             all("eg.esa", "EG")
             all("ae.awqaf", "AE")
             all("qa.calendarhouse", "QA")
