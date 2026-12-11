@@ -361,7 +361,6 @@
     <string name="hijri_method_note">An arithmetic calendar, not a sighting. It can differ by a day from Umm al-Qura and from your local moonsighting; use the adjustment to match your community.</string>
     <string name="prayer_times_show_sunrise">Show sunrise</string>
     <string name="prayer_times_show_duha">Show Duha</string>
-    <string name="duha_until_dhuhr">Until Dhuhr · %1$s</string>
     <string name="adjustments_none">None</string>
     <string name="adjustments_one">1 prayer</string>
     <string name="adjustments_many">%1$s prayers</string>

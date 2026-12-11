@@ -299,7 +299,6 @@
     <string name="hijri_method_note">এটি গাণিতিক পঞ্জিকা, চাঁদ দেখা নয়। উম্মুল কুরা বা আপনার এলাকার চাঁদ দেখা থেকে এক দিন আলাদা হতে পারে; নিজের সমাজের সঙ্গে মেলাতে সমন্বয়টি ব্যবহার করুন।</string>
     <string name="prayer_times_show_sunrise">সূর্যোদয় দেখান</string>
     <string name="prayer_times_show_duha">দুহা দেখান</string>
-    <string name="duha_until_dhuhr">জোহর পর্যন্ত · %1$s</string>
     <string name="adjustments_none">কিছু নেই</string>
     <string name="adjustments_one">১টি নামাজ</string>
     <string name="adjustments_many">%1$sটি নামাজ</string>

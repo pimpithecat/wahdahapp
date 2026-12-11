@@ -308,7 +308,6 @@
     <string name="hijri_method_note">Rüyete değil hesaba dayanan bir takvim. Ümmü’l-Kura takviminden ve yerel hilal gözleminden bir gün farklı olabilir; cemaatinizle aynı güne getirmek için düzeltmeyi kullanın.</string>
     <string name="prayer_times_show_sunrise">Güneşi göster</string>
     <string name="prayer_times_show_duha">Duha’yı göster</string>
-    <string name="duha_until_dhuhr">Öğleye kadar · %1$s</string>
     <string name="adjustments_none">Yok</string>
     <string name="adjustments_one">1 vakit</string>
     <string name="adjustments_many">%1$s vakit</string>

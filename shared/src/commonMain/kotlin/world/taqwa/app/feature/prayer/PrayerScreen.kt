@@ -112,7 +112,6 @@ import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.a11y_hours
 import world.taqwa.app.resources.a11y_minutes
 import world.taqwa.app.resources.duration_hours_minutes
-import world.taqwa.app.resources.duha_until_dhuhr
 import world.taqwa.app.resources.notifications_allow_exact_alarms
 import world.taqwa.app.resources.onboarding_location_body
 import world.taqwa.app.resources.qibla_title
@@ -786,13 +785,6 @@ private fun subLines(state: PrayerUiState.Ready, zone: TimeZone, format: Platfor
         }
         prayerRow(d.under)?.let { row ->
             lines.getOrPut(row) { mutableListOf() } += line
-        }
-    }
-    // Duha ends at Dhuhr; the row says so in the same quiet line the other notes use.
-    rows.firstOrNull { it.kind == TimelineRowKind.DUHA }?.let { duha ->
-        prayerRow(Prayer.DHUHR)?.let { dhuhr ->
-            lines.getOrPut(duha) { mutableListOf() } +=
-                stringResource(Res.string.duha_until_dhuhr, isolated(formatClock(dhuhr.instant, zone, format)))
         }
     }
     return lines

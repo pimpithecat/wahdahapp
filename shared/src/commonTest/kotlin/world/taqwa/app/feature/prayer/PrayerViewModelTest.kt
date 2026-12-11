@@ -18,6 +18,7 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
+import kotlinx.datetime.LocalDate
 import okio.FileSystem
 import okio.Path
 import okio.Path.Companion.toPath
@@ -25,6 +26,7 @@ import world.taqwa.app.city.CityRepository
 import world.taqwa.app.domain.GeoLocation
 import world.taqwa.app.domain.HighLatitudePreference
 import world.taqwa.app.domain.Prayer
+import world.taqwa.app.domain.PrayerSettings
 import world.taqwa.app.domain.TimelineRowKind
 import world.taqwa.app.i18n.EnglishPlatformFormat
 import world.taqwa.app.i18n.PlatformFormat
@@ -184,6 +186,16 @@ class PrayerViewModelTest {
         assertEquals(6, ready.today.rows.size)
         assertTrue(ready.today.rows.any { it.kind == TimelineRowKind.DUHA })
         assertTrue(ready.hijri.isNotBlank())
+    }
+
+    @Test
+    fun theDuhaRowStartsAtThatMorningsSunrise() = runTest {
+        val vm = prayerViewModelForLondon("ready-duha", now = Instant.parse("2026-09-06T14:30:00Z"))
+        val ready = vm.state.first { it is PrayerUiState.Ready } as PrayerUiState.Ready
+        val sunrise = PrayerTimesEngine()
+            .timesFor(london, LocalDate(2026, 9, 6), PrayerSettings())
+            .time(Prayer.SUNRISE)
+        assertEquals(sunrise, ready.today.rows.single { it.kind == TimelineRowKind.DUHA }.instant)
     }
 
     // Iteration 8: the Prayer screen shows both calendars on one line and carries a Qibla card,

@@ -299,8 +299,7 @@
     <string name="hijri_day_after">Sehari sesudahnya</string>
     <string name="hijri_method_note">Kalender hisab, bukan rukyat. Bisa berbeda sehari dari Ummul Qura dan dari rukyat setempat; gunakan penyesuaian agar cocok dengan yang dipakai di lingkungan Anda.</string>
     <string name="prayer_times_show_sunrise">Tampilkan waktu terbit</string>
-    <string name="prayer_times_show_duha">Tampilkan Dhuha</string>
-    <string name="duha_until_dhuhr">Hingga Zuhur · %1$s</string>
+    <string name="prayer_times_show_duha">Tampilkan Duha</string>
     <string name="adjustments_none">Tidak ada</string>
     <string name="adjustments_one">1 salat</string>
     <string name="adjustments_many">%1$s salat</string>
@@ -715,7 +714,7 @@
     <string name="credit_adhkar">Zikir</string>
     <string name="credit_adhkar_detail">Zikir pagi dan petang dari Hisnul Muslim karya Sa‘id bin ‘Ali bin Wahf al-Qahthani; teks Arab beserta strukturnya, terjemahan bahasa Inggris, dan transliterasi dari dataset OpenDua (Human Development Fund), CC BY 4.0, dengan sedikit suntingan yang dicatat di repositori.</string>
     <string name="adhkar_opens_at">Mulai Asar · %1$s</string>
-    <string name="notifications_duha">Dhuha</string>
+    <string name="notifications_duha">Duha</string>
     <string name="notifications_duha_when">Waktu</string>
     <string name="notifications_section_when">WAKTU</string>
     <string name="notifications_duha_best">Pada waktu terbaiknya</string>

@@ -7,6 +7,7 @@ import world.taqwa.app.domain.DayPrayerTimes
 import world.taqwa.app.domain.ObligatoryPrayers
 import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.PrayerStatus
+import world.taqwa.app.domain.TimelineRowKind
 import world.taqwa.app.domain.TodayState
 import world.taqwa.app.domain.WidgetBackground
 import world.taqwa.app.i18n.PlatformFormat
@@ -117,7 +118,11 @@ object WidgetMirrorWriter {
             nextPrayer = today.next.prayer,
             countdownMinutes = today.countdown.inWholeMinutes,
             nextClockTime = clock(today.next.instant),
-            allClockTimes = today.rows.associate { it.prayer to clock(it.instant) },
+            // Only real prayers: the derived Duha row borrows Prayer.SUNRISE as its identity, and
+            // must not overwrite the actual sunrise time in the mirror.
+            allClockTimes = today.rows
+                .filter { it.kind == TimelineRowKind.PRAYER }
+                .associate { it.prayer to clock(it.instant) },
             currentPrayer = today.rows.firstOrNull { it.status == PrayerStatus.CURRENT }?.prayer,
             languageTag = format.languageTag(),
             ringProgress = quantisedRing(today.ringProgress),

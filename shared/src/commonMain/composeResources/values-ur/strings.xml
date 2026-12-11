@@ -298,7 +298,6 @@
     <string name="hijri_method_note">یہ حسابی WahdahAppم ہے، رؤیتِ ہلال نہیں۔ اس میں امّ القریٰ اور مقامی رؤیتِ ہلال سے ایک دن کا فرق ہو سکتا ہے؛ اپنے علاقے کے مطابق کرنے کے لیے ترمیم استعمال کریں۔</string>
     <string name="prayer_times_show_sunrise">طلوعِ آفتاب دکھائیں</string>
     <string name="prayer_times_show_duha">ضحیٰ دکھائیں</string>
-    <string name="duha_until_dhuhr">ظہر تک · %1$s</string>
     <string name="adjustments_none">کوئی نہیں</string>
     <string name="adjustments_one">1 نماز</string>
     <string name="adjustments_many">%1$s نمازیں</string>

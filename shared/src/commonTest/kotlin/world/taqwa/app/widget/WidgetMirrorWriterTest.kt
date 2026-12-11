@@ -12,6 +12,7 @@ import world.taqwa.app.domain.PrayerSettings
 import world.taqwa.app.domain.PrayerStatus
 import world.taqwa.app.domain.PrayerTime
 import world.taqwa.app.domain.TimelineRow
+import world.taqwa.app.domain.TimelineRowKind
 import world.taqwa.app.domain.TodayState
 import world.taqwa.app.domain.WidgetBackground
 import world.taqwa.app.i18n.PlatformFormat
@@ -266,6 +267,23 @@ class WidgetMirrorWriterScheduleTest {
         assertEquals(29 * 3600L, tomorrowsFajr.epochSeconds)
         assertEquals("05:00", tomorrowsFajr.clockTime)
         assertEquals(listOf(0, 0, 0, 0, 0, 1, 1, 1, 1, 1), snapshot.schedule.map { it.dayIndex })
+    }
+
+    @Test
+    fun duhaDoesNotOverwriteSunriseInTheMirror() {
+        // Duha borrows Prayer.SUNRISE as its row identity. With both rows present (showSunrise and
+        // Show Duha on), the mirror's clock map must still carry the real sunrise time, not Duha's.
+        val sunrise = Instant.fromEpochSeconds(5 * 3600 + 30 * 60)
+        val duhaStart = Instant.fromEpochSeconds(6 * 3600 + 20 * 60)
+        val withDuha = today.copy(
+            rows = (today.rows + listOf(
+                TimelineRow(Prayer.SUNRISE, sunrise, PrayerStatus.PASSED),
+                TimelineRow(Prayer.SUNRISE, duhaStart, PrayerStatus.PASSED, kind = TimelineRowKind.DUHA),
+            )).sortedBy { it.instant },
+        )
+        val snapshot = WidgetMirrorWriter.snapshotOf(withDuha, "UTC", FakePlatformFormat())
+        assertEquals("05:30", snapshot.allClockTimes[Prayer.SUNRISE])
+        assertEquals("12:00", snapshot.allClockTimes[Prayer.DHUHR])
     }
 
     @Test

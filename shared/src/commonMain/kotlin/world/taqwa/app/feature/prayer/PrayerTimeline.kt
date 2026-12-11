@@ -75,6 +75,9 @@ private val PipNameGap = 4.dp
 /** Where the prayer names start, measured from the timeline's own start edge (inside its padding). */
 internal val TimelineNameInset = GutterWidth + PipNameGap
 
+/** Duha is not a [Prayer], so it has no [PrayerNaming] entry; its Arabic name sits beside it. */
+private const val DUHA_ARABIC = "الضحى"
+
 /**
  * Half a row's height. Rows are a ~23dp text line plus 10dp of padding each side, so this puts
  * the rail's ends on the centres of the first and last pips rather than overshooting past them.
@@ -263,9 +266,9 @@ private fun PrayerRow(
                     color = colors.textPrimary,
                     fontWeight = FontWeight.SemiBold,
                 )
-                if (!arabicAlone && !isDuha) {
+                if (!arabicAlone) {
                     Text(
-                        PrayerNaming.arabicName(row.prayer),
+                        if (isDuha) DUHA_ARABIC else PrayerNaming.arabicName(row.prayer),
                         // Arabic always uses the OS face, never Manrope — Manrope
                         // ships no Arabic glyphs, so forcing it produces tofu.
                         fontFamily = FontFamily.Default,

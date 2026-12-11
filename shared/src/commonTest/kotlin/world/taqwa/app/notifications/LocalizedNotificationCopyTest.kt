@@ -288,7 +288,7 @@ class LocalizedNotificationCopyTest {
         "ar-LY" to DuhaWords("الضحى", "أفضل وقت لصلاة الضحى · حتى {time}", "دخل وقت الضحى · حتى {time}"),
         "fr-FR" to DuhaWords("Douha", "Le meilleur moment pour la Douha · jusqu’à {time}", "Le temps de la Douha est arrivé · jusqu’à {time}"),
         "tr-TR" to DuhaWords("Kuşluk", "Kuşluk namazı için en faziletli vakit · bitiş {time}", "Kuşluk vakti girdi · bitiş {time}"),
-        "id-ID" to DuhaWords("Dhuha", "Waktu terbaik untuk salat Dhuha · hingga pukul {time}", "Telah masuk waktu Dhuha · hingga pukul {time}"),
+        "id-ID" to DuhaWords("Duha", "Waktu terbaik untuk salat Duha · hingga pukul {time}", "Telah masuk waktu Duha · hingga pukul {time}"),
         "ur-PK" to DuhaWords("چاشت", "نمازِ چاشت کا افضل وقت · {time} تک", "چاشت کا وقت شروع ہو گیا · {time} تک"),
         "bn-BD" to DuhaWords("চাশত", "চাশতের নামাজের উত্তম সময় · {time} পর্যন্ত", "চাশতের সময় শুরু হয়েছে · {time} পর্যন্ত"),
     )
