@@ -35,6 +35,8 @@ internal object RecitationWork {
     const val KEY_BYTES = "bytes"
     const val KEY_SHA = "sha256"
     const val KEY_ALLOW_METERED = "allowMetered"
+    /** True when this work is one surah of an "Download the whole Quran" batch. */
+    const val KEY_BATCH = "batch"
     const val KEY_SURAH_NAME = "surahName"
     /** The voice's name in the interface's script, and how many surahs the catalogue gives it:
      * the two numbers of the batch line the shade shows while more than one surah is in flight. */

@@ -31,6 +31,8 @@ import kotlin.time.Instant
 data class AwalBulanResponse(
     @SerialName("hari_ini") val today: String? = null,
     @SerialName("bulan_berjalan") val currentMonth: AwalBulanMonth? = null,
+    /** Optional: the SK may also decide the next month. Only its start/name are read. */
+    @SerialName("bulan_berikutnya") val nextMonth: AwalBulanMonth? = null,
     val peringatan: String? = null,
 )
 
@@ -66,6 +68,11 @@ data class HijriMonthCache(
     val skDate: String?,
     val pdfUrl: String?,
     val warning: String?,
+    /** The optional next month's first civil date and identity, when the SK carries it. */
+    val nextMonthStart: LocalDate? = null,
+    val nextMonthYear: Int? = null,
+    val nextMonthNumber: Int? = null,
+    val nextMonthName: String? = null,
     val fetchedAtMillis: Long,
 ) {
     /**
@@ -76,19 +83,26 @@ data class HijriMonthCache(
      * A device clock before [monthStart] shows day 1 with [HijriDay.needsRefresh]; a month past
      * 30 shows day 30 and waits for the next SK instead of inventing day 31.
      */
-    fun dayAt(date: LocalDate): HijriDay {
-        val raw = (date.toEpochDays() - monthStart.toEpochDays()).toInt() + 1
-        val day = raw.coerceIn(1, 30)
+    fun dayAt(date: LocalDate, afterMaghrib: Boolean = false): HijriDay {
+        val raw = (date.toEpochDays() - monthStart.toEpochDays()).toInt() + 1 + if (afterMaghrib) 1 else 0
+        val length = nextMonthStart?.let { (it.toEpochDays() - monthStart.toEpochDays()).toInt() }
+        val next = if (length != null && raw > length && nextMonthYear != null && nextMonthNumber != null) {
+            HijriDate(nextMonthYear, nextMonthNumber, 1)
+        } else {
+            null
+        }
+        val day = next?.day ?: raw.coerceIn(1, 30)
         return HijriDay(
-            date = HijriDate(hijriDate.year, hijriDate.month, day),
+            date = next ?: HijriDate(hijriDate.year, hijriDate.month, day),
             rawDay = raw,
             needsRefresh = raw < 1,
-            waitingForNextMonth = warning != null || raw > 30,
+            waitingForNextMonth = next == null && (warning != null || raw > 30),
         )
     }
 
     /** The clamped date alone, for callers that do not draw the refresh or waiting marks. */
-    fun hijriDateAt(date: LocalDate): HijriDate = dayAt(date).date
+    fun hijriDateAt(date: LocalDate, afterMaghrib: Boolean = false): HijriDate =
+        dayAt(date, afterMaghrib).date
 
     val fetchedAt: Instant get() = Instant.fromEpochMilliseconds(fetchedAtMillis)
 }
@@ -245,6 +259,10 @@ private fun AwalBulanResponse.toCache(fetchedAt: Long): HijriMonthCache? {
         skDate = month.skDate,
         pdfUrl = month.pdfUrl,
         warning = peringatan,
+        nextMonthStart = nextMonth?.gregorianDate?.let { runCatching { LocalDate.parse(it) }.getOrNull() },
+        nextMonthYear = nextMonth?.hijriYear,
+        nextMonthNumber = nextMonth?.hijriMonth,
+        nextMonthName = nextMonth?.hijriMonthName,
         fetchedAtMillis = fetchedAt,
     )
 }

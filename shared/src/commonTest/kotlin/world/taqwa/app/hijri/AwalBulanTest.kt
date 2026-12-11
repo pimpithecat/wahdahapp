@@ -101,6 +101,56 @@ class AwalBulanTest {
     }
 
     @Test
+    fun maghribAdvancesTheDayByOneAcrossTheExampleTable() {
+        val cache = assertNotNull(hijriCacheFrom(response("rukyat"), 1L))
+        // SK 1 Rajab = Thursday 10 December 2026; Maghrib is at 18:10 in the example.
+        fun day(date: LocalDate, afterMaghrib: Boolean) = cache.dayAt(date, afterMaghrib).date.day
+        assertEquals(1, day(LocalDate(2026, 12, 9), afterMaghrib = true))  // Wed 23:00
+        assertEquals(1, day(LocalDate(2026, 12, 10), afterMaghrib = false)) // Thu 17:00
+        assertEquals(2, day(LocalDate(2026, 12, 10), afterMaghrib = true))  // Thu 18:10, at Maghrib
+        assertEquals(2, day(LocalDate(2026, 12, 11), afterMaghrib = false)) // Fri 12:00
+        assertEquals(3, day(LocalDate(2026, 12, 11), afterMaghrib = true))  // Fri 22:00
+        assertEquals(3, day(LocalDate(2026, 12, 12), afterMaghrib = false)) // Sat 12:00
+        assertEquals(4, day(LocalDate(2026, 12, 12), afterMaghrib = true))  // Sat 19:00
+    }
+
+    @Test
+    fun noMaghribMeansNoShift() {
+        val cache = assertNotNull(hijriCacheFrom(response("rukyat"), 1L))
+        val day = cache.dayAt(LocalDate(2026, 12, 10), afterMaghrib = false)
+        assertEquals(1, day.date.day)
+        assertEquals(1, day.rawDay)
+    }
+
+    @Test
+    fun theLastEveningWithoutANextMonthShowsThirtyAndWaits() {
+        val cache = assertNotNull(hijriCacheFrom(response("rukyat"), 1L))
+        val day = cache.dayAt(LocalDate(2027, 1, 8), afterMaghrib = true) // raw 31
+        assertEquals(31, day.rawDay)
+        assertEquals(30, day.date.day)
+        assertTrue(day.waitingForNextMonth)
+    }
+
+    @Test
+    fun aProvidedNextMonthRollsOverToItsFirstDay() {
+        val json = """
+            {"hari_ini":"2026-12-11",
+             "bulan_berjalan":{"hijri_tahun":1448,"hijri_bulan":7,"hijri_bulan_nama":"Rajab",
+               "tanggal_masehi":"2026-12-10","hari_ke":2,"metode":"rukyat",
+               "nomor_sk":"D.127/QR/DSY-WI/07/1448","tanggal_sk":"10 Dec 2026"},
+             "bulan_berikutnya":{"hijri_tahun":1448,"hijri_bulan":8,"hijri_bulan_nama":"Sya'ban",
+               "tanggal_masehi":"2027-01-09"},
+             "peringatan":null}
+        """.trimIndent()
+        val cache = assertNotNull(hijriCacheFrom(json, 1L))
+        val day = cache.dayAt(LocalDate(2027, 1, 8), afterMaghrib = true)
+        assertEquals(1, day.date.day)
+        assertEquals(8, day.date.month)
+        assertEquals(31, day.rawDay)
+        assertFalse(day.waitingForNextMonth)
+    }
+
+    @Test
     fun theRequestCarriesTheDeviceZoneAndNoDateOrIdentity() = runTest {
         val store = freshStore("zone")
         var requested: String? = null

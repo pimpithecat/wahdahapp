@@ -78,6 +78,7 @@ internal fun HijriDateScreen(
     mode: HijriMode,
     cache: HijriMonthCache?,
     today: LocalDate,
+    afterMaghrib: Boolean,
     status: HijriRefreshStatus,
     onMode: (HijriMode) -> Unit,
     onRefresh: () -> Unit,
@@ -85,8 +86,8 @@ internal fun HijriDateScreen(
 ) {
     val colors = LocalTaqwaColors.current
     val format = LocalPlatformFormat.current
-    val day = hijriDayFor(mode, cache, today)
-    val displayed = day?.date ?: hijriDateFor(mode, cache, today)
+    val day = hijriDayFor(mode, cache, today, afterMaghrib)
+    val displayed = day?.date ?: hijriDateFor(mode, cache, today, afterMaghrib)
     SettingsScaffold(stringResource(Res.string.hijri_date_title), onBack) {
         Column(Modifier.padding(horizontal = SettingsGutter)) {
             Spacer(Modifier.height(4.dp))
@@ -266,11 +267,12 @@ internal fun hijriRowValue(
     mode: HijriMode,
     cache: HijriMonthCache?,
     today: LocalDate,
+    afterMaghrib: Boolean = false,
 ): String {
     val modeLabel = stringResource(
         if (mode == HijriMode.RUKYAT) Res.string.hijri_mode_rukyat_short else Res.string.hijri_mode_hisab,
     )
-    val date = HijriFormatter.format(hijriDateFor(mode, cache, today), LocalPlatformFormat.current)
+    val date = HijriFormatter.format(hijriDateFor(mode, cache, today, afterMaghrib), LocalPlatformFormat.current)
     return "$modeLabel · $date"
 }
 
@@ -279,14 +281,16 @@ internal fun hijriDayFor(
     mode: HijriMode,
     cache: HijriMonthCache?,
     today: LocalDate,
-): HijriDay? = if (mode == HijriMode.RUKYAT) cache?.dayAt(today) else null
+    afterMaghrib: Boolean = false,
+): HijriDay? = if (mode == HijriMode.RUKYAT) cache?.dayAt(today, afterMaghrib) else null
 
 /** Rukyat uses the SK once it exists; before that, and in Hisab, the arithmetic calendar. */
 internal fun hijriDateFor(
     mode: HijriMode,
     cache: HijriMonthCache?,
     today: LocalDate,
-) = hijriDayFor(mode, cache, today)?.date ?: TabularHijriCalendar.fromGregorian(today)
+    afterMaghrib: Boolean = false,
+) = hijriDayFor(mode, cache, today, afterMaghrib)?.date ?: TabularHijriCalendar.fromGregorian(today)
 
 @Composable
 private fun methodLabel(method: String?): String =

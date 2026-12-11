@@ -113,7 +113,7 @@ actual class SurahDownloader actual constructor(
                 val owned = library.downloaded(reciterId).first()
                 val wanted = reciter.surahs.map { it.n }.sorted().filter { it !in owned }
                 if (wanted.isEmpty()) return@runCatching
-                submit(reciterId, wanted, allowMobileOnce, ExistingWorkPolicy.KEEP)
+                submit(reciterId, wanted, allowMobileOnce, ExistingWorkPolicy.KEEP, batch = true)
             }
         }
     }
@@ -148,6 +148,7 @@ actual class SurahDownloader actual constructor(
         surahs: List<Int>,
         allowMobileOnce: Boolean,
         policy: ExistingWorkPolicy,
+        batch: Boolean = false,
     ) {
         val manifest = manifests.current()
         val reciter = manifest.reciter(reciterId) ?: return
@@ -193,6 +194,7 @@ actual class SurahDownloader actual constructor(
                         RecitationWork.KEY_BYTES to asset.bytes,
                         RecitationWork.KEY_SHA to asset.sha256,
                         RecitationWork.KEY_ALLOW_METERED to allowMetered,
+                        RecitationWork.KEY_BATCH to batch,
                         RecitationWork.KEY_SURAH_NAME to (names[surah] ?: surah.toString()),
                         RecitationWork.KEY_RECITER_NAME to (if (wording.arabicScript) reciter.nameAr else reciter.nameEn),
                         RecitationWork.KEY_RECITER_TOTAL to reciter.surahs.size,

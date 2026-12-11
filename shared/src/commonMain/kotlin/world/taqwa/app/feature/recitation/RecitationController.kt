@@ -918,6 +918,13 @@ class RecitationController(
     fun cancelWholeQuran() {
         val voice = reciter.value ?: return
         batching.value = batching.value - voice.id
+        val keys = downloader.states.value.keys.filter { it.reciterId == voice.id }
+        scope.launch {
+            keys.forEach {
+                settings.markDownloadCancelled(it.wire)
+                cancelledAuto.value = cancelledAuto.value + it.wire
+            }
+        }
         downloader.cancelReciter(voice.id)
     }
 

@@ -32,12 +32,12 @@ Dikembangkan dengan memanfaatkan karya dan sumber terbuka dari Taqwa (Mohamed Ab
 ### Release notes (500)
 Sejak 1.3.4:
 • Jadwal Duha di beranda (bisa dimatikan)
-• Hijriah mengikuti Dewan Syariah Wahdah Islamiyah (rukyat); Hisab tetap ada
+• Tanggal Hijriah berganti saat Maghrib sesuai Dewan Syariah Wahdah Islamiyah; Hisab tetap ada
 • Mushaf: tekan lama ayat untuk aksi ayat
 • Bar pembaca bisa disembunyikan; tab Surah/Juz/Penanda tetap
-• Terjemahan Indonesia di atas, mengikuti bahasa sampai dipilih
+• Terjemahan Indonesia di atas, ikut bahasa sampai dipilih
 • Bagikan ayat memuat tautan unduh; logo dan tampilan awal baru
-• Unduh otomatis surah berikutnya nonaktif secara default; unduhan latar bisa dibatalkan dari notifikasi
+• Unduh otomatis surah berikutnya nonaktif; unduhan latar bisa dibatalkan dari notifikasi
 
 ### Name (30)
 WahdahApp: Salat & Qur’an
@@ -57,9 +57,9 @@ sholat,shalat,jadwal,waktu,adzan,alquran,murottal,tilawah,dzikir,mushaf,pdf,masj
 ### What's new (4000)
 Sejak 1.3.4:
 • Jadwal Duha di beranda (bisa dimatikan)
-• Hijriah mengikuti Dewan Syariah Wahdah Islamiyah (rukyat); Hisab tetap ada
+• Tanggal Hijriah berganti saat Maghrib sesuai Dewan Syariah Wahdah Islamiyah; Hisab tetap ada
 • Mushaf: tekan lama ayat untuk aksi ayat
 • Bar pembaca bisa disembunyikan; tab Surah/Juz/Penanda tetap
-• Terjemahan Indonesia di atas, mengikuti bahasa sampai dipilih
+• Terjemahan Indonesia di atas, ikut bahasa sampai dipilih
 • Bagikan ayat memuat tautan unduh; logo dan tampilan awal baru
-• Unduh otomatis surah berikutnya nonaktif secara default; unduhan latar bisa dibatalkan dari notifikasi
+• Unduh otomatis surah berikutnya nonaktif; unduhan latar bisa dibatalkan dari notifikasi

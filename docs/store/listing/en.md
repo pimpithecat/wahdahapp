@@ -32,12 +32,12 @@ Built with open resources and contributions from Taqwa (Mohamed Abulgasem), Tanz
 ### Release notes (500)
 Since 1.3.4:
 • Duha time on the home screen (can be turned off)
-• Hijri date follows the Wahdah Islamiyah Sharia Board (rukyat); Hisab stays
+• Hijri date turns at Maghrib per the Wahdah Islamiyah Sharia Board; Hisab stays
 • Mushaf: hold an ayah for its actions
 • The reader bar can hide; Surah/Juz/Bookmarks tabs stay put
 • Indonesian translation first, follows the app language until chosen
 • Sharing an ayah includes the download link; new logo and launch screen
-• Next-surah auto-download is off by default; background downloads can be cancelled from the notification
+• Next-surah auto-download off by default; background downloads can be cancelled from the notification
 
 ### Name (30)
 WahdahApp: Prayer & Quran
@@ -57,9 +57,9 @@ times,salah,salat,azan,athan,koran,islam,recitation,tasbih,mushaf,pdf,dhikr,rama
 ### What's new (4000)
 Since 1.3.4:
 • Duha time on the home screen (can be turned off)
-• Hijri date follows the Wahdah Islamiyah Sharia Board (rukyat); Hisab stays
+• Hijri date turns at Maghrib per the Wahdah Islamiyah Sharia Board; Hisab stays
 • Mushaf: hold an ayah for its actions
 • The reader bar can hide; Surah/Juz/Bookmarks tabs stay put
 • Indonesian translation first, follows the app language until chosen
 • Sharing an ayah includes the download link; new logo and launch screen
-• Next-surah auto-download is off by default; background downloads can be cancelled from the notification
+• Next-surah auto-download off by default; background downloads can be cancelled from the notification

@@ -154,6 +154,7 @@ fun PrayerTimesSettingsScreen(
     placeName: String?,
     today: LocalDate,
     hijriCache: HijriMonthCache?,
+    hijriAfterMaghrib: Boolean,
     clockFormat: ClockFormat,
     onClockFormat: (ClockFormat) -> Unit,
     onSchool: (String) -> Unit,
@@ -247,7 +248,7 @@ fun PrayerTimesSettingsScreen(
         SettingsCard {
             TaqwaRow(
                 stringResource(Res.string.hijri_date_title),
-                value = hijriRowValue(settings.hijriMode, hijriCache, today),
+                value = hijriRowValue(settings.hijriMode, hijriCache, today, hijriAfterMaghrib),
                 onClick = onOpenHijriDate,
                 trailing = {
                     val forward = LocalLayoutDirection.current == LayoutDirection.Ltr

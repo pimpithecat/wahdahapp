@@ -1568,6 +1568,23 @@ class RecitationControllerTest {
         }
 
     @Test
+    fun `cancelling the whole Quran marks every running surah as user-cancelled`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val harness = Harness()
+            harness.downloader.emit(
+                mapOf(
+                    DownloadKey("ar.alafasy", 2) to DownloadState.Queued,
+                    DownloadKey("ar.alafasy", 3) to DownloadState.Downloading(1, 10),
+                ),
+            )
+            val controller = controller(harness, backgroundScope)
+            controller.cancelWholeQuran()
+            assertTrue("ar.alafasy/2" in harness.settings.cancelled.value)
+            assertTrue("ar.alafasy/3" in harness.settings.cancelled.value)
+            assertEquals(listOf("ar.alafasy"), harness.downloader.batchesCancelled)
+        }
+
+    @Test
     fun `with downloads on request the recitation simply ends and nothing is offered`() =
         runTest(UnconfinedTestDispatcher()) {
             val harness = Harness()

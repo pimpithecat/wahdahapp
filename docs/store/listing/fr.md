@@ -32,12 +32,12 @@ Développée à partir des ressources et du travail open source de Taqwa (Mohame
 ### Release notes (500)
 Depuis la 1.3.4 :
 • Horaires du Duha sur l'accueil (désactivables)
-• Date hégirienne selon le Conseil de la charia (rukyat) ; Hisab disponible
+• Date hégirienne change au Maghrib selon le Conseil de la charia ; Hisab disponible
 • Moushaf : appui long sur un verset pour ses actions
 • Barre de lecture masquable ; Sourate/Juz/Signets restent en place
 • Traduction indonésienne en tête, suit la langue de l'app jusqu'au choix
 • Partage d'un verset avec lien ; nouveau logo et écran de départ
-• Auto-téléchargement de la sourate suivante désactivé ; annulable depuis la notification
+• Auto-téléchargement de la sourate suivante désactivé ; annulable par notification
 
 ### Name (30)
 WahdahApp : Prière & Coran
@@ -57,9 +57,9 @@ horaires,salat,azan,quran,mushaf,pdf,islam,musulman,récitation,chapelet,dhikr,r
 ### What's new (4000)
 Depuis la 1.3.4 :
 • Horaires du Duha sur l'accueil (désactivables)
-• Date hégirienne selon le Conseil de la charia (rukyat) ; Hisab disponible
+• Date hégirienne change au Maghrib selon le Conseil de la charia ; Hisab disponible
 • Moushaf : appui long sur un verset pour ses actions
 • Barre de lecture masquable ; Sourate/Juz/Signets restent en place
 • Traduction indonésienne en tête, suit la langue de l'app jusqu'au choix
 • Partage d'un verset avec lien ; nouveau logo et écran de départ
-• Auto-téléchargement de la sourate suivante désactivé ; annulable depuis la notification
+• Auto-téléchargement de la sourate suivante désactivé ; annulable par notification

@@ -13,6 +13,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -29,6 +30,7 @@ import world.taqwa.app.domain.GeoLocation
 import world.taqwa.app.domain.HighLatitudePreference
 import world.taqwa.app.domain.LocationSource
 import world.taqwa.app.domain.NotificationSettings
+import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.PrayerSettings
 import world.taqwa.app.domain.PrayerSound
 import world.taqwa.app.domain.WidgetBackground
@@ -69,6 +71,7 @@ import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.prayer_current_location
 import world.taqwa.app.settings.ResolvedCityName
 import world.taqwa.app.settings.SettingsRepository
+import kotlin.time.Clock
 import world.taqwa.app.widget.WidgetMirrorRefresher
 import world.taqwa.app.widget.refreshWidgets
 
@@ -308,6 +311,29 @@ private val newTimesRefresh = Mutex()
  * per-field writes), then refreshes what was armed with the old times ([refreshForNewTimes]).
  */
 
+/**
+ * True when the chosen city's Maghrib for [today] has begun. The same engine day the Prayer
+ * screen uses, and a five-second tick: the Hijri date turns over at Maghrib, not at midnight.
+ */
+@Composable
+private fun afterMaghrib(
+    location: GeoLocation?,
+    today: LocalDate,
+    prayerSettings: PrayerSettings,
+    container: AppContainer,
+): Boolean {
+    val now by produceState(Clock.System.now(), location, today) {
+        while (true) {
+            value = Clock.System.now()
+            delay(5_000)
+        }
+    }
+    val maghrib = location
+        ?.let { container.prayerTimesEngine.dayFor(it, today, prayerSettings) }
+        ?.day?.maghrib
+    return maghrib != null && now >= maghrib
+}
+
 @Composable
 internal fun PrayerTimesSettingsRoute(
     prayerSettingsState: State<PrayerSettings>,
@@ -339,6 +365,7 @@ internal fun PrayerTimesSettingsRoute(
     // Today's day as the Prayer screen has it (the engine's cache already holds it): what applies
     // here, whether the stored timetable does, and what is paused.
     val day = location?.let { container.prayerTimesEngine.dayFor(it, today, prayerSettings) }
+    val hijriAfterMaghrib = afterMaghrib(location, today, prayerSettings, container)
     PrayerTimesSettingsScreen(
         settings = prayerSettings,
         status = day?.let { TimetableStatus.of(prayerSettings, it) },
@@ -346,6 +373,7 @@ internal fun PrayerTimesSettingsRoute(
         placeName = cityDisplayName.takeIf { location != null },
         today = today,
         hijriCache = hijriCache,
+        hijriAfterMaghrib = hijriAfterMaghrib,
         clockFormat = clockFormat,
         // Re-plans the notifications and rewrites the widget mirror, like every write here: the
         // clock format is part of how both are worded.
@@ -374,6 +402,7 @@ internal fun PrayerTimesSettingsRoute(
 @Composable
 internal fun HijriDateRoute(
     prayerSettingsState: State<PrayerSettings>,
+    locationState: State<GeoLocation?>,
     today: LocalDate,
     scope: CoroutineScope,
     settings: SettingsRepository,
@@ -381,12 +410,14 @@ internal fun HijriDateRoute(
     navigator: Navigator,
 ) {
     val prayerSettings by prayerSettingsState
+    val location by locationState
     val cache by container.hijriRefresher.cache.collectAsState(initial = null)
     val status by container.hijriRefresher.status.collectAsState()
     HijriDateScreen(
         mode = prayerSettings.hijriMode,
         cache = cache,
         today = today,
+        afterMaghrib = afterMaghrib(location, today, prayerSettings, container),
         status = status,
         onMode = {
             scope.launch {

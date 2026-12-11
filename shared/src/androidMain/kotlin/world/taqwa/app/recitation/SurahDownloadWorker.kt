@@ -271,6 +271,7 @@ class SurahDownloadWorker(
         val cancelIntent = Intent(applicationContext, CancelDownloadReceiver::class.java).apply {
             putExtra(CancelDownloadReceiver.EXTRA_RECITER, key.reciterId)
             putExtra(CancelDownloadReceiver.EXTRA_SURAH, key.surah)
+            putExtra(CancelDownloadReceiver.EXTRA_BATCH, inputData.getBoolean(RecitationWork.KEY_BATCH, false))
         }
         builder.addAction(
             0,

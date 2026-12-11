@@ -32,12 +32,12 @@ Taqwa (Mohamed Abulgasem), Tanzil, OpenDua ve Islamic Network’ün açık kayna
 ### Release notes (500)
 1.3.4'ten beri:
 • Ana ekranda Duha vakti (kapatılabilir)
-• Hicri tarih Wahdah İslamiyye Şeriat Kurulu'na (rüyet) göre; Hisab mevcut
+• Hicri tarih Maghrib'te Wahdah İslamiyye Şeriat Kurulu'na göre değişir; Hisab mevcut
 • Mushaf: bir ayetin işlemleri için uzun basın
 • Okuyucu çubuğu gizlenebilir; Sûre/Cüz/Yer imleri yerinde kalır
 • Endonezce çeviri ilk sırada, seçene kadar uygulama dilini izler
 • Ayet paylaşımında indirme bağlantısı var; yeni logo ve açılış ekranı
-• Sonraki sûrenin otomatik indirmesi varsayılan olarak kapalı; arka plan indirmeleri bildirimden iptal edilebilir
+• Sonraki sûrenin otomatik indirmesi kapalı; arka plan indirmeleri bildirimden iptal edilebilir
 
 ### Name (30)
 WahdahApp: Namaz & Kur’an
@@ -57,9 +57,9 @@ kuran,vakitleri,vakti,tilavet,meal,mushaf,pdf,tesbih,zikir,ramazan,imsakiye,isla
 ### What's new (4000)
 1.3.4'ten beri:
 • Ana ekranda Duha vakti (kapatılabilir)
-• Hicri tarih Wahdah İslamiyye Şeriat Kurulu'na (rüyet) göre; Hisab mevcut
+• Hicri tarih Maghrib'te Wahdah İslamiyye Şeriat Kurulu'na göre değişir; Hisab mevcut
 • Mushaf: bir ayetin işlemleri için uzun basın
 • Okuyucu çubuğu gizlenebilir; Sûre/Cüz/Yer imleri yerinde kalır
 • Endonezce çeviri ilk sırada, seçene kadar uygulama dilini izler
 • Ayet paylaşımında indirme bağlantısı var; yeni logo ve açılış ekranı
-• Sonraki sûrenin otomatik indirmesi varsayılan olarak kapalı; arka plan indirmeleri bildirimden iptal edilebilir
+• Sonraki sûrenin otomatik indirmesi kapalı; arka plan indirmeleri bildirimden iptal edilebilir

@@ -559,6 +559,7 @@ fun App(container: AppContainer) {
 
                         Screen.HijriDate -> HijriDateRoute(
                             prayerSettingsState = prayerSettingsState,
+                            locationState = locationState,
                             today = today,
                             scope = scope,
                             settings = settings,
