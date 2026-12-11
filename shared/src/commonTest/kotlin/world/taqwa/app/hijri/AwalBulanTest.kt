@@ -3,8 +3,8 @@ package world.taqwa.app.hijri
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.edit
 import kotlinx.coroutines.flow.first
-import kotlinx.datetime.TimeZone
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.LocalDate
 import okio.Path.Companion.toPath
 import world.taqwa.app.settings.SettingsKeys
 import kotlin.random.Random
@@ -52,14 +52,52 @@ class AwalBulanTest {
         assertEquals("rukyat", cache.metode)
         assertEquals("https://dewansyariah.com/uploads/x.pdf", cache.pdfUrl)
         assertEquals(1_000L, cache.fetchedAtMillis)
-        assertFalse(cache.waitingForNextMonth)
+        assertEquals(2, cache.dayAt(LocalDate(2026, 12, 11)).date.day)
     }
 
     @Test
-    fun aWarningOrDayThirtyOneMeansTheNextMonthIsNotDecided() {
-        assertTrue(assertNotNull(hijriCacheFrom(response("rukyat", peringatan = "menunggu"), 1L)).waitingForNextMonth)
-        assertTrue(assertNotNull(hijriCacheFrom(response("rukyat", hariKe = 31), 1L)).waitingForNextMonth)
-        assertFalse(assertNotNull(hijriCacheFrom(response("rukyat", hariKe = 30), 1L)).waitingForNextMonth)
+    fun theDisplayedDayFollowsTheLocalDateNotTheResponsesHariKe() {
+        // The API answered on 11 December with hari_ke=31, but the SK's own first day is the
+        // 10th: the cache must say 2, and the stale server number must never reach the screen.
+        val cache = assertNotNull(hijriCacheFrom(response("rukyat", hariKe = 31), 1L))
+        assertEquals(LocalDate(2026, 12, 10), cache.monthStart)
+        val onTheEleventh = cache.dayAt(LocalDate(2026, 12, 11))
+        assertEquals(2, onTheEleventh.date.day)
+        assertEquals(2, onTheEleventh.rawDay)
+        assertFalse(onTheEleventh.waitingForNextMonth)
+    }
+
+    @Test
+    fun advancingTheDeviceClockOneDayAdvancesTheDateWithoutANetworkCall() {
+        val cache = assertNotNull(hijriCacheFrom(response("rukyat"), 1L))
+        assertEquals(1, cache.dayAt(LocalDate(2026, 12, 10)).date.day)
+        assertEquals(2, cache.dayAt(LocalDate(2026, 12, 11)).date.day)
+        assertEquals(3, cache.dayAt(LocalDate(2026, 12, 12)).date.day)
+    }
+
+    @Test
+    fun pastDayThirtyTheDateClampsToThirtyAndWaitsForTheNextSk() {
+        val cache = assertNotNull(hijriCacheFrom(response("rukyat"), 1L))
+        val day = cache.dayAt(LocalDate(2027, 1, 9)) // 31 days after 10 December
+        assertEquals(31, day.rawDay)
+        assertEquals(30, day.date.day)
+        assertTrue(day.waitingForNextMonth)
+    }
+
+    @Test
+    fun aClockBehindTheCacheShowsDayOneAndAsksForARefresh() {
+        val cache = assertNotNull(hijriCacheFrom(response("rukyat"), 1L))
+        val day = cache.dayAt(LocalDate(2026, 12, 9))
+        assertEquals(0, day.rawDay)
+        assertEquals(1, day.date.day)
+        assertTrue(day.needsRefresh)
+        assertFalse(day.waitingForNextMonth)
+    }
+
+    @Test
+    fun aWarningWaitsEvenWhenTheComputedDayIsInRange() {
+        val cache = assertNotNull(hijriCacheFrom(response("rukyat", peringatan = "menunggu"), 1L))
+        assertTrue(cache.dayAt(LocalDate(2026, 12, 11)).waitingForNextMonth)
     }
 
     @Test

@@ -478,7 +478,6 @@ class PrayerViewModelTest {
             skDate = "24 Aug 2026",
             pdfUrl = null,
             warning = "menunggu putusan",
-            waitingForNextMonth = true,
             fetchedAtMillis = 1L,
         )
         val rukyat = prayerViewModelForLondon(

@@ -836,4 +836,5 @@
     <string name="hijri_sk_prefix">القرار %1$s</string>
     <string name="hijri_sk_detail">%1$s · الطريقة %2$s</string>
     <string name="hijri_mode_rukyat_short">رؤية</string>
+    <string name="hijri_clock_behind">ساعة الجهاز أسبق من بيانات القرار — حدّث الآن.</string>
 </resources>

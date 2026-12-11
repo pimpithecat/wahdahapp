@@ -827,4 +827,5 @@
     <string name="hijri_sk_prefix">SK %1$s</string>
     <string name="hijri_sk_detail">%1$s · yöntem %2$s</string>
     <string name="hijri_mode_rukyat_short">Rüyet</string>
+    <string name="hijri_clock_behind">Cihaz saati SK verisinden geride — şimdi güncelleyin.</string>
 </resources>

@@ -20,6 +20,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.stringResource
 import kotlinx.coroutines.launch
@@ -282,7 +283,18 @@ fun App(container: AppContainer) {
     val zone = remember(location) {
         location?.let { TimeZone.of(it.timeZoneId) } ?: TimeZone.currentSystemDefault()
     }
-    val today = remember(zone) { Clock.System.now().toLocalDateTime(zone).date }
+    // Re-read every few seconds rather than once per launch: a phone left on the Prayer screen
+    // overnight must roll the Hijri date over without a restart or a network call. Setting the
+    // same date again is a no-op in Compose, so only the boundary recomposes the app.
+    val today by produceState(
+        initialValue = Clock.System.now().toLocalDateTime(zone).date,
+        zone,
+    ) {
+        while (true) {
+            value = Clock.System.now().toLocalDateTime(zone).date
+            delay(5_000)
+        }
+    }
 
     // Straight off the shared format, which is already rebuilt on a language change.
     val languageTag = platformFormat.languageTag()

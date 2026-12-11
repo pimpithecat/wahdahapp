@@ -66,17 +66,41 @@ data class HijriMonthCache(
     val skDate: String?,
     val pdfUrl: String?,
     val warning: String?,
-    val waitingForNextMonth: Boolean,
     val fetchedAtMillis: Long,
 ) {
-    /** The Hijri day at [date], derived from the API's own day for its `hari_ini`. */
-    fun hijriDateAt(date: LocalDate): HijriDate {
-        val days = (date.toEpochDays() - today.toEpochDays()).toInt()
-        return hijriDate.copy(day = hijriDate.day + days)
+    /**
+     * The Hijri day at [date], computed from the SK's own first-of-month date rather than from
+     * the response's `hari_ke`. The server counts `hari_ke` when it answers, so a cache read the
+     * next morning would otherwise be a day stale until the 24-hour refresh.
+     *
+     * A device clock before [monthStart] shows day 1 with [HijriDay.needsRefresh]; a month past
+     * 30 shows day 30 and waits for the next SK instead of inventing day 31.
+     */
+    fun dayAt(date: LocalDate): HijriDay {
+        val raw = (date.toEpochDays() - monthStart.toEpochDays()).toInt() + 1
+        val day = raw.coerceIn(1, 30)
+        return HijriDay(
+            date = HijriDate(hijriDate.year, hijriDate.month, day),
+            rawDay = raw,
+            needsRefresh = raw < 1,
+            waitingForNextMonth = warning != null || raw > 30,
+        )
     }
+
+    /** The clamped date alone, for callers that do not draw the refresh or waiting marks. */
+    fun hijriDateAt(date: LocalDate): HijriDate = dayAt(date).date
 
     val fetchedAt: Instant get() = Instant.fromEpochMilliseconds(fetchedAtMillis)
 }
+
+/** One local day's answer: the clamped date and what the screen should say about its edges. */
+data class HijriDay(
+    val date: HijriDate,
+    /** The uncapped difference from the SK's first day; tests and logs can compare it to `hari_ke`. */
+    val rawDay: Int,
+    val needsRefresh: Boolean,
+    val waitingForNextMonth: Boolean,
+)
 
 enum class HijriRefreshStatus { IDLE, LOADING, FAILED }
 
@@ -221,7 +245,6 @@ private fun AwalBulanResponse.toCache(fetchedAt: Long): HijriMonthCache? {
         skDate = month.skDate,
         pdfUrl = month.pdfUrl,
         warning = peringatan,
-        waitingForNextMonth = peringatan != null || day > 30,
         fetchedAtMillis = fetchedAt,
     )
 }

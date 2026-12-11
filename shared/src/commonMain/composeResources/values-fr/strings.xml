@@ -827,4 +827,5 @@
     <string name="hijri_sk_prefix">SK %1$s</string>
     <string name="hijri_sk_detail">%1$s · méthode %2$s</string>
     <string name="hijri_mode_rukyat_short">Rukyat</string>
+    <string name="hijri_clock_behind">L'horloge de l'appareil précède les données du SK — actualisez.</string>
 </resources>

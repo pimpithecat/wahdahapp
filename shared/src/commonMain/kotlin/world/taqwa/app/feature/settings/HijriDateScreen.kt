@@ -37,6 +37,7 @@ import world.taqwa.app.design.WahdahSpace
 import world.taqwa.app.design.components.TaqwaCard
 import world.taqwa.app.design.components.drawExternalLink
 import world.taqwa.app.domain.HijriMode
+import world.taqwa.app.hijri.HijriDay
 import world.taqwa.app.hijri.HijriFormatter
 import world.taqwa.app.hijri.HijriMonthCache
 import world.taqwa.app.hijri.HijriRefreshStatus
@@ -46,6 +47,7 @@ import world.taqwa.app.i18n.PlatformFormat
 import world.taqwa.app.i18n.UiLanguage
 import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.hijri_belum_cache
+import world.taqwa.app.resources.hijri_clock_behind
 import world.taqwa.app.resources.hijri_date_title
 import world.taqwa.app.resources.hijri_hisab_note
 import world.taqwa.app.resources.hijri_last_updated
@@ -81,7 +83,8 @@ internal fun HijriDateScreen(
 ) {
     val colors = LocalTaqwaColors.current
     val format = LocalPlatformFormat.current
-    val displayed = hijriDateFor(mode, cache, today)
+    val day = hijriDayFor(mode, cache, today)
+    val displayed = day?.date ?: hijriDateFor(mode, cache, today)
     SettingsScaffold(stringResource(Res.string.hijri_date_title), onBack) {
         Column(Modifier.padding(horizontal = SettingsGutter)) {
             Spacer(Modifier.height(4.dp))
@@ -121,7 +124,11 @@ internal fun HijriDateScreen(
             }
             Spacer(Modifier.height(10.dp))
             RefreshLine(cache, status, onRefresh)
-            cache?.takeIf { it.waitingForNextMonth }?.let { stale ->
+            if (day?.needsRefresh == true) {
+                Spacer(Modifier.height(6.dp))
+                SettingsNote(stringResource(Res.string.hijri_clock_behind))
+            }
+            cache?.takeIf { day?.waitingForNextMonth == true }?.let { stale ->
                 Spacer(Modifier.height(10.dp))
                 val next = stale.hijriDate.month % 12 + 1
                 Box(
@@ -262,16 +269,19 @@ internal fun hijriRowValue(
     return "$modeLabel · $date"
 }
 
+/** Rukyat's local day from the SK, with its edge marks; Hisab and no-cache are arithmetic. */
+internal fun hijriDayFor(
+    mode: HijriMode,
+    cache: HijriMonthCache?,
+    today: LocalDate,
+): HijriDay? = if (mode == HijriMode.RUKYAT) cache?.dayAt(today) else null
+
 /** Rukyat uses the SK once it exists; before that, and in Hisab, the arithmetic calendar. */
 internal fun hijriDateFor(
     mode: HijriMode,
     cache: HijriMonthCache?,
     today: LocalDate,
-) = if (mode == HijriMode.RUKYAT && cache != null) {
-    cache.hijriDateAt(today)
-} else {
-    TabularHijriCalendar.fromGregorian(today)
-}
+) = hijriDayFor(mode, cache, today)?.date ?: TabularHijriCalendar.fromGregorian(today)
 
 @Composable
 private fun methodLabel(method: String?): String =

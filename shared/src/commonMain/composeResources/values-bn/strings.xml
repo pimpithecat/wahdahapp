@@ -813,4 +813,5 @@
     <string name="hijri_sk_prefix">SK %1$s</string>
     <string name="hijri_sk_detail">%1$s · পদ্ধতি %2$s</string>
     <string name="hijri_mode_rukyat_short">রুকইয়াত</string>
+    <string name="hijri_clock_behind">ডিভাইসের ঘড়ি SK-র তথ্যের চেয়ে পিছিয়ে — এখন হালনাগাদ করুন।</string>
 </resources>

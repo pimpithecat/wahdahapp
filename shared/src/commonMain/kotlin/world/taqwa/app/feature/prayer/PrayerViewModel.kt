@@ -277,10 +277,10 @@ class PrayerViewModel(
         // Rukyat follows the Sharia Board's own month; Hisab is the arithmetic calendar. A first
         // run with no cache falls back to Hisab rather than showing no date at all.
         val monthCache = if (prefs.hijriMode == HijriMode.RUKYAT) hijriCache.first() else null
-        val hijri = monthCache?.hijriDateAt(localDate)
-            ?: TabularHijriCalendar.fromGregorian(localDate)
+        val hijriDay = monthCache?.dayAt(localDate)
+        val hijri = hijriDay?.date ?: TabularHijriCalendar.fromGregorian(localDate)
         val hijriWaitingFor = monthCache
-            ?.takeIf { it.waitingForNextMonth }
+            ?.takeIf { hijriDay?.waitingForNextMonth == true }
             ?.let { cache ->
                 val next = cache.hijriDate.month % 12 + 1
                 HijriFormatter.monthName(next, UiLanguage.of(format.languageTag()))

@@ -863,4 +863,5 @@
     <string name="hijri_sk_prefix">SK %1$s</string>
     <string name="hijri_sk_detail">%1$s · method %2$s</string>
     <string name="hijri_mode_rukyat_short">Rukyat</string>
+    <string name="hijri_clock_behind">The device clock is before the SK's data — refresh now.</string>
 </resources>
