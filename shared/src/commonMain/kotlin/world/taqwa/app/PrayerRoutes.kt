@@ -98,6 +98,7 @@ internal fun PrayerRoute(
             // for the one-time backfill of a location saved without an id.
             cityRepository = container.cityRepository,
             format = platformFormat,
+            hijriCache = container.hijriRefresher.cache,
             // A backfilled country or region can change the timetable (ruling R53).
             onLocationBackfilled = { refreshForNewTimes(container, settings) },
             // A language change swaps the view model; without this the

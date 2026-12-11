@@ -137,13 +137,33 @@ class SettingsRepositoryTest {
     }
 
     @Test
-    fun theHijriOffsetRoundTripsWithinTheRangeTheScreenOffers() = runTest {
-        val r = repo("hijri-offset")
+    fun theRemovedHijriOffsetIsAlwaysStoredAsZero() = runTest {
+        val store = freshStore("hijri-offset")
+        val r = SettingsRepository(store)
         assertEquals(0, r.prayerSettings.first().hijriOffsetDays)
         r.setHijriOffsetDays(-1)
-        assertEquals(-1, r.prayerSettings.first().hijriOffsetDays)
-        r.setHijriOffsetDays(5)
-        assertEquals(1, r.prayerSettings.first().hijriOffsetDays)
+        assertEquals(0, r.prayerSettings.first().hijriOffsetDays)
+        assertEquals(0, store.data.first()[SettingsKeys.HIJRI_OFFSET])
+        r.setHijriOffsetDays(1)
+        assertEquals(0, store.data.first()[SettingsKeys.HIJRI_OFFSET])
+    }
+
+    @Test
+    fun anOldStoredHijriOffsetIsMigratedToZeroOnTheFirstRead() = runTest {
+        val store = freshStore("hijri-offset-migrate")
+        store.edit { it[SettingsKeys.HIJRI_OFFSET] = 1 }
+        val r = SettingsRepository(store)
+        assertEquals(0, r.prayerSettings.first().hijriOffsetDays)
+        assertEquals(0, store.data.first()[SettingsKeys.HIJRI_OFFSET])
+        assertTrue(store.data.first()[SettingsKeys.HIJRI_OFFSET_CLEARED] == true)
+    }
+
+    @Test
+    fun hijriModeDefaultsToRukyatAndRoundTripsToHisab() = runTest {
+        val r = repo("hijri-mode")
+        assertEquals(world.taqwa.app.domain.HijriMode.RUKYAT, r.prayerSettings.first().hijriMode)
+        r.setHijriMode(world.taqwa.app.domain.HijriMode.HISAB)
+        assertEquals(world.taqwa.app.domain.HijriMode.HISAB, r.prayerSettings.first().hijriMode)
     }
 
     @Test

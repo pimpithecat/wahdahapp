@@ -817,4 +817,23 @@
     <string name="adhan_voice_remove">إزالة</string>
     <string name="adhan_voice_pick_failed">تعذّرت قراءة هذا الملف كصوت.</string>
     <string name="adhan_voice_custom_detail">%1$s · %2$s</string>
+    <string name="hijri_mode_rukyat">رؤية · هيئة الشريعة WI</string>
+    <string name="hijri_mode_hisab">حساب</string>
+    <string name="hijri_hisab_note">تقويم حسابي. قد يختلف يومًا عن قرار الهيئة؛ اختر الرؤية لمتابعة القرار.</string>
+    <string name="hijri_sk_line">القرار %1$s · %2$s · الطريقة %3$s</string>
+    <string name="hijri_sk_method_unknown">غير مذكورة في القرار</string>
+    <string name="hijri_view_pdf">عرض PDF</string>
+    <string name="hijri_last_updated">آخر تحديث %1$s</string>
+    <string name="hijri_never_updated">لم يُحدَّث بعد</string>
+    <string name="hijri_belum_cache">يُعرض التاريخ الحسابي حتى وصول بيانات القرار الأولى.</string>
+    <string name="hijri_refresh_now">حدّث الآن</string>
+    <string name="hijri_refreshing">جارٍ التحديث…</string>
+    <string name="hijri_refresh_failed">تعذّر التحديث — حاول مرة أخرى</string>
+    <string name="hijri_waiting_next">بانتظار اعتماد %1$s</string>
+    <string name="hijri_date_title">التاريخ الهجري</string>
+    <string name="hijri_today_label">اليوم</string>
+    <string name="hijri_source_label">المصدر</string>
+    <string name="hijri_sk_prefix">القرار %1$s</string>
+    <string name="hijri_sk_detail">%1$s · الطريقة %2$s</string>
+    <string name="hijri_mode_rukyat_short">رؤية</string>
 </resources>

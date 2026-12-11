@@ -794,4 +794,23 @@
     <string name="adhan_voice_remove">সরান</string>
     <string name="adhan_voice_pick_failed">ফাইলটি অডিও হিসেবে পড়া যায়নি।</string>
     <string name="adhan_voice_custom_detail">%1$s · %2$s</string>
+    <string name="hijri_mode_rukyat">রুকইয়াত · শরিয়া বোর্ড WI</string>
+    <string name="hijri_mode_hisab">হিসাব</string>
+    <string name="hijri_hisab_note">পাটিগণিত ভিত্তিক ক্যালেন্ডার। বোর্ডের সিদ্ধান্ত থেকে এক দিন ভিন্ন হতে পারে; SK অনুসরণ করতে রুকইয়াত বেছে নিন।</string>
+    <string name="hijri_sk_line">SK %1$s · %2$s · পদ্ধতি %3$s</string>
+    <string name="hijri_sk_method_unknown">SK-তে লেখা নেই</string>
+    <string name="hijri_view_pdf">PDF দেখুন</string>
+    <string name="hijri_last_updated">সর্বশেষ হালনাগাদ %1$s</string>
+    <string name="hijri_never_updated">কখনও হালনাগাদ হয়নি</string>
+    <string name="hijri_belum_cache">প্রথম SK ডেটা আসা পর্যন্ত হিসাবের তারিখ দেখানো হবে।</string>
+    <string name="hijri_refresh_now">এখন হালনাগাদ করুন</string>
+    <string name="hijri_refreshing">হালনাগাদ হচ্ছে…</string>
+    <string name="hijri_refresh_failed">হালনাগাদ করা যায়নি — আবার চেষ্টা করুন</string>
+    <string name="hijri_waiting_next">%1$s ঘোষণার অপেক্ষায়</string>
+    <string name="hijri_date_title">হিজরি তারিখ</string>
+    <string name="hijri_today_label">আজ</string>
+    <string name="hijri_source_label">উৎস</string>
+    <string name="hijri_sk_prefix">SK %1$s</string>
+    <string name="hijri_sk_detail">%1$s · পদ্ধতি %2$s</string>
+    <string name="hijri_mode_rukyat_short">রুকইয়াত</string>
 </resources>

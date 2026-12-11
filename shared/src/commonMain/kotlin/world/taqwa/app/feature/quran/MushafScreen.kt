@@ -140,9 +140,8 @@ fun MushafScreen(
     // The sheet opening is read-aloud's own cue to ask the phone about its voices again (spec §6):
     // the reader may have just come back from installing one.
     LaunchedEffect(showSheet) { if (showSheet) recitation.onSheetOpened() }
-    // The tapped ayah (spec §2.4), hoisted here rather than per page so it survives a page turn
-    // and so tapping the same ayah again clears it. The pill's three actions (spec 2b §2.5) act on
-    // this ayah, which is why they are resolved here and not inside a page.
+    // The long-pressed ayah, hoisted here so the pill's three actions (spec 2b §2.5) can resolve
+    // it. A second press on it clears it; turning the page clears it too (batch 4B's rule).
     var highlighted by remember { mutableStateOf(initialHighlight) }
     // LocalClipboardManager is deprecated in Compose MP 1.12, and its replacement takes a
     // ClipEntry with no common constructor — see [ReaderScreen]'s own note; the migration is one
@@ -262,7 +261,12 @@ fun MushafScreen(
             snapshotFlow { pagerState.settledPage }.collect { onPageShown(it + 1) }
         }
         LaunchedEffect(pagerState) {
+            var firstPage = true
             snapshotFlow { pagerState.settledPage }.collect { index ->
+                // A selection belongs to the page it was made on. The first settle is the page
+                // the screen opened on, so an initial highlight from the widget stays.
+                if (!firstPage) highlighted = null
+                firstPage = false
                 val text = runCatching { pageLoader(index + 1) }.getOrNull()
                     ?.lines?.filter { it.type == LineType.TEXT }
                 pageStart = text?.firstOrNull()?.words?.firstOrNull()?.let { it.surah to it.ayah }

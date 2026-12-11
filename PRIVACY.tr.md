@@ -1,10 +1,10 @@
 # Taqwa gizlilik politikası
 
-_Son güncelleme 7 Kasım 2026. Android ve iOS'ta Taqwa 1.0.0 ve sonrası için geçerlidir._
+_Son güncelleme 11 Aralık 2026. Android ve iOS'ta Taqwa 1.0.0 ve sonrası için geçerlidir._
 
 Taqwa; hesabı, reklamı ve analizi olmayan ücretsiz bir İslami uygulamadır. Çevrimdışı çalışır.
 Yalnızca istediğiniz şeyleri indirmek için — Kur'an tilavetlerini ve Mushaf sayfa görüntülerini —
-ve tilaveti kullandıktan sonra günde bir kez güncel kâri listesini denetlemek için çevrimiçi olur.
+ve tilaveti kullandıktan sonra günde bir kez güncel kâri listesini denetlemek için çevrimiçi olur. Ayrıca Wahdah İslamiyye Şeriat Kurulu'nun güncel Hicri ayını günde en fazla bir kez, tek parametre olarak telefonun saat dilimiyle ve sizinle ilgili veri olmadan alır.
 
 ## Telefonunuzda kalanlar
 
@@ -56,6 +56,16 @@ Quran.app'in herkese açık dosya servisinden (files.quran.app) indirir; bu da y
 seçtiğinizde olur. Takım yaklaşık 83 MB'tır ve telefonunuzda saklanır; uygulamayı silmek onu da
 siler. Her indirme gibi bu istek de servise IP adresinizi ve hangi dosyayı istediğinizi gösterir;
 sizi tanımlayan hiçbir şey taşımaz: ne hesap, ne cihaz tanımlayıcısı, ne de çerez.
+
+## Hicri tarih
+
+Namaz ekranındaki Hicri tarih, Wahdah İslamiyye Şeriat Kurulu'nun aylık kararını (SK) izler ve
+uygulama açıldığında db.markazsunnah.com adresinden günde en fazla bir kez alınır. İstek, tek parametresi cihazın IANA saat dilimi (`zona`) olan düz bir adrestir; böylece yerel
+gece yarısından hemen sonraki tarih bir gün geride kalmaz. Tarih, hesap, cihaz kimliği veya konum
+taşımaz: kamuya açık karar
+herkes için aynıdır. Son yanıt telefonunuzda saklanır; çevrimdışıyken uygulama bu önbelleği
+kullanmaya devam eder ve ilk yanıttan önce aritmetik takvime döner. Önbellek karar numarasını,
+tarihini, SK'da yazılı yöntemi, ayın gününü, PDF adresini ve alınma zamanını saklar.
 
 ## Sesli okuma
 

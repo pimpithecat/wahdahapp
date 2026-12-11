@@ -24,6 +24,9 @@ enum class CalculationMethodId {
 /** The timetable id of the Wahdah Islamiyah calculation method, computed by `WebPrayerCalculator`. */
 const val WAHDAH_ISLAMIYAH_TIMETABLE = "other.wahdah"
 
+/** Where the Hijri date comes from: the Sharia Board's SK (Rukyat) or the arithmetic calendar. */
+enum class HijriMode { RUKYAT, HISAB }
+
 /**
  * The prayer-time settings (spec §2.2), populated once from an old install by
  * [world.taqwa.app.settings.SettingsRepository]'s migration and, from then on, written per field:
@@ -46,7 +49,9 @@ const val WAHDAH_ISLAMIYAH_TIMETABLE = "other.wahdah"
  *   spec §8: "kept for Other methods and ignored otherwise". `null` while Automatic.
  */
 data class PrayerSettings(
+    /** Kept only for the one-time migration to 0; the control was removed. */
     val hijriOffsetDays: Int = 0,
+    val hijriMode: HijriMode = HijriMode.RUKYAT,
     val showSunrise: Boolean = false,
     /** The derived Duha row on the timeline; on by default, unlike sunrise. */
     val showDuha: Boolean = true,

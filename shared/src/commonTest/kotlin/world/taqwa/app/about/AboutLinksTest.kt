@@ -74,10 +74,19 @@ class AboutLinksTest {
     }
 
     @Test
-    fun theShareMessageIsTheLineThenTheOfficialSite() {
+    fun aSharedLineEndsAtThePlayStoreListingAndNeverTheSite() {
         val line = "WahdahApp: prayer times, the Quran and the Qibla."
-        assertEquals("$line\nhttps://salat.markazsunnah.com/", AboutLinks.shareMessage(line, "en"))
-        assertEquals("$line\nhttps://salat.markazsunnah.com/", AboutLinks.shareMessage(line, "ar"))
-        assertEquals(2, AboutLinks.shareMessage(line, "bn").lines().size)
+        val message = AboutLinks.shareMessage(line, "id")
+        assertTrue(message.endsWith("\nhttps://play.google.com/store/apps/details?id=com.wahdahapp.id"))
+        assertTrue("salat.markazsunnah.com" !in message)
+        assertEquals(2, message.lines().size)
+        assertEquals(line, message.lines().first())
+    }
+
+    @Test
+    fun anIosShareEndsAtTheAppStoreListingWithoutTheReviewAction() {
+        val message = AboutLinks.shareMessage("x", "id", isIos = true)
+        assertTrue(message.endsWith("\nhttps://apps.apple.com/app/id6814975544"))
+        assertTrue("action=write-review" !in message)
     }
 }

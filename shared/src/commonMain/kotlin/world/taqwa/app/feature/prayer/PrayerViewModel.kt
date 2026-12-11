@@ -7,6 +7,9 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.first
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.offsetAt
 import kotlinx.datetime.plus
@@ -19,7 +22,10 @@ import world.taqwa.app.domain.PrayerSettings
 import world.taqwa.app.domain.PrayerStatus
 import world.taqwa.app.domain.TodayState
 import world.taqwa.app.hijri.HijriFormatter
+import world.taqwa.app.hijri.HijriMonthCache
 import world.taqwa.app.hijri.TabularHijriCalendar
+import world.taqwa.app.domain.HijriMode
+import world.taqwa.app.i18n.UiLanguage
 import world.taqwa.app.i18n.EnglishPlatformFormat
 import world.taqwa.app.i18n.PlatformFormat
 import world.taqwa.app.i18n.createPlatformFormat
@@ -61,6 +67,11 @@ sealed interface PrayerUiState {
          */
         val cityDisplayName: String?,
         val hijri: String,
+        /**
+         * The next month's name when the Sharia Board has not decided it yet (peringatan, or a
+         * 30-day month with no new SK); the header prints "Menunggu penetapan …" under the date.
+         */
+        val hijriWaitingFor: String? = null,
         /** The same day as [hijri], Gregorian, via [PlatformFormat.longDate]. */
         val gregorian: String,
         val today: TodayState,
@@ -151,6 +162,11 @@ class PrayerViewModel(
      * emptied to its spinner for the length of one refresh every time the phone's language
      * changed; with it the same rows simply re-render in the new language.
      */
+    /**
+     * The SK cache the date follows in Rukyat mode. Empty in tests and before the first success;
+     * Hisab ignores it entirely.
+     */
+    private val hijriCache: Flow<HijriMonthCache?> = flowOf(null),
     initialState: PrayerUiState = PrayerUiState.Loading,
 ) {
     private val _state = MutableStateFlow(initialState)
@@ -258,11 +274,17 @@ class PrayerViewModel(
         val today = engine.timesFor(location, localDate, prefs)
         val tomorrow = engine.timesFor(location, localDate.plus(1, DateTimeUnit.DAY), prefs)
 
-        // The offset is applied to the Gregorian date before conversion, never to the Hijri day
-        // number — shifting the Hijri day directly can produce day 0 or day 31.
-        val hijri = TabularHijriCalendar.fromGregorian(
-            localDate.plus(prefs.hijriOffsetDays, DateTimeUnit.DAY),
-        )
+        // Rukyat follows the Sharia Board's own month; Hisab is the arithmetic calendar. A first
+        // run with no cache falls back to Hisab rather than showing no date at all.
+        val monthCache = if (prefs.hijriMode == HijriMode.RUKYAT) hijriCache.first() else null
+        val hijri = monthCache?.hijriDateAt(localDate)
+            ?: TabularHijriCalendar.fromGregorian(localDate)
+        val hijriWaitingFor = monthCache
+            ?.takeIf { it.waitingForNextMonth }
+            ?.let { cache ->
+                val next = cache.hijriDate.month % 12 + 1
+                HijriFormatter.monthName(next, UiLanguage.of(format.languageTag()))
+            }
 
         val timeline = TimelineBuilder.build(
             yesterday,
@@ -297,6 +319,7 @@ class PrayerViewModel(
             location = location,
             cityDisplayName = cachedCityName(location),
             hijri = HijriFormatter.format(hijri, format),
+            hijriWaitingFor = hijriWaitingFor,
             gregorian = format.longDate(localDate),
             today = timeline,
             whose = whose,

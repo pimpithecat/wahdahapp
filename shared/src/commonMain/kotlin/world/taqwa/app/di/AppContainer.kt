@@ -14,6 +14,7 @@ import world.taqwa.app.feature.recitation.asPort
 import world.taqwa.app.feature.recitation.asRecitationPort
 import world.taqwa.app.feature.recitation.readAloudPort
 import world.taqwa.app.city.CityRepository
+import world.taqwa.app.hijri.HijriRefresher
 import world.taqwa.app.location.LocationRefresher
 import world.taqwa.app.location.LocationRepository
 import world.taqwa.app.location.createLocationProvider
@@ -51,6 +52,7 @@ import kotlin.time.Clock
 class AppContainer {
     private val dataStore = createDataStore()
     val settingsRepository = SettingsRepository(dataStore)
+    val hijriRefresher = HijriRefresher(dataStore)
     val bookmarkStore = BookmarkStore(dataStore)
     val tasbeehStore = TasbeehStore(dataStore)
     val adhkarStore: AdhkarStore by lazy { DataStoreAdhkarStore(dataStore) }

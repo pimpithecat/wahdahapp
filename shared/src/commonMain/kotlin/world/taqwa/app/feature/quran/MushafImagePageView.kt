@@ -128,7 +128,7 @@ fun MushafImagePageView(
         modifier = modifier
             .fillMaxSize()
             .pointerInput(image, info) {
-                detectTapGestures { position ->
+                fun ayahAt(position: androidx.compose.ui.geometry.Offset): Pair<Int, Int>? {
                     val transform = pageTransform(
                         canvasWidth = size.width.toFloat(),
                         canvasHeight = size.height.toFloat(),
@@ -137,9 +137,14 @@ fun MushafImagePageView(
                     )
                     val pageX = (position.x - transform.left) / transform.scale
                     val pageY = (position.y - transform.top) / transform.scale
-                    val ayah = findAyahAt(info, pageX, pageY)
-                    if (ayah != null) onTapAyah(ayah) else onTapPage()
+                    return findAyahAt(info, pageX, pageY)
                 }
+                detectTapGestures(
+                    // A tap is the bar's toggle and never touches the selection; a held press
+                    // selects the ayah and the highlight stays after the finger leaves.
+                    onLongPress = { position -> ayahAt(position)?.let(onTapAyah) },
+                    onTap = { onTapPage() },
+                )
             },
     ) {
         val transform = pageTransform(

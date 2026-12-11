@@ -844,4 +844,23 @@
     <string name="adhan_voice_remove">Remove</string>
     <string name="adhan_voice_pick_failed">That file couldn’t be read as audio.</string>
     <string name="adhan_voice_custom_detail">%1$s · %2$s</string>
+    <string name="hijri_mode_rukyat">Rukyat · Sharia Board WI</string>
+    <string name="hijri_mode_hisab">Hisab</string>
+    <string name="hijri_hisab_note">An arithmetic calendar. It can differ by a day from the board's decision; choose Rukyat to follow the SK.</string>
+    <string name="hijri_sk_line">SK %1$s · %2$s · method %3$s</string>
+    <string name="hijri_sk_method_unknown">not stated in the SK</string>
+    <string name="hijri_view_pdf">View PDF</string>
+    <string name="hijri_last_updated">Last updated %1$s</string>
+    <string name="hijri_never_updated">Never updated</string>
+    <string name="hijri_belum_cache">The arithmetic date is shown until the first SK data arrives.</string>
+    <string name="hijri_refresh_now">Refresh now</string>
+    <string name="hijri_refreshing">Refreshing…</string>
+    <string name="hijri_refresh_failed">Could not refresh — try again</string>
+    <string name="hijri_waiting_next">Waiting for %1$s to be decided</string>
+    <string name="hijri_date_title">Hijri date</string>
+    <string name="hijri_today_label">Today</string>
+    <string name="hijri_source_label">SOURCE</string>
+    <string name="hijri_sk_prefix">SK %1$s</string>
+    <string name="hijri_sk_detail">%1$s · method %2$s</string>
+    <string name="hijri_mode_rukyat_short">Rukyat</string>
 </resources>

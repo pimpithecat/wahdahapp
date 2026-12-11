@@ -808,4 +808,23 @@
     <string name="adhan_voice_remove">Kaldır</string>
     <string name="adhan_voice_pick_failed">Bu dosya ses olarak okunamadı.</string>
     <string name="adhan_voice_custom_detail">%1$s · %2$s</string>
+    <string name="hijri_mode_rukyat">Rüyet · Şeriat Kurulu WI</string>
+    <string name="hijri_mode_hisab">Hisab</string>
+    <string name="hijri_hisab_note">Aritmetik takvim. Kurul kararından bir gün farklı olabilir; SK'yı izlemek için Rüyet'i seçin.</string>
+    <string name="hijri_sk_line">SK %1$s · %2$s · yöntem %3$s</string>
+    <string name="hijri_sk_method_unknown">SK'da belirtilmemiş</string>
+    <string name="hijri_view_pdf">PDF'yi görüntüle</string>
+    <string name="hijri_last_updated">Son güncelleme %1$s</string>
+    <string name="hijri_never_updated">Hiç güncellenmedi</string>
+    <string name="hijri_belum_cache">İlk SK verisi gelene kadar aritmetik tarih gösterilir.</string>
+    <string name="hijri_refresh_now">Şimdi güncelle</string>
+    <string name="hijri_refreshing">Güncelleniyor…</string>
+    <string name="hijri_refresh_failed">Güncellenemedi — tekrar deneyin</string>
+    <string name="hijri_waiting_next">%1$s kararının açıklanması bekleniyor</string>
+    <string name="hijri_date_title">Hicri tarih</string>
+    <string name="hijri_today_label">Bugün</string>
+    <string name="hijri_source_label">KAYNAK</string>
+    <string name="hijri_sk_prefix">SK %1$s</string>
+    <string name="hijri_sk_detail">%1$s · yöntem %2$s</string>
+    <string name="hijri_mode_rukyat_short">Rüyet</string>
 </resources>

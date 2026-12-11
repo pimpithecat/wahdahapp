@@ -783,4 +783,23 @@
     <string name="adhan_voice_remove">Hapus</string>
     <string name="adhan_voice_pick_failed">Berkas itu tidak bisa dibaca sebagai audio.</string>
     <string name="adhan_voice_custom_detail">%1$s · %2$s</string>
+    <string name="hijri_mode_rukyat">Rukyat · Dewan Syariah WI</string>
+    <string name="hijri_mode_hisab">Hisab</string>
+    <string name="hijri_hisab_note">Kalender aritmetika. Bisa berbeda sehari dari keputusan lembaga; pilih Rukyat untuk mengikuti SK.</string>
+    <string name="hijri_sk_line">SK %1$s · %2$s · metode %3$s</string>
+    <string name="hijri_sk_method_unknown">tidak tertulis di SK</string>
+    <string name="hijri_view_pdf">Lihat PDF</string>
+    <string name="hijri_last_updated">Terakhir diperbarui %1$s</string>
+    <string name="hijri_never_updated">Belum pernah diperbarui</string>
+    <string name="hijri_belum_cache">Tanggal hisab dipakai sampai data SK pertama diterima.</string>
+    <string name="hijri_refresh_now">Perbarui sekarang</string>
+    <string name="hijri_refreshing">Memperbarui…</string>
+    <string name="hijri_refresh_failed">Gagal memperbarui — coba lagi</string>
+    <string name="hijri_waiting_next">Menunggu penetapan %1$s</string>
+    <string name="hijri_date_title">Tanggal Hijriah</string>
+    <string name="hijri_today_label">Hari ini</string>
+    <string name="hijri_source_label">SUMBER</string>
+    <string name="hijri_sk_prefix">SK %1$s</string>
+    <string name="hijri_sk_detail">%1$s · metode %2$s</string>
+    <string name="hijri_mode_rukyat_short">Rukyat</string>
 </resources>

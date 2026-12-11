@@ -12,6 +12,7 @@ import world.taqwa.app.domain.AsrMadhab
 import world.taqwa.app.domain.CalculationMethodId
 import world.taqwa.app.domain.GeoLocation
 import world.taqwa.app.domain.HighLatitudePreference
+import world.taqwa.app.domain.HijriMode
 import world.taqwa.app.domain.LocationSource
 import world.taqwa.app.domain.DuhaTiming
 import world.taqwa.app.domain.NotificationSettings
@@ -21,6 +22,8 @@ import world.taqwa.app.domain.PrayerSettings
 import world.taqwa.app.domain.PrayerSound
 import world.taqwa.app.domain.WAHDAH_ISLAMIYAH_TIMETABLE
 import world.taqwa.app.domain.WidgetBackground
+import world.taqwa.app.hijri.HijriMonthCache
+import world.taqwa.app.hijri.hijriCacheFrom
 import world.taqwa.app.i18n.ClockFormat
 import world.taqwa.app.quran.ReadingMode
 import world.taqwa.app.quran.ReadingPosition
@@ -120,6 +123,13 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     val themeMode: Flow<ThemeMode> =
         store.data.map { it[SettingsKeys.THEME].toEnumOr(ThemeMode.SYSTEM) }
 
+    /** The last successful awal-bulan cache, for the Prayer date and the Hijri block. */
+    val hijriCache: Flow<HijriMonthCache?> = store.data.map { prefs ->
+        val json = prefs[SettingsKeys.HIJRI_API_JSON] ?: return@map null
+        val at = prefs[SettingsKeys.HIJRI_API_FETCHED_AT] ?: return@map null
+        hijriCacheFrom(json, at)
+    }
+
     val clockFormat: Flow<ClockFormat> =
         store.data.map { it[SettingsKeys.CLOCK_FORMAT].toEnumOr(ClockFormat.TWENTY_FOUR_HOUR) }
 
@@ -146,7 +156,9 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         PrayerSettings(
             // Clamped to the range the settings screen offers, like every other stored value here:
             // a preferences file from elsewhere must not be able to shift the date by a year.
-            hijriOffsetDays = (migrated[SettingsKeys.HIJRI_OFFSET] ?: 0).coerceIn(-1, 1),
+            // The ±1-day offset control is gone; any stored value is migrated to 0 below.
+            hijriOffsetDays = 0,
+            hijriMode = migrated[SettingsKeys.HIJRI_MODE].toEnumOr(HijriMode.RUKYAT),
             showSunrise = migrated[SettingsKeys.SHOW_SUNRISE] ?: false,
             showDuha = migrated[SettingsKeys.SHOW_DUHA] ?: true,
             minuteAdjustments = decodeMinuteAdjustments(migrated[SettingsKeys.MINUTE_ADJUSTMENTS]),
@@ -372,7 +384,15 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     suspend fun setHijriOffsetDays(days: Int) {
         store.edit {
             it.migratePrayerSettingsIfNeeded()
-            it[SettingsKeys.HIJRI_OFFSET] = days.coerceIn(-1, 1)
+            // The control is gone; keep the preference at 0 so an old value can never move a date.
+            it[SettingsKeys.HIJRI_OFFSET] = 0
+        }
+    }
+
+    suspend fun setHijriMode(mode: HijriMode) {
+        store.edit {
+            it.migratePrayerSettingsIfNeeded()
+            it[SettingsKeys.HIJRI_MODE] = mode.name
         }
     }
 
@@ -567,9 +587,19 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
      * extra round trip through `store.data`.
      */
     private suspend fun migrateIfNeeded(current: Preferences): Preferences {
-        val schema = current[SettingsKeys.PRAYER_SETTINGS_SCHEMA] ?: 0
-        if (schema >= PRAYER_SETTINGS_SCHEMA_VERSION) return current
-        return store.edit { it.migratePrayerSettingsIfNeeded() }
+        var prefs = current
+        val schema = prefs[SettingsKeys.PRAYER_SETTINGS_SCHEMA] ?: 0
+        if (schema < PRAYER_SETTINGS_SCHEMA_VERSION) {
+            prefs = store.edit { it.migratePrayerSettingsIfNeeded() }
+        }
+        // One-time, independent of the timetable schema: the old ±1-day Hijri control is gone.
+        if (prefs[SettingsKeys.HIJRI_OFFSET_CLEARED] != true) {
+            prefs = store.edit {
+                it[SettingsKeys.HIJRI_OFFSET] = 0
+                it[SettingsKeys.HIJRI_OFFSET_CLEARED] = true
+            }
+        }
+        return prefs
     }
 
     companion object {

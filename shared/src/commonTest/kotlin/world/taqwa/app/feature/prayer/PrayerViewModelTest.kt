@@ -9,6 +9,7 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceTimeBy
@@ -25,9 +26,13 @@ import okio.Path.Companion.toPath
 import world.taqwa.app.city.CityRepository
 import world.taqwa.app.domain.GeoLocation
 import world.taqwa.app.domain.HighLatitudePreference
+import world.taqwa.app.domain.HijriMode
 import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.PrayerSettings
 import world.taqwa.app.domain.TimelineRowKind
+import world.taqwa.app.hijri.HijriDate
+import world.taqwa.app.hijri.HijriFormatter
+import world.taqwa.app.hijri.HijriMonthCache
 import world.taqwa.app.i18n.EnglishPlatformFormat
 import world.taqwa.app.i18n.PlatformFormat
 import world.taqwa.app.prayer.ClockIssue
@@ -42,6 +47,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.test.fail
@@ -146,15 +152,19 @@ class PrayerViewModelTest {
         location: GeoLocation?,
         now: Instant,
         hijriOffset: Int = 0,
+        hijriMode: HijriMode = HijriMode.RUKYAT,
+        hijriCache: Flow<HijriMonthCache?> = flowOf(null),
     ): PrayerViewModel {
         val repo = settings(store)
         repo.setTimetable("automatic")
         repo.setHijriOffsetDays(hijriOffset)
+        repo.setHijriMode(hijriMode)
         val vm = PrayerViewModel(
             engine = PrayerTimesEngine(),
             settings = repo,
             locationOf = { location },
             now = { now },
+            hijriCache = hijriCache,
         )
         vm.refresh()
         return vm
@@ -169,7 +179,9 @@ class PrayerViewModelTest {
         store: String,
         now: Instant = Instant.parse("2026-09-06T14:30:00Z"),
         hijriOffset: Int = 0,
-    ) = viewModel(store, london, now, hijriOffset)
+        hijriMode: HijriMode = HijriMode.RUKYAT,
+        hijriCache: Flow<HijriMonthCache?> = flowOf(null),
+    ) = viewModel(store, london, now, hijriOffset, hijriMode, hijriCache)
 
     private suspend fun TestScope.prayerViewModelForTromso(store: String, now: Instant) =
         viewModel(store, tromso, now)
@@ -454,10 +466,35 @@ class PrayerViewModelTest {
     }
 
     @Test
-    fun theHijriOffsetShiftsTheDisplayedDate() = runTest {
-        val zero = prayerViewModelForLondon("hijri-0", hijriOffset = 0).state.first { it is PrayerUiState.Ready }
-        val plus = prayerViewModelForLondon("hijri-1", hijriOffset = 1).state.first { it is PrayerUiState.Ready }
-        assertTrue((zero as PrayerUiState.Ready).hijri != (plus as PrayerUiState.Ready).hijri)
+    fun rukyatPrefersTheSkCacheWhileHisabKeepsTheArithmeticDate() = runTest {
+        val cache = HijriMonthCache(
+            today = LocalDate(2026, 9, 6),
+            hijriDate = HijriDate(1448, 3, 14),
+            monthStart = LocalDate(2026, 8, 24),
+            monthName = "Rabi al-Awwal",
+            dayOfMonth = 14,
+            metode = null,
+            skNumber = "D.1/QR/DSY-WI/03/1448",
+            skDate = "24 Aug 2026",
+            pdfUrl = null,
+            warning = "menunggu putusan",
+            waitingForNextMonth = true,
+            fetchedAtMillis = 1L,
+        )
+        val rukyat = prayerViewModelForLondon(
+            "hijri-rukyat",
+            hijriMode = HijriMode.RUKYAT,
+            hijriCache = flowOf(cache),
+        ).state.first { it is PrayerUiState.Ready } as PrayerUiState.Ready
+        assertEquals(HijriFormatter.format(HijriDate(1448, 3, 14)), rukyat.hijri)
+        assertNotNull(rukyat.hijriWaitingFor)
+        val hisab = prayerViewModelForLondon(
+            "hijri-hisab",
+            hijriMode = HijriMode.HISAB,
+            hijriCache = flowOf(cache),
+        ).state.first { it is PrayerUiState.Ready } as PrayerUiState.Ready
+        assertNotEquals(rukyat.hijri, hisab.hijri)
+        assertNull(hisab.hijriWaitingFor)
     }
 
     // -- C5: the once-per-second widget refresh storm ------------------------------------------

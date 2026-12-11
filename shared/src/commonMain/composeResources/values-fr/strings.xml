@@ -808,4 +808,23 @@
     <string name="adhan_voice_remove">Retirer</string>
     <string name="adhan_voice_pick_failed">Ce fichier n’a pas pu être lu comme un son.</string>
     <string name="adhan_voice_custom_detail">%1$s · %2$s</string>
+    <string name="hijri_mode_rukyat">Rukyat · Conseil de la charia WI</string>
+    <string name="hijri_mode_hisab">Hisab</string>
+    <string name="hijri_hisab_note">Calendrier arithmétique. Il peut différer d'un jour de la décision de l'institution ; choisissez Rukyat pour suivre le SK.</string>
+    <string name="hijri_sk_line">SK %1$s · %2$s · méthode %3$s</string>
+    <string name="hijri_sk_method_unknown">non indiqué dans le SK</string>
+    <string name="hijri_view_pdf">Voir le PDF</string>
+    <string name="hijri_last_updated">Dernière mise à jour %1$s</string>
+    <string name="hijri_never_updated">Jamais mis à jour</string>
+    <string name="hijri_belum_cache">La date arithmétique est affichée jusqu'à la première réception des données du SK.</string>
+    <string name="hijri_refresh_now">Actualiser maintenant</string>
+    <string name="hijri_refreshing">Actualisation…</string>
+    <string name="hijri_refresh_failed">Impossible d'actualiser — réessayez</string>
+    <string name="hijri_waiting_next">En attente de la décision pour %1$s</string>
+    <string name="hijri_date_title">Date hégirienne</string>
+    <string name="hijri_today_label">Aujourd'hui</string>
+    <string name="hijri_source_label">SOURCE</string>
+    <string name="hijri_sk_prefix">SK %1$s</string>
+    <string name="hijri_sk_detail">%1$s · méthode %2$s</string>
+    <string name="hijri_mode_rukyat_short">Rukyat</string>
 </resources>

@@ -43,6 +43,8 @@ sealed interface Screen {
     ) : Screen
     data object Settings : Screen
     data object PrayerTimesSettings : Screen
+    /** Settings › Prayer times › Hijri date: the source, the SK and its refresh. */
+    data object HijriDate : Screen
     data object NotificationSettings : Screen
     /** Settings › Prayer times › Timetable (spec §2.2): Automatic, the timetables used nearby, Other methods. */
     data object Timetable : Screen

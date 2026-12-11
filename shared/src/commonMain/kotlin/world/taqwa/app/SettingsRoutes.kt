@@ -40,6 +40,7 @@ import world.taqwa.app.feature.settings.aboutUnitCityId
 import world.taqwa.app.feature.settings.AppearanceSettingsScreen
 import world.taqwa.app.feature.settings.AttributionScreen
 import world.taqwa.app.feature.settings.CitySearchScreen
+import world.taqwa.app.feature.settings.HijriDateScreen
 import world.taqwa.app.feature.settings.HighLatitudePickerScreen
 import world.taqwa.app.feature.settings.LocationSettingsScreen
 import world.taqwa.app.feature.settings.AdjustmentsState
@@ -325,6 +326,10 @@ internal fun PrayerTimesSettingsRoute(
     // App's state, collected since launch, as the prayer settings are: a collector of its own
     // here would start at 24-hour and show a 12-hour reader "24-hour" for a frame.
     val clockFormat by clockFormatState
+    // The SK cache and the manual refresh's own state; collected here so the block updates as
+    // soon as the background pass lands.
+    val hijriCache by container.hijriRefresher.cache.collectAsState(initial = null)
+    val hijriStatus by container.hijriRefresher.status.collectAsState()
     fun write(change: suspend () -> Unit) {
         scope.launch {
             change()
@@ -340,12 +345,13 @@ internal fun PrayerTimesSettingsRoute(
         adjustmentsPaused = day?.pausedAdjustments?.isNotEmpty() == true,
         placeName = cityDisplayName.takeIf { location != null },
         today = today,
+        hijriCache = hijriCache,
         clockFormat = clockFormat,
         // Re-plans the notifications and rewrites the widget mirror, like every write here: the
         // clock format is part of how both are worded.
         onClockFormat = { write { settings.setClockFormat(it) } },
         onSchool = { write { settings.setSchool(it) } },
-        onHijriOffset = { write { settings.setHijriOffsetDays(it) } },
+        onOpenHijriDate = { navigator.push(Screen.HijriDate) },
         onShowSunrise = { write { settings.setShowSunrise(it) } },
         onShowDuha = { write { settings.setShowDuha(it) } },
         onShowBothAsr = { write { settings.setShowBothAsr(it) } },
@@ -357,6 +363,44 @@ internal fun PrayerTimesSettingsRoute(
         onOpenHighLatitudePicker = { navigator.push(Screen.HighLatitudePicker) },
         onOpenManualAdjustments = { navigator.push(Screen.ManualAdjustments) },
         onOpenAboutTimes = { navigator.push(Screen.AboutTimes) },
+    )
+}
+
+/**
+ * Settings › Prayer times › Hijri date: the SK and its refresh live here, not on the root. The
+ * cache is the background pass's own; "Perbarui sekarang" bypasses the day gate but keeps the
+ * last cache on failure, exactly as the start-up attempt does.
+ */
+@Composable
+internal fun HijriDateRoute(
+    prayerSettingsState: State<PrayerSettings>,
+    today: LocalDate,
+    scope: CoroutineScope,
+    settings: SettingsRepository,
+    container: AppContainer,
+    navigator: Navigator,
+) {
+    val prayerSettings by prayerSettingsState
+    val cache by container.hijriRefresher.cache.collectAsState(initial = null)
+    val status by container.hijriRefresher.status.collectAsState()
+    HijriDateScreen(
+        mode = prayerSettings.hijriMode,
+        cache = cache,
+        today = today,
+        status = status,
+        onMode = {
+            scope.launch {
+                settings.setHijriMode(it)
+                refreshForNewTimes(container, settings)
+            }
+        },
+        onRefresh = {
+            scope.launch {
+                container.hijriRefresher.forceRefresh()
+                refreshForNewTimes(container, settings)
+            }
+        },
+        onBack = { navigator.pop() },
     )
 }
 

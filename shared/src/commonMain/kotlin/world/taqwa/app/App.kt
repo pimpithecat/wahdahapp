@@ -516,6 +516,15 @@ fun App(container: AppContainer) {
                             soundPreviewPlayer = soundPreviewPlayer,
                         )
 
+                        Screen.HijriDate -> HijriDateRoute(
+                            prayerSettingsState = prayerSettingsState,
+                            today = today,
+                            scope = scope,
+                            settings = settings,
+                            container = container,
+                            navigator = navigator,
+                        )
+
                         Screen.PrayerTimesSettings -> PrayerTimesSettingsRoute(
                             prayerSettingsState = prayerSettingsState,
                             clockFormatState = clockFormatState,

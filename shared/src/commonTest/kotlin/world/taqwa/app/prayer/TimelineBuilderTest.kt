@@ -14,6 +14,7 @@ import world.taqwa.app.prayer.engine.registry.EntryClass
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Instant
@@ -81,6 +82,21 @@ class TimelineBuilderTest {
     @Test
     fun sunriseAppearsWhenRequested() = forBoth { name, b ->
         assertEquals(6, b.at(1_000_100, showSunrise = true).rows.size, name)
+    }
+
+    @Test
+    fun aPrayerThatJustBeganIsNamedForTwoSeconds() {
+        // Fajr is 1_000_000. The ring names it briefly, then hands over to the next interval.
+        assertNull(TimelineBuilder.build(yesterday, today, tomorrow, Instant.fromEpochSeconds(999_999), false, TimeZone.UTC).justArrived)
+        assertEquals(
+            Prayer.FAJR,
+            TimelineBuilder.build(yesterday, today, tomorrow, Instant.fromEpochSeconds(1_000_000), false, TimeZone.UTC).justArrived?.prayer,
+        )
+        assertEquals(
+            Prayer.FAJR,
+            TimelineBuilder.build(yesterday, today, tomorrow, Instant.fromEpochSeconds(1_000_001), false, TimeZone.UTC).justArrived?.prayer,
+        )
+        assertNull(TimelineBuilder.build(yesterday, today, tomorrow, Instant.fromEpochSeconds(1_000_003), false, TimeZone.UTC).justArrived)
     }
 
     @Test

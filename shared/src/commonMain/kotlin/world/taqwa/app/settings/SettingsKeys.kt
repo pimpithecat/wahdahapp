@@ -19,6 +19,15 @@ internal object SettingsKeys {
     // the timetable is an Other method (spec §8).
     val HIGH_LAT = stringPreferencesKey("high_latitude")
     val HIJRI_OFFSET = intPreferencesKey("hijri_offset_days")
+    /** Rukyat or Hisab; absent means Rukyat (the SK is the default source). */
+    val HIJRI_MODE = stringPreferencesKey("hijri_mode")
+    /** One-time marker: the old ±1-day offset was folded into 0. */
+    val HIJRI_OFFSET_CLEARED = booleanPreferencesKey("hijri_offset_cleared")
+    /** The last successful awal-bulan response, and when it was taken (epoch millis). */
+    val HIJRI_API_JSON = stringPreferencesKey("hijri_api_json")
+    val HIJRI_API_FETCHED_AT = longPreferencesKey("hijri_api_fetched_at")
+    /** The last attempt, success or failure, so a dead host is not retried every foreground. */
+    val HIJRI_API_ATTEMPTED_AT = longPreferencesKey("hijri_api_attempted_at")
     val SHOW_SUNRISE = booleanPreferencesKey("show_sunrise")
     /** The derived Duha row; absent means on, so a new install shows Duha. */
     val SHOW_DUHA = booleanPreferencesKey("show_duha")

@@ -130,6 +130,7 @@ import world.taqwa.app.resources.madhab_hanafi
 import world.taqwa.app.resources.madhab_standard
 import world.taqwa.app.resources.prayer_a11y_countdown
 import world.taqwa.app.resources.prayer_a11y_countdown_soon
+import world.taqwa.app.resources.hijri_waiting_next
 import world.taqwa.app.resources.prayer_about_these_times
 import world.taqwa.app.resources.prayer_differ_after
 import world.taqwa.app.resources.prayer_differ_before
@@ -452,6 +453,16 @@ private fun CityAndDates(
                     },
                 ),
             )
+            state.hijriWaitingFor?.let { month ->
+                // Quiet, under the date: the SK has not named the next month yet, and the app
+                // must not promote the arithmetic calendar's answer in its place.
+                Text(
+                    stringResource(Res.string.hijri_waiting_next, month),
+                    style = TaqwaText.caption,
+                    color = colors.textTertiary,
+                    modifier = Modifier.padding(top = 2.dp),
+                )
+            }
             if (whoseOpen) {
                 WhoseTimesPopup(
                     whose = state.whose,
@@ -596,6 +607,7 @@ private fun Countdown(
         }
         stringResource(Res.string.prayer_a11y_countdown, name, duration, isolatedClock(clock))
     }
+    val arrived = state.today.justArrived
     CountdownRing(
         progress = state.today.ringProgress,
         label = stringResource(Res.string.prayer_next_in, name),
@@ -607,6 +619,15 @@ private fun Countdown(
         clockTime = clock,
         diameter = diameter,
         description = description,
+        arrivedLabel = arrived?.let { localizedPrayerName(it.prayer) },
+        arrivedCountdown = arrived?.let {
+            CountdownFormatter.countdown(
+                kotlin.time.Duration.ZERO,
+                format,
+                CountdownFormatter.ARABIC_INDIC_DIGITS_VERIFIED_TABULAR,
+            )
+        },
+        arrivedClock = arrived?.let { formatClock(it.instant, zone, format) },
     )
 }
 

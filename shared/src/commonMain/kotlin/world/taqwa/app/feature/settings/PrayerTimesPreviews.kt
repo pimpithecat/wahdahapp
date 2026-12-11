@@ -86,7 +86,9 @@ private fun PrayerTimes(settings: PrayerSettings, status: TimetableStatus?, plac
     PrayerTimesSettingsScreen(
         settings = settings, status = status, adjustmentsPaused = adjustmentsPaused, placeName = placeName, today = day,
         clockFormat = ClockFormat.TWENTY_FOUR_HOUR, onClockFormat = {},
-        onSchool = {}, onHijriOffset = {}, onShowSunrise = {}, onShowDuha = {}, onShowBothAsr = {}, onShowWhereDiffer = {}, onSaudiFajrLater = {},
+        hijriCache = null,
+        onOpenHijriDate = {}, onSchool = {},
+        onShowSunrise = {}, onShowDuha = {}, onShowBothAsr = {}, onShowWhereDiffer = {}, onSaudiFajrLater = {},
         onBack = {}, onOpenTimetable = {}, onOpenHighLatitudePicker = {}, onOpenManualAdjustments = {}, onOpenAboutTimes = {},
     )
 

@@ -58,12 +58,19 @@ object AboutLinks {
     }
 
     /**
-     * What "Share Taqwa" hands the share sheet: the translated one-line description, then the
-     * site in the app's language on its own line, so the reader on the other end lands on the
-     * half of the site written in the language the sender uses. The site, not a store: it links
-     * both stores and the sender cannot know which phone the reader has.
+     * What "Share WahdahApp" hands the share sheet: the translated one-line description, then
+     * the app's own store listing on its own line, so a tap on the other phone opens the app
+     * rather than the marketing site. [isIos] picks the listing for the sending phone's store;
+     * the line itself is never rewritten here.
      */
-    fun shareMessage(line: String, languageCode: String): String = line + "\n" + website(languageCode)
+    fun shareMessage(line: String, languageCode: String, isIos: Boolean = false): String {
+        val listing = if (isIos) {
+            rateLinks(isIos = true).first().substringBefore("?")
+        } else {
+            "https://play.google.com/store/apps/details?id=$PLAY_PACKAGE"
+        }
+        return line + "\n" + listing
+    }
 
     /** The one official site, the same target in every interface language. */
     fun website(languageCode: String): String = WEBSITE

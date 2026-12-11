@@ -1,0 +1,187 @@
+package world.taqwa.app.hijri
+
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
+import androidx.datastore.preferences.core.edit
+import kotlinx.coroutines.flow.first
+import kotlinx.datetime.TimeZone
+import kotlinx.coroutines.test.runTest
+import okio.Path.Companion.toPath
+import world.taqwa.app.settings.SettingsKeys
+import kotlin.random.Random
+import kotlin.random.nextULong
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+private fun freshStore(name: String) = run {
+    val path = "/tmp/taqwa-hijri-$name-${Random.nextULong()}.preferences_pb".toPath()
+    PreferenceDataStoreFactory.createWithPath { path }
+}
+
+private fun response(metode: String?, hariKe: Int = 2, peringatan: String? = null) = """
+    {"hari_ini":"2026-12-11",
+     "bulan_berjalan":{"hijri":"1448-07","hijri_tahun":1448,"hijri_bulan":7,
+       "hijri_bulan_nama":"Rajab","tanggal_masehi":"2026-12-10","hari":"Kamis",
+       "hari_ke":$hariKe,"metode":${metode?.let { "\"$it\"" } ?: "null"},
+       "dasar":"surat menyebut rukyatulhilal","nomor_sk":"D.127/QR/DSY-WI/07/1448",
+       "tanggal_sk":"10 Dec 2026","panjang_bulan_lalu":29,"sumber_panjang":"hitung",
+       "pdf_url":"https://dewansyariah.com/uploads/x.pdf","slug":"penetapan-awal-rajab-1448-h"},
+     "peringatan":${peringatan?.let { "\"$it\"" } ?: "null"}}
+""".trimIndent()
+
+class AwalBulanTest {
+    @Test
+    fun parsingKeepsTheMethodOrSaysTheSkDoesNotNameOne() {
+        assertEquals("rukyat", parseAwalBulan(response("rukyat"))?.currentMonth?.metode)
+        assertEquals("hisab", parseAwalBulan(response("hisab"))?.currentMonth?.metode)
+        assertNull(parseAwalBulan(response(null))?.currentMonth?.metode)
+    }
+
+    @Test
+    fun theCacheCarriesEveryStoredFieldAndDerivesTheDayFromTheApisToday() {
+        val cache = assertNotNull(hijriCacheFrom(response("rukyat"), fetchedAt = 1_000L))
+        assertEquals(1448, cache.hijriDate.year)
+        assertEquals(7, cache.hijriDate.month)
+        assertEquals(2, cache.hijriDate.day)
+        assertEquals(2, cache.dayOfMonth)
+        assertEquals("D.127/QR/DSY-WI/07/1448", cache.skNumber)
+        assertEquals("10 Dec 2026", cache.skDate)
+        assertEquals("rukyat", cache.metode)
+        assertEquals("https://dewansyariah.com/uploads/x.pdf", cache.pdfUrl)
+        assertEquals(1_000L, cache.fetchedAtMillis)
+        assertFalse(cache.waitingForNextMonth)
+    }
+
+    @Test
+    fun aWarningOrDayThirtyOneMeansTheNextMonthIsNotDecided() {
+        assertTrue(assertNotNull(hijriCacheFrom(response("rukyat", peringatan = "menunggu"), 1L)).waitingForNextMonth)
+        assertTrue(assertNotNull(hijriCacheFrom(response("rukyat", hariKe = 31), 1L)).waitingForNextMonth)
+        assertFalse(assertNotNull(hijriCacheFrom(response("rukyat", hariKe = 30), 1L)).waitingForNextMonth)
+    }
+
+    @Test
+    fun theRequestCarriesTheDeviceZoneAndNoDateOrIdentity() = runTest {
+        val store = freshStore("zone")
+        var requested: String? = null
+        val refresher = HijriRefresher(
+            store = store,
+            fetch = { requested = it; response("rukyat").encodeToByteArray() },
+            now = { 1_000L },
+            zoneId = { "Asia/Makassar" },
+        )
+        refresher.forceRefresh()
+        assertEquals(
+            "https://db.markazsunnah.com/v1/awal-bulan/terkini?zona=Asia%2FMakassar",
+            requested,
+        )
+        assertFalse(requested!!.contains("hari_ini"))
+        assertNotNull(refresher.cache.first())
+    }
+
+    @Test
+    fun unknownFieldsAndAMissingNextMonthDoNotBreakParsing() {
+        val json = """
+            {"hari_ini":"2026-12-11","bulan_berikutnya":null,"tambahan":{"x":1},
+             "bulan_berjalan":{"hijri":"1448-07","hijri_tahun":1448,"hijri_bulan":7,
+               "hijri_bulan_nama":"Rajab","tanggal_masehi":"2026-12-10","hari_ke":2,
+               "metode":null,"nomor_sk":"D.127/QR/DSY-WI/07/1448",
+               "tanggal_sk":"10 Dec 2026","pdf_url":null,"field_baru":"nilai"},
+             "peringatan":null}
+        """.trimIndent()
+        val cache = assertNotNull(hijriCacheFrom(json, 1L))
+        assertNull(cache.metode)
+        assertNull(cache.pdfUrl)
+        assertEquals(2, cache.dayOfMonth)
+    }
+
+    @Test
+    fun oneAttemptADayAndAFailureStillRecordsItsAttempt() = runTest {
+        val store = freshStore("gate")
+        var now = 1_000L
+        var calls = 0
+        val refresher = HijriRefresher(
+            store = store,
+            fetch = { calls++; null },
+            now = { now },
+        )
+        refresher.refreshIfStale()
+        // One refresh, at most two requests: the backoff retry is inside the same attempt.
+        assertEquals(2, calls)
+        now = 1_000L + 60L * 60L * 1000L
+        refresher.refreshIfStale()
+        assertEquals(2, calls, "an hour later is not a new day")
+        now = 1_000L + 25L * 60L * 60L * 1000L
+        refresher.refreshIfStale()
+        assertEquals(4, calls, "the failed attempt expires after a day")
+    }
+
+    @Test
+    fun offlineKeepsTheLastCache() = runTest {
+        val store = freshStore("offline")
+        var online = true
+        val refresher = HijriRefresher(
+            store = store,
+            fetch = { if (online) response("rukyat").encodeToByteArray() else null },
+            now = { 1_000L },
+        )
+        refresher.forceRefresh()
+        val cached = assertNotNull(refresher.cache.first())
+        assertEquals("rukyat", cached.metode)
+
+        online = false
+        val offline = HijriRefresher(store = store, fetch = { null }, now = { 2_000L })
+        offline.forceRefresh()
+        assertEquals(cached.hijriDate, assertNotNull(offline.cache.first()).hijriDate)
+    }
+
+    @Test
+    fun anInvalidBodyNeverReplacesTheCache() = runTest {
+        val store = freshStore("invalid")
+        var good = true
+        val refresher = HijriRefresher(
+            store = store,
+            fetch = { if (good) response("hisab").encodeToByteArray() else "not json".encodeToByteArray() },
+            now = { 1_000L },
+        )
+        refresher.forceRefresh()
+        assertEquals("hisab", assertNotNull(refresher.cache.first()).metode)
+        good = false
+        refresher.forceRefresh()
+        assertEquals("hisab", assertNotNull(refresher.cache.first()).metode)
+    }
+
+    @Test
+    fun forceRefreshBypassesTheDayGateAndRecordsTheAttempt() = runTest {
+        val store = freshStore("force")
+        var now = 1_000L
+        var calls = 0
+        val refresher = HijriRefresher(
+            store = store,
+            fetch = { calls++; response("rukyat").encodeToByteArray() },
+            now = { now },
+        )
+        refresher.refreshIfStale()
+        assertEquals(1, calls)
+        now = 2_000L
+        refresher.refreshIfStale()
+        assertEquals(1, calls)
+        refresher.forceRefresh()
+        assertEquals(2, calls)
+        assertEquals(2_000L, store.data.first()[SettingsKeys.HIJRI_API_ATTEMPTED_AT])
+    }
+
+    @Test
+    fun aResponseWithoutTheFieldsTheScreenNeedsIsNotCached() = runTest {
+        val store = freshStore("partial")
+        val refresher = HijriRefresher(
+            store = store,
+            fetch = { """{"hari_ini":"2026-12-11","bulan_berjalan":null}""".encodeToByteArray() },
+            now = { 1_000L },
+        )
+        refresher.forceRefresh()
+        assertNull(refresher.cache.first())
+    }
+}

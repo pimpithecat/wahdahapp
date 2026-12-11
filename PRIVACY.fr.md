@@ -1,11 +1,11 @@
 # Politique de confidentialité de Taqwa
 
-_Dernière mise à jour le 7 novembre 2026. S’applique à Taqwa 1.0.0 et aux versions ultérieures sur Android et iOS._
+_Dernière mise à jour le 11 décembre 2026. S’applique à Taqwa 1.0.0 et aux versions ultérieures sur Android et iOS._
 
 Taqwa est une application islamique gratuite, sans compte, sans publicité et sans outil d’analyse. Elle
 fonctionne hors ligne. Elle ne se connecte que pour télécharger ce que vous demandez — les
 récitations du Coran et les images des pages du Moushaf — et, une fois la récitation utilisée, pour
-vérifier une fois par jour la liste des récitateurs.
+vérifier une fois par jour la liste des récitateurs. Elle récupère aussi le mois hégirien en cours du Conseil de la charia de Wahdah Islamiyah une fois par jour, avec pour seule donnée la zone horaire du téléphone, et aucune donnée vous concernant.
 
 ## Ce qui reste sur votre téléphone
 
@@ -64,6 +64,18 @@ environ 83 Mo et est stocké sur votre téléphone ; désinstaller l’applicati
 pour tout téléchargement, la requête montre à ce service votre adresse IP et le fichier que vous
 avez demandé, et ne comporte rien qui vous identifie : aucun compte, aucun identifiant d’appareil,
 aucun cookie.
+
+## Date hégirienne
+
+La date hégirienne de l'écran Prière suit la décision mensuelle (SK) du Conseil de la charia de
+Wahdah Islamiyah, récupérée sur db.markazsunnah.com au plus une fois par jour à l'ouverture de
+l'application. La requête est une simple adresse dont le seul paramètre est la zone horaire IANA de
+l'appareil (`zona`), pour qu'une date juste après minuit local ne soit pas en retard d'un jour ;
+elle ne porte ni date, ni compte, ni identifiant d'appareil, ni position : la décision publique est la même pour tous. La dernière
+réponse reste sur votre téléphone ; hors ligne, l'application continue d'utiliser ce cache et,
+avant la première réponse, elle revient au calendrier arithmétique. Le cache conserve le numéro
+de la décision, sa date, la méthode indiquée, le jour du mois, l'adresse du PDF et l'heure de
+la récupération.
 
 ## Lecture à voix haute
 

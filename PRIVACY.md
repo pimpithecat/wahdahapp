@@ -1,10 +1,12 @@
 # Taqwa privacy policy
 
-_Last updated 7 November 2026. Applies to Taqwa 1.0.0 and later on Android and iOS._
+_Last updated 11 December 2026. Applies to Taqwa 1.0.0 and later on Android and iOS._
 
 Taqwa is a free Islamic app with no account, no ads and no analytics. It works offline.
 It goes online only to download what you ask for — Quran recitations and the Mushaf page
 images — and, once you have used recitation, to check once a day for an updated reciter list.
+It also fetches the Sharia Board's current Hijri month once a day, with only the phone's time
+zone as a query and no data about you.
 
 ## What stays on your phone
 
@@ -57,6 +59,17 @@ download them. The set is about 83 MB and is stored on your phone; uninstalling 
 removes it. Like any download, the request shows the host your IP address and which file you
 asked for, and carries nothing that identifies you: no account, no device identifier, no
 cookie.
+
+## Hijri date
+
+The Hijri date on the Prayer screen follows the Sharia Board of Wahdah Islamiyah's monthly
+decision (SK), fetched from db.markazsunnah.com at most once a day when the app opens. The
+request is a plain address whose only query is the device's IANA time zone (`zona`), so a date
+just after local midnight is not a day behind; it carries no date, account, device identifier
+or location: the public decision is the same for everyone. The last response is kept on your
+phone; when the app is offline it keeps using that cache, and before the first response it
+falls back to the arithmetic calendar. The cache stores the decision's number, its date, the
+method the SK states, the day of the month, the PDF address and when it was fetched.
 
 ## Read-aloud
 

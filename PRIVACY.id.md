@@ -1,11 +1,13 @@
 # Kebijakan privasi Taqwa
 
-_Terakhir diperbarui 7 November 2026. Berlaku untuk Taqwa 1.0.0 dan versi setelahnya di Android dan iOS._
+_Terakhir diperbarui 11 Desember 2026. Berlaku untuk Taqwa 1.0.0 dan versi setelahnya di Android dan iOS._
 
 Taqwa adalah aplikasi Islami gratis tanpa akun, tanpa iklan, dan tanpa analitik. Aplikasi ini
 berfungsi offline. Aplikasi hanya online untuk mengunduh apa yang Anda minta — tilawah Al-Qur'an
 dan gambar halaman Mushaf — dan, setelah Anda memakai tilawah, untuk memeriksa sekali sehari
-daftar qari terbaru.
+daftar qari terbaru. Aplikasi juga mengambil bulan Hijriah terkini dari Dewan Syariah Wahdah
+Islamiyah sekali sehari, dengan satu-satunya parameter berupa zona waktu ponsel dan tanpa data
+tentang Anda.
 
 ## Apa yang tetap di ponsel Anda
 
@@ -60,6 +62,18 @@ memilih mengunduhnya. Ukurannya sekitar 83 MB dan tersimpan di ponsel Anda; meng
 menghapusnya juga. Seperti unduhan mana pun, permintaan itu memperlihatkan alamat IP Anda dan
 berkas yang Anda minta kepada layanan tersebut, dan tidak membawa apa pun yang mengidentifikasi
 Anda: tanpa akun, tanpa pengenal perangkat, tanpa cookie.
+
+## Tanggal Hijriah
+
+Tanggal Hijriah di layar Salat mengikuti keputusan (SK) bulanan Dewan Syariah Wahdah Islamiyah,
+yang diambil dari db.markazsunnah.com paling banyak sekali sehari saat aplikasi dibuka.
+Permintaannya alamat biasa yang satu-satunya parameter adalah zona waktu IANA perangkat
+(`zona`), supaya tanggal tepat setelah tengah malam setempat tidak tertinggal sehari; tidak ada
+tanggal, akun, pengenal perangkat, maupun lokasi yang dikirim: keputusan itu publik dan sama
+untuk semua orang. Respons terakhir disimpan di
+ponsel Anda; saat aplikasi offline, cache itu yang dipakai, dan sebelum respons pertama
+aplikasi kembali ke kalender aritmetika. Cache menyimpan nomor SK, tanggalnya, metode yang
+tertulis di SK, hari ke berapa, alamat PDF, dan waktu pengambilannya.
 
 ## Terjemahan dan tafsir yang dibacakan
 

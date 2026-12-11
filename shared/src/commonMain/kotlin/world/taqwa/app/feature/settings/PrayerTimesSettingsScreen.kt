@@ -1,7 +1,9 @@
 package world.taqwa.app.feature.settings
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,6 +13,8 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -26,11 +30,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
 import org.jetbrains.compose.resources.stringResource
@@ -42,14 +51,19 @@ import world.taqwa.app.design.components.CheckMark
 import world.taqwa.app.design.components.TaqwaBottomSheet
 import world.taqwa.app.design.components.TaqwaCard
 import world.taqwa.app.design.components.RowToggle
+import world.taqwa.app.design.components.drawChevron
 import world.taqwa.app.design.components.TaqwaRow
 import world.taqwa.app.domain.HighLatitudePreference
+import world.taqwa.app.domain.HijriMode
 import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.PrayerSettings
 import world.taqwa.app.hijri.HijriFormatter
+import world.taqwa.app.hijri.HijriMonthCache
+import world.taqwa.app.hijri.HijriRefreshStatus
 import world.taqwa.app.hijri.TabularHijriCalendar
 import world.taqwa.app.i18n.ClockFormat
 import world.taqwa.app.i18n.LocalPlatformFormat
+import world.taqwa.app.i18n.UiLanguage
 import world.taqwa.app.i18n.createPlatformFormat
 import world.taqwa.app.i18n.highLatitudeDisplayName
 import world.taqwa.app.i18n.schoolDisplayName
@@ -67,10 +81,21 @@ import world.taqwa.app.resources.asr_note_hanafi
 import world.taqwa.app.resources.asr_note_standard
 import world.taqwa.app.resources.asr_shadow_hanafi
 import world.taqwa.app.resources.asr_shadow_standard
-import world.taqwa.app.resources.hijri_day_after
-import world.taqwa.app.resources.hijri_day_before
-import world.taqwa.app.resources.hijri_method_note
+import world.taqwa.app.resources.hijri_belum_cache
+import world.taqwa.app.resources.hijri_date_title
+import world.taqwa.app.resources.hijri_hisab_note
+import world.taqwa.app.resources.hijri_last_updated
+import world.taqwa.app.resources.hijri_mode_hisab
+import world.taqwa.app.resources.hijri_mode_rukyat
+import world.taqwa.app.resources.hijri_never_updated
+import world.taqwa.app.resources.hijri_refresh_failed
+import world.taqwa.app.resources.hijri_refresh_now
+import world.taqwa.app.resources.hijri_refreshing
+import world.taqwa.app.resources.hijri_sk_line
+import world.taqwa.app.resources.hijri_sk_method_unknown
 import world.taqwa.app.resources.hijri_tabular
+import world.taqwa.app.resources.hijri_view_pdf
+import world.taqwa.app.resources.hijri_waiting_next
 import world.taqwa.app.resources.high_lat_picker_note
 import world.taqwa.app.resources.prayer_times_about_row
 import world.taqwa.app.resources.prayer_times_asr_label
@@ -126,10 +151,11 @@ fun PrayerTimesSettingsScreen(
     adjustmentsPaused: Boolean,
     placeName: String?,
     today: LocalDate,
+    hijriCache: HijriMonthCache?,
     clockFormat: ClockFormat,
     onClockFormat: (ClockFormat) -> Unit,
     onSchool: (String) -> Unit,
-    onHijriOffset: (Int) -> Unit,
+    onOpenHijriDate: () -> Unit,
     onShowSunrise: (Boolean) -> Unit,
     onShowDuha: (Boolean) -> Unit,
     onShowBothAsr: (Boolean) -> Unit,
@@ -215,31 +241,19 @@ fun PrayerTimesSettingsScreen(
 
         Spacer(Modifier.height(WahdahSpace.sectionGap))
         SectionLabel(stringResource(Res.string.prayer_times_hijri_label))
-        // "A day earlier" rather than "−1 day": a signed numeral inside a segmented control is
-        // the one place a minus sign would have to be mirrored by hand under RTL, and the words
-        // say the same thing without the problem.
-        SegmentedControl(
-            options = listOf(
-                -1 to stringResource(Res.string.hijri_day_before),
-                0 to stringResource(Res.string.hijri_tabular),
-                1 to stringResource(Res.string.hijri_day_after),
-            ),
-            selected = settings.hijriOffsetDays.coerceIn(-1, 1),
-            onSelect = onHijriOffset,
-        )
-        Spacer(Modifier.height(10.dp))
-        // The offset shifts the Gregorian date before conversion, exactly as the Prayer screen does
-        // it — never the Hijri day number, which can produce a day 0 or a day 31.
-        SettingsNote(
-            HijriFormatter.format(
-                TabularHijriCalendar.fromGregorian(today.plus(settings.hijriOffsetDays, DateTimeUnit.DAY)),
-                LocalPlatformFormat.current,
-            ),
-        )
-        Spacer(Modifier.height(6.dp))
-        // Says what the date is made of. A reader whose mosque is a day off and who finds no
-        // explanation concludes the app is wrong, not that it uses a different convention.
-        SettingsNote(stringResource(Res.string.hijri_method_note))
+        // One row: the source and today's date are the sub-screen's job, not the root's.
+        SettingsCard {
+            TaqwaRow(
+                stringResource(Res.string.hijri_date_title),
+                value = hijriRowValue(settings.hijriMode, hijriCache, today),
+                onClick = onOpenHijriDate,
+                trailing = {
+                    val forward = LocalLayoutDirection.current == LayoutDirection.Ltr
+                    val tint = LocalTaqwaColors.current.textTertiary
+                    Canvas(Modifier.size(14.dp)) { drawChevron(tint, forward) }
+                },
+            )
+        }
 
         Spacer(Modifier.height(WahdahSpace.sectionGap))
         SettingsCard {
@@ -372,7 +386,7 @@ private fun adjustmentsSummary(adjustments: Map<Prayer, Int>, paused: Boolean): 
 
 /** Amber is the only colour, so the selected segment carries it and everything else is quiet. */
 @Composable
-private fun <T> SegmentedControl(
+internal fun <T> SegmentedControl(
     options: List<Pair<T, String>>,
     selected: T,
     onSelect: (T) -> Unit,

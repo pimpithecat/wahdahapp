@@ -40,7 +40,9 @@ store-readiness sweep (targetSdk 36, 0.16.0).
   late, as that note itself says. No Play declaration form applies to
   `SCHEDULE_EXACT_ALARM`.
 - **Permissions in the merged manifest** (all of them, i.e. what ships):
-  - `INTERNET` — recitation downloads and the catalogue check, on request only.
+  - `INTERNET` — recitation downloads, the catalogue check and the daily Hijri decision
+    lookup, all to the same two public hosts; no parameters beyond the device's IANA zone on
+    the Hijri request and no user data.
   - `ACCESS_COARSE_LOCATION` — optional; prayer times and Qibla. Fine location is not declared.
   - `POST_NOTIFICATIONS` — prayer notifications.
   - `SCHEDULE_EXACT_ALARM` — notifications at the exact prayer time (see above).

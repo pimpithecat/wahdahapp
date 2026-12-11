@@ -789,4 +789,23 @@
     <string name="adhan_voice_remove">ہٹائیں</string>
     <string name="adhan_voice_pick_failed">یہ فائل آڈیو کے طور پر نہیں پڑھی جا سکی۔</string>
     <string name="adhan_voice_custom_detail">%1$s · %2$s</string>
+    <string name="hijri_mode_rukyat">رویت · شرعی بورڈ WI</string>
+    <string name="hijri_mode_hisab">حساب</string>
+    <string name="hijri_hisab_note">حسابی کیلنڈر۔ بورڈ کے فیصلے سے ایک دن مختلف ہو سکتا ہے؛ SK کی پیروی کے لیے رویت منتخب کریں۔</string>
+    <string name="hijri_sk_line">SK %1$s · %2$s · طریقہ %3$s</string>
+    <string name="hijri_sk_method_unknown">SK میں درج نہیں</string>
+    <string name="hijri_view_pdf">PDF دیکھیں</string>
+    <string name="hijri_last_updated">آخری تازہ کاری %1$s</string>
+    <string name="hijri_never_updated">کبھی تازہ کاری نہیں ہوئی</string>
+    <string name="hijri_belum_cache">پہلے SK ڈیٹا آنے تک حسابی تاریخ دکھائی جائے گی۔</string>
+    <string name="hijri_refresh_now">ابھی تازہ کریں</string>
+    <string name="hijri_refreshing">تازہ کاری ہو رہی ہے…</string>
+    <string name="hijri_refresh_failed">تازہ کاری نہیں ہو سکی — دوبارہ کوشش کریں</string>
+    <string name="hijri_waiting_next">%1$s کے اعلان کا انتظار</string>
+    <string name="hijri_date_title">ہجری تاریخ</string>
+    <string name="hijri_today_label">آج</string>
+    <string name="hijri_source_label">ماخذ</string>
+    <string name="hijri_sk_prefix">SK %1$s</string>
+    <string name="hijri_sk_detail">%1$s · طریقہ %2$s</string>
+    <string name="hijri_mode_rukyat_short">رویت</string>
 </resources>

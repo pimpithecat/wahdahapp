@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
@@ -60,10 +61,25 @@ fun RingArc(
         val stroke = (diameter * (9f / 196f)).toPx()
         val inset = stroke / 2f
         val arcSize = Size(size.width - stroke, size.height - stroke)
+        // A 2.5 dp opening at twelve o'clock, plus the two round caps that reach half a stroke
+        // past each end: the visible gap is the 2.5 dp, and the full ring still reads as a ring.
+        val radius = (size.width - stroke) / 2f
+        val gapDegrees = if (radius <= 0f) 0f else {
+            ((2.5.dp.toPx() + stroke) / (PI.toFloat() * radius)) * 180f
+        }
+        val start = -90f + gapDegrees / 2f
+        val fullSweep = 360f - gapDegrees
+        // The dark theme's hairline is close to its background; lift the track so the empty part
+        // of the ring is still a ring rather than a hole.
+        val track = if (colors.background.luminance() < 0.5f) {
+            colors.textTertiary.copy(alpha = 0.38f)
+        } else {
+            colors.hairline
+        }
         drawArc(
-            color = colors.hairline,
-            startAngle = 0f,
-            sweepAngle = 360f,
+            color = track,
+            startAngle = start,
+            sweepAngle = fullSweep,
             useCenter = false,
             topLeft = Offset(inset, inset),
             size = arcSize,
@@ -71,15 +87,14 @@ fun RingArc(
         )
         drawArc(
             color = colors.ring,
-            startAngle = -90f,
-            sweepAngle = sweepSign * 360f * sweepFraction,
+            startAngle = start,
+            sweepAngle = sweepSign * fullSweep * sweepFraction,
             useCenter = false,
             topLeft = Offset(inset, inset),
             size = arcSize,
             style = Stroke(width = stroke, cap = StrokeCap.Round),
         )
         if (ticks.isEmpty()) return@Canvas
-        val radius = (size.width - stroke) / 2f
         val centre = Offset(size.width / 2f, size.height / 2f)
         val tick = 1.dp.toPx()
         ticks.forEach { fraction ->

@@ -29,4 +29,6 @@ data class TodayState(
     val next: PrayerTime,
     val countdown: Duration,
     val ringProgress: Float,
+    /** A prayer that began in the last two seconds: the ring names it before the next interval. */
+    val justArrived: PrayerTime? = null,
 )

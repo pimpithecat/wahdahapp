@@ -113,6 +113,7 @@ import world.taqwa.app.resources.settings_share_message
 import world.taqwa.app.resources.settings_title
 import world.taqwa.app.resources.language_name
 import world.taqwa.app.share.shareText
+import world.taqwa.app.widget.isIosPlatform
 import world.taqwa.app.resources.nav_a11y_back
 
 /** The horizontal inset every settings screen shares with the Prayer screen's cards. */
@@ -477,7 +478,7 @@ fun SettingsRootScreen(
             // directions, so unlike the link glyph it is not mirrored.
             TaqwaRow(
                 stringResource(Res.string.settings_share),
-                onClick = { shareText(AboutLinks.shareMessage(shareLine, languageCode)) },
+                onClick = { shareText(AboutLinks.shareMessage(shareLine, languageCode, isIosPlatform)) },
                 trailing = { Canvas(Modifier.size(16.dp)) { drawShare(colors.textTertiary) } },
             )
         }

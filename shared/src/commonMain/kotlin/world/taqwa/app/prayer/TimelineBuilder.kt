@@ -11,6 +11,7 @@ import world.taqwa.app.domain.PrayerTime
 import world.taqwa.app.domain.TimelineRow
 import world.taqwa.app.domain.TimelineRowKind
 import world.taqwa.app.domain.TodayState
+import kotlin.time.Duration.Companion.seconds
 import kotlin.time.Instant
 
 object TimelineBuilder {
@@ -103,8 +104,10 @@ object TimelineBuilder {
             next = next,
             countdown = next.instant - now,
             ringProgress = progress(previous, next.instant, now),
+            justArrived = justArrived(yesterday, today, now),
         )
     }
+
 
     /**
      * [yesterday]'s obligatory starts that still count on [today] (spec §3.3): in a high-latitude
@@ -207,8 +210,20 @@ object TimelineBuilder {
             next = next,
             countdown = next.instant - now,
             ringProgress = progress(previous, next.instant, now),
+            justArrived = justArrived(yesterday, today, now),
         )
     }
+
+    /** The obligatory start within [ARRIVAL_WINDOW] of [now], for the ring's brief "<prayer>" label. */
+    private fun justArrived(yesterday: DayPrayerTimes, today: DayPrayerTimes, now: Instant): PrayerTime? {
+        val starts = ObligatoryPrayers.map { PrayerTime(it, yesterday.time(it)) } +
+            ObligatoryPrayers.map { PrayerTime(it, today.time(it)) }
+        return starts
+            .filter { it.instant <= now && now - it.instant < ARRIVAL_WINDOW }
+            .maxByOrNull { it.instant }
+    }
+
+    private val ARRIVAL_WINDOW = 2.seconds
 
     private fun progress(previous: Instant, next: Instant, now: Instant): Float {
         val total = (next - previous).inWholeSeconds

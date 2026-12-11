@@ -158,6 +158,9 @@ internal fun RecitationLibraryStartUp(
             // until the reader has used recitation — the refresher checks that itself (privacy
             // spec §2), which is why this line can stay unconditional.
             runCatching { container.manifestRefresher.refreshIfStale() }
+            // ── Hijri month (SK) ─────────────────────────────────────────────────────
+            // One bare GET a day, in the same background pass; a failure keeps the last cache.
+            runCatching { container.hijriRefresher.refreshIfStale() }
             // ── end recitation catalogue refresh ────────────────────────────────────
         }
     }

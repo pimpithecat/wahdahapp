@@ -475,8 +475,12 @@ fun ReaderScreen(
             Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
-                .height(with(density) { statusTop.toDp() } + 16.dp)
-                .background(Brush.verticalGradient(listOf(colors.background, colors.background.copy(alpha = 0f)))),
+                .height(24.dp)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(colors.surface.copy(alpha = 0.55f), colors.surface.copy(alpha = 0f)),
+                    ),
+                ),
         )
         ReaderHeader(
             title = headerTitle,
