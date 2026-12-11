@@ -151,7 +151,10 @@ class MushafViewModel(
             basmalaText = alFatiha.first().text
             previewAyahText = QuranText.withMarker(alFatiha[1].text, 2)
         }
-        val translations = orderForSheet(source.translations().filter { it.kind != TextKind.TRANSLITERATION })
+        val translations = orderForSheet(
+            source.translations().filter { it.kind != TextKind.TRANSLITERATION },
+            languageTag,
+        )
         val page = page(currentPage)
         _state.value = MushafUiState.Ready(
             currentPage = currentPage,
@@ -245,7 +248,13 @@ class MushafViewModel(
     /** Persists a change made in the reading-settings sheet; [start]'s own collection picks it
      * straight back up, exactly as in [ReaderViewModel.updateSettings]. */
     fun updateSettings(newSettings: ReadingSettings) {
-        scope?.launch { settings.setReadingSettings(newSettings) }
+        val current = (_state.value as? MushafUiState.Ready)?.settings ?: return
+        scope?.launch {
+            if (newSettings.mode != current.mode) settings.setReadingMode(newSettings.mode)
+            if (newSettings.arabicSizeSp != current.arabicSizeSp) settings.setArabicSize(newSettings.arabicSizeSp)
+            if (newSettings.transliteration != current.transliteration) settings.setTransliteration(newSettings.transliteration)
+            if (newSettings.translationId != current.translationId) settings.setTranslation(newSettings.translationId)
+        }
     }
 
     /**
@@ -261,9 +270,7 @@ class MushafViewModel(
 
     /** The mode half for a chosen ayah, before the route opens that ayah in the reader. */
     suspend fun switchToReaderAt() {
-        (_state.value as? MushafUiState.Ready)?.let {
-            settings.setReadingSettings(it.settings.copy(mode = ReadingMode.TRANSLATION))
-        }
+        if (_state.value is MushafUiState.Ready) settings.setReadingMode(ReadingMode.TRANSLATION)
     }
 
     /** The page's first text line's own ayah — what both the header and the last-read position

@@ -224,13 +224,15 @@ class MushafViewModelTest {
     @Test
     fun switchingToTheReaderReturnsThePagesFirstAyahAndStoresTranslationMode() = runTest {
         val repo = settingsRepo("switch")
-        repo.setReadingSettings(ReadingSettings(mode = ReadingMode.MUSHAF))
+        repo.setReadingMode(ReadingMode.MUSHAF)
         val vm = MushafViewModel(source(), repo, bookmarkStore("switch"), "en", startPage = 3)
         vm.start(backgroundScope)
         vm.awaitReady()
 
         assertEquals(2 to 6, vm.switchToReader())
         assertEquals(ReadingMode.TRANSLATION, repo.readingSettings("en").first().mode)
+        // Switching mode must not pin the language-derived translation either.
+        assertEquals("id.indonesian", repo.readingSettings("id").first().translationId)
     }
 
     @Test

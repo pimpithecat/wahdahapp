@@ -294,7 +294,17 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         store.edit { it[SettingsKeys.QURAN_MODE] = mode.name }
     }
 
-    /** The translation alone, by its id ("fr.hamidullah"). */
+    /** The Arabic size alone, so a slider drag cannot pin the language-derived translation. */
+    suspend fun setArabicSize(sp: Int) {
+        store.edit { it[SettingsKeys.QURAN_SIZE] = sp }
+    }
+
+    /** The transliteration switch alone, for the same reason. */
+    suspend fun setTransliteration(on: Boolean) {
+        store.edit { it[SettingsKeys.QURAN_TRANSLITERATION] = on }
+    }
+
+    /** The translation alone, by its id ("fr.hamidullah"). The only writer of this key. */
     suspend fun setTranslation(id: String) {
         store.edit { it[SettingsKeys.QURAN_TRANSLATION] = id }
     }

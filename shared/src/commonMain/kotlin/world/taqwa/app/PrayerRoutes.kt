@@ -339,11 +339,27 @@ internal fun AdhkarRoute(container: AppContainer, navigator: Navigator, set: Adh
     )
     val current = reading
     if (readingOpen && current != null) {
+        val baseline = current
         AdhkarReadingSheet(
-            settings = current,
+            settings = baseline,
             showTranslation = state.showTranslation,
             preview = state.readingPreview,
-            onChange = { changed -> scope.launch { container.settingsRepository.setReadingSettings(changed) } },
+            onChange = { changed ->
+                scope.launch {
+                    // The adhkar sheet changes size or transliteration; a whole-object write here
+                    // would pin the reader's language-dependent translation too.
+                    if (changed.mode != baseline.mode) container.settingsRepository.setReadingMode(changed.mode)
+                    if (changed.arabicSizeSp != baseline.arabicSizeSp) {
+                        container.settingsRepository.setArabicSize(changed.arabicSizeSp)
+                    }
+                    if (changed.transliteration != baseline.transliteration) {
+                        container.settingsRepository.setTransliteration(changed.transliteration)
+                    }
+                    if (changed.translationId != baseline.translationId) {
+                        container.settingsRepository.setTranslation(changed.translationId)
+                    }
+                }
+            },
             onTranslation = viewModel::setTranslation,
             onDismiss = { readingOpen = false },
         )

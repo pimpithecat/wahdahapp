@@ -1,0 +1,35 @@
+<en-GB>
+What's new in 1.3.16:
+• The Indonesian translation now appears first in the translation list
+• The translation follows the app language until you choose one yourself
+</en-GB>
+<ar>
+الجديد في 1.3.16:
+• الترجمة الإندونيسية تظهر الآن أولًا في قائمة الترجمات
+• تتبع الترجمة لغة التطبيق حتى تختار ترجمة بنفسك
+</ar>
+<fr-FR>
+Nouveautés de la 1.3.16 :
+• La traduction indonésienne apparaît désormais en tête de la liste
+• La traduction suit la langue de l'application jusqu'à votre choix
+</fr-FR>
+<tr-TR>
+1.3.16 sürümündeki yenilikler:
+• Endonezce çeviri artık çeviri listesinin başında görünüyor
+• Kendiniz seçene kadar çeviri uygulama dilini izler
+</tr-TR>
+<id>
+Yang baru di 1.3.16:
+• Terjemahan Indonesia kini muncul paling atas di daftar terjemahan
+• Terjemahan mengikuti bahasa aplikasi sampai Anda memilih sendiri
+</id>
+<ur>
+1.3.16 میں نیا کیا ہے:
+• انڈونیشیائی ترجمہ اب ترجموں کی فہرست میں سب سے اوپر آتا ہے
+• جب تک آپ خود انتخاب نہ کریں، ترجمہ ایپ کی زبان کی پیروی کرتا ہے
+</ur>
+<bn-BD>
+1.3.16 সংস্করণে যা নতুন:
+• ইন্দোনেশীয় অনুবাদ এখন অনুবাদের তালিকায় সবার উপরে দেখায়
+• আপনি নিজে বেছে নেওয়ার আগ পর্যন্ত অনুবাদ অ্যাপের ভাষা অনুসরণ করে
+</bn-BD>

@@ -172,7 +172,10 @@ class ReaderViewModel(
         val ayahs = ayahList.orEmpty()
         val currentAyah = previous?.currentAyah ?: 1
         val ayah = ayahs.firstOrNull { it.number == currentAyah } ?: ayahs.firstOrNull()
-        val sheetTranslations = orderForSheet(translations.filter { it.kind != TextKind.TRANSLITERATION })
+        val sheetTranslations = orderForSheet(
+            translations.filter { it.kind != TextKind.TRANSLITERATION },
+            languageTag,
+        )
         _state.value = ReaderUiState.Ready(
             surah = surahInfo!!,
             basmala = basmalaText,
@@ -201,13 +204,21 @@ class ReaderViewModel(
     }
 
     /**
-     * Persists a change made in the reading-settings sheet (task 7): writes through
-     * [SettingsRepository.setReadingSettings] on the scope handed to [start], and [applySettings]
-     * picks the change straight back up through the same collection [start] already subscribes
-     * to — this never touches [_state] directly, exactly like [switchToMushaf].
+     * Persists only the fields a reading-settings change actually touched, through the matching
+     * narrow setter. Writing the whole [ReadingSettings] used to pin the language-derived
+     * translation whenever the size slider or transliteration moved; [applySettings] still picks
+     * the change up through the same collection [start] already subscribes to.
      */
     fun updateSettings(newSettings: ReadingSettings) {
-        scope?.launch { settings.setReadingSettings(newSettings) }
+        val current = (_state.value as? ReaderUiState.Ready)?.settings ?: return
+        scope?.launch {
+            // Only what the sheet actually changed. Writing the whole object used to pin the
+            // language-derived translation as soon as anyone touched the size or transliteration.
+            if (newSettings.mode != current.mode) settings.setReadingMode(newSettings.mode)
+            if (newSettings.arabicSizeSp != current.arabicSizeSp) settings.setArabicSize(newSettings.arabicSizeSp)
+            if (newSettings.transliteration != current.transliteration) settings.setTransliteration(newSettings.transliteration)
+            if (newSettings.translationId != current.translationId) settings.setTranslation(newSettings.translationId)
+        }
     }
 
     /**
@@ -218,7 +229,7 @@ class ReaderViewModel(
      */
     suspend fun switchToMushaf(): Int {
         val ready = _state.value as? ReaderUiState.Ready
-        if (ready != null) settings.setReadingSettings(ready.settings.copy(mode = ReadingMode.MUSHAF))
+        if (ready != null) settings.setReadingMode(ReadingMode.MUSHAF)
         return source.pageOf(surah, ready?.currentAyah ?: 1)
     }
 

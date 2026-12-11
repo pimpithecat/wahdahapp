@@ -78,6 +78,10 @@ class ReaderViewModelTest {
     private val sahih = TranslationInfo("en.sahih", "en", "Saheeh International", "Saheeh International", "licence", "url", TextKind.TRANSLATION)
     private val tafsir = TranslationInfo("ar.muyassar", "ar", "Tafsir al-Muyassar", "King Fahd Complex", "licence", "url", TextKind.TAFSIR)
     private val french = TranslationInfo("fr.hamidullah", "fr", "Hamidullah", "Hamidullah", "licence", "url", TextKind.TRANSLATION)
+    private val indonesian = TranslationInfo("id.indonesian", "id", "Kementerian Agama", "Kementerian Agama", "licence", "url", TextKind.TRANSLATION)
+    private val arabic = TranslationInfo("ar.simple", "ar", "Arabic simple", "Translator", "licence", "url", TextKind.TRANSLATION)
+    private val turkish = TranslationInfo("tr.diyanet", "tr", "Diyanet", "Diyanet", "licence", "url", TextKind.TRANSLATION)
+    private val urdu = TranslationInfo("ur.junagarhi", "ur", "Junagarhi", "Junagarhi", "licence", "url", TextKind.TRANSLATION)
     private val transliterationInfo = TranslationInfo("en.transliteration", "en", "Transliteration", "-", "licence", "url", TextKind.TRANSLITERATION)
 
     private fun source(
@@ -272,6 +276,19 @@ class ReaderViewModelTest {
     }
 
     @Test
+    fun orderForSheetPutsIndonesianArabicAndEnglishBeforeTheRest() {
+        val input = listOf(french, urdu, sahih, turkish, arabic, indonesian, tafsir)
+        val ordered = orderForSheet(input.shuffled(kotlin.random.Random(7)), "id")
+        assertEquals(
+            listOf("ar.muyassar", "id.indonesian", "ar.simple", "en.sahih", "fr.hamidullah", "tr.diyanet", "ur.junagarhi"),
+            ordered.map { it.id },
+        )
+        // Same items, only their order changes.
+        assertEquals(input.toSet(), ordered.toSet())
+        assertEquals(input.size, ordered.size)
+    }
+
+    @Test
     fun previewAyahIsAlFatihaAyahTwoWithTheRoundel() = runTest {
         val src = source()
         val vm = ReaderViewModel(src, settingsRepo("preview-ayah"), bookmarks("preview-ayah"), "en", surah = 2)
@@ -330,6 +347,28 @@ class ReaderViewModelTest {
         val updated = vm.state.first { (it as? ReaderUiState.Ready)?.settings?.arabicSizeSp == 34 } as ReaderUiState.Ready
         assertEquals(34, updated.settings.arabicSizeSp)
         assertEquals(34, repo.readingSettings("en").first().arabicSizeSp)
+    }
+
+    @Test
+    fun changingSizeDoesNotPinTheLanguageTranslation() = runTest {
+        val repo = settingsRepo("update-settings-translation")
+        val vm = ReaderViewModel(source(), repo, bookmarks("update-settings-translation"), "en", surah = 2)
+        vm.start(backgroundScope)
+        val ready = vm.awaitReady()
+        vm.updateSettings(ready.settings.copy(arabicSizeSp = 34))
+        vm.state.first { (it as? ReaderUiState.Ready)?.settings?.arabicSizeSp == 34 }
+        assertEquals("id.indonesian", repo.readingSettings("id").first().translationId)
+    }
+
+    @Test
+    fun switchingToMushafWritesOnlyTheMode() = runTest {
+        val repo = settingsRepo("switch-mushaf-translation")
+        val vm = ReaderViewModel(source(), repo, bookmarks("switch-mushaf-translation"), "id", surah = 2)
+        vm.start(backgroundScope)
+        vm.awaitReady()
+        vm.switchToMushaf()
+        // A whole-object write would have stored id.indonesian from the current state.
+        assertEquals("en.sahih", repo.readingSettings("en").first().translationId)
     }
 
     @Test

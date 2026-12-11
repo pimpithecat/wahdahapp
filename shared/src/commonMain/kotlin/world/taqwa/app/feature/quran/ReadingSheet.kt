@@ -52,6 +52,7 @@ import world.taqwa.app.design.mushafFamily
 import world.taqwa.app.design.quran
 import world.taqwa.app.feature.recitation.ReadAloudState
 import world.taqwa.app.i18n.LocalPlatformFormat
+import world.taqwa.app.i18n.UiLanguage
 import world.taqwa.app.quran.QuranText
 import world.taqwa.app.quran.ReadingMode
 import world.taqwa.app.quran.ReadingSettings
@@ -176,9 +177,28 @@ private val CheckMarkSize = 20.dp
  * [ReadingSheet] so it is trivial to unit test on its own, and reusable by [ReaderViewModel], which
  * exposes [ReaderUiState.Ready.translations] already in this order.
  */
-internal fun orderForSheet(list: List<TranslationInfo>): List<TranslationInfo> {
+internal fun orderForSheet(list: List<TranslationInfo>, languageTag: String = "en"): List<TranslationInfo> {
     val (tafsir, translations) = list.partition { it.kind == TextKind.TAFSIR }
-    return tafsir + translations.sortedBy { it.language }
+    val priority = mapOf("id" to 0, "ar" to 1, "en" to 2)
+    val names = languageNamesFor(UiLanguage.of(languageTag))
+    return tafsir + translations.sortedWith(
+        compareBy<TranslationInfo>(
+            { priority[it.language] ?: 3 },
+            { if (it.language in priority) "" else names[it.language] ?: it.language },
+            { it.id },
+        ),
+    )
+}
+
+/** The four remaining bundled languages, named as the sheet's own language column names them. */
+private fun languageNamesFor(language: UiLanguage): Map<String, String> = when (language) {
+    UiLanguage.INDONESIAN -> mapOf("bn" to "Bangla", "fr" to "Prancis", "tr" to "Turki", "ur" to "Urdu")
+    UiLanguage.ARABIC -> mapOf("bn" to "البنغالية", "fr" to "الفرنسية", "tr" to "التركية", "ur" to "الأردية")
+    UiLanguage.FRENCH -> mapOf("bn" to "bengali", "fr" to "français", "tr" to "turc", "ur" to "ourdou")
+    UiLanguage.TURKISH -> mapOf("bn" to "Bengalce", "fr" to "Fransızca", "tr" to "Türkçe", "ur" to "Urduca")
+    UiLanguage.URDU -> mapOf("bn" to "بنگالی", "fr" to "فرانسیسی", "tr" to "ترکی", "ur" to "اردو")
+    UiLanguage.BENGALI -> mapOf("bn" to "বাংলা", "fr" to "ফরাসি", "tr" to "তুর্কি", "ur" to "উর্দু")
+    UiLanguage.ENGLISH -> mapOf("bn" to "Bengali", "fr" to "French", "tr" to "Turkish", "ur" to "Urdu")
 }
 
 /**

@@ -423,12 +423,31 @@ class SettingsRepositoryTest {
         val r = repo("reading-roundtrip")
         // Only the size is ever written — mode and translation must keep following the
         // language default, not silently pin to whatever ReadingSettings() defaults to.
-        val current = r.readingSettings("ar-LY").first()
-        r.setReadingSettings(current.copy(arabicSizeSp = 32))
+        r.setArabicSize(32)
         val after = r.readingSettings("ar-LY").first()
         assertEquals(32, after.arabicSizeSp)
         assertEquals(ReadingMode.MUSHAF, after.mode)
         assertEquals("ar.muyassar", after.translationId)
+    }
+
+    @Test
+    fun sizeAndModeWritesDoNotPinTheLanguagesTranslation() = runTest {
+        val r = repo("reading-language-follows")
+        assertEquals("en.sahih", r.readingSettings("en-GB").first().translationId)
+        r.setArabicSize(34)
+        r.setReadingMode(ReadingMode.MUSHAF)
+        r.setTransliteration(true)
+        assertEquals("id.indonesian", r.readingSettings("id-ID").first().translationId)
+        assertEquals("ar.muyassar", r.readingSettings("ar-EG").first().translationId)
+    }
+
+    @Test
+    fun anExplicitTranslationChoiceSurvivesALanguageChange() = runTest {
+        val r = repo("reading-translation-chosen")
+        r.setTranslation("fr.hamidullah")
+        r.setArabicSize(30)
+        assertEquals("fr.hamidullah", r.readingSettings("id-ID").first().translationId)
+        assertEquals("fr.hamidullah", r.readingSettings("en-GB").first().translationId)
     }
 
     @Test
