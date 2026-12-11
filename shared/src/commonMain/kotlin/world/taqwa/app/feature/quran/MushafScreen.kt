@@ -1,11 +1,19 @@
 package world.taqwa.app.feature.quran
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -23,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -32,6 +41,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
@@ -44,6 +54,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.design.LocalTaqwaColors
+import world.taqwa.app.design.components.LocalReduceMotion
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.TaqwaCard
 import world.taqwa.app.design.components.TaqwaPrimaryButton
@@ -96,7 +107,7 @@ private const val MUSHAF_PAGES = 604
  * so the pill's copy and share run it in [rememberCoroutineScope] and this screen — like the
  * reader — is what touches the clipboard and the platform share sheet.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun MushafScreen(
     state: MushafUiState,
@@ -180,12 +191,30 @@ fun MushafScreen(
     val pagerState = rememberPagerState(initialPage = (startPage - 1).coerceIn(0, MUSHAF_PAGES - 1)) {
         MUSHAF_PAGES
     }
-    val headerCollapsed = rememberMushafHeaderCollapsed(pagerState)
+    var headerHidden by remember { mutableStateOf(false) }
+    var headerInteraction by remember { mutableIntStateOf(0) }
+    val reduceMotion = LocalReduceMotion.current
+    val density = LocalDensity.current
+    val statusTop = WindowInsets.statusBarsIgnoringVisibility.getTop(density)
+    val restTop = with(density) { statusTop.toDp() } + 8.dp
+    val barSpec = if (reduceMotion) snap<androidx.compose.ui.unit.Dp>() else tween<androidx.compose.ui.unit.Dp>(180)
+    val contentTop by animateDpAsState(if (headerHidden) restTop else 0.dp, barSpec, label = "mushafContentTop")
+    LaunchedEffect(headerInteraction, pagerState.currentPage, pagerState.isScrollInProgress) {
+        if (!pagerState.isScrollInProgress) {
+            delay(2000)
+            headerHidden = true
+        }
+    }
 
     // safeDrawing, not systemBars: sideways the navigation bar and the camera cutout sit on the
     // left and right edges. The pager inside pads nothing of its own, so this is the only place
     // the page is inset and there is nothing here to double up with.
-    Column(Modifier.fillMaxSize().background(colors.background).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
+    Column(Modifier.fillMaxSize().background(colors.background).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)).padding(top = contentTop)) {
+        AnimatedVisibility(
+            visible = !headerHidden,
+            enter = if (reduceMotion) androidx.compose.animation.EnterTransition.None else expandVertically(tween(180)),
+            exit = if (reduceMotion) androidx.compose.animation.ExitTransition.None else shrinkVertically(tween(180)),
+        ) {
         ReaderHeader(
             title = ready?.let { if (arabic) it.surah.nameArabic else it.surah.nameLatin } ?: "",
             caption = ready?.let {
@@ -222,8 +251,8 @@ fun MushafScreen(
                     recitation.onHeader(start.first, start.second)
                 }
             },
-            collapsed = headerCollapsed,
         )
+        }
 
         if (ready == null) return@Column
 
@@ -328,6 +357,7 @@ fun MushafScreen(
                                     highlighted = if (highlighted == surah to ayah) null else surah to ayah
                                 },
                                 onClearHighlight = { highlighted = null },
+                                onTapPage = { headerHidden = !headerHidden; headerInteraction++ },
                                 onBookmark = { selected?.let { (surah, ayah) -> onToggleBookmark(surah, ayah) } },
                                 onCopy = {
                                     selected?.let { (surah, ayah) ->

@@ -69,7 +69,7 @@
     <string name="prayer_whose_cautious_body">Masjid di sini mengikuti jadwal yang berbeda, jadi WahdahApp menampilkan setiap salat setelah waktunya masuk di semua jadwal itu.</string>
     <string name="prayer_whose_calculated_body">Belum ada jadwal setempat yang diketahui di sini, jadi WahdahApp menghitung waktu ini dengan memilih yang lebih aman.</string>
     <string name="prayer_whose_wahdah_title">Metode Dewan Syariah WI</string>
-    <string name="prayer_whose_wahdah_body">Subuh 17,5° · Isya 18° · Dzuhur +4′ · Maghrib +2′ — metode perhitungan WahdahApp, bukan salinan jadwal terbitan.</string>
+    <string name="prayer_whose_wahdah_body">Subuh 17,5° · Isya 18° · Dzuhur +4′ · Maghrib +2′</string>
     <string name="prayer_about_these_times">Tentang waktu ini</string>
     <string name="prayer_download_pdf">Unduh Jadwal PDF</string>
     <string name="prayer_pdf_title">Jadwal Salat PDF</string>
@@ -379,7 +379,7 @@
     <string name="about_stop_eating">Berhenti makan paling lambat pukul %1$s hari ini.</string>
 
     <!-- Attribution -->
-    <string name="attribution_intro">WahdahApp dibangun di atas karya yang dibagikan cuma-cuma oleh orang lain. Lisensi mereka mewajibkan penyebutan, dan itu memang hak mereka.</string>
+    <string name="attribution_intro">WahdahApp dibangun di atas karya orang lain. Lisensi mereka mewajibkan penyebutan.</string>
     <string name="attribution_group_quran">Teks Al-Qur'an</string>
     <string name="attribution_group_translations">Terjemahan</string>
     <string name="attribution_group_transliteration">Transliterasi</string>

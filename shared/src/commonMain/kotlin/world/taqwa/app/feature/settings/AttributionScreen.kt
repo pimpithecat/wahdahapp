@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -22,11 +21,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
+import world.taqwa.app.design.WahdahSpace
 import world.taqwa.app.design.components.CardDivider
 import world.taqwa.app.design.components.SettingsReveal
 import world.taqwa.app.design.components.drawChevron
@@ -215,35 +216,47 @@ fun AttributionScreen(
         runCatching { uriHandler.openUri(url) }
     }
     SettingsScaffold(stringResource(Res.string.settings_attribution), onBack) {
-        SettingsNote(stringResource(Res.string.attribution_intro))
-        Spacer(Modifier.height(16.dp))
-        // Five collapsed categories first; a category's own rows appear only when it is opened.
-        CreditCategory.entries.forEachIndexed { index, category ->
-            val items = credits.filter { it.category == category }
-            if (items.isEmpty()) return@forEachIndexed
-            // Remembered across leaving the app for a source link and coming back.
-            var expanded by rememberSaveable(category) { mutableStateOf(false) }
-            // One row per category, not a SectionLabel plus a second header row: five closed
-            // rows on first open. Tapping the label is what opens its card; the label itself does
-            // not move as the card grows beneath it.
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 44.dp)
-                    .clickable { expanded = !expanded },
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                SectionLabel(categoryLabel(category))
-                Spacer(Modifier.weight(1f))
-                Canvas(
+        Text(
+            stringResource(Res.string.attribution_intro),
+            style = TaqwaText.caption,
+            color = colors.textSecondary,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = SettingsGutter),
+        )
+        Spacer(Modifier.height(WahdahSpace.sectionGap))
+        // The five categories share one card; each row is a 56 dp header, and its credits open
+        // beneath it inside the same card without moving the header.
+        SettingsCard {
+            CreditCategory.entries.forEachIndexed { index, category ->
+                val items = credits.filter { it.category == category }
+                if (items.isEmpty()) return@forEachIndexed
+                // Remembered across leaving the app for a source link and coming back.
+                var expanded by rememberSaveable(category) { mutableStateOf(false) }
+                if (index > 0) CardDivider()
+                Row(
                     Modifier
-                        .padding(end = SettingsGutter)
-                        .size(14.dp)
-                        .rotate(if (expanded) (if (forward) 90f else -90f) else 0f),
-                ) { drawChevron(colors.textTertiary, forward) }
-            }
-            SettingsReveal(visible = expanded) {
-                SettingsCard {
+                        .fillMaxWidth()
+                        .height(56.dp)
+                        .clickable { expanded = !expanded }
+                        .padding(start = 16.dp, end = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        categoryLabel(category),
+                        style = TaqwaText.rowLabel,
+                        color = colors.textPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Canvas(
+                        Modifier
+                            .size(16.dp)
+                            .rotate(if (expanded) (if (forward) 90f else -90f) else 0f),
+                    ) { drawChevron(colors.textTertiary, forward) }
+                }
+                SettingsReveal(visible = expanded) {
                     Column {
                         items.forEachIndexed { creditIndex, credit ->
                             if (creditIndex > 0) CardDivider()
@@ -252,7 +265,6 @@ fun AttributionScreen(
                     }
                 }
             }
-            if (index < CreditCategory.entries.lastIndex) Spacer(Modifier.height(16.dp))
         }
     }
 }

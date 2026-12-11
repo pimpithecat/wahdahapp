@@ -39,6 +39,7 @@ import world.taqwa.app.crash.versionLabel
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.LocalTaqwaDark
 import world.taqwa.app.design.TaqwaText
+import world.taqwa.app.design.WahdahSpace
 import world.taqwa.app.design.components.CardDivider
 import world.taqwa.app.design.components.TaqwaRow
 import world.taqwa.app.design.components.drawExternalLink
@@ -105,13 +106,13 @@ fun AboutScreen(onBack: () -> Unit) {
             }
         }
 
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(WahdahSpace.cardGap))
         SettingsCard {
             TaqwaRow(stringResource(Res.string.about_stays_title), subtitle = stringResource(Res.string.about_stays_body), verticalPadding = 4.dp)
             CardDivider()
             TaqwaRow(stringResource(Res.string.about_online_title), subtitle = stringResource(Res.string.about_online_body), verticalPadding = 4.dp)
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(WahdahSpace.cardGap))
         SettingsCard {
             // Two columns, two rows: the same four links in one card, without a 4-row list that
             // made About taller than the rest of Settings together.

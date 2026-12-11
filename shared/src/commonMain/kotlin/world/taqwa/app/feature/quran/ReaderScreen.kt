@@ -10,11 +10,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -37,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -98,7 +102,7 @@ private val CardSpacing = 12.dp
  * the user had tapped it: the ayah widget shows one ayah with its actions, so a tap on it lands on
  * the same ayah with the same actions rather than on a surah scrolled to roughly the right place.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ReaderScreen(
     state: ReaderUiState,
@@ -154,29 +158,26 @@ fun ReaderScreen(
     // one made anywhere: remembered before the surah loads, so a bump while it loads still counts.
     var answeredJump by remember { mutableStateOf(recitation.jumpToken) }
     val listState = rememberLazyListState()
-    val headerCollapsed = rememberReaderHeaderCollapsed(listState)
+    val headerHidden = rememberReaderHeaderHidden(listState)
+    val headerFraction = rememberReaderBarFraction(headerHidden.value)
+    val density = LocalDensity.current
+    val statusTop = WindowInsets.statusBarsIgnoringVisibility.getTop(density)
+    // The reader always keeps 8 dp under the status bar; the full bar adds the other 48 dp and
+    // gives it back as it slides away, so the page really does grow while reading.
+    val contentTop = with(density) { statusTop.toDp() } + 8.dp + 48.dp * headerFraction
+    val headerTitle = ready?.let { if (arabic) it.surah.nameArabic else it.surah.nameLatin } ?: ""
+    val headerCaption = ready?.let {
+        stringResource(
+            Res.string.quran_juz_page,
+            format.localizedDigits(it.caption.first),
+            format.localizedDigits(it.caption.second),
+        )
+    } ?: ""
 
     // safeDrawing, not systemBars: held sideways the navigation bar and the camera cutout move
     // to the left and right edges, and only safeDrawing reports those.
-    Column(Modifier.fillMaxSize().background(colors.background).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
-        ReaderHeader(
-            title = ready?.let { if (arabic) it.surah.nameArabic else it.surah.nameLatin } ?: "",
-            caption = ready?.let {
-                stringResource(
-                    Res.string.quran_juz_page,
-                    format.localizedDigits(it.caption.first),
-                    format.localizedDigits(it.caption.second),
-                )
-            } ?: "",
-            mushafSelected = false,
-            onBack = onBack,
-            onToggleMode = onToggleMode,
-            onOpenSheet = { showSheet = true },
-            recitation = recitation.header,
-            onRecitation = { ready?.let { recitation.onHeader(it.surah.number, headerAyah) } },
-            collapsed = headerCollapsed,
-        )
-
+    Box(Modifier.fillMaxSize().background(colors.background).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))) {
+        Column(Modifier.fillMaxSize().padding(top = contentTop)) {
         if (ready == null) return@Column
 
         val hasBasmala = ready.basmala != null
@@ -465,6 +466,42 @@ fun ReaderScreen(
                     onGetVoice = recitation.onGetVoice,
                 )
             }
+        }
+        }
+
+        // A soft wash under the status bar when the bar is away: the first line still clears the
+        // clock and battery icons, which sit over this gradient.
+        Box(
+            Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .height(with(density) { statusTop.toDp() } + 16.dp)
+                .background(Brush.verticalGradient(listOf(colors.background, colors.background.copy(alpha = 0f)))),
+        )
+        ReaderHeader(
+            title = headerTitle,
+            caption = headerCaption,
+            mushafSelected = false,
+            onBack = onBack,
+            onToggleMode = onToggleMode,
+            onOpenSheet = { showSheet = true },
+            recitation = recitation.header,
+            onRecitation = { ready?.let { recitation.onHeader(it.surah.number, headerAyah) } },
+            visibleFraction = headerFraction,
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
+        if (headerHidden.value) {
+            // Invisible 48 dp strip under the status bar: a tap brings the bar back without scrolling.
+            Box(
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .fillMaxWidth()
+                    .windowInsetsPadding(WindowInsets.statusBarsIgnoringVisibility.only(WindowInsetsSides.Top))
+                    .height(48.dp)
+                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
+                        headerHidden.value = false
+                    },
+            )
         }
     }
 }

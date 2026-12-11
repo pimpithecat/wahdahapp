@@ -77,6 +77,7 @@ fun MushafPageView(
     highlighted: Pair<Int, Int>?,
     bookmarked: Boolean,
     onTapAyah: (Int, Int) -> Unit,
+    onTapPage: () -> Unit = {},
     onClearHighlight: () -> Unit,
     onBookmark: () -> Unit,
     onCopy: () -> Unit,
@@ -110,6 +111,7 @@ fun MushafPageView(
                     textColor = colors.textPrimary,
                     dark = dark,
                     onTapAyah = { onTapAyah(it.first, it.second) },
+                    onTapPage = onTapPage,
                 )
                 AyahSemanticsOverlay(
                     info = data.info,

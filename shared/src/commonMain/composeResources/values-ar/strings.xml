@@ -79,7 +79,7 @@
     <string name="prayer_whose_cautious_body">تتبع المساجد هنا جداول مختلفة، لذا يعرض WahdahApp كل صلاة بعد دخول وقتها فيها جميعًا.</string>
     <string name="prayer_whose_calculated_body">لا يُعرف هنا جدول محلي، لذا يحسب WahdahApp هذه المواقيت احتياطًا.</string>
     <string name="prayer_whose_wahdah_title">منهج المجلس الشرعي للوحدة الإسلامية</string>
-    <string name="prayer_whose_wahdah_body">الفجر 17٫5° · العشاء 18° · الظهر +4′ · المغرب +2′ — حساب WahdahApp الخاص، وليس نسخة من جدول منشور.</string>
+    <string name="prayer_whose_wahdah_body">الفجر 17٫5° · العشاء 18° · الظهر +4′ · المغرب +2′</string>
     <string name="prayer_about_these_times">عن هذه المواقيت</string>
     <string name="prayer_times_by">مواقيت %1$s</string>
     <string name="prayer_whose_a11y">%1$s، %2$s. يفتح مصدر هذه المواقيت</string>
@@ -393,7 +393,7 @@
     <string name="about_stop_eating">أمسِك عن الطعام اليوم في موعد أقصاه %1$s.</string>
 
     <!-- Attribution -->
-    <string name="attribution_intro">بُني WahdahApp على عمل تبرّع به آخرون. تراخيصهم توجب ذكرهم، وهو حقّهم على أي حال.</string>
+    <string name="attribution_intro">WahdahApp مبني على أعمال أناس آخرين. تراخيصهم تُلزم بذكرهم.</string>
     <string name="attribution_group_quran">نص القرآن</string>
     <string name="attribution_group_translations">الترجمات</string>
     <string name="attribution_group_transliteration">النقل الحرفي</string>

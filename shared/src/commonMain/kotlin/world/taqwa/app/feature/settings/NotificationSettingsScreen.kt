@@ -25,6 +25,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
+import world.taqwa.app.design.WahdahSpace
 import world.taqwa.app.design.components.CardDivider
 import world.taqwa.app.design.components.CheckMark
 import world.taqwa.app.design.components.RadioMark
@@ -240,7 +241,7 @@ fun NotificationSettingsScreen(
                     }
 
                     // The five first (Duha and Iqama spec §4.6): they are what the screen is for.
-                    Spacer(Modifier.height(28.dp))
+                    Spacer(Modifier.height(WahdahSpace.sectionGap))
                     SectionLabel(stringResource(Res.string.notifications_prayers_label))
                     SettingsCard(anchor.above) {
                         ObligatoryPrayers.forEachIndexed { i, prayer ->
@@ -267,7 +268,7 @@ fun NotificationSettingsScreen(
                     // under the school: the three choices that apply to all five. The voice is the
                     // single one, and here, outside the five's card, it still cannot read as a
                     // sixth prayer.
-                    Spacer(Modifier.height(14.dp))
+                    Spacer(Modifier.height(WahdahSpace.cardGap))
                     SettingsCard {
                         TaqwaRow(
                             stringResource(Res.string.notifications_remind_before),
@@ -317,7 +318,7 @@ fun NotificationSettingsScreen(
                     // none is one of the five. What each needs appears under its own row only while
                     // it is on, so the screen a person who never wants them sees has grown by three
                     // quiet rows.
-                    Spacer(Modifier.height(28.dp))
+                    Spacer(Modifier.height(WahdahSpace.sectionGap))
                     SectionLabel(stringResource(Res.string.notifications_voluntary_label))
                     SettingsCard {
                         // Tahajjud: on, its subtitle and Sound.

@@ -1,7 +1,7 @@
 package world.taqwa.app.feature.quran
 
 import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -9,6 +9,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.layout.Box
@@ -23,6 +26,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -32,6 +36,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -82,6 +87,7 @@ private val IconButtonSize = 36.dp
  * weight. Callers pick the string to match — [Surah.nameArabic] under Arabic, [Surah.nameLatin]
  * otherwise — since only they know which surah is showing.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ReaderHeader(
     title: String,
@@ -93,55 +99,55 @@ fun ReaderHeader(
     /** What recitation is doing for the surah on screen (spec 3a §5.1). */
     recitation: HeaderState = HeaderState.Idle,
     onRecitation: () -> Unit = {},
-    /** True after the reader has scrolled down; the bar gives 12 dp back to the page. */
-    collapsed: Boolean = false,
+    /** 0 = fully hidden above the screen, 1 = the full 56 dp bar. */
+    visibleFraction: Float = 1f,
+    modifier: Modifier = Modifier,
 ) {
     val arabic = isRtlLocale()
-    val reduceMotion = LocalReduceMotion.current
-    val spec: FiniteAnimationSpec<Dp> = if (reduceMotion) snap() else tween(READER_BAR_MS)
-    val barHeight by animateDpAsState(if (collapsed) 44.dp else 56.dp, spec, label = "readerBar")
-    val iconSize by animateDpAsState(if (collapsed) 20.dp else 36.dp, spec, label = "readerIcons")
-    val touchSize by animateDpAsState(if (collapsed) 44.dp else 48.dp, spec, label = "readerTouch")
-    PushedTopBar(
-        title = if (caption.isBlank()) title else "$title  ·  $caption",
-        onBack = onBack,
-        // The Arabic name keeps the mushaf face the rest of the app names surahs in; the Latin
-        // title is the design system's 18 sp SemiBold, one line with an ellipsis.
-        titleStyle = if (arabic) {
-            TaqwaText.quran(20).copy(fontFamily = mushafFamily())
-        } else {
-            TaqwaText.Latin.rowLabel.copy(fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+    val density = LocalDensity.current
+    val statusTop = WindowInsets.statusBarsIgnoringVisibility.getTop(density)
+    val barPx = with(density) { (56.dp + 1.5.dp).toPx() }
+    Box(
+        modifier.graphicsLayer {
+            translationY = -(1f - visibleFraction.coerceIn(0f, 1f)) * (statusTop + barPx)
         },
-        barHeight = barHeight,
-        compact = collapsed,
     ) {
-        Row(Modifier.padding(end = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            HeaderIconButton(
-                selected = mushafSelected,
-                description = stringResource(Res.string.quran_reader_mushaf),
-                onClick = onToggleMode,
-                touchSize = touchSize,
-                visualSize = iconSize,
-            ) { tint -> Canvas(Modifier.size(if (collapsed) 14.dp else 18.dp)) { drawBook(tint) } }
-            HeaderIconButton(
-                selected = false,
-                description = stringResource(Res.string.quran_reader_aa),
-                onClick = onOpenSheet,
-                touchSize = touchSize,
-                visualSize = iconSize,
-            ) { tint ->
-                Text(
-                    "Aa",
-                    style = TaqwaText.caption.copy(fontSize = if (collapsed) 11.sp else 13.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.02).em),
-                    color = tint,
-                )
+        PushedTopBar(
+            title = title,
+            subtitle = caption.ifBlank { null },
+            onBack = onBack,
+            // Latin: 15 sp SemiBold, one line; the Arabic surah name keeps the mushaf face.
+            titleStyle = if (arabic) {
+                TaqwaText.quran(15).copy(fontFamily = mushafFamily())
+            } else {
+                TaqwaText.Latin.rowLabel.copy(fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+            },
+            barHeight = 56.dp,
+        ) {
+            Row(Modifier.padding(end = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                HeaderIconButton(
+                    selected = mushafSelected,
+                    description = stringResource(Res.string.quran_reader_mushaf),
+                    onClick = onToggleMode,
+                ) { tint -> Canvas(Modifier.size(18.dp)) { drawBook(tint) } }
+                HeaderIconButton(
+                    selected = false,
+                    description = stringResource(Res.string.quran_reader_aa),
+                    onClick = onOpenSheet,
+                ) { tint ->
+                    Text(
+                        "Aa",
+                        style = TaqwaText.caption.copy(fontSize = 13.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-0.02).em),
+                        color = tint,
+                    )
+                }
+                RecitationHeaderButton(recitation, onRecitation)
             }
-            RecitationHeaderButton(recitation, onRecitation, touchSize = touchSize, visualSize = iconSize, compact = collapsed)
         }
     }
 }
 
-/** The reader bar's collapse animation; 180 ms, or none when the reader has asked for less motion. */
+/** The reader bar's hide/show animation; 180 ms, or none under reduced motion. */
 private const val READER_BAR_MS = 180
 
 /**
@@ -264,15 +270,16 @@ private fun HeaderIconButton(
 }
 
 /**
- * Whether the reader's bar has been scrolled away from the top. Collapses after [threshold] of
- * cumulative downward finger movement and comes back after the same amount upward or at the top.
- * The scroll state's own position is only read while a finger is scrolling, so the initial jump
- * to an opening ayah never folds the bar on the first frame.
+ * Whether the reader's bar has been scrolled away from the top. Hides after [threshold] of
+ * cumulative downward finger movement and comes back after 8 dp upward or at the top. The scroll
+ * state is only read while a finger is scrolling, so the initial jump to an opening ayah never
+ * folds the bar on the first frame.
  */
 @Composable
-internal fun rememberReaderHeaderCollapsed(listState: LazyListState, threshold: Dp = 24.dp): Boolean {
+internal fun rememberReaderHeaderHidden(listState: LazyListState, threshold: Dp = 24.dp): MutableState<Boolean> {
     val thresholdPx = with(LocalDensity.current) { threshold.roundToPx() }
-    var collapsed by remember(listState) { mutableStateOf(false) }
+    val upThresholdPx = with(LocalDensity.current) { 8.dp.roundToPx() }
+    val hidden = remember(listState) { mutableStateOf(false) }
     var lastPosition by remember(listState) { mutableIntStateOf(0) }
     var downward by remember(listState) { mutableIntStateOf(0) }
     var upward by remember(listState) { mutableIntStateOf(0) }
@@ -284,7 +291,7 @@ internal fun rememberReaderHeaderCollapsed(listState: LazyListState, threshold: 
             val delta = position - lastPosition
             lastPosition = position
             if (index == 0 && offset == 0) {
-                collapsed = false
+                hidden.value = false
                 downward = 0
                 upward = 0
                 return@collect
@@ -297,33 +304,16 @@ internal fun rememberReaderHeaderCollapsed(listState: LazyListState, threshold: 
                 upward -= delta
                 downward = 0
             }
-            if (!collapsed && downward > thresholdPx) collapsed = true
-            if (collapsed && upward > thresholdPx) collapsed = false
+            if (!hidden.value && downward > thresholdPx) hidden.value = true
+            if (hidden.value && upward > upThresholdPx) hidden.value = false
         }
     }
-    return collapsed
+    return hidden
 }
 
-/**
- * The Mushaf has no vertical scroll: a page is a screen. Its reading direction is the pager's, so
- * turning forward folds the bar and turning back or returning to the first page restores it. The
- * bar only shrinks to 44 dp, so back/Aa/mushaf/speaker stay reachable even folded.
- */
+/** The bar's visibility fraction, animated at 180 ms unless the reader has asked for less motion. */
 @Composable
-internal fun rememberMushafHeaderCollapsed(pagerState: PagerState): Boolean {
-    var collapsed by remember(pagerState) { mutableStateOf(false) }
-    var lastPage by remember(pagerState) { mutableIntStateOf(pagerState.currentPage) }
-    LaunchedEffect(pagerState) {
-        snapshotFlow { pagerState.isScrollInProgress to pagerState.currentPage }.collect { (scrolling, page) ->
-            val previous = lastPage
-            lastPage = page
-            if (page == 0) {
-                collapsed = false
-            } else if (scrolling) {
-                if (page > previous) collapsed = true
-                if (page < previous) collapsed = false
-            }
-        }
-    }
-    return collapsed
+internal fun rememberReaderBarFraction(hidden: Boolean): Float {
+    val spec: FiniteAnimationSpec<Float> = if (LocalReduceMotion.current) snap() else tween(READER_BAR_MS)
+    return animateFloatAsState(if (hidden) 0f else 1f, spec, label = "readerBar").value
 }

@@ -36,6 +36,7 @@ import kotlinx.datetime.plus
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
+import world.taqwa.app.design.WahdahSpace
 import world.taqwa.app.design.components.CardDivider
 import world.taqwa.app.design.components.CheckMark
 import world.taqwa.app.design.components.TaqwaBottomSheet
@@ -181,7 +182,7 @@ fun PrayerTimesSettingsScreen(
             )
         }
 
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(WahdahSpace.sectionGap))
         SectionLabel(stringResource(Res.string.prayer_times_asr_label))
         SegmentedControl(
             options = SCHOOLS.map { it to schoolDisplayName(it) },
@@ -192,7 +193,7 @@ fun PrayerTimesSettingsScreen(
             Spacer(Modifier.height(10.dp))
             SettingsNote(it)
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(WahdahSpace.cardGap))
         SettingsCard {
             TaqwaRow(
                 stringResource(Res.string.show_both_asr),
@@ -212,7 +213,7 @@ fun PrayerTimesSettingsScreen(
             }
         }
 
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(WahdahSpace.sectionGap))
         SectionLabel(stringResource(Res.string.prayer_times_hijri_label))
         // "A day earlier" rather than "−1 day": a signed numeral inside a segmented control is
         // the one place a minus sign would have to be mirrored by hand under RTL, and the words
@@ -240,7 +241,7 @@ fun PrayerTimesSettingsScreen(
         // explanation concludes the app is wrong, not that it uses a different convention.
         SettingsNote(stringResource(Res.string.hijri_method_note))
 
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(WahdahSpace.sectionGap))
         SettingsCard {
             TaqwaRow(
                 stringResource(Res.string.prayer_times_show_sunrise),
@@ -447,14 +448,14 @@ fun HighLatitudePickerScreen(
             }
         }
         if (checking != null) {
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(WahdahSpace.cardGap))
             Column(Modifier.padding(horizontal = SettingsGutter + 4.dp)) {
                 Text(stringResource(Res.string.timetable_checking), style = TaqwaText.caption, color = colors.textSecondary)
                 Spacer(Modifier.height(8.dp))
                 CheckProgressLine(checking)
             }
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(WahdahSpace.cardGap))
         SettingsNote(
             stringResource(
                 Res.string.high_lat_picker_note,

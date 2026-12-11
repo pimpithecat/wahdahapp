@@ -74,7 +74,7 @@
     <string name="prayer_whose_cautious_body">Les mosquées d’ici suivent des calendriers différents : WahdahApp affiche chaque prière une fois qu’elles l’ont toutes commencée.</string>
     <string name="prayer_whose_calculated_body">Aucun calendrier local n’est connu ici : WahdahApp calcule donc ces horaires avec prudence.</string>
     <string name="prayer_whose_wahdah_title">Méthode du Conseil de la charia de Wahdah Islamiyah</string>
-    <string name="prayer_whose_wahdah_body">Fajr 17,5° · Isha 18° · Dhuhr +4′ · Maghrib +2′ — le calcul propre à WahdahApp, pas une copie d’une table publiée.</string>
+    <string name="prayer_whose_wahdah_body">Fajr 17,5° · Isha 18° · Dhuhr +4′ · Maghrib +2′</string>
     <string name="prayer_about_these_times">À propos de ces horaires</string>
     <string name="prayer_times_by">Horaires selon %1$s</string>
     <string name="prayer_whose_a11y">%1$s, %2$s. Ouvre la provenance de ces horaires</string>
@@ -386,7 +386,7 @@
     <string name="about_stop_eating">Arrêtez de manger au plus tard à %1$s aujourd’hui.</string>
 
     <!-- Attribution -->
-    <string name="attribution_intro">WahdahApp repose sur le travail que d’autres ont offert. Leurs licences imposent de les citer, et cela leur est dû de toute façon.</string>
+    <string name="attribution_intro">WahdahApp repose sur le travail d’autres personnes. Leurs licences exigent d’être créditées.</string>
     <string name="attribution_group_quran">Texte du Coran</string>
     <string name="attribution_group_translations">Traductions</string>
     <string name="attribution_group_transliteration">Translittération</string>

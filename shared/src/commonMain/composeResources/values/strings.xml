@@ -82,7 +82,7 @@
     <string name="prayer_whose_cautious_body">Mosques here follow different timetables, so WahdahApp shows each prayer once they have all begun it.</string>
     <string name="prayer_whose_calculated_body">No local timetable is known here, so WahdahApp calculates these times on the safe side.</string>
     <string name="prayer_whose_wahdah_title">Wahdah Islamiyah Sharia Board method</string>
-    <string name="prayer_whose_wahdah_body">Fajr 17.5° · Isha 18° · Dhuhr +4′ · Maghrib +2′ — WahdahApp’s own calculation, not a copy of a published table.</string>
+    <string name="prayer_whose_wahdah_body">Fajr 17.5° · Isha 18° · Dhuhr +4′ · Maghrib +2′</string>
     <!-- The link to About these times; the screen adds the chevron. -->
     <string name="prayer_about_these_times">About these times</string>
     <string name="prayer_download_pdf">Download PDF schedule</string>
@@ -446,7 +446,7 @@
     <string name="about_stop_eating">Stop eating by %1$s today.</string>
 
     <!-- Attribution -->
-    <string name="attribution_intro">WahdahApp is built on work other people gave away. Their licences require credit, and it is owed regardless.</string>
+    <string name="attribution_intro">WahdahApp is built on work other people gave away. Their licences require credit.</string>
     <string name="attribution_group_quran">Quran text</string>
     <string name="attribution_group_translations">Translations</string>
     <string name="attribution_group_transliteration">Transliteration</string>

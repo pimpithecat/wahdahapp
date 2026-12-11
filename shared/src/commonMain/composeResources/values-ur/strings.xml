@@ -71,7 +71,7 @@
     <string name="prayer_whose_cautious_body">یہاں کی مساجد کے نقشۂ اوقات مختلف ہیں، اس لیے WahdahApp ہر نماز تب دکھاتا ہے جب سب کے ہاں اس کا وقت شروع ہو چکا ہو۔</string>
     <string name="prayer_whose_calculated_body">یہاں کا کوئی مقامی نقشۂ اوقات معلوم نہیں، اس لیے WahdahApp یہ اوقات احتیاط کے ساتھ نکالتا ہے۔</string>
     <string name="prayer_whose_wahdah_title">وحدہ اسلامیہ شرعی بورڈ کا طریقہ</string>
-    <string name="prayer_whose_wahdah_body">فجر 17.5° · عشاء 18° · ظہر +4′ · مغرب +2′ — WahdahApp کا اپنا حساب، کسی شائع شدہ جدول کی نقل نہیں۔</string>
+    <string name="prayer_whose_wahdah_body">فجر 17.5° · عشاء 18° · ظہر +4′ · مغرب +2′</string>
     <string name="prayer_about_these_times">ان اوقات کے بارے میں</string>
     <string name="prayer_times_by">%1$s کے اوقات</string>
     <string name="prayer_whose_a11y">%1$s، %2$s۔ اوقات کا ماخذ کھولتا ہے</string>
@@ -377,7 +377,7 @@
     <string name="about_stop_eating">آج %1$s تک کھانا پینا بند کر دیں۔</string>
 
     <!-- Attribution -->
-    <string name="attribution_intro">WahdahApp اُس کام پر کھڑا ہے جو دوسروں نے بلا معاوضہ دیا۔ اُن کے لائسنس اعتراف کا تقاضا کرتے ہیں، اور یہ ویسے بھی اُن کا حق ہے۔</string>
+    <string name="attribution_intro">WahdahApp دوسروں کے کام پر بنی ہے۔ ان کے لائسنس ذکر لازم کرتے ہیں۔</string>
     <string name="attribution_group_quran">قرآنی متن</string>
     <string name="attribution_group_translations">تراجم</string>
     <string name="attribution_group_transliteration">نقلِ حروف</string>

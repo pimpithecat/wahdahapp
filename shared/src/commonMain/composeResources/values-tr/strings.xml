@@ -76,7 +76,7 @@
     <string name="prayer_whose_cautious_body">Buradaki camiler farklı takvimlere uyuyor; WahdahApp her namazı, hepsinde vakit girdikten sonra gösterir.</string>
     <string name="prayer_whose_calculated_body">Burada bilinen yerel bir takvim yok; WahdahApp bu vakitleri ihtiyatlı biçimde hesaplar.</string>
     <string name="prayer_whose_wahdah_title">Wahdah İslamiyye Şeri Kurulu yöntemi</string>
-    <string name="prayer_whose_wahdah_body">Fecr 17,5° · Yatsı 18° · Öğle +4′ · Akşam +2′ — WahdahApp’in kendi hesabı, yayımlanmış bir tablonun kopyası değil.</string>
+    <string name="prayer_whose_wahdah_body">Fecr 17,5° · Yatsı 18° · Öğle +4′ · Akşam +2′</string>
     <string name="prayer_about_these_times">Bu vakitler hakkında</string>
     <string name="prayer_times_by">%1$s vakitleri</string>
     <string name="prayer_whose_a11y">%1$s, %2$s. Vakitlerin kaynağını açar</string>
@@ -387,7 +387,7 @@
     <string name="about_stop_eating">Bugün en geç %1$s itibarıyla yemeyi bırakın.</string>
 
     <!-- Kaynaklar -->
-    <string name="attribution_intro">WahdahApp, başkalarının karşılıksız verdiği emeğin üzerine kuruldu. Lisansları anılmalarını gerektiriyor; zaten hakları da bu.</string>
+    <string name="attribution_intro">WahdahApp başkalarının eserleri üzerine kuruludur. Lisansları atıf gerektirir.</string>
     <string name="attribution_group_quran">Kur’an metni</string>
     <string name="attribution_group_translations">Çeviriler</string>
     <string name="attribution_group_transliteration">Translitasyon</string>

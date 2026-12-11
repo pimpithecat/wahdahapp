@@ -60,6 +60,7 @@ import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.notifications.canOpenAppLanguageSettings
 import world.taqwa.app.notifications.openAppLanguageSettings
 import world.taqwa.app.design.TaqwaText
+import world.taqwa.app.design.WahdahSpace
 import world.taqwa.app.design.contentWidth
 import world.taqwa.app.design.components.CardDivider
 import world.taqwa.app.design.components.MaterialSymbols
@@ -137,6 +138,8 @@ internal fun PushedTopBar(
     barHeight: Dp = 56.dp,
     /** Shrinks the chevron glyph when the reader's bar is compact. */
     compact: Boolean = false,
+    /** The reader's second line: "Juz 1 · Halaman 1". Settings screens pass none. */
+    subtitle: String? = null,
     trailing: @Composable RowScope.() -> Unit = {},
 ) {
     val colors = LocalTaqwaColors.current
@@ -161,17 +164,29 @@ internal fun PushedTopBar(
                         topPadding = 0.dp,
                         iconSize = if (compact) 20.dp else 24.dp,
                     )
-                    Text(
-                        title,
-                        style = titleStyle,
-                        color = colors.textPrimary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier
+                    Column(
+                        Modifier
                             .weight(1f)
-                            .padding(start = 4.dp, end = 12.dp)
-                            .semantics { heading() },
-                    )
+                            .padding(start = 4.dp, end = 12.dp),
+                    ) {
+                        Text(
+                            title,
+                            style = titleStyle,
+                            color = colors.textPrimary,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                        if (subtitle != null) {
+                            Text(
+                                subtitle,
+                                style = TaqwaText.caption.copy(fontSize = 11.sp),
+                                color = colors.textSecondary,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
                     trailing()
                 }
                 Box(Modifier.fillMaxWidth().height(1.5.dp).background(colors.hairline))
@@ -249,7 +264,7 @@ internal fun SettingsScaffold(
                 .verticalScroll(anchor?.scroll ?: rememberScrollState()),
         ) {
             Column(Modifier.contentWidth()) {
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(WahdahSpace.barGap))
                 content()
                 Spacer(Modifier.height(40.dp))
             }
@@ -329,7 +344,7 @@ internal fun LinkRow(label: String, value: String?, forward: Boolean, onClick: (
 }
 
 @Composable
-private fun GroupGap() = Spacer(Modifier.fillMaxWidth().height(28.dp))
+private fun GroupGap() = Spacer(Modifier.fillMaxWidth().height(WahdahSpace.sectionGap))
 
 @Composable
 fun SettingsRootScreen(

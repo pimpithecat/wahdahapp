@@ -71,7 +71,7 @@
     <string name="prayer_whose_cautious_body">এখানকার মসজিদগুলো ভিন্ন ভিন্ন সময়সূচি মানে, তাই সবগুলোতে ওয়াক্ত শুরু হওয়ার পরই WahdahApp প্রতিটি নামাজ দেখায়।</string>
     <string name="prayer_whose_calculated_body">এখানকার কোনো স্থানীয় সময়সূচি জানা নেই, তাই WahdahApp সাবধানতার সঙ্গে এই সময়গুলো হিসাব করে।</string>
     <string name="prayer_whose_wahdah_title">ওয়াহদাহ ইসলামিয়া শরীয়া বোর্ড পদ্ধতি</string>
-    <string name="prayer_whose_wahdah_body">ফজর 17.5° · ইশা 18° · জোহর +4′ · মাগরিব +2′ — WahdahApp-এর নিজস্ব গণনা, প্রকাশিত কোনো সারণির অনুলিপি নয়।</string>
+    <string name="prayer_whose_wahdah_body">ফজর 17.5° · ইশা 18° · জোহর +4′ · মাগরিব +2′</string>
     <string name="prayer_about_these_times">এই সময়গুলো সম্পর্কে</string>
     <string name="prayer_times_by">%1$s-এর সময়</string>
     <string name="prayer_whose_a11y">%1$s, %2$s। এই সময়গুলোর উৎস খোলে</string>
@@ -378,7 +378,7 @@
     <string name="about_stop_eating">আজ %1$s-এর মধ্যে খাওয়া বন্ধ করুন।</string>
 
     <!-- Attribution -->
-    <string name="attribution_intro">WahdahApp গড়ে উঠেছে অন্যদের বিনামূল্যে দিয়ে দেওয়া কাজের উপর। তাঁদের লাইসেন্স স্বীকৃতি দাবি করে, আর তা এমনিতেও তাঁদের প্রাপ্য।</string>
+    <string name="attribution_intro">WahdahApp অন্যদের কাজের উপর গড়া। তাদের লাইসেন্স স্বীকৃতি দাবি করে।</string>
     <string name="attribution_group_quran">কুরআনের পাঠ</string>
     <string name="attribution_group_translations">অনুবাদ</string>
     <string name="attribution_group_transliteration">প্রতিবর্ণীকরণ</string>

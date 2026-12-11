@@ -122,6 +122,7 @@ fun MushafImagePageView(
     modifier: Modifier = Modifier,
     playing: Pair<Int, Int>? = null,
     onTapAyah: (Pair<Int, Int>) -> Unit = {},
+    onTapPage: () -> Unit = {},
 ) {
     Canvas(
         modifier = modifier
@@ -136,7 +137,8 @@ fun MushafImagePageView(
                     )
                     val pageX = (position.x - transform.left) / transform.scale
                     val pageY = (position.y - transform.top) / transform.scale
-                    findAyahAt(info, pageX, pageY)?.let(onTapAyah)
+                    val ayah = findAyahAt(info, pageX, pageY)
+                    if (ayah != null) onTapAyah(ayah) else onTapPage()
                 }
             },
     ) {
