@@ -112,6 +112,9 @@ class RecitationController(
      */
     private var pending: PendingPlay? = null
 
+    /** Cancelled by the reader, kept in step with the persisted set, so auto-next cannot loop. */
+    private val cancelledAuto = MutableStateFlow<Set<String>>(emptySet())
+
     /** The ayah the open sheet was opened for, so a confirm knows where to start. */
     private var sheetAyah = 1
 
@@ -378,7 +381,7 @@ class RecitationController(
                     total,
                 ),
                 playingMeanwhile = bar?.takeIf { it.surah == surah && it.reciter.id != voice.id }?.reciter,
-                autoDownloadDefault = if (surface.autoDownloadAsked) surface.autoDownload else true,
+                autoDownloadDefault = if (surface.autoDownloadAsked) surface.autoDownload else false,
             )
         }
         return RecitationState(
@@ -459,6 +462,19 @@ class RecitationController(
 
     init {
         scope.launch { manifest.value = runCatching { manifests() }.getOrNull() }
+        scope.launch {
+            settings.cancelledDownloads.collect { cancelled ->
+                cancelledAuto.value = cancelled
+                val waiting = pending ?: return@collect
+                if (DownloadKey(waiting.reciterId, waiting.surah).wire in cancelled) {
+                    pending = null
+                    if (sheetSurah.value == waiting.surah) {
+                        sheetSurah.value = null
+                        sheetPassage = null
+                    }
+                }
+            }
+        }
         // The pending auto-play (spec §5.4). The library is the signal, not the downloader:
         // a surah leaves `states` the moment it commits, and "committed" means hashed and
         // renamed — the one moment at which it can actually be played.
@@ -682,6 +698,13 @@ class RecitationController(
     private fun playOrOffer(surah: Int, ayah: Int, passage: AdhkarPassage? = null) {
         advancing?.cancel()
         scope.launch {
+            val voice = reciter.value
+            val key = voice?.let { DownloadKey(it.id, surah) }
+            if (key != null) {
+                // A new manual request is the reader taking the surah back into their own hands.
+                settings.clearDownloadCancelled(key.wire)
+                cancelledAuto.value = cancelledAuto.value - key.wire
+            }
             if (surah in downloaded.value) {
                 pending = null
                 if (passage != null) startPassage(surah, passage) else start(surah, ayah)
@@ -690,10 +713,11 @@ class RecitationController(
             // The first run (adhkar spec §3.5): not on the phone yet, but the build carries it.
             if (passage != null && playAdhkarClip(surah, passage.ayahs)) return@launch
             picker.value = false
-            val voice = reciter.value
-            if (passage == null && voice != null && settings.settings.first().autoDownload) {
+            if (passage == null && voice != null && settings.settings.first().autoDownload &&
+                key != null && key.wire !in cancelledAuto.value
+            ) {
                 pending = PendingPlay(voice.id, surah, ayah)
-                downloader.enqueue(DownloadKey(voice.id, surah), allowMobileOnce = false)
+                downloader.enqueue(key, allowMobileOnce = false)
                 return@launch
             }
             sheetAyah = ayah
@@ -771,9 +795,10 @@ class RecitationController(
                 start(next, 1)
                 return@launch
             }
-            if (settings.settings.first().autoDownload) {
+            val key = DownloadKey(voice.id, next)
+            if (settings.settings.first().autoDownload && key.wire !in cancelledAuto.value) {
                 pending = PendingPlay(voice.id, next, 1)
-                downloader.enqueue(DownloadKey(voice.id, next), allowMobileOnce = false)
+                downloader.enqueue(key, allowMobileOnce = false)
             }
             player.stop()
         }
@@ -797,7 +822,12 @@ class RecitationController(
         val voice = reciter.value ?: return
         // The sheet's switch (spec §15.3), written whatever position it is in: a confirm is the
         // moment the reader has been asked.
-        scope.launch { settings.setAutoDownload(autoDownload) }
+        val key = DownloadKey(voice.id, surah)
+        scope.launch {
+            settings.setAutoDownload(autoDownload)
+            settings.clearDownloadCancelled(key.wire)
+            cancelledAuto.value = cancelledAuto.value - key.wire
+        }
         // Another voice reciting this surah right now is what makes this a switch (spec §14.3) —
         // unless the sheet was opened for an adhkar passage, which is never a switch.
         val passage = sheetPassage
@@ -808,7 +838,7 @@ class RecitationController(
             follow = passage == null && player.state.value.surah == surah,
             passage = passage,
         )
-        downloader.enqueue(DownloadKey(voice.id, surah), allowMobileOnce)
+        downloader.enqueue(key, allowMobileOnce)
     }
 
     /** Settings › Recitation's "Download without asking" (spec §15.3). */
@@ -821,7 +851,21 @@ class RecitationController(
         val surah = sheetSurah.value ?: return
         val voice = reciter.value ?: return
         pending = null
-        downloader.cancel(DownloadKey(voice.id, surah))
+        cancelBackgroundDownload(DownloadKey(voice.id, surah))
+    }
+
+    /**
+     * Cancels a download the reader can see elsewhere (Settings › Downloads, the shade) and marks
+     * it as their choice: the end-of-surah auto path must not put the same surah straight back in
+     * the queue. A later manual play or download clears the marker.
+     */
+    fun cancelBackgroundDownload(key: DownloadKey) {
+        if (pending?.let { DownloadKey(it.reciterId, it.surah) } == key) pending = null
+        scope.launch {
+            settings.markDownloadCancelled(key.wire)
+            cancelledAuto.value = cancelledAuto.value + key.wire
+        }
+        downloader.cancel(key)
     }
 
     fun retryDownload() {

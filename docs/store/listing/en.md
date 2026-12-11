@@ -30,18 +30,14 @@ Attribution & support:
 Built with open resources and contributions from Taqwa (Mohamed Abulgasem), Tanzil, OpenDua, and Islamic Network. For more information, privacy policy, or support, visit the official Wahdah Islamiyah website via the About screen inside the app.
 
 ### Release notes (500)
-What's new in 1.3.2:
-• Rate opens WahdahApp's store page; Share sends its website
-• Edge-to-edge fixed for Android 15/16, and predictive back
-• The keyboard no longer covers fields in Tasbeeh and search
-• Help: copy the diagnostic log; the feedback email includes it
-• Settings › Quran: Mushaf page size, delete and re-download
-• The PDF schedule follows the app's language
-• Fixed a crash when saving the PDF
-• The app follows your phone's language
-• Added the missing ar/bn/fr/tr/ur translations
-
-## App Store
+Since 1.3.4:
+• Duha time on the home screen (can be turned off)
+• Hijri date follows the Wahdah Islamiyah Sharia Board (rukyat); Hisab stays
+• Mushaf: hold an ayah for its actions
+• The reader bar can hide; Surah/Juz/Bookmarks tabs stay put
+• Indonesian translation first, follows the app language until chosen
+• Sharing an ayah includes the download link; new logo and launch screen
+• Next-surah auto-download is off by default; background downloads can be cancelled from the notification
 
 ### Name (30)
 WahdahApp: Prayer & Quran
@@ -61,28 +57,9 @@ times,salah,salat,azan,athan,koran,islam,recitation,tasbih,mushaf,pdf,dhikr,rama
 ### What's new (4000)
 Since 1.3.4:
 • Duha time on the home screen (can be turned off)
-• Hijri date follows the Wahdah Islamiyah Sharia Board decision (rukyat); Hisab stays available
-• Mushaf: hold an ayah to play, share, copy, bookmark, or open its translation
-• The reader bar can be hidden; Surah/Juz/Bookmarks tabs no longer jump back to Surah
-• Indonesian translation listed first and follows the app language until you choose one
+• Hijri date follows the Wahdah Islamiyah Sharia Board (rukyat); Hisab stays
+• Mushaf: hold an ayah for its actions
+• The reader bar can hide; Surah/Juz/Bookmarks tabs stay put
+• Indonesian translation first, follows the app language until chosen
 • Sharing an ayah includes the download link; new logo and launch screen
-
-## Screenshot captions (one short line each, set over the framed screenshot)
-1. Prayer times where you are
-2. The adhan, with reminders before it and for the iqama
-3. The whole Quran, with translation
-4. Read as from the Mushaf
-5. Listen to ten reciters, offline
-6. Find the Qibla
-7. Count your dhikr
-8. Dark, and in seven languages
-9. Morning and evening adhkar
-
-## Review notes (App Store and Play, English only)
-No account or sign-in. Location is optional: Settings › Location lets a reviewer choose any city instead. Everything works offline except downloads you ask for: recitation audio from a public repository, and the optional Mushaf page images (about 83 MB, from files.quran.app). To see the lock-screen player, play a surah and lock the phone. Widgets are added from the home screen's widget gallery. Nothing is collected or sent anywhere; the privacy policy is at https://salat.markazsunnah.com/privacy/.
-
-## ASO notes (not pasted)
-- The title keeps the brand first and the two strongest queries, "prayer" and "Quran"; "times", "adhan", "qibla" and "no ads" sit in the short description, which is the line Play indexes most after the title.
-- The first full-description paragraph repeats the same head terms naturally (prayer times, adhan, Quran, Qibla, offline) before any feature list.
-- Keywords add "mushaf" and "pdf" (the new 1.3.2 surfaces) and drop "mosque", which the subtitle and description already carry. Counted in UTF-8 bytes for the App Store's 100.
-- "Rate WahdahApp or share it from Settings" is in the Play description only; it is not repeated in the App Store text, where asking for ratings reads as promotional.
+• Next-surah auto-download is off by default; background downloads can be cancelled from the notification

@@ -92,6 +92,10 @@
              is how the platform, Android Auto, Assistant and a paired watch find a media session;
              it exposes transport controls and nothing else. The class lives in :shared, behind
              the expect/actual, so Media3 never reaches common code. -->
+        <!-- The download notification's Cancel action; explicit broadcast only. -->
+        <receiver
+            android:name="world.taqwa.app.recitation.CancelDownloadReceiver"
+            android:exported="false" />
         <service
             android:name="world.taqwa.app.recitation.RecitationService"
             android:exported="true"

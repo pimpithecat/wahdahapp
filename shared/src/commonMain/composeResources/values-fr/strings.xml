@@ -404,10 +404,10 @@
     <string name="credit_chime_detail">« Clear announce tones », de Mixkit, licence gratuite Mixkit pour les effets sonores.</string>
     <string name="credit_quran_text">Texte du Coran</string>
     <string name="credit_quran_text_detail">Texte coranique Tanzil v1.1, Creative Commons Attribution 3.0. Reproduit sans modification.</string>
-    <string name="credit_quran_font">Police du Coran</string>
+    <string name="credit_quran_font">Police du texte des versets</string>
     <string name="credit_quran_font_detail">KFGQPC Uthmanic Script Hafs, du Complexe du Roi Fahd pour l’impression du noble Coran. Libre d’utilisation et de diffusion sans modification.</string>
-    <string name="credit_quran_layout">Mise en page</string>
-    <string name="credit_quran_layout_detail">Sauts de page et de ligne du Mushaf de Médine, d’après les données de la Quranic Universal Library.</string>
+    <string name="credit_quran_layout">Pages du Mushaf de Médine</string>
+    <string name="credit_quran_layout_detail">Les images des pages et les coordonnées des versets viennent de files.quran.app (Mushaf de Médine 1260), utilisées sans modification.</string>
     <string name="credit_translations">Traductions</string>
     <string name="credit_translations_detail">Tirées du projet Tanzil pour un usage non commercial. Chaque traducteur est cité ci-dessous.</string>
 
@@ -833,4 +833,7 @@
     <string name="quran_action_pause">Pause</string>
     <string name="quran_share_cta">WahdahApp, gratuit sur le Play Store</string>
     <string name="hijri_mode_rukyat_a11y">Rukyat, Conseil de la charia de Wahdah Islamiyah</string>
+    <string name="recitation_auto_download_detail">Télécharge la sourate suivante automatiquement après l’écoute. Wi-Fi uniquement.</string>
+    <string name="credit_quran_text_layout">Mise en page du texte des versets</string>
+    <string name="credit_quran_text_layout_detail">Sauts de page et de ligne du texte des versets, d’après les données de la Quranic Universal Library via zonetecde/mushaf-layout.</string>
 </resources>

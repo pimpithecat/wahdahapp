@@ -50,6 +50,7 @@ import world.taqwa.app.i18n.isRtlLocale
 import world.taqwa.app.recitation.DownloadFailure
 import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.recitation_auto_download
+import world.taqwa.app.resources.recitation_auto_download_detail
 import world.taqwa.app.resources.recitation_cancel
 import world.taqwa.app.resources.recitation_download
 import world.taqwa.app.resources.recitation_downloading
@@ -220,6 +221,14 @@ private fun Ready(
             modifier = Modifier.weight(1f).padding(end = 12.dp),
         )
         Box(Modifier.clearAndSetSemantics {}) { TaqwaToggle(autoDownload, onAutoDownload) }
+    }
+    if (autoDownload) {
+        Text(
+            stringResource(Res.string.recitation_auto_download_detail),
+            style = TaqwaText.caption,
+            color = colors.textSecondary,
+            modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+        )
     }
     // The reader picked this voice from the bar while another was reciting the surah (spec
     // §14.3): say what happens in the meantime, because nothing else on the sheet does.

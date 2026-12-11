@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import world.taqwa.app.design.ThemeMode
 import world.taqwa.app.domain.AdhanVoice
@@ -344,6 +345,21 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
      * Spec §15.3, written by the download sheet's confirm and by the Settings toggle. Either
      * counts as having been asked, so the sheet stops pre-ticking the box once a choice exists.
      */
+    /** The surahs whose background download the reader cancelled; see [markDownloadCancelled]. */
+    val cancelledDownloads: Flow<Set<String>> = store.data.map { it[SettingsKeys.RECITATION_CANCELLED].orEmpty() }
+
+    /** Records a user cancellation so the auto-next path cannot restart it in a loop. */
+    suspend fun markDownloadCancelled(wire: String) {
+        store.edit { it[SettingsKeys.RECITATION_CANCELLED] = (it[SettingsKeys.RECITATION_CANCELLED] ?: emptySet()) + wire }
+    }
+
+    /** A manual play or download of the same surah clears its cancellation marker. */
+    suspend fun clearDownloadCancelled(wire: String) {
+        val current = store.data.first()[SettingsKeys.RECITATION_CANCELLED] ?: return
+        if (wire !in current) return
+        store.edit { it[SettingsKeys.RECITATION_CANCELLED] = current - wire }
+    }
+
     suspend fun setRecitationAutoDownload(value: Boolean) {
         store.edit {
             it[SettingsKeys.RECITATION_AUTO_DOWNLOAD] = value

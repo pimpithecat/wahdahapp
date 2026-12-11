@@ -402,10 +402,10 @@
     <string name="credit_chime_detail">“Clear announce tones” dari Mixkit, Lisensi Gratis Efek Suara Mixkit.</string>
     <string name="credit_quran_text">Teks Al-Qur’an</string>
     <string name="credit_quran_text_detail">Tanzil Quran Text v1.1, Creative Commons Attribution 3.0. Disalin apa adanya.</string>
-    <string name="credit_quran_font">Huruf mushaf</string>
+    <string name="credit_quran_font">Huruf teks ayat</string>
     <string name="credit_quran_font_detail">KFGQPC Uthmanic Script Hafs dari Kompleks Percetakan Al-Qur’an Raja Fahd. Bebas dipakai dan disebarkan tanpa perubahan.</string>
-    <string name="credit_quran_layout">Tata letak halaman</string>
-    <string name="credit_quran_layout_detail">Pembagian halaman dan baris Mushaf Madinah dari data Quranic Universal Library.</string>
+    <string name="credit_quran_layout">Halaman Mushaf Madinah</string>
+    <string name="credit_quran_layout_detail">Gambar halaman dan koordinat ayat bersumber dari files.quran.app (Mushaf Madinah 1260), dipakai tanpa perubahan.</string>
     <string name="credit_translations">Terjemahan</string>
     <string name="credit_translations_detail">Disertakan dari Tanzil Project untuk penggunaan nonkomersial. Setiap penerjemah disebutkan di bawah.</string>
 
@@ -808,4 +808,7 @@
     <string name="quran_action_pause">Jeda</string>
     <string name="quran_share_cta">WahdahApp, gratis di Play Store</string>
     <string name="hijri_mode_rukyat_a11y">Rukyat, Dewan Syariah Wahdah Islamiyah</string>
+    <string name="recitation_auto_download_detail">Mengunduh otomatis surah berikutnya setiap selesai mendengarkan. Hanya lewat Wi-Fi.</string>
+    <string name="credit_quran_text_layout">Tata letak teks ayat</string>
+    <string name="credit_quran_text_layout_detail">Pembagian halaman dan baris teks ayat dari data Quranic Universal Library melalui zonetecde/mushaf-layout.</string>
 </resources>

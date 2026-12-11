@@ -411,10 +411,10 @@
     <string name="credit_chime_detail">«Clear announce tones» من Mixkit، رخصة Mixkit المجانية للمؤثرات الصوتية.</string>
     <string name="credit_quran_text">نص القرآن</string>
     <string name="credit_quran_text_detail">نص مصحف تنزيل، الإصدار 1.1، رخصة Creative Commons Attribution 3.0. منقول دون تغيير.</string>
-    <string name="credit_quran_font">خط المصحف</string>
+    <string name="credit_quran_font">خط نص الآيات</string>
     <string name="credit_quran_font_detail">خط مجمع الملك فهد لطباعة المصحف الشريف، حفص. حر الاستخدام والتوزيع دون تعديل.</string>
-    <string name="credit_quran_layout">تخطيط الصفحات</string>
-    <string name="credit_quran_layout_detail">فواصل صفحات وأسطر مصحف المدينة من بيانات المكتبة القرآنية الشاملة.</string>
+    <string name="credit_quran_layout">صفحات المصحف المدني</string>
+    <string name="credit_quran_layout_detail">صور الصفحات وإحداثيات الآيات من files.quran.app (المصحف المدني 1260)، تُستخدم دون تغيير.</string>
     <string name="credit_translations">الترجمات</string>
     <string name="credit_translations_detail">مضمّنة من مشروع تنزيل للاستخدام غير التجاري. كل مترجم مذكور أدناه.</string>
 
@@ -842,4 +842,7 @@
     <string name="quran_action_pause">إيقاف مؤقت</string>
     <string name="quran_share_cta">WahdahApp، مجانًا على Play Store</string>
     <string name="hijri_mode_rukyat_a11y">رؤية، هيئة الشريعة في Wahdah Islamiyah</string>
+    <string name="recitation_auto_download_detail">ينزّل السورة التالية تلقائيًا بعد انتهاء الاستماع. عبر Wi-Fi فقط.</string>
+    <string name="credit_quran_text_layout">تخطيط نص الآيات</string>
+    <string name="credit_quran_text_layout_detail">فواصل صفحات وأسطر نص الآيات من بيانات المكتبة القرآنية الشاملة عبر zonetecde/mushaf-layout.</string>
 </resources>

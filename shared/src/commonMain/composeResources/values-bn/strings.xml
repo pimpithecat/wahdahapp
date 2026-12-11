@@ -396,10 +396,10 @@
     <string name="credit_chime_detail">“Clear announce tones”, Mixkit থেকে, Mixkit Sound Effects Free Licence।</string>
     <string name="credit_quran_text">কুরআনের পাঠ</string>
     <string name="credit_quran_text_detail">Tanzil Quran Text v1.1, Creative Commons Attribution 3.0। হুবহু অপরিবর্তিতভাবে দেওয়া।</string>
-    <string name="credit_quran_font">কুরআনের টাইপফেস</string>
+    <string name="credit_quran_font">আয়াতের পাঠের টাইপফেস</string>
     <string name="credit_quran_font_detail">বাদশাহ ফাহাদ কুরআন মুদ্রণ কমপ্লেক্সের KFGQPC Uthmanic Script Hafs। অপরিবর্তিত অবস্থায় ব্যবহার ও বিতরণ অবাধ।</string>
-    <string name="credit_quran_layout">পৃষ্ঠাবিন্যাস</string>
-    <string name="credit_quran_layout_detail">মদিনা মুসহাফের পৃষ্ঠা ও লাইনের বিভাজন Quranic Universal Library-র তথ্য থেকে।</string>
+    <string name="credit_quran_layout">মদিনা মুসহাফের পৃষ্ঠা</string>
+    <string name="credit_quran_layout_detail">পৃষ্ঠার ছবি ও আয়াতের স্থানাঙ্ক files.quran.app থেকে (মদিনা মুসহাফ 1260), অপরিবর্তিত ব্যবহার করা হয়।</string>
     <string name="credit_translations">অনুবাদ</string>
     <string name="credit_translations_detail">Tanzil প্রকল্প থেকে অবাণিজ্যিক ব্যবহারের জন্য অন্তর্ভুক্ত। প্রত্যেক অনুবাদকের নাম নিচে দেওয়া আছে।</string>
 
@@ -819,4 +819,7 @@
     <string name="quran_action_pause">বিরতি</string>
     <string name="quran_share_cta">WahdahApp, Play Store-এ বিনামূল্যে</string>
     <string name="hijri_mode_rukyat_a11y">রুকইয়াত, Wahdah Islamiyah শরিয়া বোর্ড</string>
+    <string name="recitation_auto_download_detail">শোনা শেষ হলে পরের সূরা স্বয়ংক্রিয়ভাবে ডাউনলোড করে। শুধু Wi-Fi।</string>
+    <string name="credit_quran_text_layout">আয়াতের পাঠ বিন্যাস</string>
+    <string name="credit_quran_text_layout_detail">আয়াতের পাঠের পৃষ্ঠা ও লাইনের বিভাজন Quranic Universal Library-র তথ্য থেকে, zonetecde/mushaf-layout-এর মাধ্যমে।</string>
 </resources>

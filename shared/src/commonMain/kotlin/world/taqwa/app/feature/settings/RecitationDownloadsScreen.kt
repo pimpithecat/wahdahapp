@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.CardDivider
@@ -50,6 +51,9 @@ import world.taqwa.app.resources.recitation_downloads_empty
  */
 data class DownloadedSurah(val number: Int, val name: String, val bytes: Long)
 
+/** A surah this reciter is fetching now, as the Downloads screen shows it. */
+data class RunningDownload(val number: Int, val name: String, val fraction: Float, val queued: Boolean = false)
+
 /**
  * Settings › Recitation › **Downloads**, for one reciter (spec §5.6): what of this voice is on
  * the phone, one row per surah, with a delete on each and one for the lot.
@@ -69,11 +73,22 @@ fun RecitationDownloadsScreen(
     onBack: () -> Unit,
     onDelete: (Int) -> Unit,
     onDeleteAll: () -> Unit,
+    running: List<RunningDownload> = emptyList(),
+    onCancelRunning: (Int) -> Unit = {},
 ) {
     val colors = LocalTaqwaColors.current
     var confirm by remember { mutableStateOf<Confirm?>(null) }
 
     SettingsScaffold(reciterName, onBack) {
+        if (running.isNotEmpty()) {
+            SettingsCard {
+                running.forEachIndexed { index, download ->
+                    if (index > 0) CardDivider()
+                    RunningRow(download, onCancelRunning)
+                }
+            }
+            Spacer(Modifier.height(14.dp))
+        }
         if (surahs.isEmpty()) {
             SettingsNote(stringResource(Res.string.recitation_downloads_empty))
             return@SettingsScaffold
@@ -132,6 +147,51 @@ fun RecitationDownloadsScreen(
 private sealed interface Confirm {
     data class One(val surah: DownloadedSurah) : Confirm
     data object All : Confirm
+}
+
+/** One background download: name, percent, and a 44 dp Cancel. */
+@Composable
+private fun RunningRow(download: RunningDownload, onCancel: (Int) -> Unit) {
+    val colors = LocalTaqwaColors.current
+    val format = LocalPlatformFormat.current
+    val percent = format.localizedDigits((download.fraction.coerceIn(0f, 1f) * 100).roundToInt())
+    Row(
+        Modifier.fillMaxWidth().defaultMinSize(minHeight = 52.dp).padding(start = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            download.name,
+            style = TaqwaText.rowLabel,
+            color = colors.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            "$percent%",
+            style = TaqwaText.caption,
+            color = colors.textSecondary,
+            modifier = Modifier.padding(horizontal = 10.dp),
+        )
+        Box(
+            Modifier
+                .defaultMinSize(minWidth = 44.dp, minHeight = 44.dp)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = { onCancel(download.number) },
+                )
+                .padding(horizontal = 12.dp),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                stringResource(Res.string.recitation_cancel),
+                style = TaqwaText.caption.copy(fontWeight = FontWeight.SemiBold, fontSize = 13.sp),
+                color = colors.textSecondary,
+                maxLines = 1,
+            )
+        }
+    }
 }
 
 /** "36  Ya-Sin        6.1 MB   Delete" — number, name, size, and the word. */

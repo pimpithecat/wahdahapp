@@ -55,6 +55,7 @@ import world.taqwa.app.resources.recitation_read_aloud_heading
 import world.taqwa.app.resources.recitation_read_aloud_missing
 import world.taqwa.app.resources.recitation_read_aloud_tafsir
 import world.taqwa.app.resources.recitation_read_aloud_translation
+import world.taqwa.app.resources.recitation_auto_download_detail
 import world.taqwa.app.resources.recitation_settings_auto_download
 import world.taqwa.app.resources.recitation_settings_batch
 import world.taqwa.app.resources.recitation_settings_credit
@@ -115,6 +116,14 @@ fun RecitationSettingsScreen(
                 ripple = false,
                 toggle = RowToggle(state.autoDownload, onSetAutoDownload),
             )
+            if (state.autoDownload) {
+                Text(
+                    stringResource(Res.string.recitation_auto_download_detail),
+                    style = TaqwaText.caption,
+                    color = LocalTaqwaColors.current.textSecondary,
+                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 14.dp),
+                )
+            }
         }
 
         // Read-aloud (spec §6): its own card, shown only where the phone can read the language.

@@ -405,10 +405,10 @@
     <string name="credit_chime_detail">Mixkit’ten “Clear announce tones”, Mixkit Ses Efektleri Ücretsiz Lisansı.</string>
     <string name="credit_quran_text">Kur’an metni</string>
     <string name="credit_quran_text_detail">Tanzil Kur’an Metni v1.1, Creative Commons Attribution 3.0. Birebir aktarıldı.</string>
-    <string name="credit_quran_font">Mushaf yazı tipi</string>
+    <string name="credit_quran_font">Ayet metni yazı tipi</string>
     <string name="credit_quran_font_detail">Kral Fahd Kur’an-ı Kerim Basım Kompleksi’nin KFGQPC Uthmanic Script Hafs yazı tipi. Değiştirilmeden kullanılabilir ve dağıtılabilir.</string>
-    <string name="credit_quran_layout">Sayfa düzeni</string>
-    <string name="credit_quran_layout_detail">Medine Mushafı’nın sayfa ve satır sonları, Quranic Universal Library verilerinden.</string>
+    <string name="credit_quran_layout">Medine Mushaf sayfaları</string>
+    <string name="credit_quran_layout_detail">Sayfa görüntüleri ve ayet koordinatları files.quran.app kaynağından (Medine Mushafı 1260), değiştirilmeden kullanılır.</string>
     <string name="credit_translations">Mealler</string>
     <string name="credit_translations_detail">Ticari olmayan kullanım için Tanzil Projesi’nden alındı. Her mealin sahibi aşağıda anılmıştır.</string>
 
@@ -833,4 +833,7 @@
     <string name="quran_action_pause">Duraklat</string>
     <string name="quran_share_cta">WahdahApp, Play Store'da ücretsiz</string>
     <string name="hijri_mode_rukyat_a11y">Rukyat, Wahdah İslamiyye Şeriat Kurulu</string>
+    <string name="recitation_auto_download_detail">Dinleme bitince sonraki sûreyi otomatik indirir. Yalnızca Wi-Fi.</string>
+    <string name="credit_quran_text_layout">Ayet metni düzeni</string>
+    <string name="credit_quran_text_layout_detail">Ayet metninin sayfa ve satır sonları, Quranic Universal Library verilerinden, zonetecde/mushaf-layout aracılığıyla.</string>
 </resources>

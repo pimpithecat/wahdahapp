@@ -395,10 +395,10 @@
     <string name="credit_chime_detail">Mixkit سے ”Clear announce tones“، Mixkit Sound Effects Free Licence۔</string>
     <string name="credit_quran_text">قرآن کا متن</string>
     <string name="credit_quran_text_detail">Tanzil Quran Text v1.1، Creative Commons Attribution 3.0۔ حرف بہ حرف نقل کیا گیا۔</string>
-    <string name="credit_quran_font">مصحف کا خط</string>
+    <string name="credit_quran_font">آیات کے متن کا خط</string>
     <string name="credit_quran_font_detail">مجمع الملک فہد لطباعۃ المصحف الشریف کا KFGQPC عثمانی خط، حفص۔ بغیر ترمیم کے استعمال اور تقسیم کی آزادی ہے۔</string>
-    <string name="credit_quran_layout">صفحات کی ترتیب</string>
-    <string name="credit_quran_layout_detail">مصحف مدینہ کے صفحات اور سطروں کی تقسیم Quranic Universal Library کے ڈیٹا سے۔</string>
+    <string name="credit_quran_layout">مدینہ مصحف کے صفحات</string>
+    <string name="credit_quran_layout_detail">صفحات کی تصاویر اور آیات کے نقاط files.quran.app سے (مدینہ مصحف 1260)، بغیر تبدیلی استعمال ہوتے ہیں۔</string>
     <string name="credit_translations">تراجم</string>
     <string name="credit_translations_detail">غیر تجارتی استعمال کے لیے Tanzil پروجیکٹ سے شامل کیے گئے۔ ہر مترجم کا ذکر نیچے موجود ہے۔</string>
 
@@ -814,4 +814,7 @@
     <string name="quran_action_pause">وقف کریں</string>
     <string name="quran_share_cta">WahdahApp، Play Store پر مفت</string>
     <string name="hijri_mode_rukyat_a11y">رویت، Wahdah Islamiyah شرعی بورڈ</string>
+    <string name="recitation_auto_download_detail">سننے کے بعد اگلی سورت خودکار ڈاؤن لوڈ کرتا ہے۔ صرف Wi-Fi۔</string>
+    <string name="credit_quran_text_layout">آیات کے متن کی ترتیب</string>
+    <string name="credit_quran_text_layout_detail">آیات کے متن کے صفحات اور سطروں کی تقسیم Quranic Universal Library کے ڈیٹا سے، zonetecde/mushaf-layout کے ذریعے۔</string>
 </resources>

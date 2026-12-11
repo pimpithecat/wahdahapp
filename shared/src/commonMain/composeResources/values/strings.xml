@@ -469,10 +469,10 @@
     <string name="credit_chime_detail">“Clear announce tones” from Mixkit, Mixkit Sound Effects Free Licence.</string>
     <string name="credit_quran_text">Quran text</string>
     <string name="credit_quran_text_detail">Tanzil Quran Text v1.1, Creative Commons Attribution 3.0. Reproduced verbatim.</string>
-    <string name="credit_quran_font">Quran typeface</string>
+    <string name="credit_quran_font">Ayah text typeface</string>
     <string name="credit_quran_font_detail">KFGQPC Uthmanic Script Hafs by the King Fahd Glorious Quran Printing Complex. Free to use and distribute unmodified.</string>
-    <string name="credit_quran_layout">Page layout</string>
-    <string name="credit_quran_layout_detail">Madinah Mushaf page and line breaks from the Quranic Universal Library data.</string>
+    <string name="credit_quran_layout">Madinah Mushaf pages</string>
+    <string name="credit_quran_layout_detail">Page images and ayah coordinates come from files.quran.app (Madinah Mushaf 1260), used unmodified.</string>
     <string name="credit_translations">Translations</string>
     <string name="credit_translations_detail">Bundled from the Tanzil Project for non-commercial use. Each translator is credited below.</string>
 
@@ -869,4 +869,7 @@
     <string name="quran_action_pause">Pause</string>
     <string name="quran_share_cta">WahdahApp, free on the Play Store</string>
     <string name="hijri_mode_rukyat_a11y">Rukyat, Sharia Board of Wahdah Islamiyah</string>
+    <string name="recitation_auto_download_detail">Downloads the next surah automatically after you finish listening. Wi-Fi only.</string>
+    <string name="credit_quran_text_layout">Ayah text layout</string>
+    <string name="credit_quran_text_layout_detail">Page and line breaks for the ayah text from the Quranic Universal Library data, via zonetecde/mushaf-layout.</string>
 </resources>

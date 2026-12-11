@@ -226,6 +226,8 @@ class RecitationControllerTest {
     private class FakeSettings : RecitationSettingsPort {
         val stored = MutableStateFlow(RecitationSettings())
         override val settings: Flow<RecitationSettings> = stored
+        val cancelled = MutableStateFlow<Set<String>>(emptySet())
+        override val cancelledDownloads: Flow<Set<String>> = cancelled
         override suspend fun setReciter(id: String) {
             stored.value = stored.value.copy(reciterId = id)
         }
@@ -240,6 +242,14 @@ class RecitationControllerTest {
 
         override suspend fun setReadAloud(value: Boolean) {
             stored.value = stored.value.copy(readAloud = value)
+        }
+
+        override suspend fun markDownloadCancelled(wire: String) {
+            cancelled.value = cancelled.value + wire
+        }
+
+        override suspend fun clearDownloadCancelled(wire: String) {
+            cancelled.value = cancelled.value - wire
         }
     }
 
@@ -871,18 +881,18 @@ class RecitationControllerTest {
     // ── Downloading without asking (spec §15.3) ─────────────────────────────────────────
 
     @Test
-    fun `the sheet offers auto-download ticked until the reader has answered once`() =
+    fun `the sheet offers auto-download off until the reader has answered once`() =
         runTest(UnconfinedTestDispatcher()) {
             val harness = Harness()
             val controller = controller(harness, backgroundScope)
             controller.requestPlay(2, 1)
-            assertTrue(controller.state.value.sheet?.autoDownloadDefault == true)
+            assertFalse(controller.state.value.sheet?.autoDownloadDefault == true)
 
             controller.confirmDownload(allowMobileOnce = false, autoDownload = false)
             controller.dismissSheet()
             controller.requestPlay(112, 1)
 
-            assertTrue(controller.state.value.sheet?.autoDownloadDefault == false)
+            assertFalse(controller.state.value.sheet?.autoDownloadDefault == true)
             assertFalse(controller.state.value.autoDownload)
         }
 
@@ -1532,6 +1542,29 @@ class RecitationControllerTest {
             harness.library.put("ar.alafasy", setOf(1, 2))
 
             assertEquals(Triple("ar.alafasy", 2, 1), harness.player.loads.last())
+        }
+
+    @Test
+    fun `a cancelled auto-download is not enqueued again until a manual request`() =
+        runTest(UnconfinedTestDispatcher()) {
+            val harness = Harness()
+            harness.settings.stored.value = RecitationSettings(autoDownload = true, autoDownloadAsked = true)
+            harness.library.put("ar.alafasy", setOf(1))
+            val controller = controller(harness, backgroundScope)
+            controller.requestPlay(1, 1)
+
+            harness.player.playOut()
+            advanceTimeBy(SURAH_BREATH_MS + 1)
+            assertEquals(listOf(DownloadKey("ar.alafasy", 2) to false), harness.downloader.enqueued)
+
+            controller.cancelBackgroundDownload(DownloadKey("ar.alafasy", 2))
+            assertTrue("ar.alafasy/2" in harness.settings.cancelled.value)
+
+            // A manual play of surah 1 clears only its own marker, not surah 2's.
+            controller.requestPlay(1, 1)
+            harness.player.playOut()
+            advanceTimeBy(SURAH_BREATH_MS + 1)
+            assertEquals(1, harness.downloader.enqueued.size)
         }
 
     @Test

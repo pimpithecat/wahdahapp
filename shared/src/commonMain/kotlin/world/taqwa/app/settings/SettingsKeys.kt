@@ -178,6 +178,11 @@ internal object SettingsKeys {
      * first written; before that the sheet offers it ticked. */
     val RECITATION_AUTO_DOWNLOAD_ASKED = booleanPreferencesKey("recitation_auto_download_asked")
 
+    /** Wires ("reciter/surah") whose background download the reader cancelled, so the automatic
+     * next-surah path does not immediately enqueue the same one again. Cleared on a manual play
+     * or download of that surah. */
+    val RECITATION_CANCELLED = stringSetPreferencesKey("recitation_cancelled_downloads")
+
     /** Read-aloud spec §1. */
     val RECITATION_READ_ALOUD = booleanPreferencesKey("recitation_read_aloud")
 

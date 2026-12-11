@@ -32,11 +32,12 @@ Développée à partir des ressources et du travail open source de Taqwa (Mohame
 ### Release notes (500)
 Depuis la 1.3.4 :
 • Horaires du Duha sur l'accueil (désactivables)
-• Date hégirienne selon le Conseil de la charia de Wahdah Islamiyah (rukyat) ; Hisab disponible
-• Moushaf : appui long sur un verset pour lecture, partage, copie, signet ou traduction
-• Barre de lecture masquable ; Sourate/Juz/Signets ne reviennent plus à Sourate
-• Traduction indonésienne en tête, suivant la langue de l'app jusqu'à votre choix
-• Partage d'un verset avec lien de téléchargement ; nouveau logo, nouvel écran
+• Date hégirienne selon le Conseil de la charia (rukyat) ; Hisab disponible
+• Moushaf : appui long sur un verset pour ses actions
+• Barre de lecture masquable ; Sourate/Juz/Signets restent en place
+• Traduction indonésienne en tête, suit la langue de l'app jusqu'au choix
+• Partage d'un verset avec lien ; nouveau logo et écran de départ
+• Auto-téléchargement de la sourate suivante désactivé ; annulable depuis la notification
 
 ### Name (30)
 WahdahApp : Prière & Coran
@@ -56,8 +57,9 @@ horaires,salat,azan,quran,mushaf,pdf,islam,musulman,récitation,chapelet,dhikr,r
 ### What's new (4000)
 Depuis la 1.3.4 :
 • Horaires du Duha sur l'accueil (désactivables)
-• Date hégirienne selon le Conseil de la charia de Wahdah Islamiyah (rukyat) ; Hisab disponible
-• Moushaf : appui long sur un verset pour lecture, partage, copie, signet ou traduction
-• Barre de lecture masquable ; Sourate/Juz/Signets ne reviennent plus à Sourate
-• Traduction indonésienne en tête, suivant la langue de l'app jusqu'à votre choix
-• Partage d'un verset avec lien de téléchargement ; nouveau logo, nouvel écran
+• Date hégirienne selon le Conseil de la charia (rukyat) ; Hisab disponible
+• Moushaf : appui long sur un verset pour ses actions
+• Barre de lecture masquable ; Sourate/Juz/Signets restent en place
+• Traduction indonésienne en tête, suit la langue de l'app jusqu'au choix
+• Partage d'un verset avec lien ; nouveau logo et écran de départ
+• Auto-téléchargement de la sourate suivante désactivé ; annulable depuis la notification

@@ -59,6 +59,8 @@ import world.taqwa.app.resources.credit_quran_font
 import world.taqwa.app.resources.credit_quran_font_detail
 import world.taqwa.app.resources.credit_quran_layout
 import world.taqwa.app.resources.credit_quran_layout_detail
+import world.taqwa.app.resources.credit_quran_text_layout
+import world.taqwa.app.resources.credit_quran_text_layout_detail
 import world.taqwa.app.resources.credit_quran_text
 import world.taqwa.app.i18n.uiLanguage
 import world.taqwa.app.recitation.Reciter
@@ -150,6 +152,12 @@ private fun credits(translations: List<TranslationInfo>, reciters: List<Reciter>
         what = stringResource(Res.string.credit_quran_layout),
         category = CreditCategory.QURAN_TEXT,
         detail = stringResource(Res.string.credit_quran_layout_detail),
+        source = "files.quran.app",
+    ),
+    Credit(
+        what = stringResource(Res.string.credit_quran_text_layout),
+        category = CreditCategory.QURAN_TEXT,
+        detail = stringResource(Res.string.credit_quran_text_layout_detail),
         source = "github.com/zonetecde/mushaf-layout",
     ),
     Credit(

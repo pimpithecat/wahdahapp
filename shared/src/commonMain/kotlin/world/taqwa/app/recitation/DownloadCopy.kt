@@ -54,6 +54,8 @@ object DownloadCopy {
 
     private class Words(
         val channelName: String,
+        /** The shade's Cancel action. */
+        val cancel: String,
         /** `{name}`, `{done}`, `{total}` and `{unit}`: "Al-Baqarah · 9.3 of 58.2 MB". */
         val progress: String,
         /** `{name}`, `{done}`, `{total}`: "Mishary Rashid Alafasy · 12 of 114 surahs". */
@@ -62,19 +64,22 @@ object DownloadCopy {
     )
 
     private val WORDS: Map<UiLanguage, Words> = mapOf(
-        UiLanguage.ENGLISH to Words("Downloads", "{name} · {done} of {total} {unit}", "{name} · {done} of {total} surahs", "MB"),
-        UiLanguage.ARABIC to Words("التنزيلات", "{name} · {done} من {total} {unit}", "{name} · {done} من {total} سورة", "م.ب"),
-        UiLanguage.FRENCH to Words("Téléchargements", "{name} · {done} sur {total} {unit}", "{name} · {done} sur {total} sourates", "Mo"),
-        UiLanguage.TURKISH to Words("İndirmeler", "{name} · {done} / {total} {unit}", "{name} · {total} sureden {done}", "MB"),
-        UiLanguage.INDONESIAN to Words("Unduhan", "{name} · {done} dari {total} {unit}", "{name} · {done} dari {total} surah", "MB"),
-        UiLanguage.URDU to Words("ڈاؤن لوڈز", "{name} · {total} {unit} میں سے {done}", "{name} · {total} میں سے {done} سورتیں", "ایم بی"),
-        UiLanguage.BENGALI to Words("ডাউনলোড", "{name} · {total} {unit}-এর মধ্যে {done}", "{name} · {total}টির মধ্যে {done}টি সূরা", "এমবি"),
+        UiLanguage.ENGLISH to Words("Downloads", "Cancel", "{name} · {done} of {total} {unit}", "{name} · {done} of {total} surahs", "MB"),
+        UiLanguage.ARABIC to Words("التنزيلات", "إلغاء", "{name} · {done} من {total} {unit}", "{name} · {done} من {total} سورة", "م.ب"),
+        UiLanguage.FRENCH to Words("Téléchargements", "Annuler", "{name} · {done} sur {total} {unit}", "{name} · {done} sur {total} sourates", "Mo"),
+        UiLanguage.TURKISH to Words("İndirmeler", "İptal", "{name} · {done} / {total} {unit}", "{name} · {total} sureden {done}", "MB"),
+        UiLanguage.INDONESIAN to Words("Unduhan", "Batal", "{name} · {done} dari {total} {unit}", "{name} · {done} dari {total} surah", "MB"),
+        UiLanguage.URDU to Words("ڈاؤن لوڈز", "منسوخ کریں", "{name} · {total} {unit} میں سے {done}", "{name} · {total} میں سے {done} سورتیں", "ایم بی"),
+        UiLanguage.BENGALI to Words("ডাউনলোড", "বাতিল", "{name} · {total} {unit}-এর মধ্যে {done}", "{name} · {total}টির মধ্যে {done}টি সূরা", "এমবি"),
     )
 
     private fun words(languageTag: String) = WORDS.getValue(UiLanguage.of(languageTag))
 
     /** The low-importance channel every download notification is posted into. */
     fun channelName(languageTag: String): String = words(languageTag).channelName
+
+    /** The shade action that cancels this surah's download. */
+    fun cancel(languageTag: String): String = words(languageTag).cancel
 
     /** "Al-Baqarah · 9.3 of 58.2 MB", "البقرة · ٩٫٣ من ٥٨٫٢ م.ب". */
     fun progress(surahName: String, bytes: Long, total: Long, languageTag: String, style: NumberStyle): String {

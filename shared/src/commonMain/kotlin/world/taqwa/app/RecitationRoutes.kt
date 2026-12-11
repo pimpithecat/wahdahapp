@@ -16,10 +16,13 @@ import world.taqwa.app.feature.recitation.RecitationStorage
 import world.taqwa.app.feature.recitation.reciterName
 import world.taqwa.app.feature.settings.DownloadedSurah
 import world.taqwa.app.feature.settings.RecitationDownloadsScreen
+import world.taqwa.app.feature.settings.RunningDownload
 import world.taqwa.app.feature.settings.RecitationSettingsScreen
 import world.taqwa.app.nav.Navigator
 import world.taqwa.app.nav.Screen
 import world.taqwa.app.quran.displayName
+import world.taqwa.app.recitation.DownloadKey
+import world.taqwa.app.recitation.DownloadState
 
 @Composable
 internal fun RecitationSettingsRoute(
@@ -83,6 +86,27 @@ internal fun RecitationDownloadsRoute(
             }.getOrDefault(emptyList())
         }
     }
+    val running by produceState(emptyList<RunningDownload>(), recitationState.downloads, reciter, arabicUi) {
+        val voice = reciter
+        val moving = recitationState.downloads.filterKeys { it.reciterId == screen.reciterId }
+            .filterValues { it is DownloadState.Queued || it is DownloadState.Downloading || it is DownloadState.Verifying }
+        value = if (voice == null || moving.isEmpty()) {
+            emptyList()
+        } else {
+            runCatching {
+                val names = container.quranRepository.surahs().associate { it.number to it.displayName(arabicUi) }
+                moving.mapNotNull { (key, state) ->
+                    val info = voice.surahs.firstOrNull { it.n == key.surah } ?: return@mapNotNull null
+                    val fraction = when (state) {
+                        is DownloadState.Downloading -> state.fraction
+                        DownloadState.Verifying -> 1f
+                        else -> 0f
+                    }
+                    RunningDownload(info.n, names[info.n].orEmpty(), fraction, state is DownloadState.Queued)
+                }.sortedBy { it.number }
+            }.getOrDefault(emptyList())
+        }
+    }
     val bytes by produceState(0L, screen.reciterId, owned) {
         value = withContext(Dispatchers.Default) {
             recitation.storage().of(screen.reciterId)
@@ -90,8 +114,8 @@ internal fun RecitationDownloadsRoute(
     }
     // Popped when the last surah goes, rather than left on an empty
     // screen whose title names a reciter with nothing under it.
-    LaunchedEffect(reciter, owned) {
-        if (reciter != null && owned.isEmpty()) navigator.pop()
+    LaunchedEffect(reciter, owned, running) {
+        if (reciter != null && owned.isEmpty() && running.isEmpty()) navigator.pop()
     }
     RecitationDownloadsScreen(
         reciterName = reciter?.let { reciterName(it) }.orEmpty(),
@@ -104,5 +128,7 @@ internal fun RecitationDownloadsRoute(
         onDeleteAll = {
             scope.launch { recitation.deleteReciter(screen.reciterId) }
         },
+        running = running,
+        onCancelRunning = { surah -> recitation.cancelBackgroundDownload(DownloadKey(screen.reciterId, surah)) },
     )
 }

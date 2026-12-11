@@ -87,10 +87,14 @@ interface LibraryPort {
  * allowed. Deliberately not the whole [world.taqwa.app.settings.SettingsRepository]. */
 interface RecitationSettingsPort {
     val settings: Flow<RecitationSettings>
+    /** Wire keys whose user cancelled a background download. Defaults keep older fakes valid. */
+    val cancelledDownloads: Flow<Set<String>> get() = flowOf(emptySet())
     suspend fun setReciter(id: String)
     suspend fun setDownloadOnMobileData(value: Boolean)
     suspend fun setAutoDownload(value: Boolean)
     suspend fun setReadAloud(value: Boolean)
+    suspend fun markDownloadCancelled(wire: String) {}
+    suspend fun clearDownloadCancelled(wire: String) {}
 }
 
 /** The picker's fifteen-second audition. [onEnd] fires when the clip plays out, not on [stop]. */
@@ -126,6 +130,9 @@ fun SettingsRepository.asRecitationPort(): RecitationSettingsPort = object : Rec
     override suspend fun setDownloadOnMobileData(value: Boolean) = setRecitationMobileData(value)
     override suspend fun setAutoDownload(value: Boolean) = setRecitationAutoDownload(value)
     override suspend fun setReadAloud(value: Boolean) = setRecitationReadAloud(value)
+    override val cancelledDownloads: Flow<Set<String>> get() = this@asRecitationPort.cancelledDownloads
+    override suspend fun markDownloadCancelled(wire: String) = this@asRecitationPort.markDownloadCancelled(wire)
+    override suspend fun clearDownloadCancelled(wire: String) = this@asRecitationPort.clearDownloadCancelled(wire)
 }
 
 fun ClipPlayer.asPort(): ClipPort = object : ClipPort {

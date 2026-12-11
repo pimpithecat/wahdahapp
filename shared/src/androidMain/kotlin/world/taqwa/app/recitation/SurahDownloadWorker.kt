@@ -1,8 +1,10 @@
 package world.taqwa.app.recitation
 
 import android.app.NotificationChannel
+import android.app.PendingIntent
 import android.app.NotificationManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.SystemClock
@@ -242,7 +244,7 @@ class SurahDownloadWorker(
 
     private fun foregroundInfo(line: ShadeLine): ForegroundInfo {
         ensureChannel(applicationContext, languageTag)
-        val notification = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
+        val builder = NotificationCompat.Builder(applicationContext, CHANNEL_ID)
             .setSmallIcon(notificationSmallIconResId)
             .setColor(0xFF004E59.toInt())
             .setOngoing(true)
@@ -251,7 +253,36 @@ class SurahDownloadWorker(
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setContentTitle(line.title)
             .setProgress(line.max, line.progress, line.indeterminate)
-            .build()
+        // A tap brings the app forward. There is no deep link into a specific running download,
+        // so MainActivity's normal screen is the honest destination.
+        applicationContext.packageManager.getLaunchIntentForPackage(applicationContext.packageName)
+            ?.let { launch ->
+                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                builder.setContentIntent(
+                    PendingIntent.getActivity(
+                        applicationContext,
+                        0,
+                        launch,
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                    ),
+                )
+            }
+        val key = DownloadKey(reciterId.orEmpty(), surah)
+        val cancelIntent = Intent(applicationContext, CancelDownloadReceiver::class.java).apply {
+            putExtra(CancelDownloadReceiver.EXTRA_RECITER, key.reciterId)
+            putExtra(CancelDownloadReceiver.EXTRA_SURAH, key.surah)
+        }
+        builder.addAction(
+            0,
+            DownloadCopy.cancel(languageTag),
+            PendingIntent.getBroadcast(
+                applicationContext,
+                key.hashCode(),
+                cancelIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            ),
+        )
+        val notification = builder.build()
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             ForegroundInfo(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
         } else {
