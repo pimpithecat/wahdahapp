@@ -142,7 +142,7 @@
     <string name="about_nothing_title">Sans publicité, sans traçage</string>
     <string name="about_nothing_body">Sans publicité, sans analyse et vos données ne sont pas vendues.</string>
     <string name="about_links_label">PLUS</string>
-    <string name="about_privacy_policy">Politique de confidentialité</string>
+    <string name="about_privacy_policy">Confidentialité</string>
     <string name="about_source">Code source</string>
     <string name="about_source_value">GitHub</string>
     <string name="about_licence">Licence</string>

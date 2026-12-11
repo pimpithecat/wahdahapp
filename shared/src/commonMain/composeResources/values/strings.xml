@@ -190,7 +190,7 @@
     <string name="about_nothing_title">No ads, no tracking</string>
     <string name="about_nothing_body">No ads, no analytics, and your data is not sold.</string>
     <string name="about_links_label">MORE</string>
-    <string name="about_privacy_policy">Privacy policy</string>
+    <string name="about_privacy_policy">Privacy</string>
     <string name="about_source">Source code</string>
     <string name="about_source_value">GitHub</string>
     <string name="about_licence">Licence</string>

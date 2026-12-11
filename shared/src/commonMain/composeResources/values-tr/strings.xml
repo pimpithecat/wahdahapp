@@ -143,7 +143,7 @@
     <string name="about_nothing_title">Reklam yok, izleme yok</string>
     <string name="about_nothing_body">Reklam yok, analiz yok ve verileriniz satılmaz.</string>
     <string name="about_links_label">DAHA FAZLASI</string>
-    <string name="about_privacy_policy">Gizlilik politikası</string>
+    <string name="about_privacy_policy">Gizlilik</string>
     <string name="about_source">Kaynak kodu</string>
     <string name="about_source_value">GitHub</string>
     <string name="about_licence">Lisans</string>

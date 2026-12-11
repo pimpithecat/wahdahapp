@@ -31,6 +31,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.about.AboutLinks
@@ -104,13 +105,13 @@ fun AboutScreen(onBack: () -> Unit) {
             }
         }
 
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(12.dp))
         SettingsCard {
             TaqwaRow(stringResource(Res.string.about_stays_title), subtitle = stringResource(Res.string.about_stays_body), verticalPadding = 4.dp)
             CardDivider()
             TaqwaRow(stringResource(Res.string.about_online_title), subtitle = stringResource(Res.string.about_online_body), verticalPadding = 4.dp)
         }
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(12.dp))
         SettingsCard {
             // Two columns, two rows: the same four links in one card, without a 4-row list that
             // made About taller than the rest of Settings together.
@@ -139,12 +140,14 @@ private fun LinkCell(label: String, forward: Boolean, modifier: Modifier = Modif
         modifier
             .height(48.dp)
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             label,
-            style = TaqwaText.rowLabel,
+            // Compact grid: 15 sp keeps "Kode sumber"/"Source code" whole at a 1.3 system font
+            // scale in a half-width cell; it still reads as the row label beside the other links.
+            style = TaqwaText.rowLabel.copy(fontSize = 15.sp),
             color = colors.textPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,

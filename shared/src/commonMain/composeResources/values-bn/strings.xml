@@ -138,7 +138,7 @@
     <string name="about_nothing_title">বিজ্ঞাপন নেই, ট্র্যাকিং নেই</string>
     <string name="about_nothing_body">বিজ্ঞাপন নেই, বিশ্লেষণ নেই, এবং আপনার ডেটা বিক্রি করা হয় না।</string>
     <string name="about_links_label">আরও</string>
-    <string name="about_privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="about_privacy_policy">গোপনীয়তা</string>
     <string name="about_source">সোর্স কোড</string>
     <string name="about_source_value">GitHub</string>
     <string name="about_licence">লাইসেন্স</string>

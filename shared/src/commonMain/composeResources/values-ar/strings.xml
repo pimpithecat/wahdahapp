@@ -146,7 +146,7 @@
     <string name="about_nothing_title">بلا إعلانات، بلا تتبع</string>
     <string name="about_nothing_body">بلا إعلانات، بلا تحليلات، وبياناتك لا تُباع.</string>
     <string name="about_links_label">المزيد</string>
-    <string name="about_privacy_policy">سياسة الخصوصية</string>
+    <string name="about_privacy_policy">الخصوصية</string>
     <string name="about_source">الشفرة المصدرية</string>
     <string name="about_source_value">GitHub</string>
     <string name="about_licence">الرخصة</string>
