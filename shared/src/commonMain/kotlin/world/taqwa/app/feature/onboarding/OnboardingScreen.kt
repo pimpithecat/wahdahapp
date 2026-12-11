@@ -154,7 +154,7 @@ fun OnboardingScreen(
         OnboardingStep.WELCOME -> OnboardingPage(
             dots,
             copy = {
-                MihrabMark()
+                WahdahMark()
                 Spacer(Modifier.height(28.dp))
                 Headline(stringResource(Res.string.onboarding_welcome_title))
                 Spacer(Modifier.height(12.dp))
