@@ -68,6 +68,9 @@ internal fun QuranRootRoute(
         // ayah section blank for a quarter of a second on the way back.
         if (quranQuery.text.isNotEmpty()) {
             viewModel.setFilter(quranQuery.text, immediate = true)
+        } else {
+            // A restored empty field must not leave the view model showing yesterday's results.
+            viewModel.setFilter("")
         }
     }
     // The debug harnesses' typed search (see LaunchRequests.search).

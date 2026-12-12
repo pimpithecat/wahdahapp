@@ -1,5 +1,9 @@
 package world.taqwa.app.feature.quran
 
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.SaverScope
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.advanceTimeBy
@@ -23,6 +27,7 @@ import kotlin.random.Random
 import kotlin.random.nextULong
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -391,6 +396,46 @@ class QuranRootViewModelTest {
         vm.setFilter(""); advanceTimeBy(300)
         assertEquals(SearchState.Idle, (vm.state.value as QuranRootUiState.Ready).search)
         assertEquals(listOf("merciful"), source.searchLoads)
+    }
+
+    @Test
+    fun anEmptyRestoredFieldClearsTheSearchTheViewModelStillHeld() = runTest {
+        // The route's entry guard: after a recreate the field can come back empty while the view
+        // model (which outlives the screen) still holds the previous query. The guard calls
+        // setFilter("") so the screen returns to the lists instead of empty results.
+        val vm = viewModel("restore-empty")
+        vm.load(); vm.start(backgroundScope)
+        vm.setFilter("merciful")
+        val results = vm.state.first { (it as? QuranRootUiState.Ready)?.search is SearchState.Results }
+        assertTrue(((results as QuranRootUiState.Ready).search as SearchState.Results).hits.isNotEmpty())
+        vm.setFilter("")
+        assertEquals(SearchState.Idle, (vm.state.value as QuranRootUiState.Ready).search)
+        assertEquals("", (vm.state.value as QuranRootUiState.Ready).filter)
+    }
+
+    @Test
+    fun aRestoredNonEmptyFieldSearchesAgainImmediately() = runTest {
+        val vm = viewModel("restore-query")
+        vm.load(); vm.start(backgroundScope)
+        // immediate = true is what the route uses when it re-applies a restored query: no debounce.
+        vm.setFilter("merciful", immediate = true)
+        val state = vm.state.first { (it as? QuranRootUiState.Ready)?.search is SearchState.Results }
+        val results = (state as QuranRootUiState.Ready).search as SearchState.Results
+        assertEquals("merciful", results.query)
+        assertTrue(results.hits.isNotEmpty())
+    }
+
+    @Test
+    fun theQuerySaverRestoresTextAndSelection() {
+        // rememberSaveable(stateSaver = TextFieldValue.Saver) is what carries the field (and its
+        // caret/selection) through an activity recreate or process death; the tab ordinal is a
+        // plain Int, which rememberSaveable already handles.
+        val value = TextFieldValue(text = "rahman", selection = TextRange(2, 5))
+        val saver: Saver<TextFieldValue, Any> = TextFieldValue.Saver
+        val scope = SaverScope { true }
+        val saved = with(saver) { with(scope) { save(value) } }
+        assertNotNull(saved)
+        assertEquals(value, saver.restore(saved))
     }
 
     @Test

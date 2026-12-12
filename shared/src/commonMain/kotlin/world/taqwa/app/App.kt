@@ -366,7 +366,7 @@ fun App(container: AppContainer) {
                 // pushes the reader, which disposes the root and its view model both, and spec 2b
                 // §2.1 says the query is still in the field when you come back. A TextFieldValue,
                 // so the caret comes back with it rather than jumping to the start of the text.
-                val quranQueryState = remember { mutableStateOf(TextFieldValue()) }
+                val quranQueryState = rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
                 var quranQuery by quranQueryState
                 // The tab and each list's scroll position live out here for the same reason the
                 // query does: a pushed reader disposes the root, and Back must return to the same
