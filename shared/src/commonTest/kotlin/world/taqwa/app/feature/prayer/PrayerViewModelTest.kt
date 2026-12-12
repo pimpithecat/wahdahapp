@@ -33,6 +33,7 @@ import world.taqwa.app.domain.TimelineRowKind
 import world.taqwa.app.hijri.HijriDate
 import world.taqwa.app.hijri.HijriFormatter
 import world.taqwa.app.hijri.HijriMonthCache
+import world.taqwa.app.hijri.KhgtCalendar
 import world.taqwa.app.i18n.EnglishPlatformFormat
 import world.taqwa.app.i18n.PlatformFormat
 import world.taqwa.app.prayer.ClockIssue
@@ -174,6 +175,31 @@ class PrayerViewModelTest {
     // and two tests sharing a name would collide inside a single test binary.
     private suspend fun TestScope.prayerViewModelWithNoLocation() =
         viewModel("no-location", null, Instant.parse("2026-09-06T14:30:00Z"))
+
+    private suspend fun TestScope.khgtCalendar(name: String): KhgtCalendar {
+        val store = PreferenceDataStoreFactory.createWithPath(scope = backgroundScope) {
+            "/tmp/taqwa-khgt-prayer-$name-${kotlin.random.Random.nextLong()}.preferences_pb".toPath()
+        }
+        val year = """
+            {"mode":"khgt","tahun":1448,"bulan":[
+              {"bulan":7,"nama_bulan":"Rajab","jumlah_hari":30,"tanggal_mulai":"2026-12-10","status":null}
+            ]}
+        """.trimIndent()
+        val calendar = KhgtCalendar(
+            store = store,
+            fetch = { url ->
+                if ("tanggal=" in url) {
+                    """{"tanggal":"2026-12-12","hijri":{"year":1448,"month":7,"nama_bulan":"Rajab","hari":3}}""".encodeToByteArray()
+                } else {
+                    year.encodeToByteArray()
+                }
+            },
+            now = { 1_000L },
+            scope = backgroundScope,
+        )
+        calendar.ensureSuspend(LocalDate(2026, 12, 13))
+        return calendar
+    }
 
     private suspend fun TestScope.prayerViewModelForLondon(
         store: String,
@@ -463,6 +489,45 @@ class PrayerViewModelTest {
     @Test
     fun casablancaOnCurrentZoneDataAndAutomaticTimeHasNoClockLine() = runTest {
         assertNull(casablancaReady("casa-fine", phoneOffset = 0, setByHand = false).clockWarning)
+    }
+
+    @Test
+    fun thePrayerHeaderUsesKhgtForHisabBeforeAndAfterMaghrib() = runTest {
+        val makassar = GeoLocation(-5.1, 119.4, "Asia/Makassar", "Makassar", "ID")
+        val cache = HijriMonthCache(
+            today = LocalDate(2026, 12, 12),
+            hijriDate = HijriDate(1448, 7, 3),
+            monthStart = LocalDate(2026, 12, 10),
+            monthName = "Rajab",
+            dayOfMonth = 3,
+            metode = "rukyat",
+            skNumber = "D.127/QR/DSY-WI/07/1448",
+            skDate = "10 Dec 2026",
+            pdfUrl = null,
+            warning = null,
+            fetchedAtMillis = 1L,
+        )
+        val khgt = khgtCalendar("header")
+        suspend fun readyAt(now: String, mode: HijriMode): PrayerUiState.Ready {
+            val repo = settings("header-${now.hashCode()}-${mode.name}")
+            repo.setHijriMode(mode)
+            val vm = PrayerViewModel(
+                engine = PrayerTimesEngine(),
+                settings = repo,
+                locationOf = { makassar },
+                now = { Instant.parse(now) },
+                format = EnglishPlatformFormat,
+                hijriCache = flowOf(cache),
+                khgt = khgt,
+            )
+            vm.refresh()
+            return vm.state.first { it is PrayerUiState.Ready } as PrayerUiState.Ready
+        }
+
+        assertEquals("3 Rajab 1448", readyAt("2026-12-12T04:00:00Z", HijriMode.HISAB).hijri)
+        assertEquals("3 Rajab 1448", readyAt("2026-12-12T04:00:00Z", HijriMode.RUKYAT).hijri)
+        assertEquals("4 Rajab 1448", readyAt("2026-12-12T15:44:00Z", HijriMode.HISAB).hijri)
+        assertEquals("4 Rajab 1448", readyAt("2026-12-12T15:44:00Z", HijriMode.RUKYAT).hijri)
     }
 
     @Test

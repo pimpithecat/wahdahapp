@@ -23,6 +23,7 @@ import world.taqwa.app.domain.PrayerStatus
 import world.taqwa.app.domain.TodayState
 import world.taqwa.app.hijri.HijriFormatter
 import world.taqwa.app.hijri.HijriMonthCache
+import world.taqwa.app.hijri.hijriToday
 import world.taqwa.app.hijri.KhgtCalendar
 import world.taqwa.app.hijri.TabularHijriCalendar
 import world.taqwa.app.domain.HijriMode
@@ -281,14 +282,13 @@ class PrayerViewModel(
         val monthCache = if (prefs.hijriMode == HijriMode.RUKYAT) hijriCache.first() else null
         val maghrib = today.times.firstOrNull { it.prayer == Prayer.MAGHRIB }?.instant
         val afterMaghrib = maghrib != null && instant >= maghrib
-        val hijriDay = monthCache?.dayAt(localDate, afterMaghrib)
-        val hijri = hijriDay?.date ?: TabularHijriCalendar.fromGregorian(localDate, afterMaghrib)
-        val hijriWaitingFor = monthCache
-            ?.takeIf { hijriDay?.waitingForNextMonth == true }
-            ?.let { cache ->
-                val next = cache.hijriDate.month % 12 + 1
-                HijriFormatter.monthName(next, UiLanguage.of(format.languageTag()))
-            }
+        val civil = if (afterMaghrib) localDate.plus(1, DateTimeUnit.DAY) else localDate
+        khgt?.ensure(civil)
+        val khgtDay = if (prefs.hijriMode == HijriMode.HISAB) khgt?.dayFor(civil) else null
+        val todayHijri = hijriToday(prefs.hijriMode, localDate, afterMaghrib, monthCache, khgtDay)
+        val hijriWaitingFor = todayHijri.nextMonthNumber?.let {
+            HijriFormatter.monthName(it, UiLanguage.of(format.languageTag()))
+        }
 
         val timeline = TimelineBuilder.build(
             yesterday,
@@ -322,7 +322,7 @@ class PrayerViewModel(
         _state.value = PrayerUiState.Ready(
             location = location,
             cityDisplayName = cachedCityName(location),
-            hijri = HijriFormatter.format(hijri, format),
+            hijri = HijriFormatter.format(todayHijri.date, format),
             hijriWaitingFor = hijriWaitingFor,
             gregorian = format.longDate(localDate),
             today = timeline,
