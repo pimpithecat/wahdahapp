@@ -4,7 +4,9 @@ import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.edit
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.plus
 import okio.Path.Companion.toPath
 import world.taqwa.app.settings.SettingsKeys
 import kotlin.random.Random
@@ -112,6 +114,53 @@ class AwalBulanTest {
         assertEquals(3, day(LocalDate(2026, 12, 11), afterMaghrib = true))  // Fri 22:00
         assertEquals(3, day(LocalDate(2026, 12, 12), afterMaghrib = false)) // Sat 12:00
         assertEquals(4, day(LocalDate(2026, 12, 12), afterMaghrib = true))  // Sat 19:00
+    }
+
+    @Test
+    fun bothModesTurnAtMaghrib() {
+        val cache = assertNotNull(hijriCacheFrom(response("rukyat"), 1L))
+        fun rukyat(date: LocalDate, afterMaghrib: Boolean) = cache.dayAt(date, afterMaghrib).date.day
+        fun hisab(date: LocalDate, afterMaghrib: Boolean) =
+            TabularHijriCalendar.fromGregorian(date, afterMaghrib).day
+
+        // 11 December before Maghrib: Rukyat 2 Rajab; the Kuwaiti tabular calendar is one day
+        // behind the SK and says 1 Rajab. The brief's "Hisab 2" assumes a different calendar;
+        // this project's Hisab source is the tabular Kuwaiti one and is not changed here.
+        assertEquals(2, rukyat(LocalDate(2026, 12, 11), afterMaghrib = false))
+        assertEquals(1, hisab(LocalDate(2026, 12, 11), afterMaghrib = false))
+        assertEquals(3, rukyat(LocalDate(2026, 12, 11), afterMaghrib = true))
+        assertEquals(2, hisab(LocalDate(2026, 12, 11), afterMaghrib = true))
+
+        assertEquals(1, rukyat(LocalDate(2026, 12, 10), afterMaghrib = false))
+        assertEquals(29, hisab(LocalDate(2026, 12, 10), afterMaghrib = false))
+        assertEquals(2, rukyat(LocalDate(2026, 12, 10), afterMaghrib = true))
+        assertEquals(1, hisab(LocalDate(2026, 12, 10), afterMaghrib = true))
+    }
+
+    @Test
+    fun hisabAtMaghribIsTheTabularDateOfTheNextCivilDay() {
+        var date = LocalDate(2026, 1, 1)
+        repeat(400) {
+            val before = TabularHijriCalendar.fromGregorian(date)
+            val after = TabularHijriCalendar.fromGregorian(date, afterMaghrib = true)
+            assertEquals(TabularHijriCalendar.fromGregorian(date.plus(1, DateTimeUnit.DAY)), after)
+            if (before.day == 30) {
+                assertEquals(1, after.day)
+                assertEquals(before.month % 12 + 1, after.month)
+                return
+            }
+            date = date.plus(1, DateTimeUnit.DAY)
+        }
+        error("No 30-day tabular month found in the window")
+    }
+
+    @Test
+    fun noMaghribMeansNoShiftForHisabToo() {
+        val date = LocalDate(2026, 12, 11)
+        assertEquals(
+            TabularHijriCalendar.fromGregorian(date),
+            TabularHijriCalendar.fromGregorian(date, afterMaghrib = false),
+        )
     }
 
     @Test

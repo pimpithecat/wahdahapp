@@ -290,7 +290,7 @@ internal fun hijriDateFor(
     cache: HijriMonthCache?,
     today: LocalDate,
     afterMaghrib: Boolean = false,
-) = hijriDayFor(mode, cache, today, afterMaghrib)?.date ?: TabularHijriCalendar.fromGregorian(today)
+) = hijriDayFor(mode, cache, today, afterMaghrib)?.date ?: TabularHijriCalendar.fromGregorian(today, afterMaghrib)
 
 @Composable
 private fun methodLabel(method: String?): String =

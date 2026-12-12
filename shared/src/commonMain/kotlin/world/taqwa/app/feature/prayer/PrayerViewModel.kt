@@ -280,7 +280,7 @@ class PrayerViewModel(
         val maghrib = today.times.firstOrNull { it.prayer == Prayer.MAGHRIB }?.instant
         val afterMaghrib = maghrib != null && instant >= maghrib
         val hijriDay = monthCache?.dayAt(localDate, afterMaghrib)
-        val hijri = hijriDay?.date ?: TabularHijriCalendar.fromGregorian(localDate)
+        val hijri = hijriDay?.date ?: TabularHijriCalendar.fromGregorian(localDate, afterMaghrib)
         val hijriWaitingFor = monthCache
             ?.takeIf { hijriDay?.waitingForNextMonth == true }
             ?.let { cache ->

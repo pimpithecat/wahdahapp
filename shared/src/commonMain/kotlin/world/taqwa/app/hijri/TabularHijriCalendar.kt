@@ -1,6 +1,8 @@
 package world.taqwa.app.hijri
 
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.plus
 
 data class HijriDate(val year: Int, val month: Int, val day: Int)
 
@@ -23,8 +25,14 @@ object TabularHijriCalendar {
         return (d + (153 * mm + 2) / 5 + 365L * yy + yy / 4 - yy / 100 + yy / 400 - 32045)
     }
 
-    fun fromGregorian(date: LocalDate): HijriDate {
-        val jd = gregorianToJulianDay(date.year, date.monthNumber, date.dayOfMonth)
+    /**
+     * [afterMaghrib] uses the next civil date, because the Hijri day turns at Maghrib for Hisab
+     * exactly as it does for Rukyat. The calendar itself is unchanged; only which civil date is
+     * fed to it changes.
+     */
+    fun fromGregorian(date: LocalDate, afterMaghrib: Boolean = false): HijriDate {
+        val civil = if (afterMaghrib) date.plus(1, DateTimeUnit.DAY) else date
+        val jd = gregorianToJulianDay(civil.year, civil.monthNumber, civil.dayOfMonth)
         val l0 = jd - 1948440L + 10632L
         val n = (l0 - 1) / 10631L
         var l = l0 - 10631L * n + 354L
