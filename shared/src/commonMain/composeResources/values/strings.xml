@@ -872,4 +872,7 @@
     <string name="recitation_auto_download_detail">Downloads the next surah automatically after you finish listening. Wi-Fi only.</string>
     <string name="credit_quran_text_layout">Ayah text layout</string>
     <string name="credit_quran_text_layout_detail">Page and line breaks for the ayah text from the Quranic Universal Library data, via zonetecde/mushaf-layout.</string>
+    <string name="update_available">App update</string>
+    <string name="update_version_available">Version %1$s is available</string>
+    <string name="update_from_store">Update from Play Store</string>
 </resources>

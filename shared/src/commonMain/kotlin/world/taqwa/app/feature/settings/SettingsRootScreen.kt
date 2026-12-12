@@ -56,6 +56,7 @@ import world.taqwa.app.crash.deviceInfoOrUnknown
 import world.taqwa.app.crash.diagnosticLog
 import world.taqwa.app.crash.notificationDiagnosticsOrNone
 import world.taqwa.app.crash.versionLabel
+import world.taqwa.app.update.AppUpdate
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.notifications.canOpenAppLanguageSettings
 import world.taqwa.app.notifications.openAppLanguageSettings
@@ -66,6 +67,7 @@ import world.taqwa.app.design.components.CardDivider
 import world.taqwa.app.design.components.MaterialSymbols
 import world.taqwa.app.design.components.TaqwaCard
 import world.taqwa.app.design.components.TaqwaRow
+import world.taqwa.app.design.components.drawChevron
 import world.taqwa.app.design.components.drawExternalLink
 import world.taqwa.app.design.components.drawMaterialSymbol
 import world.taqwa.app.design.components.drawShare
@@ -81,6 +83,8 @@ import world.taqwa.app.resources.mushaf_assets_downloading
 import world.taqwa.app.resources.recitation_cancel
 import world.taqwa.app.resources.recitation_downloads_delete
 import world.taqwa.app.resources.settings_about
+import world.taqwa.app.resources.update_available
+import world.taqwa.app.resources.update_version_available
 import world.taqwa.app.resources.settings_appearance
 import world.taqwa.app.resources.settings_attribution
 import world.taqwa.app.resources.settings_crash_copy
@@ -368,6 +372,8 @@ fun SettingsRootScreen(
     /** A Mushaf download, extraction or verification is in flight: it must not be deleted. */
     mushafBusy: Boolean = false,
     onDeleteMushaf: () -> Unit = {},
+    update: AppUpdate? = null,
+    onOpenUpdate: (AppUpdate) -> Unit = {},
     onResetSettings: () -> Unit,
 ) {
     // "Off" once the master toggle is off; otherwise how many of the five obligatory prayers
@@ -465,6 +471,10 @@ fun SettingsRootScreen(
         GroupGap()
         SectionLabel(stringResource(Res.string.settings_group_about))
         SettingsCard {
+            update?.let {
+                UpdateAvailableRow(it) { onOpenUpdate(it) }
+                CardDivider()
+            }
             TaqwaRow(
                 stringResource(Res.string.settings_about),
                 value = remember { versionLabel() },
@@ -498,6 +508,31 @@ fun SettingsRootScreen(
             onOther = { confirmDeleteMushaf = false },
             onDismiss = { confirmDeleteMushaf = false },
         )
+    }
+}
+
+/** The one update offer in Settings: brandSoft row, version in the brand colour, chevron. */
+@Composable
+private fun UpdateAvailableRow(update: AppUpdate, onClick: () -> Unit) {
+    val colors = LocalTaqwaColors.current
+    val forward = LocalLayoutDirection.current == LayoutDirection.Ltr
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(colors.primaryContainer)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(Res.string.update_available), style = TaqwaText.rowLabel, color = colors.textPrimary)
+            Text(
+                stringResource(Res.string.update_version_available, update.versionName),
+                style = TaqwaText.caption,
+                color = colors.accent,
+            )
+        }
+        Canvas(Modifier.size(14.dp)) { drawChevron(colors.textTertiary, pointsForward = forward) }
     }
 }
 

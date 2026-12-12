@@ -64,6 +64,7 @@ import world.taqwa.app.resources.adhkar_evening
 import world.taqwa.app.resources.adhkar_morning
 import world.taqwa.app.resources.prayer_pdf_month_label
 import world.taqwa.app.settings.SettingsRepository
+import world.taqwa.app.update.AppUpdate
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Clock
 
@@ -77,6 +78,9 @@ internal fun PrayerRoute(
     navigator: Navigator,
     notificationSettingsState: State<NotificationSettings>,
     exactAlarmsAllowedState: State<Boolean>,
+    updateBanner: AppUpdate?,
+    onOpenUpdate: (AppUpdate) -> Unit,
+    onDismissUpdate: (AppUpdate) -> Unit,
 ) {
     val notificationSettings by notificationSettingsState
     val exactAlarmsAllowed by exactAlarmsAllowedState
@@ -154,6 +158,9 @@ internal fun PrayerRoute(
         onOpenAboutTimes = { navigator.push(Screen.AboutTimes) },
         onMatchMyMosque = { navigator.push(Screen.MatchMyMosque) },
         onAnswerCard = { card -> scope.launch { viewModel.answerOneTimeCard(card) } },
+        updateBanner = updateBanner,
+        onOpenUpdate = onOpenUpdate,
+        onDismissUpdate = onDismissUpdate,
         pdfSupported = SchedulePdfExporter.isSupported,
         pdfMonthLabel = { offset ->
             val ready = state as? PrayerUiState.Ready

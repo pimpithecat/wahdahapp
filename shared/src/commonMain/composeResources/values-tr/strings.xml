@@ -836,4 +836,7 @@
     <string name="recitation_auto_download_detail">Dinleme bitince sonraki sûreyi otomatik indirir. Yalnızca Wi-Fi.</string>
     <string name="credit_quran_text_layout">Ayet metni düzeni</string>
     <string name="credit_quran_text_layout_detail">Ayet metninin sayfa ve satır sonları, Quranic Universal Library verilerinden, zonetecde/mushaf-layout aracılığıyla.</string>
+    <string name="update_available">Uygulama güncellemesi</string>
+    <string name="update_version_available">%1$s sürümü mevcut</string>
+    <string name="update_from_store">Play Store’dan güncelleyin</string>
 </resources>

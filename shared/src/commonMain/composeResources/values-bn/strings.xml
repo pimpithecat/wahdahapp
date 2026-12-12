@@ -822,4 +822,7 @@
     <string name="recitation_auto_download_detail">শোনা শেষ হলে পরের সূরা স্বয়ংক্রিয়ভাবে ডাউনলোড করে। শুধু Wi-Fi।</string>
     <string name="credit_quran_text_layout">আয়াতের পাঠ বিন্যাস</string>
     <string name="credit_quran_text_layout_detail">আয়াতের পাঠের পৃষ্ঠা ও লাইনের বিভাজন Quranic Universal Library-র তথ্য থেকে, zonetecde/mushaf-layout-এর মাধ্যমে।</string>
+    <string name="update_available">অ্যাপ হালনাগাদ</string>
+    <string name="update_version_available">সংস্করণ %1$s পাওয়া যাচ্ছে</string>
+    <string name="update_from_store">Play Store থেকে হালনাগাদ করুন</string>
 </resources>

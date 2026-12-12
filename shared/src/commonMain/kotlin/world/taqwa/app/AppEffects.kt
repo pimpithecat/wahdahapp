@@ -161,6 +161,7 @@ internal fun RecitationLibraryStartUp(
             // ── Hijri month (SK) ─────────────────────────────────────────────────────
             // One bare GET a day, in the same background pass; a failure keeps the last cache.
             runCatching { container.hijriRefresher.refreshIfStale() }
+            runCatching { container.appUpdateChecker.refreshIfStale() }
             // ── end recitation catalogue refresh ────────────────────────────────────
         }
     }

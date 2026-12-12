@@ -817,4 +817,7 @@
     <string name="recitation_auto_download_detail">سننے کے بعد اگلی سورت خودکار ڈاؤن لوڈ کرتا ہے۔ صرف Wi-Fi۔</string>
     <string name="credit_quran_text_layout">آیات کے متن کی ترتیب</string>
     <string name="credit_quran_text_layout_detail">آیات کے متن کے صفحات اور سطروں کی تقسیم Quranic Universal Library کے ڈیٹا سے، zonetecde/mushaf-layout کے ذریعے۔</string>
+    <string name="update_available">ایپ اپ ڈیٹ</string>
+    <string name="update_version_available">ورژن %1$s دستیاب ہے</string>
+    <string name="update_from_store">Play Store سے اپ ڈیٹ کریں</string>
 </resources>

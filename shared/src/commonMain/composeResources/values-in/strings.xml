@@ -811,4 +811,7 @@
     <string name="recitation_auto_download_detail">Mengunduh otomatis surah berikutnya setiap selesai mendengarkan. Hanya lewat Wi-Fi.</string>
     <string name="credit_quran_text_layout">Tata letak teks ayat</string>
     <string name="credit_quran_text_layout_detail">Pembagian halaman dan baris teks ayat dari data Quranic Universal Library melalui zonetecde/mushaf-layout.</string>
+    <string name="update_available">Pembaruan aplikasi</string>
+    <string name="update_version_available">Versi %1$s tersedia</string>
+    <string name="update_from_store">Perbarui dari Play Store</string>
 </resources>

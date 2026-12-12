@@ -845,4 +845,7 @@
     <string name="recitation_auto_download_detail">ينزّل السورة التالية تلقائيًا بعد انتهاء الاستماع. عبر Wi-Fi فقط.</string>
     <string name="credit_quran_text_layout">تخطيط نص الآيات</string>
     <string name="credit_quran_text_layout_detail">فواصل صفحات وأسطر نص الآيات من بيانات المكتبة القرآنية الشاملة عبر zonetecde/mushaf-layout.</string>
+    <string name="update_available">تحديث التطبيق</string>
+    <string name="update_version_available">الإصدار %1$s متاح</string>
+    <string name="update_from_store">حدّث من Play Store</string>
 </resources>

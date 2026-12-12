@@ -71,6 +71,7 @@ import world.taqwa.app.resources.Res
 import world.taqwa.app.resources.prayer_current_location
 import world.taqwa.app.settings.ResolvedCityName
 import world.taqwa.app.settings.SettingsRepository
+import world.taqwa.app.update.AppUpdate
 import kotlin.time.Clock
 import world.taqwa.app.widget.WidgetMirrorRefresher
 import world.taqwa.app.widget.refreshWidgets
@@ -86,6 +87,8 @@ internal fun SettingsRootRoute(
     recitationStateState: State<RecitationState>,
     settings: SettingsRepository,
     container: AppContainer,
+    update: AppUpdate?,
+    onOpenUpdate: (AppUpdate) -> Unit,
 ) {
     val location by locationState
     val cityDisplayName by cityDisplayNameState

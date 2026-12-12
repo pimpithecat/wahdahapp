@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
@@ -24,6 +25,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -32,6 +34,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -69,6 +72,8 @@ import world.taqwa.app.resources.wahdah_tab_prayer
 fun TaqwaTabScaffold(
     current: Tab?,
     onSelect: (Tab) -> Unit,
+    /** A small dot on Settings while an app update is available and not yet acknowledged. */
+    settingsBadge: Boolean = false,
     /**
      * An overlay pinned to the foot of the content, above the tab bar when there is one: the
      * recitation player bar (spec 3a §5.3). It sits here rather than in any screen because it has
@@ -102,7 +107,7 @@ fun TaqwaTabScaffold(
             content()
             Box(Modifier.align(Alignment.BottomCenter)) { bar() }
         }
-        TaqwaTabBar(current, onSelect)
+        TaqwaTabBar(current, onSelect, settingsBadge = settingsBadge)
     }
 }
 
@@ -135,7 +140,12 @@ private val BarHeight = 64.dp
  * tune glyph are all symmetric enough to read the same in either direction.
  */
 @Composable
-fun TaqwaTabBar(current: Tab?, onSelect: (Tab) -> Unit, modifier: Modifier = Modifier) {
+fun TaqwaTabBar(
+    current: Tab?,
+    onSelect: (Tab) -> Unit,
+    modifier: Modifier = Modifier,
+    settingsBadge: Boolean = false,
+) {
     val colors = LocalTaqwaColors.current
     Column(modifier.fillMaxWidth().background(colors.background)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(colors.hairline))
@@ -155,14 +165,19 @@ fun TaqwaTabBar(current: Tab?, onSelect: (Tab) -> Unit, modifier: Modifier = Mod
                 .selectableGroup(),
         ) {
             Tab.entries.forEach { tab ->
-                TabItem(tab, selected = tab == current, onSelect = { onSelect(tab) })
+                TabItem(
+                    tab,
+                    selected = tab == current,
+                    badge = settingsBadge && tab == Tab.SETTINGS,
+                    onSelect = { onSelect(tab) },
+                )
             }
         }
     }
 }
 
 @Composable
-private fun RowScope.TabItem(tab: Tab, selected: Boolean, onSelect: () -> Unit) {
+private fun RowScope.TabItem(tab: Tab, selected: Boolean, badge: Boolean, onSelect: () -> Unit) {
     val colors = LocalTaqwaColors.current
     val tint = if (selected) colors.primary else colors.textSecondary
     Column(
@@ -207,6 +222,16 @@ private fun RowScope.TabItem(tab: Tab, selected: Boolean, onSelect: () -> Unit) 
                 Tab.SETTINGS -> Canvas(Modifier.size(IconSize)) {
                     drawMaterialSymbol(MaterialSymbols.TUNE, tint)
                 }
+            }
+            if (badge) {
+                Box(
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .offset(x = 1.dp, y = (-1).dp)
+                        .size(6.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFFC83400)),
+                )
             }
         }
         Spacer(Modifier.height(4.dp))

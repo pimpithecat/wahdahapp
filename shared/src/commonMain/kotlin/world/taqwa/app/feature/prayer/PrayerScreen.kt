@@ -2,6 +2,7 @@ package world.taqwa.app.feature.prayer
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -31,7 +32,9 @@ import androidx.compose.ui.text.PlaceholderVerticalAlign
 import androidx.compose.ui.unit.em
 import world.taqwa.app.resources.prayer_about_a11y
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -84,6 +87,7 @@ import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TabRootTitleTop
 import world.taqwa.app.design.TaqwaText
+import world.taqwa.app.design.WahdahRadius
 import world.taqwa.app.design.contentWidth
 import world.taqwa.app.design.components.CountdownRing
 import world.taqwa.app.design.components.CountdownRingSize
@@ -97,6 +101,7 @@ import world.taqwa.app.design.components.TaqwaPrimaryButton
 import world.taqwa.app.design.components.TaqwaTextLink
 import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.TimelineRow
+import world.taqwa.app.update.AppUpdate
 import world.taqwa.app.domain.TimelineRowKind
 import world.taqwa.app.feature.common.authorityShortName
 import world.taqwa.app.prayer.engine.method.AsrSchool
@@ -131,6 +136,8 @@ import world.taqwa.app.resources.madhab_standard
 import world.taqwa.app.resources.prayer_a11y_countdown
 import world.taqwa.app.resources.prayer_a11y_countdown_soon
 import world.taqwa.app.resources.hijri_waiting_next
+import world.taqwa.app.resources.update_from_store
+import world.taqwa.app.resources.update_version_available
 import world.taqwa.app.resources.prayer_about_these_times
 import world.taqwa.app.resources.prayer_differ_after
 import world.taqwa.app.resources.prayer_differ_before
@@ -174,6 +181,10 @@ fun PrayerScreen(
     onExportPdf: (Int) -> Unit = {},
     /** The Hijri month the sheet names for an offset; "" when there is nothing to name. */
     pdfMonthLabel: @Composable (Int) -> String = { "" },
+    /** A newer release, when the daily check found one and the banner was not dismissed. */
+    updateBanner: AppUpdate? = null,
+    onOpenUpdate: (AppUpdate) -> Unit = {},
+    onDismissUpdate: (AppUpdate) -> Unit = {},
 ) {
     val colors = LocalTaqwaColors.current
     var pdfSheetOpen by remember { mutableStateOf(false) }
@@ -189,6 +200,9 @@ fun PrayerScreen(
         onExportPdf = onExportPdf,
         onOpenPdfSheet = { pdfSheetOpen = true },
         pdfMonthLabel = pdfMonthLabel,
+        updateBanner = updateBanner,
+        onOpenUpdate = onOpenUpdate,
+        onDismissUpdate = onDismissUpdate,
     )
     Box(Modifier.fillMaxSize().background(colors.background)) {
         when (state) {
@@ -222,6 +236,9 @@ private class ReadyActions(
     val onExportPdf: (Int) -> Unit,
     val onOpenPdfSheet: () -> Unit,
     val pdfMonthLabel: @Composable (Int) -> String,
+    val updateBanner: AppUpdate?,
+    val onOpenUpdate: (AppUpdate) -> Unit,
+    val onDismissUpdate: (AppUpdate) -> Unit,
 )
 
 @Composable
@@ -268,6 +285,10 @@ private fun PortraitBody(
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         Column(Modifier.contentWidth()) {
             CityAndDates(state, actions)
+            actions.updateBanner?.let { update ->
+                Spacer(Modifier.height(12.dp))
+                UpdateBanner(update, onClick = { actions.onOpenUpdate(update) }, onDismiss = { actions.onDismissUpdate(update) })
+            }
 
             // 32 dp here, not 44: CityAndDates already carries 4 dp under its dates, so this puts
             // 36 dp of air above the ring — the same 36 dp that separates its bottom from the
@@ -324,6 +345,10 @@ private fun LandscapeBody(
             verticalArrangement = Arrangement.Center,
         ) {
             CityAndDates(state, actions, horizontalPadding = 0.dp, topPadding = 12.dp)
+            actions.updateBanner?.let { update ->
+                Spacer(Modifier.height(8.dp))
+                UpdateBanner(update, onClick = { actions.onOpenUpdate(update) }, onDismiss = { actions.onDismissUpdate(update) })
+            }
             Spacer(Modifier.height(20.dp))
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Countdown(state, zone, format, diameter = ring)
@@ -635,6 +660,56 @@ private fun Countdown(
  * The times card and the lines under it. There is no source label on the card's edge any more:
  * the ⓘ on the date line and, on a polar day, the latitude note are the way to "About these times".
  */
+/** The slim home banner: one release offer, closed once for that version. */
+@Composable
+private fun UpdateBanner(update: AppUpdate, onClick: () -> Unit, onDismiss: () -> Unit) {
+    val colors = LocalTaqwaColors.current
+    val format = LocalPlatformFormat.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 92.dp)
+            .clip(RoundedCornerShape(WahdahRadius.card))
+            .background(colors.primaryContainer)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onClick,
+            )
+            .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Canvas(Modifier.size(20.dp)) { drawMaterialSymbol(MaterialSymbols.DOWNLOAD, colors.accent) }
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(Res.string.update_version_available, update.versionName),
+                style = TaqwaText.rowLabel.copy(fontSize = 15.sp),
+                color = colors.textPrimary,
+                maxLines = 1,
+            )
+            Text(
+                stringResource(Res.string.update_from_store),
+                style = TaqwaText.caption,
+                color = colors.textSecondary,
+                maxLines = 1,
+            )
+        }
+        Box(
+            Modifier
+                .size(44.dp)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onDismiss,
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            Canvas(Modifier.size(18.dp)) { drawMaterialSymbol(MaterialSymbols.CLOSE, colors.textSecondary) }
+        }
+    }
+}
+
 @Composable
 private fun TimesAndNotes(state: PrayerUiState.Ready, zone: TimeZone, format: PlatformFormat, actions: ReadyActions) {
     Column {

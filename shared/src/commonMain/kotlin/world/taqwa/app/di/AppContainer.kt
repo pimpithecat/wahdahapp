@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.first
 import world.taqwa.app.adhkar.AdhkarSet
 import world.taqwa.app.audio.ClipPlayer
 import world.taqwa.app.crash.diagnosticLog
+import world.taqwa.app.crash.deviceInfo
+import world.taqwa.app.update.AppUpdateChecker
 import world.taqwa.app.feature.recitation.RecitationController
 import world.taqwa.app.feature.recitation.asPort
 import world.taqwa.app.feature.recitation.asRecitationPort
@@ -53,6 +55,10 @@ class AppContainer {
     private val dataStore = createDataStore()
     val settingsRepository = SettingsRepository(dataStore)
     val hijriRefresher = HijriRefresher(dataStore)
+    val appUpdateChecker = AppUpdateChecker(
+        store = dataStore,
+        localVersionCode = deviceInfo().build.toIntOrNull() ?: 0,
+    )
     val bookmarkStore = BookmarkStore(dataStore)
     val tasbeehStore = TasbeehStore(dataStore)
     val adhkarStore: AdhkarStore by lazy { DataStoreAdhkarStore(dataStore) }

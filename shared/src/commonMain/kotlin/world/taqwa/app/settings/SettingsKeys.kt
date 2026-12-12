@@ -207,4 +207,11 @@ internal object SettingsKeys {
      * recitation never opens a socket.
      */
     val RECITATION_ENGAGED = booleanPreferencesKey("recitation_engaged")
+
+    /** The last /v1/app/terbaru answer and the once-a-day attempt gate. */
+    val UPDATE_JSON = stringPreferencesKey("app_update_json")
+    val UPDATE_CHECKED_AT = longPreferencesKey("app_update_checked_at")
+    val UPDATE_LAST_OK = booleanPreferencesKey("app_update_last_ok")
+    val UPDATE_DISMISSED_VERSION = intPreferencesKey("app_update_dismissed_version")
+    val UPDATE_ACKNOWLEDGED_VERSION = intPreferencesKey("app_update_acknowledged_version")
 }

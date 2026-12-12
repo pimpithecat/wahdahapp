@@ -32,6 +32,7 @@ import kotlinx.datetime.toLocalDateTime
 import world.taqwa.app.audio.createSoundPreviewPlayer
 import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaTheme
+import world.taqwa.app.about.AboutLinks
 import world.taqwa.app.design.ThemeMode
 import world.taqwa.app.di.AppContainer
 import world.taqwa.app.domain.GeoLocation
@@ -57,6 +58,7 @@ import world.taqwa.app.nav.Navigator
 import world.taqwa.app.nav.Screen
 import world.taqwa.app.nav.SystemBackHandler
 import world.taqwa.app.nav.Tab
+import world.taqwa.app.update.AppUpdate
 import world.taqwa.app.nav.tabOf
 import world.taqwa.app.notifications.NotificationOnboarding
 import world.taqwa.app.notifications.canScheduleExactAlarms
@@ -326,6 +328,18 @@ fun App(container: AppContainer) {
     // from it comes back to the screen it left from rather than to the recited ayah.
     val platformUriHandler = LocalUriHandler.current
     val uriHandler = remember(platformUriHandler) { ownLinkUriHandler(platformUriHandler) }
+    val updateState by container.appUpdateChecker.state.collectAsState()
+    fun openUpdate(update: AppUpdate) {
+        val links = buildList {
+            if (update.url.contains("play.google.com")) {
+                add("market://details?id=${AboutLinks.PLAY_PACKAGE}")
+            }
+            add(update.url)
+        }
+        for (link in links) {
+            if (runCatching { uriHandler.openUri(link) }.isSuccess) return
+        }
+    }
 
     CompositionLocalProvider(
         LocalLayoutDirection provides layoutDirection,
@@ -377,6 +391,11 @@ fun App(container: AppContainer) {
                 // The bar belongs to the Quran tab (spec §5.3): on Prayer and Settings it is
                 // hidden and playback simply goes on, which is what a media app does when you
                 // leave the screen you started it from.
+                LaunchedEffect(tab, updateState.update?.versionCode) {
+                    if (tab == Tab.SETTINGS) {
+                        updateState.update?.let { container.appUpdateChecker.acknowledge(it.versionCode) }
+                    }
+                }
                 val quranTab = navigator.currentTab == Tab.QURAN
                 // A search belongs to one visit to the Quran tab. It survives the walk into a hit
                 // and back, which never leaves the tab; going to Prayer or Settings ends the
@@ -409,6 +428,7 @@ fun App(container: AppContainer) {
                 TaqwaTabScaffold(
                     tab,
                     navigator::selectTab,
+                    settingsBadge = updateState.badgeVisible,
                     bar = {
                         PlayerBarHost(visible = barShown) {
                             if (bar != null) {
@@ -452,6 +472,11 @@ fun App(container: AppContainer) {
                                 navigator = navigator,
                                 notificationSettingsState = notificationSettingsState,
                                 exactAlarmsAllowedState = exactAlarmsAllowedState,
+                                updateBanner = updateState.update?.takeIf { updateState.bannerVisible },
+                                onOpenUpdate = ::openUpdate,
+                                onDismissUpdate = { update ->
+                                    scope.launch { container.appUpdateChecker.dismiss(update.versionCode) }
+                                },
                             )
                         }
 
@@ -523,6 +548,8 @@ fun App(container: AppContainer) {
                             recitationStateState = recitationStateState,
                             settings = settings,
                             container = container,
+                            update = updateState.update,
+                            onOpenUpdate = ::openUpdate,
                         )
 
                         Screen.RecitationSettings -> {

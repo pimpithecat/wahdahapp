@@ -836,4 +836,7 @@
     <string name="recitation_auto_download_detail">Télécharge la sourate suivante automatiquement après l’écoute. Wi-Fi uniquement.</string>
     <string name="credit_quran_text_layout">Mise en page du texte des versets</string>
     <string name="credit_quran_text_layout_detail">Sauts de page et de ligne du texte des versets, d’après les données de la Quranic Universal Library via zonetecde/mushaf-layout.</string>
+    <string name="update_available">Mise à jour</string>
+    <string name="update_version_available">La version %1$s est disponible</string>
+    <string name="update_from_store">Mettre à jour depuis le Play Store</string>
 </resources>
