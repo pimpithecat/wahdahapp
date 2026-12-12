@@ -67,6 +67,8 @@ herkes için aynıdır. Son yanıt telefonunuzda saklanır; çevrimdışıyken u
 kullanmaya devam eder ve ilk yanıttan önce aritmetik takvime döner. Önbellek karar numarasını,
 tarihini, SK'da yazılı yöntemi, ayın gününü, PDF adresini ve alınma zamanını saklar.
 
+
+Hisab seçilirse uygulama db.markazsunnah.com/v1/hijri/khgt adresinden KHGT ay tablosunu da ister; istek yalnızca bir tarih veya Hicri yıl taşır, konum, ad veya cihaz tarihi taşımaz.
 ## Sesli okuma
 
 Mealin ya da tefsirin her ayetten sonra sesli okunmasını seçerseniz, onu telefonunuzun kendi

@@ -38,6 +38,7 @@ import world.taqwa.app.design.WahdahSpace
 import world.taqwa.app.design.components.TaqwaCard
 import world.taqwa.app.design.components.drawExternalLink
 import world.taqwa.app.domain.HijriMode
+import world.taqwa.app.hijri.HijriDate
 import world.taqwa.app.hijri.HijriDay
 import world.taqwa.app.hijri.HijriFormatter
 import world.taqwa.app.hijri.HijriMonthCache
@@ -63,6 +64,9 @@ import world.taqwa.app.resources.hijri_refreshing
 import world.taqwa.app.resources.hijri_sk_detail
 import world.taqwa.app.resources.hijri_sk_method_unknown
 import world.taqwa.app.resources.hijri_sk_prefix
+import world.taqwa.app.resources.hijri_source_arithmetic
+import world.taqwa.app.resources.hijri_source_khgt
+import world.taqwa.app.resources.hijri_source_khgt_link
 import world.taqwa.app.resources.hijri_source_label
 import world.taqwa.app.resources.hijri_today_label
 import world.taqwa.app.resources.hijri_view_pdf
@@ -79,6 +83,7 @@ internal fun HijriDateScreen(
     cache: HijriMonthCache?,
     today: LocalDate,
     afterMaghrib: Boolean,
+    khgtDate: HijriDate?,
     status: HijriRefreshStatus,
     onMode: (HijriMode) -> Unit,
     onRefresh: () -> Unit,
@@ -87,7 +92,7 @@ internal fun HijriDateScreen(
     val colors = LocalTaqwaColors.current
     val format = LocalPlatformFormat.current
     val day = hijriDayFor(mode, cache, today, afterMaghrib)
-    val displayed = day?.date ?: hijriDateFor(mode, cache, today, afterMaghrib)
+    val displayed = hijriDateFor(mode, cache, today, afterMaghrib, khgtDate)
     SettingsScaffold(stringResource(Res.string.hijri_date_title), onBack) {
         Column(Modifier.padding(horizontal = SettingsGutter)) {
             Spacer(Modifier.height(4.dp))
@@ -156,7 +161,7 @@ internal fun HijriDateScreen(
                 }
             }
         } else {
-            SettingsNote(stringResource(Res.string.hijri_hisab_note))
+            if (khgtDate != null) KhgtSource() else SettingsNote(stringResource(Res.string.hijri_source_arithmetic))
         }
     }
 }
@@ -208,6 +213,31 @@ private fun SourceCard(cache: HijriMonthCache) {
                     Canvas(Modifier.size(16.dp)) { drawExternalLink(colors.textTertiary, forward) }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun KhgtSource() {
+    val colors = LocalTaqwaColors.current
+    val uriHandler = LocalUriHandler.current
+    val forward = LocalLayoutDirection.current == LayoutDirection.Ltr
+    Column(Modifier.padding(horizontal = SettingsGutter)) {
+        SettingsNote(stringResource(Res.string.hijri_source_khgt))
+        Row(
+            Modifier
+                .defaultMinSize(minHeight = 44.dp)
+                .clickable { runCatching { uriHandler.openUri("https://khgt.muhammadiyah.or.id") } },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(Res.string.hijri_source_khgt_link),
+                style = TaqwaText.caption,
+                color = colors.accent,
+                fontWeight = FontWeight.SemiBold,
+            )
+            Spacer(Modifier.width(6.dp))
+            Canvas(Modifier.size(16.dp)) { drawExternalLink(colors.textTertiary, forward) }
         }
     }
 }
@@ -268,11 +298,12 @@ internal fun hijriRowValue(
     cache: HijriMonthCache?,
     today: LocalDate,
     afterMaghrib: Boolean = false,
+    khgtDate: HijriDate? = null,
 ): String {
     val modeLabel = stringResource(
         if (mode == HijriMode.RUKYAT) Res.string.hijri_mode_rukyat_short else Res.string.hijri_mode_hisab,
     )
-    val date = HijriFormatter.format(hijriDateFor(mode, cache, today, afterMaghrib), LocalPlatformFormat.current)
+    val date = HijriFormatter.format(hijriDateFor(mode, cache, today, afterMaghrib, khgtDate), LocalPlatformFormat.current)
     return "$modeLabel · $date"
 }
 
@@ -290,7 +321,11 @@ internal fun hijriDateFor(
     cache: HijriMonthCache?,
     today: LocalDate,
     afterMaghrib: Boolean = false,
-) = hijriDayFor(mode, cache, today, afterMaghrib)?.date ?: TabularHijriCalendar.fromGregorian(today, afterMaghrib)
+    khgtDate: HijriDate? = null,
+) = when (mode) {
+    HijriMode.RUKYAT -> hijriDayFor(mode, cache, today, afterMaghrib)?.date
+    HijriMode.HISAB -> khgtDate
+} ?: TabularHijriCalendar.fromGregorian(today, afterMaghrib)
 
 @Composable
 private fun methodLabel(method: String?): String =

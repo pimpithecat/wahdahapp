@@ -17,6 +17,7 @@ import world.taqwa.app.feature.recitation.asRecitationPort
 import world.taqwa.app.feature.recitation.readAloudPort
 import world.taqwa.app.city.CityRepository
 import world.taqwa.app.hijri.HijriRefresher
+import world.taqwa.app.hijri.KhgtCalendar
 import world.taqwa.app.location.LocationRefresher
 import world.taqwa.app.location.LocationRepository
 import world.taqwa.app.location.createLocationProvider
@@ -55,6 +56,7 @@ class AppContainer {
     private val dataStore = createDataStore()
     val settingsRepository = SettingsRepository(dataStore)
     val hijriRefresher = HijriRefresher(dataStore)
+    val khgtCalendar by lazy { KhgtCalendar(dataStore) }
     val appUpdateChecker = AppUpdateChecker(
         store = dataStore,
         localVersionCode = deviceInfo().build.toIntOrNull() ?: 0,

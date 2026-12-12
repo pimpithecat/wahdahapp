@@ -61,6 +61,8 @@ import world.taqwa.app.resources.credit_quran_layout
 import world.taqwa.app.resources.credit_quran_layout_detail
 import world.taqwa.app.resources.credit_quran_text_layout
 import world.taqwa.app.resources.credit_quran_text_layout_detail
+import world.taqwa.app.resources.credit_khgt
+import world.taqwa.app.resources.credit_khgt_detail
 import world.taqwa.app.resources.credit_quran_text
 import world.taqwa.app.i18n.uiLanguage
 import world.taqwa.app.recitation.Reciter
@@ -153,6 +155,12 @@ private fun credits(translations: List<TranslationInfo>, reciters: List<Reciter>
         category = CreditCategory.QURAN_TEXT,
         detail = stringResource(Res.string.credit_quran_layout_detail),
         source = "files.quran.app",
+    ),
+    Credit(
+        what = stringResource(Res.string.credit_khgt),
+        category = CreditCategory.SOURCES,
+        detail = stringResource(Res.string.credit_khgt_detail),
+        source = "github.com/MTarjihPusat/khgt-hisabmu-js-html-api-300tahun",
     ),
     Credit(
         what = stringResource(Res.string.credit_quran_text_layout),

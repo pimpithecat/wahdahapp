@@ -23,6 +23,7 @@ only on its own terms, or must be replaced. Licence texts that must travel with 
 - **Ayah text typeface**: KFGQPC Uthmanic Script Hafs by the King Fahd Glorious Quran Printing Complex, free to use and distribute unmodified. It is the bundled font for the ayah text, not the printed Mushaf pages.
 - **Madinah Mushaf pages**: page images and ayah coordinates from [files.quran.app](https://files.quran.app) (Madinah Mushaf 1260), used unmodified.
 - **Ayah text layout**: page and line breaks for the ayah text from the Quranic Universal Library data, via [zonetecde/mushaf-layout](https://github.com/zonetecde/mushaf-layout).
+- **KHGT calendar (data)**: [MTarjihPusat/khgt-hisabmu-js-html-api-300tahun](https://github.com/MTarjihPusat/khgt-hisabmu-js-html-api-300tahun), MIT License, Copyright (c) 2026 MTarjihPusat. The app reads the derived table from db.markazsunnah.com/v1/hijri/khgt; the full MIT text is in the app's Attribution screen.
 - **Recitations**: per-ayah recordings from the [Islamic Network](https://alquran.cloud) (`cdn.islamic.network`), licensed to them by the reciters or their estates for free, non-commercial redistribution at the bitrates they publish ([terms](https://alquran.cloud/terms-and-conditions), §IV). Taqwa mirrors them unmodified and at those bitrates on a public GitHub release, and downloads them on demand; no file is re-encoded. Each build also bundles one short preview per reciter (Al-Fatiha 1:1–2, the corpus's own bytes concatenated without re-encoding) so the picker can audition a voice offline. Copyright lies with the reciters, and any of them may ask to be removed — the catalogue is a manifest fetched at runtime, so a withdrawal takes effect without an app update, in the app and in its own Attribution screen alike. The voices carried:
   - Mishary Rashid Alafasy · مشاري راشد العفاسي (64 kbps)
   - Abdul Basit Abdus-Samad · عبد الباسط عبد الصمد (64 kbps)
@@ -54,3 +55,30 @@ only on its own terms, or must be replaced. Licence texts that must travel with 
   > OpenDua dataset v0.0.4 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text and dataset structure are licensed CC BY 4.0. Recitation by Muhammad Jumah for OpenDua. OpenDua makes no ownership claim over the underlying religious texts.
 
   The Quran among the adhkar (Ayat al-Kursi and the three Quls) is read from the Tanzil text above, not from OpenDua. The Bengali, French, Indonesian, Turkish and Urdu translations of the supplications are Taqwa's own, and each language's are shown only once a reader of that language has reviewed them.
+
+## KHGT calendar data licence
+
+The KHGT table is derived from
+[MTarjihPusat/khgt-hisabmu-js-html-api-300tahun](https://github.com/MTarjihPusat/khgt-hisabmu-js-html-api-300tahun).
+
+MIT License
+
+Copyright (c) 2026 MTarjihPusat
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

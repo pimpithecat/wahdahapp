@@ -18,7 +18,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.plus
 import kotlinx.datetime.TimeZone
 import org.jetbrains.compose.resources.stringResource
 import world.taqwa.app.audio.SoundPreviewPlayer
@@ -30,6 +32,7 @@ import world.taqwa.app.domain.GeoLocation
 import world.taqwa.app.domain.HighLatitudePreference
 import world.taqwa.app.domain.LocationSource
 import world.taqwa.app.domain.NotificationSettings
+import world.taqwa.app.domain.HijriMode
 import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.PrayerSettings
 import world.taqwa.app.domain.PrayerSound
@@ -57,6 +60,7 @@ import world.taqwa.app.feature.settings.highLatitudeNeedsCheck
 import world.taqwa.app.feature.settings.timetableName
 import world.taqwa.app.feature.settings.aboutTimesUiState
 import world.taqwa.app.feature.settings.themeDisplayName
+import world.taqwa.app.hijri.KhgtCalendar
 import world.taqwa.app.i18n.ClockFormat
 import world.taqwa.app.i18n.timetableDisplayName
 import world.taqwa.app.location.LocationPermission
@@ -347,6 +351,7 @@ internal fun PrayerTimesSettingsRoute(
     scope: CoroutineScope,
     settings: SettingsRepository,
     container: AppContainer,
+    khgt: KhgtCalendar,
     navigator: Navigator,
 ) {
     val prayerSettings by prayerSettingsState
@@ -369,6 +374,10 @@ internal fun PrayerTimesSettingsRoute(
     // here, whether the stored timetable does, and what is paused.
     val day = location?.let { container.prayerTimesEngine.dayFor(it, today, prayerSettings) }
     val hijriAfterMaghrib = afterMaghrib(location, today, prayerSettings, container)
+    val civil = if (hijriAfterMaghrib) today.plus(1, DateTimeUnit.DAY) else today
+    val khgtDays by khgt.days.collectAsState()
+    LaunchedEffect(civil) { khgt.ensure(civil) }
+    val hijriKhgtDate = if (prayerSettings.hijriMode == HijriMode.HISAB) khgtDays[civil] else null
     PrayerTimesSettingsScreen(
         settings = prayerSettings,
         status = day?.let { TimetableStatus.of(prayerSettings, it) },
@@ -377,6 +386,7 @@ internal fun PrayerTimesSettingsRoute(
         today = today,
         hijriCache = hijriCache,
         hijriAfterMaghrib = hijriAfterMaghrib,
+        hijriKhgtDate = hijriKhgtDate,
         clockFormat = clockFormat,
         // Re-plans the notifications and rewrites the widget mirror, like every write here: the
         // clock format is part of how both are worded.
@@ -410,17 +420,24 @@ internal fun HijriDateRoute(
     scope: CoroutineScope,
     settings: SettingsRepository,
     container: AppContainer,
+    khgt: KhgtCalendar,
     navigator: Navigator,
 ) {
     val prayerSettings by prayerSettingsState
     val location by locationState
     val cache by container.hijriRefresher.cache.collectAsState(initial = null)
     val status by container.hijriRefresher.status.collectAsState()
+    val afterMaghrib = afterMaghrib(location, today, prayerSettings, container)
+    val civil = if (afterMaghrib) today.plus(1, DateTimeUnit.DAY) else today
+    val khgtDays by khgt.days.collectAsState()
+    LaunchedEffect(civil) { khgt.ensure(civil) }
+    val khgtDate = if (prayerSettings.hijriMode == HijriMode.HISAB) khgtDays[civil] else null
     HijriDateScreen(
         mode = prayerSettings.hijriMode,
         cache = cache,
         today = today,
-        afterMaghrib = afterMaghrib(location, today, prayerSettings, container),
+        afterMaghrib = afterMaghrib,
+        khgtDate = khgtDate,
         status = status,
         onMode = {
             scope.launch {

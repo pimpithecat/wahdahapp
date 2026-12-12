@@ -28,6 +28,8 @@ internal object SettingsKeys {
     val HIJRI_API_FETCHED_AT = longPreferencesKey("hijri_api_fetched_at")
     /** The last attempt, success or failure, so a dead host is not retried every foreground. */
     val HIJRI_API_ATTEMPTED_AT = longPreferencesKey("hijri_api_attempted_at")
+    /** The last KHGT month table and its per-year fetch times, for Hisab mode. */
+    val KHGT_CACHE_JSON = stringPreferencesKey("khgt_cache_json")
     val SHOW_SUNRISE = booleanPreferencesKey("show_sunrise")
     /** The derived Duha row; absent means on, so a new install shows Duha. */
     val SHOW_DUHA = booleanPreferencesKey("show_duha")

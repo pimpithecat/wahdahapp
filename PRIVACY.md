@@ -71,6 +71,8 @@ phone; when the app is offline it keeps using that cache, and before the first r
 falls back to the arithmetic calendar. The cache stores the decision's number, its date, the
 method the SK states, the day of the month, the PDF address and when it was fetched.
 
+
+If Hisab is chosen, the app also requests the KHGT month table from db.markazsunnah.com/v1/hijri/khgt; that request carries only a date or a Hijri year, with no location, name or device date.
 ## Read-aloud
 
 If you choose to have the translation or tafsir read aloud after each ayah, your phone's own

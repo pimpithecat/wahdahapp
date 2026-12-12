@@ -77,6 +77,8 @@ avant la première réponse, elle revient au calendrier arithmétique. Le cache 
 de la décision, sa date, la méthode indiquée, le jour du mois, l'adresse du PDF et l'heure de
 la récupération.
 
+
+Si Hisab est choisi, l’application demande aussi la table mensuelle KHGT à db.markazsunnah.com/v1/hijri/khgt ; cette requête ne porte qu’une date ou une année hégirienne, sans position, nom ni date de l’appareil.
 ## Lecture à voix haute
 
 Si vous choisissez de faire lire la traduction ou le tafsir à voix haute après chaque verset,

@@ -75,6 +75,8 @@ ponsel Anda; saat aplikasi offline, cache itu yang dipakai, dan sebelum respons 
 aplikasi kembali ke kalender aritmetika. Cache menyimpan nomor SK, tanggalnya, metode yang
 tertulis di SK, hari ke berapa, alamat PDF, dan waktu pengambilannya.
 
+
+Jika Hisab dipilih, aplikasi juga meminta tabel bulan KHGT dari db.markazsunnah.com/v1/hijri/khgt; permintaan itu hanya membawa tanggal atau tahun Hijriah, tanpa lokasi, nama, atau tanggal perangkat.
 ## Terjemahan dan tafsir yang dibacakan
 
 Jika Anda memilih agar terjemahan atau tafsir dibacakan setelah setiap ayat, yang membacakannya

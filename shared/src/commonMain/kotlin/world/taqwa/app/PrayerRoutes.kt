@@ -103,6 +103,7 @@ internal fun PrayerRoute(
             cityRepository = container.cityRepository,
             format = platformFormat,
             hijriCache = container.hijriRefresher.cache,
+            khgt = container.khgtCalendar,
             // A backfilled country or region can change the timetable (ruling R53).
             onLocationBackfilled = { refreshForNewTimes(container, settings) },
             // A language change swaps the view model; without this the

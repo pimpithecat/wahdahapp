@@ -60,6 +60,7 @@ import world.taqwa.app.domain.HijriMode
 import world.taqwa.app.domain.Prayer
 import world.taqwa.app.domain.PrayerSettings
 import world.taqwa.app.hijri.HijriFormatter
+import world.taqwa.app.hijri.HijriDate
 import world.taqwa.app.hijri.HijriMonthCache
 import world.taqwa.app.hijri.HijriRefreshStatus
 import world.taqwa.app.hijri.TabularHijriCalendar
@@ -155,6 +156,7 @@ fun PrayerTimesSettingsScreen(
     today: LocalDate,
     hijriCache: HijriMonthCache?,
     hijriAfterMaghrib: Boolean,
+    hijriKhgtDate: HijriDate?,
     clockFormat: ClockFormat,
     onClockFormat: (ClockFormat) -> Unit,
     onSchool: (String) -> Unit,
@@ -248,7 +250,7 @@ fun PrayerTimesSettingsScreen(
         SettingsCard {
             TaqwaRow(
                 stringResource(Res.string.hijri_date_title),
-                value = hijriRowValue(settings.hijriMode, hijriCache, today, hijriAfterMaghrib),
+                value = hijriRowValue(settings.hijriMode, hijriCache, today, hijriAfterMaghrib, hijriKhgtDate),
                 onClick = onOpenHijriDate,
                 trailing = {
                     val forward = LocalLayoutDirection.current == LayoutDirection.Ltr

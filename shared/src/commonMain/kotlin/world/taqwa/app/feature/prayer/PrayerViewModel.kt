@@ -23,6 +23,7 @@ import world.taqwa.app.domain.PrayerStatus
 import world.taqwa.app.domain.TodayState
 import world.taqwa.app.hijri.HijriFormatter
 import world.taqwa.app.hijri.HijriMonthCache
+import world.taqwa.app.hijri.KhgtCalendar
 import world.taqwa.app.hijri.TabularHijriCalendar
 import world.taqwa.app.domain.HijriMode
 import world.taqwa.app.i18n.UiLanguage
@@ -167,6 +168,7 @@ class PrayerViewModel(
      * Hisab ignores it entirely.
      */
     private val hijriCache: Flow<HijriMonthCache?> = flowOf(null),
+    private val khgt: KhgtCalendar? = null,
     initialState: PrayerUiState = PrayerUiState.Loading,
 ) {
     private val _state = MutableStateFlow(initialState)

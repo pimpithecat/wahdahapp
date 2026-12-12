@@ -3,7 +3,9 @@ package world.taqwa.app.hijri
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class HijriDate(val year: Int, val month: Int, val day: Int)
 
 /**

@@ -591,6 +591,7 @@ fun App(container: AppContainer) {
                             scope = scope,
                             settings = settings,
                             container = container,
+                            khgt = container.khgtCalendar,
                             navigator = navigator,
                         )
 
@@ -603,6 +604,7 @@ fun App(container: AppContainer) {
                             scope = scope,
                             settings = settings,
                             container = container,
+                            khgt = container.khgtCalendar,
                             navigator = navigator,
                         )
 
