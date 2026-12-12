@@ -5,7 +5,7 @@
 -->
 
 <p align="center">
-  <img src="docs/screenshots/icon.png" width="96" alt="Taqwa app icon: a mihrab arch with an amber dot">
+  <img src="docs/screenshots/icon.png" width="96" alt="WahdahApp icon: the Wahdah Islamiyah mark, the globe with its minaret">
 </p>
 
 <h1 align="center">WahdahApp <small>(fork of Taqwa)</small></h1>
@@ -40,22 +40,23 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/prayer-light.png" width="200" alt="Prayer screen: a countdown ring to Maghrib, the day's five prayer times with Asr current, and the Qibla card">
+  <img src="docs/screenshots/prayer-light.png" width="200" alt="Prayer screen: a ring counting down to Asr, the day's times including Duha with the next prayer highlighted, and the Qibla card">
   &nbsp;
-  <img src="docs/screenshots/mushaf.png" width="200" alt="Mushaf mode: Al-Fatihah on its page, in the Madinah Mushaf typeface">
+  <img src="docs/screenshots/mushaf.png" width="200" alt="Mushaf mode: Al-Fatihah on its Madinah Mushaf page, with the reader bar above it">
   &nbsp;
   <img src="docs/screenshots/recitation.png" width="200" alt="Recitation playing: the current ayah lit, and a player bar with the surah clock">
   &nbsp;
-  <img src="docs/screenshots/prayer-dark.png" width="200" alt="Prayer screen in the dark theme">
+  <img src="docs/screenshots/prayer-dark.png" width="200" alt="Prayer screen in the dark theme, on the deep teal canvas">
 </p>
 
 ---
 
-Taqwa is an Islamic app for Android and iPhone, built from one Kotlin Multiplatform codebase. It does a few things and tries to do them properly: tell you the prayer times where you are, call you to them, point you to Makkah, and carry the Quran with recitation and the morning and evening adhkar. Everything is computed on the phone. There is no server, no sign-in, no analytics and nothing to pay for, now or later.
+WahdahApp is an Islamic app for Android, built from one Kotlin Multiplatform codebase — this repository is the WahdahApp fork of Taqwa. It does a few things and tries to do them properly: tell you the prayer times where you are, call you to them, point you to Makkah, and carry the Quran with recitation and the morning and evening adhkar. Everything is computed on the phone. There is no server, no sign-in, no analytics and nothing to pay for, now or later.
 
 ## What it does
 
 - **Prayer times** for anywhere on Earth, from your location or a bundled offline database of cities. The default, Automatic, follows the timetable the local mosques use: where Taqwa holds that timetable it reproduces it on the phone, and before every release a gate replays every published day it holds, so on every day checked no prayer starts before the published time; where an authority publishes a method but Taqwa has not yet proven it against that authority's timetable it follows the method with a few safety minutes; where mosques follow different timetables it shows each prayer once all have begun it; where no timetable is known it calculates on the safe side. Wherever the times are not a checked timetable, a label set into the top edge of the prayer list says which kind they are (Cautious times, Published method or Calculated by Taqwa), and [How Taqwa checks](https://taqwa.world/prayer-times/how-taqwa-checks/) explains all four kinds. The (i) on the Prayer screen and About these times (which links to Prayer times settings) say whose times they are and how they were checked, and Match my mosque looks for a mosque's timetable from two times on its board. The classic methods (Muslim World League, Umm al-Qura, Egyptian, Karachi, ISNA and more) are still there under Other methods, and so are Hanafi or Standard Asr, high-latitude rules and per-prayer adjustments. Friday's Dhuhr carries a Jumuʿah pill. Times are shown on a 24-hour clock by default, or on a 12-hour one under Settings › Prayer times › Time format. Where a region has changed its clocks, or started keeping one time all year, and the phone has not caught up (or its clock is set by hand), the Prayer screen says the times may be an hour off and how to put it right.
+- **Hijri date.** Two modes, switchable under Settings › Prayer times: **Rukyat**, following the Sharia Board's published decision, or **Hisab**, following KHGT (Majelis Tarjih dan Tajdid PP Muhammadiyah, MIT data). Either way the date turns at **Maghrib** for the chosen city, not at midnight, and the source is named on the Hijri date screen.
 - **A live countdown** to the next prayer, on the Prayer screen and in home-screen widgets on both platforms. The widgets keep counting across prayers without the app being opened.
 - **Adhan.** A notification for each prayer, with a choice per prayer between silence, a clear tone, a takbir, or the opening of the adhan in a choice of three voices. Optional reminder a few minutes before, and an optional notification for Tahajjud when the last third of the night begins. Two more reminders, both off until turned on: an Iqama reminder a chosen number of minutes after each prayer's adhan (each prayer has its own, and there is none on Friday's Dhuhr, as the khutbah comes first), and a Duha reminder each morning, at its best time midway between sunrise and Dhuhr or once its time is in, at least 50 minutes after sunrise.
 - **Qibla compass** corrected to true north, with the great-circle distance to Makkah and honest calibration guidance when the phone's compass needs it, instead of a needle that pretends.
@@ -74,7 +75,7 @@ Taqwa is an Islamic app for Android and iPhone, built from one Kotlin Multiplatf
 ## On your home screen
 
 <p align="center">
-  <img src="docs/screenshots/widgets.png" width="300" alt="Three home-screen widgets on a Samsung phone: a small countdown to the next prayer, a medium one with the countdown and the day's five times, and an ayah card with the Arabic and its translation">
+  <img src="docs/screenshots/widgets.png" width="300" alt="Three home-screen widgets in the app's Deep Teal theme: a small countdown to the next prayer, a medium one with the countdown and the day's five times, and an ayah card with the Arabic and its translation">
 </p>
 
 Three widgets, on Android and iOS: a **small** one with the next prayer and a live countdown, a **medium** one that adds the day's five times, and the **ayah of the day** in the reader's own typeface with its translation. They update on their own, all day, without the app being opened, and their background can follow the system, stay light or dark, or blend into the wallpaper as above. Tapping a prayer widget opens the Prayer screen; tapping the ayah opens that verse in the reader.
@@ -88,7 +89,7 @@ Three widgets, on Android and iOS: a **small** one with the next prayer and a li
   &nbsp;
   <img src="docs/screenshots/reader.png" width="200" alt="The reader: each ayah in the Mushaf typeface with the translation beneath">
   &nbsp;
-  <img src="docs/screenshots/tasbeeh.png" width="200" alt="Tasbeeh at 40 of 100 on the post-prayer set, the dhikr now Alhamdulillah">
+  <img src="docs/screenshots/tasbeeh.png" width="200" alt="Tasbeeh with the salawat preset selected, the Arabic phrase above the counter">
 </p>
 
 <p align="center">
@@ -96,13 +97,13 @@ Three widgets, on Android and iOS: a **small** one with the next prayer and a li
   &nbsp;
   <img src="docs/screenshots/notifications.png" width="200" alt="Notification settings: the master switch, remind-before, the adhan voice, a sound per prayer, and the optional Tahajjud notification">
   &nbsp;
-  <img src="docs/screenshots/about.png" width="200" alt="About Taqwa: version, the privacy model in three lines, and links to the website, the policy, the source and the licence">
+  <img src="docs/screenshots/about.png" width="200" alt="About WahdahApp: version, the privacy model in two lines, and links to the website, the privacy policy, the source and the licence">
   &nbsp;
   <img src="docs/screenshots/reader-dark.png" width="200" alt="The reader in the dark theme">
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/adhkar.png" width="200" alt="The evening adhkar: an ayah in the Mushaf typeface with its translation, and the count">
+  <img src="docs/screenshots/adhkar.png" width="200" alt="The morning adhkar: the ayah in the Mushaf typeface with its translation, and the count">
   &nbsp;
   <img src="docs/screenshots/adhkar-arabic.png" width="200" alt="The evening adhkar under the Arabic interface, the ayah without a translation">
 </p>
@@ -117,7 +118,7 @@ Three widgets, on Android and iOS: a **small** one with the next prayer and a li
   <img src="docs/screenshots/tasbeeh-arabic.png" width="200" alt="Tasbeeh in Arabic, the count in Arabic-Indic digits">
 </p>
 
-All screenshots are from a Samsung Galaxy S23 Ultra running the current build.
+All screenshots are captured from the current build on Android (1080 × 2400).
 
 ## Principles
 
