@@ -120,13 +120,12 @@
     <string name="settings_language">زبان</string>
     <string name="settings_about">WahdahApp کے بارے میں</string>
     <string name="settings_attribution">اعتراف اور لائسنس</string>
-    <string name="settings_rate">WahdahApp کو ریٹ کریں</string>
     <string name="settings_share">WahdahApp شیئر کریں</string>
     <string name="settings_share_message">WahdahApp: نماز کے اوقات، قرآن اور قبلہ۔ مفت، نہ اشتہار، نہ اکاؤنٹ۔</string>
     <string name="settings_not_set">مقرر نہیں</string>
     <string name="settings_notifications_off">بند</string>
     <string name="settings_notifications_on_count">%1$s فعال</string>
-    <string name="settings_version_value">1.3.4</string>
+    <string name="settings_version_value">1.3.19</string>
 
     <!-- «WahdahApp کے بارے میں» کی اسکرین۔ -->
     <string name="about_tagline">مفت، سب کے لیے، ہمیشہ کے لیے۔</string>
@@ -296,9 +295,6 @@
     <string name="madhab_standard">جمہور</string>
     <string name="madhab_hanafi">حنفی</string>
     <string name="prayer_times_hijri_label">ہجری تاریخ</string>
-    <string name="hijri_day_before">ایک دن پہلے</string>
-    <string name="hijri_day_after">ایک دن بعد</string>
-    <string name="hijri_method_note">یہ حسابی WahdahAppم ہے، رؤیتِ ہلال نہیں۔ اس میں امّ القریٰ اور مقامی رؤیتِ ہلال سے ایک دن کا فرق ہو سکتا ہے؛ اپنے علاقے کے مطابق کرنے کے لیے ترمیم استعمال کریں۔</string>
     <string name="prayer_times_show_sunrise">طلوعِ آفتاب دکھائیں</string>
     <string name="prayer_times_show_duha">ضحیٰ دکھائیں</string>
     <string name="adjustments_none">کوئی نہیں</string>
@@ -494,7 +490,6 @@
     <string name="widget_background_frosted_subtitle">نظام کے ویجٹ میٹیریل کو استعمال کرتا ہے۔</string>
     <!-- Qibla screen -->
     <string name="qibla_title">قبلہ</string>
-    <string name="qibla_back">آج</string>
     <string name="qibla_hold_flat">فون کو افقی رکھیں</string>
     <string name="qibla_facing_qibla">آپ قبلہ رخ ہیں</string>
     <string name="qibla_needs_calibrating">قطب نما کو درست کرنے کی ضرورت ہے</string>
@@ -764,8 +759,6 @@
     <string name="settings_reset_body">آپ کا مقام، ترتیبات، محفوظ آیات اور تسبیح کی گنتی حذف ہو جائیں گی، اور ایپ دوبارہ شروع سے چلے گی۔ ڈاؤن لوڈ شدہ تلاوتیں اور مصحف کے صفحات باقی رہیں گے۔</string>
     <string name="crash_copy">رپورٹ نقل کریں</string>
     <string name="crash_copied">رپورٹ نقل ہو گئی</string>
-    <string name="mushaf_assets_download_mobile">موبائل ڈیٹا سے ڈاؤن لوڈ کریں</string>
-    <string name="mushaf_assets_needs_wifi">آپ موبائل ڈیٹا استعمال کر رہے ہیں۔ یہ ڈاؤن لوڈ تقریباً 83 MB ہے۔</string>
     <string name="mushaf_assets_no_connection">انٹرنیٹ کنکشن نہیں ہے۔ منسلک ہو کر دوبارہ کوشش کریں۔</string>
     <string name="mushaf_assets_failed">ڈاؤن لوڈ مکمل نہیں ہوا۔ اپنا کنکشن جانچ کر دوبارہ کوشش کریں۔</string>
     <string name="settings_mushaf">مصحف کے صفحات</string>

@@ -128,13 +128,12 @@
     <string name="settings_language">اللغة</string>
     <string name="settings_about">عن WahdahApp</string>
     <string name="settings_attribution">الإسناد والتراخيص</string>
-    <string name="settings_rate">قيّم WahdahApp</string>
     <string name="settings_share">شارك WahdahApp</string>
     <string name="settings_share_message">WahdahApp: مواقيت الصلاة والقرآن والقبلة. مجاني، بلا إعلانات ولا حساب.</string>
     <string name="settings_not_set">غير محدد</string>
     <string name="settings_notifications_off">معطّلة</string>
     <string name="settings_notifications_on_count">%1$s مُفعّلة</string>
-    <string name="settings_version_value">1.3.4</string>
+    <string name="settings_version_value">1.3.19</string>
 
     <!-- شاشة «عن WahdahApp». الاسم «WahdahApp» يبقى بالحروف اللاتينية كما على الأيقونة. -->
     <string name="about_tagline">مجاني، للجميع، دائمًا.</string>
@@ -312,9 +311,6 @@
     <string name="madhab_standard">الجمهور</string>
     <string name="madhab_hanafi">الحنفي</string>
     <string name="prayer_times_hijri_label">التاريخ الهجري</string>
-    <string name="hijri_day_before">يوم قبل</string>
-    <string name="hijri_day_after">يوم بعد</string>
-    <string name="hijri_method_note">تقويم حسابي لا يعتمد على الرؤية. قد يختلف بيوم عن تقويم أم القرى وعن رؤية الهلال في بلدك؛ استخدم التعديل لتوافق ما يعتمده مجتمعك.</string>
     <string name="prayer_times_show_sunrise">إظهار الشروق</string>
     <string name="prayer_times_show_duha">إظهار الضحى</string>
     <string name="adjustments_none">بدون</string>
@@ -510,7 +506,6 @@
     <string name="widget_background_frosted_subtitle">تستخدم خامة النظام للودجت.</string>
     <!-- Qibla screen (Task 22 sweep) -->
     <string name="qibla_title">القبلة</string>
-    <string name="qibla_back">اليوم</string>
     <string name="qibla_hold_flat">ضع هاتفك بشكل مستوٍ</string>
     <string name="qibla_facing_qibla">أنت باتجاه القبلة</string>
     <string name="qibla_needs_calibrating">البوصلة تحتاج إلى معايرة</string>
@@ -792,8 +787,6 @@
     <string name="settings_reset_body">تُحذف إعداداتك وموقعك وعلاماتك وعدّاد التسبيح، ويبدأ التطبيق من جديد. تبقى التلاوات وصفحات المصحف المنزّلة.</string>
     <string name="crash_copy">نسخ التقرير</string>
     <string name="crash_copied">نُسخ التقرير</string>
-    <string name="mushaf_assets_download_mobile">التنزيل عبر بيانات الجوال</string>
-    <string name="mushaf_assets_needs_wifi">أنت تستخدم بيانات الجوال. حجم هذا التنزيل نحو 83 ميغابايت.</string>
     <string name="mushaf_assets_no_connection">لا يوجد اتصال بالإنترنت. اتصل ثم أعد المحاولة.</string>
     <string name="mushaf_assets_failed">لم يكتمل التنزيل. تحقّق من اتصالك، ثم أعد المحاولة.</string>
     <string name="settings_mushaf">صفحات المصحف</string>

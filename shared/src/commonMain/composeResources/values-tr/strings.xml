@@ -125,13 +125,12 @@
     <string name="settings_language">Dil</string>
     <string name="settings_about">WahdahApp hakkında</string>
     <string name="settings_attribution">Kaynaklar ve lisanslar</string>
-    <string name="settings_rate">WahdahApp’yı değerlendir</string>
     <string name="settings_share">WahdahApp’yı paylaş</string>
     <string name="settings_share_message">WahdahApp: namaz vakitleri, Kur’an ve kıble. Ücretsiz, reklamsız, hesapsız.</string>
     <string name="settings_not_set">Belirlenmedi</string>
     <string name="settings_notifications_off">Kapalı</string>
     <string name="settings_notifications_on_count">%1$s açık</string>
-    <string name="settings_version_value">1.3.4</string>
+    <string name="settings_version_value">1.3.19</string>
 
     <!-- “WahdahApp hakkında” ekranı. Ürün adı, simgede olduğu gibi Latin harfleriyle kalır. -->
     <string name="about_tagline">Ücretsiz, herkes için, kalıcı olarak.</string>
@@ -306,9 +305,6 @@
     <string name="madhab_standard">Standart</string>
     <string name="madhab_hanafi">Hanefi</string>
     <string name="prayer_times_hijri_label">HİCRİ TARİH</string>
-    <string name="hijri_day_before">Bir gün önce</string>
-    <string name="hijri_day_after">Bir gün sonra</string>
-    <string name="hijri_method_note">Rüyete değil hesaba dayanan bir takvim. Ümmü’l-Kura takviminden ve yerel hilal gözleminden bir gün farklı olabilir; cemaatinizle aynı güne getirmek için düzeltmeyi kullanın.</string>
     <string name="prayer_times_show_sunrise">Güneşi göster</string>
     <string name="prayer_times_show_duha">Duha’yı göster</string>
     <string name="adjustments_none">Yok</string>
@@ -504,7 +500,6 @@
     <string name="widget_background_frosted_subtitle">Sistemin widget dokusunu kullanır.</string>
     <!-- Kıble ekranı -->
     <string name="qibla_title">Kıble</string>
-    <string name="qibla_back">Bugün</string>
     <string name="qibla_hold_flat">Telefonunuzu düz tutun</string>
     <string name="qibla_facing_qibla">Kıbleye dönüksünüz</string>
     <string name="qibla_needs_calibrating">Pusulanın kalibre edilmesi gerekiyor</string>
@@ -783,8 +778,6 @@
     <string name="settings_reset_body">Konumunuz, ayarlarınız, yer imleriniz ve tesbih sayaçlarınız silinir ve uygulama baştan başlar. İndirilen tilavetler ve Mushaf sayfaları kalır.</string>
     <string name="crash_copy">Raporu kopyala</string>
     <string name="crash_copied">Rapor kopyalandı</string>
-    <string name="mushaf_assets_download_mobile">Mobil veriyle indir</string>
-    <string name="mushaf_assets_needs_wifi">Mobil veri kullanıyorsunuz. Bu indirme yaklaşık 83 MB.</string>
     <string name="mushaf_assets_no_connection">İnternet bağlantısı yok. Bağlanıp yeniden deneyin.</string>
     <string name="mushaf_assets_failed">İndirme tamamlanmadı. Bağlantınızı denetleyip yeniden deneyin.</string>
     <string name="settings_mushaf">Mushaf sayfaları</string>

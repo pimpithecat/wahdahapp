@@ -124,13 +124,12 @@
     <string name="settings_language">Bahasa</string>
     <string name="settings_about">Tentang WahdahApp</string>
     <string name="settings_attribution">Atribusi &amp; lisensi</string>
-    <string name="settings_rate">Beri nilai WahdahApp</string>
     <string name="settings_share">Bagikan WahdahApp</string>
     <string name="settings_share_message">WahdahApp: waktu salat, Al-Qur’an, dan kiblat. Gratis, tanpa iklan dan tanpa akun.</string>
     <string name="settings_not_set">Belum diatur</string>
     <string name="settings_notifications_off">Nonaktif</string>
     <string name="settings_notifications_on_count">%1$s aktif</string>
-    <string name="settings_version_value">1.3.4</string>
+    <string name="settings_version_value">1.3.19</string>
 
     <!-- Layar «Tentang WahdahApp». Nama «WahdahApp» tetap dalam huruf Latin, seperti pada ikonnya. -->
     <string name="about_tagline">Gratis, untuk semua, selamanya.</string>
@@ -298,9 +297,6 @@
     <string name="madhab_standard">Standar</string>
     <string name="madhab_hanafi">Hanafi</string>
     <string name="prayer_times_hijri_label">TANGGAL HIJRIAH</string>
-    <string name="hijri_day_before">Sehari sebelumnya</string>
-    <string name="hijri_day_after">Sehari sesudahnya</string>
-    <string name="hijri_method_note">Kalender hisab, bukan rukyat. Bisa berbeda sehari dari Ummul Qura dan dari rukyat setempat; gunakan penyesuaian agar cocok dengan yang dipakai di lingkungan Anda.</string>
     <string name="prayer_times_show_sunrise">Tampilkan waktu terbit</string>
     <string name="prayer_times_show_duha">Tampilkan Duha</string>
     <string name="adjustments_none">Tidak ada</string>
@@ -501,7 +497,6 @@
     <string name="widget_background_frosted_subtitle">Memakai material widget bawaan sistem.</string>
     <!-- Qibla screen (Task 22 sweep) -->
     <string name="qibla_title">Kiblat</string>
-    <string name="qibla_back">Hari ini</string>
     <string name="qibla_hold_flat">Pegang ponsel mendatar</string>
     <string name="qibla_facing_qibla">Menghadap kiblat</string>
     <string name="qibla_needs_calibrating">Kompas perlu dikalibrasi</string>
@@ -758,8 +753,6 @@
     <string name="settings_reset_body">Lokasi, pengaturan, penanda, dan hitungan tasbih Anda dihapus, dan aplikasi mulai lagi dari awal. Tilawah dan halaman Mushaf yang sudah diunduh tetap ada.</string>
     <string name="crash_copy">Salin laporan</string>
     <string name="crash_copied">Laporan tersalin</string>
-    <string name="mushaf_assets_download_mobile">Unduh lewat data seluler</string>
-    <string name="mushaf_assets_needs_wifi">Anda sedang memakai data seluler. Unduhan ini sekitar 83 MB.</string>
     <string name="mushaf_assets_no_connection">Tidak ada koneksi internet. Hubungkan dulu, lalu coba lagi.</string>
     <string name="mushaf_assets_failed">Unduhan tidak selesai. Periksa koneksi Anda, lalu coba lagi.</string>
     <string name="settings_mushaf">Halaman Mushaf</string>

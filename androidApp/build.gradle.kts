@@ -67,8 +67,8 @@ android {
         applicationId = "com.wahdahapp.id"
         minSdk = libs.versions.android.minSdk.get().toInt()
         targetSdk = libs.versions.android.targetSdk.get().toInt()
-        versionCode = 57
-        versionName = "1.3.18"
+        versionCode = 58
+        versionName = "1.3.19"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21

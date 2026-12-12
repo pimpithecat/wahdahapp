@@ -1,0 +1,77 @@
+<en-GB>
+Since 1.3.4:
+• Hisab now follows the Muhammadiyah KHGT calendar (MIT data)
+• Rukyat and Hisab dates both turn at Maghrib
+• Duha: 15 minutes after sunrise, explained in the time info
+• Manual downloads may use mobile data by default
+• Quran search survives leaving and returning to the app
+• One tidy Source card for Rukyat and Hisab
+• Duha on the home screen; Mushaf long-press; hideable reader bar
+• Sharing an ayah includes the download link
+</en-GB>
+<id>
+Sejak 1.3.4:
+• Hisab kini memakai kalender KHGT Muhammadiyah (data MIT)
+• Tanggal Hijriah Rukyat dan Hisab berganti saat Maghrib
+• Duha 15 menit setelah terbit, dijelaskan di info waktu
+• Unduh manual boleh lewat data seluler secara default
+• Pencarian Quran tidak hilang saat kembali ke aplikasi
+• Kartu Sumber Rukyat dan Hisab kini seragam
+• Duha di beranda; tekan lama ayat di Mushaf; bar pembaca bisa disembunyikan
+• Bagikan ayat memuat tautan unduh
+</id>
+<ar>
+منذ 1.3.4:
+• الحساب يتبع تقويم KHGT المحمدية (بيانات MIT)
+• التاريخ الهجري للرؤية والحساب يتغير عند المغرب
+• الضحى بعد 15 دقيقة من الشروق، موضح في معلومات الوقت
+• التنزيل اليدوي قد يستخدم بيانات الجوال افتراضيًا
+• بحث القرآن لا يضيع عند العودة إلى التطبيق
+• بطاقة المصدر موحّدة للرؤية والحساب
+• الضحى في الشاشة الرئيسية؛ الضغط المطول في المصحف؛ شريط قارئ قابل للإخفاء
+• مشاركة الآية تتضمن رابط التنزيل
+</ar>
+<bn-BD>
+1.3.4 থেকে:
+• হিসাব এখন মুহাম্মাদিয়ার KHGT ক্যালেন্ডার অনুসরণ করে (MIT ডেটা)
+• রুকইয়াত ও হিসাব—দুটোরই হিজরি তারিখ মাগরিবে বদলায়
+• দুহা সূর্যোদয়ের ১৫ মিনিট পরে, সময়ের তথ্যে ব্যাখ্যা করা
+• ম্যানুয়াল ডাউনলোড ডিফল্টে মোবাইল ডেটা ব্যবহার করতে পারে
+• অ্যাপে ফিরে এলে কুরআন অনুসন্ধান হারায় না
+• রুকইয়াত ও হিসাবের জন্য একই সোর্স কার্ড
+• হোমে দুহা; মুসহাফে দীর্ঘ চাপ; রিডার বার লুকানো যায়
+• আয়াত শেয়ারে ডাউনলোড লিংক
+</bn-BD>
+<fr-FR>
+Depuis la 1.3.4 :
+• Hisab suit le calendrier KHGT Muhammadiyah (données MIT)
+• Les dates Rukyat et Hisab changent toutes deux au Maghrib
+• Duha : 15 minutes après le lever, expliqué dans les infos d'heure
+• Téléchargements manuels : données mobiles par défaut
+• La recherche du Coran survit au retour dans l'app
+• Carte Source unique pour Rukyat et Hisab
+• Duha sur l'accueil ; appui long dans le Moushaf ; barre de lecture masquable
+• Partage d'un verset avec lien de téléchargement
+</fr-FR>
+<tr-TR>
+1.3.4'ten beri:
+• Hisab artık Muhammadiyah KHGT takvimini kullanır (MIT verisi)
+• Rukyat ve Hisab tarihleri Maghrib'te birlikte değişir
+• Duha, gün doğumundan 15 dakika sonra; saat bilgisinde açıklanır
+• Elle indirmeler varsayılan olarak mobil veriyi kullanabilir
+• Kur'an araması uygulamaya dönünce kaybolmaz
+• Rukyat ve Hisab için tek düzenli Kaynak kartı
+• Ana ekranda Duha; Mushaf'ta uzun basma; gizlenebilir okuyucu çubuğu
+• Ayet paylaşımı indirme bağlantısını içerir
+</tr-TR>
+<ur>
+1.3.4 سے:
+• حساب اب محمدیہ کے KHGT کیلنڈر پر (MIT ڈیٹا)
+• رؤیت اور حساب دونوں کی ہجری تاریخ مغرب پر بدلتی ہے
+• چاشت طلوع آفتاب کے 15 منٹ بعد؛ وقت کی معلومات میں وضاحت
+• دستی ڈاؤن لوڈ ڈیفالٹ میں موبائل ڈیٹا استعمال کر سکتے ہیں
+• ایپ میں واپس آنے پر قرآن کی تلاش ضائع نہیں ہوتی
+• رؤیت اور حساب کے لیے ایک ہی سورس کارڈ
+• ہوم پر چاشت؛ مصحف میں دیر تک دبائیں؛ ریڈر بار چھپائی جا سکتی ہے
+• آیت شیئر میں ڈاؤن لوڈ لنک شامل
+</ur>

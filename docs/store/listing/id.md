@@ -1,7 +1,7 @@
 # Store listing — Bahasa Indonesia (id)
 
 Fields are the stores' own; the limits are in brackets and `tools/store-listing-check.py`
-enforces them. Copy each block into the console as it is. Updated for 1.3.16 (55).
+enforces them. Copy each block into the console as it is. Updated for 1.3.19 (58).
 
 ## Google Play
 
@@ -31,13 +31,14 @@ Dikembangkan dengan memanfaatkan karya dan sumber terbuka dari Taqwa (Mohamed Ab
 
 ### Release notes (500)
 Sejak 1.3.4:
-• Jadwal Duha di beranda (bisa dimatikan)
-• Tanggal Hijriah berganti saat Maghrib sesuai Dewan Syariah Wahdah Islamiyah; Hisab tetap ada
-• Mushaf: tekan lama ayat untuk aksi ayat
-• Bar pembaca bisa disembunyikan; tab Surah/Juz/Penanda tetap
-• Terjemahan Indonesia di atas, ikut bahasa sampai dipilih
-• Bagikan ayat memuat tautan unduh; logo dan tampilan awal baru
-• Unduh otomatis surah berikutnya nonaktif; unduhan latar bisa dibatalkan dari notifikasi
+• Hisab kini memakai kalender KHGT Muhammadiyah (data MIT)
+• Tanggal Hijriah Rukyat dan Hisab berganti saat Maghrib
+• Duha 15 menit setelah terbit, dijelaskan di info waktu
+• Unduh manual boleh lewat data seluler secara default
+• Pencarian Quran tidak hilang saat kembali ke aplikasi
+• Kartu Sumber Rukyat dan Hisab kini seragam
+• Duha di beranda; tekan lama ayat di Mushaf; bar pembaca bisa disembunyikan
+• Bagikan ayat memuat tautan unduh
 
 ### Name (30)
 WahdahApp: Salat & Qur’an
@@ -56,10 +57,11 @@ sholat,shalat,jadwal,waktu,adzan,alquran,murottal,tilawah,dzikir,mushaf,pdf,masj
 
 ### What's new (4000)
 Sejak 1.3.4:
-• Jadwal Duha di beranda (bisa dimatikan)
-• Tanggal Hijriah berganti saat Maghrib sesuai Dewan Syariah Wahdah Islamiyah; Hisab tetap ada
-• Mushaf: tekan lama ayat untuk aksi ayat
-• Bar pembaca bisa disembunyikan; tab Surah/Juz/Penanda tetap
-• Terjemahan Indonesia di atas, ikut bahasa sampai dipilih
-• Bagikan ayat memuat tautan unduh; logo dan tampilan awal baru
-• Unduh otomatis surah berikutnya nonaktif; unduhan latar bisa dibatalkan dari notifikasi
+• Hisab kini memakai kalender KHGT Muhammadiyah (data MIT)
+• Tanggal Hijriah Rukyat dan Hisab berganti saat Maghrib
+• Duha 15 menit setelah terbit, dijelaskan di info waktu
+• Unduh manual boleh lewat data seluler secara default
+• Pencarian Quran tidak hilang saat kembali ke aplikasi
+• Kartu Sumber Rukyat dan Hisab kini seragam
+• Duha di beranda; tekan lama ayat di Mushaf; bar pembaca bisa disembunyikan
+• Bagikan ayat memuat tautan unduh

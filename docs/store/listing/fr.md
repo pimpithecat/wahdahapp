@@ -31,13 +31,14 @@ Développée à partir des ressources et du travail open source de Taqwa (Mohame
 
 ### Release notes (500)
 Depuis la 1.3.4 :
-• Horaires du Duha sur l'accueil (désactivables)
-• Date hégirienne change au Maghrib selon le Conseil de la charia ; Hisab disponible
-• Moushaf : appui long sur un verset pour ses actions
-• Barre de lecture masquable ; Sourate/Juz/Signets restent en place
-• Traduction indonésienne en tête, suit la langue de l'app jusqu'au choix
-• Partage d'un verset avec lien ; nouveau logo et écran de départ
-• Auto-téléchargement de la sourate suivante désactivé ; annulable par notification
+• Hisab suit le calendrier KHGT Muhammadiyah (données MIT)
+• Les dates Rukyat et Hisab changent toutes deux au Maghrib
+• Duha : 15 minutes après le lever, expliqué dans les infos d'heure
+• Téléchargements manuels : données mobiles par défaut
+• La recherche du Coran survit au retour dans l'app
+• Carte Source unique pour Rukyat et Hisab
+• Duha sur l'accueil ; appui long dans le Moushaf ; barre de lecture masquable
+• Partage d'un verset avec lien de téléchargement
 
 ### Name (30)
 WahdahApp : Prière & Coran
@@ -56,10 +57,11 @@ horaires,salat,azan,quran,mushaf,pdf,islam,musulman,récitation,chapelet,dhikr,r
 
 ### What's new (4000)
 Depuis la 1.3.4 :
-• Horaires du Duha sur l'accueil (désactivables)
-• Date hégirienne change au Maghrib selon le Conseil de la charia ; Hisab disponible
-• Moushaf : appui long sur un verset pour ses actions
-• Barre de lecture masquable ; Sourate/Juz/Signets restent en place
-• Traduction indonésienne en tête, suit la langue de l'app jusqu'au choix
-• Partage d'un verset avec lien ; nouveau logo et écran de départ
-• Auto-téléchargement de la sourate suivante désactivé ; annulable par notification
+• Hisab suit le calendrier KHGT Muhammadiyah (données MIT)
+• Les dates Rukyat et Hisab changent toutes deux au Maghrib
+• Duha : 15 minutes après le lever, expliqué dans les infos d'heure
+• Téléchargements manuels : données mobiles par défaut
+• La recherche du Coran survit au retour dans l'app
+• Carte Source unique pour Rukyat et Hisab
+• Duha sur l'accueil ; appui long dans le Moushaf ; barre de lecture masquable
+• Partage d'un verset avec lien de téléchargement

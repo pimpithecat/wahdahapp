@@ -123,13 +123,12 @@
     <string name="settings_language">Langue</string>
     <string name="settings_about">À propos de WahdahApp</string>
     <string name="settings_attribution">Attributions et licences</string>
-    <string name="settings_rate">Noter WahdahApp</string>
     <string name="settings_share">Partager WahdahApp</string>
     <string name="settings_share_message">WahdahApp : les horaires de prière, le Coran et la qibla. Gratuite, sans publicité ni compte.</string>
     <string name="settings_not_set">Non définie</string>
     <string name="settings_notifications_off">Désactivées</string>
     <string name="settings_notifications_on_count">%1$s activées</string>
-    <string name="settings_version_value">1.3.4</string>
+    <string name="settings_version_value">1.3.19</string>
 
     <!-- About screen (privacy spec §6). "WahdahApp" is the product name and stays in Latin script in
          every locale, as on the icon. -->
@@ -305,9 +304,6 @@
     <string name="madhab_standard">Standard</string>
     <string name="madhab_hanafi">Hanafite</string>
     <string name="prayer_times_hijri_label">DATE HÉGIRIENNE</string>
-    <string name="hijri_day_before">Un jour avant</string>
-    <string name="hijri_day_after">Un jour après</string>
-    <string name="hijri_method_note">Un calendrier arithmétique, non fondé sur l’observation. Il peut différer d’un jour de celui d’Oumm al-Qoura et de l’observation locale du croissant ; utilisez l’ajustement pour suivre votre communauté.</string>
     <string name="prayer_times_show_sunrise">Afficher le lever du soleil</string>
     <string name="prayer_times_show_duha">Afficher le Duha</string>
     <string name="adjustments_none">Aucun</string>
@@ -504,7 +500,6 @@
     <!-- Qibla screen (Task 22 sweep: qibla_no_sensor_title/body above already matched this
          screen's copy verbatim and are reused there; everything else needed its own string. -->
     <string name="qibla_title">Qibla</string>
-    <string name="qibla_back">Aujourd’hui</string>
     <string name="qibla_hold_flat">Tenez votre téléphone à plat</string>
     <string name="qibla_facing_qibla">Face à la qibla</string>
     <string name="qibla_needs_calibrating">La boussole doit être calibrée</string>
@@ -783,8 +778,6 @@
     <string name="settings_reset_body">Votre position, vos réglages, vos signets et vos compteurs de tasbih sont supprimés, et l’application repart de zéro. Les récitations et les pages du Moushaf téléchargées restent.</string>
     <string name="crash_copy">Copier le rapport</string>
     <string name="crash_copied">Rapport copié</string>
-    <string name="mushaf_assets_download_mobile">Télécharger via les données mobiles</string>
-    <string name="mushaf_assets_needs_wifi">Vous êtes sur données mobiles. Ce téléchargement fait environ 83 Mo.</string>
     <string name="mushaf_assets_no_connection">Pas de connexion Internet. Connectez-vous, puis réessayez.</string>
     <string name="mushaf_assets_failed">Le téléchargement ne s’est pas terminé. Vérifiez votre connexion, puis réessayez.</string>
     <string name="settings_mushaf">Pages du Moushaf</string>

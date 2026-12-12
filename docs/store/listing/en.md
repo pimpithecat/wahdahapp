@@ -1,7 +1,7 @@
 # Store listing — English (en-GB, the primary language)
 
 Fields are the stores' own; the limits are in brackets and `tools/store-listing-check.py`
-enforces them. Copy each block into the console as it is. Updated for 1.3.16 (55).
+enforces them. Copy each block into the console as it is. Updated for 1.3.19 (58).
 
 ## Google Play
 
@@ -31,13 +31,14 @@ Built with open resources and contributions from Taqwa (Mohamed Abulgasem), Tanz
 
 ### Release notes (500)
 Since 1.3.4:
-• Duha time on the home screen (can be turned off)
-• Hijri date turns at Maghrib per the Wahdah Islamiyah Sharia Board; Hisab stays
-• Mushaf: hold an ayah for its actions
-• The reader bar can hide; Surah/Juz/Bookmarks tabs stay put
-• Indonesian translation first, follows the app language until chosen
-• Sharing an ayah includes the download link; new logo and launch screen
-• Next-surah auto-download off by default; background downloads can be cancelled from the notification
+• Hisab now follows the Muhammadiyah KHGT calendar (MIT data)
+• Rukyat and Hisab dates both turn at Maghrib
+• Duha: 15 minutes after sunrise, explained in the time info
+• Manual downloads may use mobile data by default
+• Quran search survives leaving and returning to the app
+• One tidy Source card for Rukyat and Hisab
+• Duha on the home screen; Mushaf long-press; hideable reader bar
+• Sharing an ayah includes the download link
 
 ### Name (30)
 WahdahApp: Prayer & Quran
@@ -56,10 +57,11 @@ times,salah,salat,azan,athan,koran,islam,recitation,tasbih,mushaf,pdf,dhikr,rama
 
 ### What's new (4000)
 Since 1.3.4:
-• Duha time on the home screen (can be turned off)
-• Hijri date turns at Maghrib per the Wahdah Islamiyah Sharia Board; Hisab stays
-• Mushaf: hold an ayah for its actions
-• The reader bar can hide; Surah/Juz/Bookmarks tabs stay put
-• Indonesian translation first, follows the app language until chosen
-• Sharing an ayah includes the download link; new logo and launch screen
-• Next-surah auto-download off by default; background downloads can be cancelled from the notification
+• Hisab now follows the Muhammadiyah KHGT calendar (MIT data)
+• Rukyat and Hisab dates both turn at Maghrib
+• Duha: 15 minutes after sunrise, explained in the time info
+• Manual downloads may use mobile data by default
+• Quran search survives leaving and returning to the app
+• One tidy Source card for Rukyat and Hisab
+• Duha on the home screen; Mushaf long-press; hideable reader bar
+• Sharing an ayah includes the download link

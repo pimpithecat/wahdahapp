@@ -171,13 +171,12 @@
     <string name="settings_diagnostics_copy">Copy diagnostic log</string>
     <string name="settings_reset">Reset all settings</string>
     <string name="settings_reset_body">Your location, settings, bookmarks and tasbeeh counts are removed, and the app starts again from the beginning. Downloaded recitations and Mushaf pages stay.</string>
-    <string name="settings_rate">Rate WahdahApp</string>
     <string name="settings_share">Share WahdahApp</string>
     <string name="settings_share_message">WahdahApp: prayer times, the Quran and the Qibla. Free, with no ads and no account.</string>
     <string name="settings_not_set">Not set</string>
     <string name="settings_notifications_off">Off</string>
     <string name="settings_notifications_on_count">%1$s on</string>
-    <string name="settings_version_value">1.3.4</string>
+    <string name="settings_version_value">1.3.19</string>
 
     <!-- About screen (privacy spec §6). "WahdahApp" is the product name and stays in Latin script in
          both locales, as on the icon. -->
@@ -359,9 +358,6 @@
     <string name="madhab_standard">Standard</string>
     <string name="madhab_hanafi">Hanafi</string>
     <string name="prayer_times_hijri_label">HIJRI DATE</string>
-    <string name="hijri_day_before">A day earlier</string>
-    <string name="hijri_day_after">A day later</string>
-    <string name="hijri_method_note">An arithmetic calendar, not a sighting. It can differ by a day from Umm al-Qura and from your local moonsighting; use the adjustment to match your community.</string>
     <string name="prayer_times_show_sunrise">Show sunrise</string>
     <string name="prayer_times_show_duha">Show Duha</string>
     <string name="adjustments_none">None</string>
@@ -572,7 +568,6 @@
     <!-- Qibla screen (Task 22 sweep: qibla_no_sensor_title/body above already matched this
          screen's copy verbatim and are reused there; everything else needed its own string. -->
     <string name="qibla_title">Qibla</string>
-    <string name="qibla_back">Today</string>
     <string name="qibla_hold_flat">Hold your phone flat</string>
     <string name="qibla_facing_qibla">Facing qibla</string>
     <string name="qibla_needs_calibrating">Compass needs calibrating</string>
@@ -626,8 +621,6 @@
     <string name="mushaf_assets_body_short">Downloaded once, then it opens offline. About 83 MB.</string>
     <string name="mushaf_assets_quota_note">Mobile data · about 83 MB.</string>
     <string name="mushaf_assets_download">Download now</string>
-    <string name="mushaf_assets_download_mobile">Download using mobile data</string>
-    <string name="mushaf_assets_needs_wifi">You're on mobile data. This download is about 83 MB.</string>
     <string name="mushaf_assets_no_connection">No internet connection. Connect, then try again.</string>
     <string name="mushaf_assets_failed">The download did not finish. Check your connection, then try again.</string>
     <string name="mushaf_assets_downloading">Downloading the Mushaf…</string>

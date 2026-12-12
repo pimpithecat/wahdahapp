@@ -31,13 +31,14 @@ Taqwa (Mohamed Abulgasem), Tanzil, OpenDua ve Islamic Network’ün açık kayna
 
 ### Release notes (500)
 1.3.4'ten beri:
-• Ana ekranda Duha vakti (kapatılabilir)
-• Hicri tarih Maghrib'te Wahdah İslamiyye Şeriat Kurulu'na göre değişir; Hisab mevcut
-• Mushaf: bir ayetin işlemleri için uzun basın
-• Okuyucu çubuğu gizlenebilir; Sûre/Cüz/Yer imleri yerinde kalır
-• Endonezce çeviri ilk sırada, seçene kadar uygulama dilini izler
-• Ayet paylaşımında indirme bağlantısı var; yeni logo ve açılış ekranı
-• Sonraki sûrenin otomatik indirmesi kapalı; arka plan indirmeleri bildirimden iptal edilebilir
+• Hisab artık Muhammadiyah KHGT takvimini kullanır (MIT verisi)
+• Rukyat ve Hisab tarihleri Maghrib'te birlikte değişir
+• Duha, gün doğumundan 15 dakika sonra; saat bilgisinde açıklanır
+• Elle indirmeler varsayılan olarak mobil veriyi kullanabilir
+• Kur'an araması uygulamaya dönünce kaybolmaz
+• Rukyat ve Hisab için tek düzenli Kaynak kartı
+• Ana ekranda Duha; Mushaf'ta uzun basma; gizlenebilir okuyucu çubuğu
+• Ayet paylaşımı indirme bağlantısını içerir
 
 ### Name (30)
 WahdahApp: Namaz & Kur’an
@@ -56,10 +57,11 @@ kuran,vakitleri,vakti,tilavet,meal,mushaf,pdf,tesbih,zikir,ramazan,imsakiye,isla
 
 ### What's new (4000)
 1.3.4'ten beri:
-• Ana ekranda Duha vakti (kapatılabilir)
-• Hicri tarih Maghrib'te Wahdah İslamiyye Şeriat Kurulu'na göre değişir; Hisab mevcut
-• Mushaf: bir ayetin işlemleri için uzun basın
-• Okuyucu çubuğu gizlenebilir; Sûre/Cüz/Yer imleri yerinde kalır
-• Endonezce çeviri ilk sırada, seçene kadar uygulama dilini izler
-• Ayet paylaşımında indirme bağlantısı var; yeni logo ve açılış ekranı
-• Sonraki sûrenin otomatik indirmesi kapalı; arka plan indirmeleri bildirimden iptal edilebilir
+• Hisab artık Muhammadiyah KHGT takvimini kullanır (MIT verisi)
+• Rukyat ve Hisab tarihleri Maghrib'te birlikte değişir
+• Duha, gün doğumundan 15 dakika sonra; saat bilgisinde açıklanır
+• Elle indirmeler varsayılan olarak mobil veriyi kullanabilir
+• Kur'an araması uygulamaya dönünce kaybolmaz
+• Rukyat ve Hisab için tek düzenli Kaynak kartı
+• Ana ekranda Duha; Mushaf'ta uzun basma; gizlenebilir okuyucu çubuğu
+• Ayet paylaşımı indirme bağlantısını içerir
