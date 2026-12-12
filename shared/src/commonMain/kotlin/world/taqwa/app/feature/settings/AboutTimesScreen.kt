@@ -38,6 +38,7 @@ import world.taqwa.app.i18n.isolatedClock
 import world.taqwa.app.i18n.localizedPrayerName
 import world.taqwa.app.i18n.schoolDisplayName
 import world.taqwa.app.i18n.uiLanguage
+import world.taqwa.app.prayer.DuhaTimes
 import world.taqwa.app.prayer.engine.DayPipeline
 import world.taqwa.app.prayer.engine.EngineDay
 import world.taqwa.app.prayer.engine.EngineSettings
@@ -66,6 +67,7 @@ import world.taqwa.app.resources.about_asr_unknown
 import world.taqwa.app.resources.about_authority_method_title
 import world.taqwa.app.resources.about_authority_unchecked_body
 import world.taqwa.app.resources.about_calculated_body
+import world.taqwa.app.resources.about_duha_rule
 import world.taqwa.app.resources.about_wahdah_method_body
 import world.taqwa.app.resources.about_cautious_body
 import world.taqwa.app.resources.about_cautious_checked
@@ -505,13 +507,17 @@ private fun CalculatedContent(state: AboutTimesUiState.Calculated, cityLabel: St
         if (wahdah) stringResource(Res.string.prayer_whose_wahdah_title) else stringResource(Res.string.timetable_calculated),
     )
     val description = if (method != null) methodDescription(method, format) else ""
-    SectionBody(
-        if (wahdah) {
-            stringResource(Res.string.about_wahdah_method_body, cityLabel, description)
-        } else {
-            stringResource(Res.string.about_calculated_body, cityLabel, description)
-        },
+    val body = if (wahdah) {
+        stringResource(Res.string.about_wahdah_method_body, cityLabel, description)
+    } else {
+        stringResource(Res.string.about_calculated_body, cityLabel, description)
+    }
+    val duha = stringResource(
+        Res.string.about_duha_rule,
+        format.localizedDigits(DuhaTimes.AFTER_SUNRISE.inWholeMinutes.toInt()),
+        formatAngle(DuhaTimes.START_ALTITUDE_DEG, format),
     )
+    SectionBody("$body $duha")
 }
 
 /**

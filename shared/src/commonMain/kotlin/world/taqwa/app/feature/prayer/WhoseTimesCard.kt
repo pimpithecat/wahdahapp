@@ -50,7 +50,9 @@ import world.taqwa.app.design.LocalTaqwaColors
 import world.taqwa.app.design.TaqwaText
 import world.taqwa.app.design.components.drawChevron
 import world.taqwa.app.feature.common.authorityShortName
+import world.taqwa.app.i18n.LocalPlatformFormat
 import world.taqwa.app.i18n.isolated
+import world.taqwa.app.prayer.DuhaTimes
 import world.taqwa.app.prayer.engine.EngineDay
 import world.taqwa.app.prayer.engine.registry.EntryClass
 import world.taqwa.app.resources.Res
@@ -66,6 +68,7 @@ import world.taqwa.app.resources.prayer_whose_wahdah_body
 import world.taqwa.app.resources.prayer_whose_wahdah_title
 import world.taqwa.app.resources.prayer_whose_cautious_body
 import world.taqwa.app.resources.prayer_whose_checked_body
+import world.taqwa.app.resources.prayer_whose_duha
 import world.taqwa.app.resources.prayer_whose_checked_title
 import world.taqwa.app.resources.prayer_whose_unchecked_body
 import world.taqwa.app.resources.prayer_whose_unchecked_title
@@ -111,7 +114,8 @@ private fun whoseSentence(whose: WhoseTimes, place: String): String {
         EntryClass.C -> stringResource(Res.string.prayer_whose_cautious_body)
         EntryClass.D_AUTHORITY -> stringResource(Res.string.prayer_whose_unchecked_body, name, isolated(place))
         EntryClass.D_NONE -> if (whose.shortNameKey == "method_wahdah_islamiyah") {
-            stringResource(Res.string.prayer_whose_wahdah_body)
+            val minutes = LocalPlatformFormat.current.localizedDigits(DuhaTimes.AFTER_SUNRISE.inWholeMinutes.toInt())
+            stringResource(Res.string.prayer_whose_wahdah_body) + " · " + stringResource(Res.string.prayer_whose_duha, minutes)
         } else {
             stringResource(Res.string.prayer_whose_calculated_body)
         }
