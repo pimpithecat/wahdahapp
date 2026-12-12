@@ -66,6 +66,7 @@ import world.taqwa.app.resources.hijri_sk_method_unknown
 import world.taqwa.app.resources.hijri_sk_prefix
 import world.taqwa.app.resources.hijri_source_arithmetic
 import world.taqwa.app.resources.hijri_source_khgt
+import world.taqwa.app.resources.hijri_source_khgt_body
 import world.taqwa.app.resources.hijri_source_khgt_link
 import world.taqwa.app.resources.hijri_source_label
 import world.taqwa.app.resources.hijri_today_label
@@ -133,7 +134,7 @@ internal fun HijriDateScreen(
             } else {
                 SourceCard(cache)
             }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(16.dp))
             RefreshLine(cache, status, onRefresh)
             if (todayHijri.needsRefresh) {
                 Spacer(Modifier.height(6.dp))
@@ -173,46 +174,44 @@ private fun SourceCard(cache: HijriMonthCache) {
     val format = LocalPlatformFormat.current
     val uriHandler = LocalUriHandler.current
     val forward = LocalLayoutDirection.current == LayoutDirection.Ltr
-    TaqwaCard(Modifier.padding(horizontal = SettingsGutter)) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-            Text(
-                stringResource(Res.string.hijri_source_label),
-                style = TaqwaText.sectionLabel,
-                color = colors.textTertiary,
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                stringResource(Res.string.hijri_sk_prefix, cache.skNumber ?: "—"),
-                style = TaqwaText.rowLabel,
-                color = colors.textPrimary,
-            )
-            Spacer(Modifier.height(2.dp))
-            Text(
-                stringResource(
-                    Res.string.hijri_sk_detail,
-                    skDateLabel(cache.skDate, format),
-                    methodLabel(cache.metode),
-                ),
-                style = TaqwaText.caption,
-                color = colors.textSecondary,
-            )
-            cache.pdfUrl?.let { url ->
-                Spacer(Modifier.height(4.dp))
-                Row(
-                    Modifier
-                        .defaultMinSize(minHeight = 44.dp)
-                        .clickable { runCatching { uriHandler.openUri(url) } },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        stringResource(Res.string.hijri_view_pdf),
-                        style = TaqwaText.caption,
-                        color = colors.accent,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Canvas(Modifier.size(16.dp)) { drawExternalLink(colors.textTertiary, forward) }
-                }
+    SourceCardFrame {
+        Text(
+            stringResource(Res.string.hijri_source_label),
+            style = TaqwaText.sectionLabel,
+            color = colors.textTertiary,
+        )
+        Spacer(Modifier.height(6.dp))
+        Text(
+            stringResource(Res.string.hijri_sk_prefix, cache.skNumber ?: "—"),
+            style = TaqwaText.rowLabel,
+            color = colors.textPrimary,
+        )
+        Spacer(Modifier.height(2.dp))
+        Text(
+            stringResource(
+                Res.string.hijri_sk_detail,
+                skDateLabel(cache.skDate, format),
+                methodLabel(cache.metode),
+            ),
+            style = TaqwaText.caption,
+            color = colors.textSecondary,
+        )
+        cache.pdfUrl?.let { url ->
+            Spacer(Modifier.height(4.dp))
+            Row(
+                Modifier
+                    .defaultMinSize(minHeight = 44.dp)
+                    .clickable { runCatching { uriHandler.openUri(url) } },
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(Res.string.hijri_view_pdf),
+                    style = TaqwaText.caption,
+                    color = colors.accent,
+                    fontWeight = FontWeight.SemiBold,
+                )
+                Spacer(Modifier.width(6.dp))
+                Canvas(Modifier.size(16.dp)) { drawExternalLink(colors.textTertiary, forward) }
             }
         }
     }
@@ -223,8 +222,21 @@ private fun KhgtSource() {
     val colors = LocalTaqwaColors.current
     val uriHandler = LocalUriHandler.current
     val forward = LocalLayoutDirection.current == LayoutDirection.Ltr
-    Column(Modifier.padding(horizontal = SettingsGutter)) {
-        SettingsNote(stringResource(Res.string.hijri_source_khgt))
+    SourceCardFrame {
+        Text(
+            stringResource(Res.string.hijri_source_label),
+            style = TaqwaText.sectionLabel,
+            color = colors.textTertiary,
+        )
+        Spacer(Modifier.height(6.dp))
+        Text("KHGT", style = TaqwaText.rowLabel, color = colors.textPrimary)
+        Spacer(Modifier.height(2.dp))
+        Text(
+            stringResource(Res.string.hijri_source_khgt_body),
+            style = TaqwaText.caption.copy(fontSize = 13.sp),
+            color = colors.textSecondary,
+        )
+        Spacer(Modifier.height(8.dp))
         Row(
             Modifier
                 .defaultMinSize(minHeight = 44.dp)
@@ -233,13 +245,19 @@ private fun KhgtSource() {
         ) {
             Text(
                 stringResource(Res.string.hijri_source_khgt_link),
-                style = TaqwaText.caption,
+                style = TaqwaText.caption.copy(fontWeight = FontWeight.SemiBold),
                 color = colors.accent,
-                fontWeight = FontWeight.SemiBold,
             )
             Spacer(Modifier.width(6.dp))
             Canvas(Modifier.size(16.dp)) { drawExternalLink(colors.textTertiary, forward) }
         }
+    }
+}
+
+@Composable
+private fun SourceCardFrame(content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    TaqwaCard(Modifier.padding(horizontal = SettingsGutter)) {
+        Column(Modifier.padding(16.dp), content = content)
     }
 }
 
