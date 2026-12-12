@@ -334,7 +334,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     val recitationSettings: Flow<RecitationSettings> = store.data.map { p ->
         RecitationSettings(
             reciterId = p[SettingsKeys.RECITATION_RECITER] ?: RecitationManifest.DEFAULT_RECITER,
-            downloadOnMobileData = p[SettingsKeys.RECITATION_MOBILE_DATA] ?: false,
+            downloadOnMobileData = p[SettingsKeys.RECITATION_MOBILE_DATA] ?: true,
             autoDownload = p[SettingsKeys.RECITATION_AUTO_DOWNLOAD] ?: false,
             autoDownloadAsked = p[SettingsKeys.RECITATION_AUTO_DOWNLOAD_ASKED] ?: false,
             readAloud = p[SettingsKeys.RECITATION_READ_ALOUD] ?: false,

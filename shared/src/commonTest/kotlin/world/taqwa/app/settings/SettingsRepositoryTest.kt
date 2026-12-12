@@ -111,6 +111,18 @@ class SettingsRepositoryTest {
     }
 
     @Test
+    fun mobileDataDownloadsDefaultOnForANewInstall() = runTest {
+        assertEquals(true, repo("mobile-default").recitationSettings.first().downloadOnMobileData)
+    }
+
+    @Test
+    fun aStoredMobileDataChoiceOfFalseIsKept() = runTest {
+        val r = repo("mobile-stored-false")
+        r.setRecitationMobileData(false)
+        assertEquals(false, r.recitationSettings.first().downloadOnMobileData)
+    }
+
+    @Test
     fun themeModeDefaultsToSystem() = runTest {
         assertEquals(ThemeMode.SYSTEM, repo("theme-default").themeMode.first())
     }
